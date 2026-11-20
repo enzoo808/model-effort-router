@@ -35,12 +35,12 @@ to route.
 
 | Model | Role |
 |---|---|
-| **Haiku 5.5** | **Cost pick** for small, shallow work (Rule H1). USD 0.10/USD 0.50 per MTok up to 100k tokens (USD 0.50/USD 2.50 above), 1M context, effort `low`…`max`, API default `medium`. AA v4.3.2: High 38 @ USD 0.08, Max 43 @ USD 0.21 against Sonnet 5.5 High 47 @ USD 0.88 (v5: Haiku medium 25 @ 0.09, Sonnet low 26 @ 0.51) |
+| **Haiku 5.5** | **Light-quota pick** for small, shallow work (Rule H1). 1M context, effort `low`…`max`, API default `medium`. AA v4.3.2: High 38, Max 43 (162k output tokens per task, E8) against Sonnet 5.5 High 47 (37k); v5: Haiku medium 25, Sonnet low 26 |
 | Haiku 4.5 | Legacy — **never selected** (still Active; the "not sooner than 15 Oct 2026" floor has passed, no retirement announced) |
-| Sonnet 5.5 | Daily work, **default start**. USD 2/USD 10, 1M |
-| **Opus 5.5** | **Flagship** for complex agentic code. USD 4/USD 20, 1M, API default effort `medium` |
+| Sonnet 5.5 | Daily work, **default start**. 1M |
+| **Opus 5.5** | **Flagship** for complex agentic code. 1M, API default effort `medium` |
 | Opus 4.8 | Legacy — only role: the offensive-security gate (Anthropic re-runs blocked cyber requests on it). Its `/fast` mode is removed **30 Nov 2026** |
-| **Fable 5.2** | Frontier scale (1000+ files), biology-adjacent R&D. USD 8/USD 40, 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 (USD 10/USD 50) is legacy. Its classifiers block high-risk cyber work and can block research biology (a blocked cyber request is re-run on Opus 4.8, a biology one on Opus 5) |
+| **Fable 5.2** | Frontier scale (1000+ files), biology-adjacent R&D. 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 is legacy. Its classifiers block high-risk cyber work and can block research biology (a blocked cyber request is re-run on Opus 4.8, a biology one on Opus 5) |
 | Mythos 5.2 | = Fable 5.2 without the cyber and biology safeguards; **verified organisations only** (Cyber Verification Program, Life Sciences Verification Program). Mythos 5.1 is legacy |
 
 **OpenCode pool — the 21 rated models** (plan: Go, USD 10/month — Go Plus, USD 40, raises each limit 2–4×; Go page and model catalogue read 17 Nov 2026). `II` = AA
@@ -449,7 +449,7 @@ quota.
 **A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.
 <!-- /rule:A1 -->
 
-> Difficulty and duration do not reach the frontier rung, because for Fable 5.2 against Opus 5.5 the evidence is unresolved, not in Opus 5.5's favour. Anthropic's launch table (vendor-reported, each model at its highest-available effort, safeguards on, no harness statement) has Fable 5.2 ahead on every row scored for it except the AA-Briefcase Elo (FrontierCode 2.0 49.1 vs 45.5, FrontierSWE v2 69.9 vs 62.3, HLE with tools 74.2 vs 67.7), and says Fable 5.2 at `high` matches Opus 5.5 at `max` on FrontierCode 2.0 (45.3 vs 45.5) for about half the cost per task. AA's v5 Index has Fable 5.2 `high` at 62 against Opus 5.5 `max` at 59 (AA's 27 Oct text says 58; its live data says 59.1) — AA publishes no interval for the Index, so the gap is unresolved — and Vals' Terminal-Bench 4.0 has them level (65.15 and 65.15). Fable 5.2 also draws on a separate weekly Fable limit. So A1 stays as written: only a stated `xhigh`/`max` shortfall moves the Claude line to Fable 5.2. *(The 1000+-file gate is unchanged — `reference.md` §17.)*
+> Difficulty and duration do not reach the frontier rung, because for Fable 5.2 against Opus 5.5 the evidence is unresolved, not in Opus 5.5's favour. Anthropic's launch table (vendor-reported, each model at its highest-available effort, safeguards on, no harness statement) has Fable 5.2 ahead on every row scored for it except the AA-Briefcase Elo (FrontierCode 2.0 49.1 vs 45.5, FrontierSWE v2 69.9 vs 62.3, HLE with tools 74.2 vs 67.7), and says Fable 5.2 at `high` matches Opus 5.5 at `max` on FrontierCode 2.0 (45.3 vs 45.5) for about half the cost per task (Anthropic's wording: token use, not a price paid). AA's v5 Index has Fable 5.2 `high` at 62 against Opus 5.5 `max` at 59 (AA's 27 Oct text says 58; its live data says 59.1) — AA publishes no interval for the Index, so the gap is unresolved — and Vals' Terminal-Bench 4.0 has them level (65.15 and 65.15). Fable 5.2 also draws on a separate weekly Fable limit. So A1 stays as written: only a stated `xhigh`/`max` shortfall moves the Claude line to Fable 5.2. *(The 1000+-file gate is unchanged — `reference.md` §17.)*
 
 #### Claude arm modifiers
 
@@ -608,15 +608,15 @@ bar; if unsure take the stronger candidate.
 **Dominance** — A dominates B if A is not meaningfully worse on the task capability
 and clearly better on one axis, in order; a dominated candidate is never emitted.
 Claude arm and badge: reasoning tokens → output tokens → total tokens → tokens per
-successful task → quota pressure → cost → latency. OpenCode (open vs open): **Go cap
+successful task → quota pressure → latency. OpenCode (open vs open): **Go cap
 pressure** (cost/task ÷ cap, then the 5-hour output-token budget) → reasoning tokens
 → output tokens → latency.
 
-- **E1** `Sonnet 5.5 · max` (56 @ USD 5.46, ~197k tokens) is dominated by `Opus 5.5 · xhigh` (56 @ USD 3.46); Anthropic's footnote: Sonnet scores *lower* at `max` on FrontierCode. AA v5 reproduces it (Sonnet 55 @ USD 10.02 vs Opus 57 @ USD 6.05). Never emit it; escalate to `Opus 5.5 · xhigh`.
-- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53 = 53; Opus 5.5 58 vs 56, +73% cost; AA v5: 59 vs 57, +66% cost) → `max` needs M1.
+- **E1** `Sonnet 5.5 · max` (56, ~197k tokens) is dominated by `Opus 5.5 · xhigh` (56, fewer tokens); Anthropic's footnote: Sonnet scores *lower* at `max` on FrontierCode. AA v5 reproduces it (Sonnet 55 vs Opus 57, AA cost per task 10.02 vs 6.05 — a token-use proxy, not a price paid). Never emit it; escalate to `Opus 5.5 · xhigh`.
+- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53 = 53; Opus 5.5 58 vs 56, +73% AA cost per task, a token-use proxy; AA v5: 59 vs 57, +66%) → `max` needs M1.
 - **E5** open models are the exception: `max` buys +11 (GLM-5.3 34 → 45) and +14 (Kimi K3 30 → 44) — the premium pair, reached only through A1-OC — and DeepSeek V4.1 Flash 1017 non-reasoning 19 → `max` 33 (AA v5), which is why DeepSeek writes `max` from `D ≥ 2` (E7).
 - **E6** dominated, never emitted: `GLM-5.3 · low` (→ GLM-5.3-Flash 42 @ 0.25), `Kimi K3 · low` (→ MiMo-V2.6-Flash; OpenCode offers Kimi `max` only), DeepSeek V4 Pro (→ V4.1 Flash), MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus (TB 2/1/1), Qwen3.8 Max (→ MiMo-V2.6-Pro) except via A1-OC. Grok 4.7 and GPT 6 Luna are not dominated — retention *eliminates* them; Grok 4.7 is premium (BUD1).
-- **E8** `Haiku 5.5 · xhigh` / `max` is never emitted: AA Max is 43 @ USD 0.21 but 162k output tokens per task against Sonnet 5.5 High 47 @ USD 0.88 and 37k. Haiku stops at `medium` (H1); needing more makes it a Sonnet 5.5 task.
+- **E8** `Haiku 5.5 · xhigh` / `max` is never emitted: AA Max is 43 but 162k output tokens per task against Sonnet 5.5 High 47 and 37k. Haiku stops at `medium` (H1); needing more makes it a Sonnet 5.5 task.
 - **E9** Claude Haiku 5.5 is rated on Go but never emitted there: High 38 @ USD 0.08 on a USD 15 cap with 30-day retention is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60 cap, 0-day), Max 43 @ 0.21 by GLM-5.3-Flash (42 @ 0.25, USD 60 cap). Use it on the Claude line, where no dollar cap applies.
 - **E10** Gemini 3.8 Flash is never emitted: 41 @ USD 1.24 per AA task against MiMo-V2.6-Pro 46 @ USD 0.13; its one edge (AA-Omniscience 30) is covered by Argon. It is not offered on Go (Google API / Zen only).
 - **E11** Gemini 4 Argon is written at `high` only: AA measured `high` (50) and `medium` (48, 13 Nov 2026) — Google's default is `medium` — but every GM1 and badge figure is a `high`-rung one, so the emitted rung stays the evidence rung; `max` is rejected (HTTP 400). Its spend: GM1 and Step 7 rule 11 (the limit after 30 Nov is not stated).
@@ -628,7 +628,7 @@ down when the next rung is inside the band, never when the low→high gap is rea
 
 ## Step 6 — `✅ RECOMMENDED AI`
 
-Compare the **Claude line** with **OpenCode `#1`**; mark exactly one ecosystem. **OpenCode
+Compare the **Claude line** with **OpenCode `#1`**; mark exactly one ecosystem. **Efficiency** between the arms means quota pressure — Claude's 5-hour and weekly windows against Go's one shared allowance — and the SM1 default, never dollars: Claude and OpenCode are never compared on price. **OpenCode
 is the default** — the budget tier clears the bar for errand work and for everything up to
 mid-depth, and Claude's quota is the scarcer one (Rule SM1).
 
@@ -660,7 +660,7 @@ OpenCode, and the Evidence line says what Claude would add and why it is below t
 
 | Dominant capability | `D = 2`, `R ≤ 2` | `D = 3`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R = 3` | Evidence to name |
 |---|---|---|---|---|---|
-| `agentic-code`, `terminal-tool` | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | Hy4's rows carry no rung label — n/p at the rung the line writes (AA TB 4.0 37.4, FrontierCode-AA 2.0 31.4 at an unknown rung) — so no comparable row survives and efficiency decides: USD 1.03 per AA task against Sonnet 5.5 `high`'s 1.64 and Opus 5.5 `xhigh`'s 3.46; low-confidence at every depth. FrontierSWE v2's 62.3 is Anthropic's own launch figure |
+| `agentic-code`, `terminal-tool` | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | Hy4's rows carry no rung label — n/p at the rung the line writes (AA TB 4.0 37.4, FrontierCode-AA 2.0 31.4 at an unknown rung) — so no comparable row survives, nothing measures Claude's lead over it, and the SM1 default (OpenCode) holds — Claude's quota is the scarcer one; low-confidence at every depth. FrontierSWE v2's 62.3 is Anthropic's own launch figure |
 | `deep-reasoning` | **OpenCode** | **Claude** | **Claude** | **Claude** | HLE-Diamond / CritPt v2. `D = 2`: Sonnet 5.5 `high` 33.8 / 51.5 vs MiMo-V2.6-Pro 15.2 / 34.0, SM1 keeps it on OpenCode. `D = 3`: Opus 5.5 `xhigh` 64.0 / 67.5 vs MiMo-V2.6-Pro 15.2 / 34.0 (`max` under M1: 67.9 / 68.0). `D = 2`, `R = 3`: Sonnet 5.5 `high` leads on both — a direction for Claude. ARC-AGI-2 states no rung |
 | `knowledge-work` | **OpenCode** † | **OpenCode** † | **Claude** † | **Claude** † | The line is Sonnet 5.5 at every depth. AA-Briefcase v1.1 leads DeepSeek 1017 `max` (1570, 1560–1580): 1634 at `high`, 1742 at `xhigh`. GDPval-AA has no `high` row and ties at `xhigh` (1735 ±23 vs 1746 ±21); AnalystAgent has no 1017 row — one measurement. The wide Max-rung gaps (GDPval 1838 / 1866) are not the line the router writes |
 | `workflow-automation` | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | AutomationBench-AA: the line (Opus 5.5 `xhigh` 65.0, Sonnet 5.5 `high` 59.4) trails DeepSeek 1017 `max` 66.6 at `D = 2`, `R ≤ 2`; at `D = 3` / `R = 3` the `#1`, GLM-5.3-Flash, carries no labelled rung (n/p) — efficiency decides; ITBench has the open models ahead — no Claude direction |
@@ -670,19 +670,19 @@ OpenCode, and the Evidence line says what Claude would add and why it is below t
 | `doc-data-understanding` | **OpenCode** † | **OpenCode** † | **Claude** † | **Claude** † | GDP.pdf, one row: Sonnet 5.5 `high` 25.2 / `xhigh` 24.6 vs DeepSeek 1017 `max` 17.2 |
 | `latency-volume` (first-token bound) | **OpenCode** | **OpenCode** | **OpenCode** | **OpenCode** | DeepSeek V4.1 Flash 142 tok/s on the served 1017 revision (222 tok/s, TTFT 1.1 s on the earlier one; AA's 49.4 s to the first answer token counts reasoning, so it is not the same measure); Haiku 5.5 has no measured first-token figure at `low` — facts, not a score |
 | `orchestration`, or a task routed to `opusplan` | **Claude** | **Claude** | **Claude** | **Claude** | Product facts, unmeasured: `ultracode` runs a scripted many-agent workflow, `opusplan` switches model between plan and execute; OpenCode has subagents and per-agent models, no workflow runtime (opencode.ai/docs/agents, 13 Nov 2026) |
-| anything else | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | no row → the cheaper arm; say `low-confidence` |
+| anything else | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | no row → OpenCode (SM1, the lighter quota); say `low-confidence` |
 
 **† → Evidence must say `low-confidence`** — † binds its cell (and "anything else").
 Mechanism, `latency-volume` and the `D ≤ 1` rule carry none. A cell that SM1 sends to
 OpenCode against a Claude direction (`agentic-code`, `deep-reasoning`, `science` at `D = 2`)
-is **not** †: name the lead and the price instead. At `R = 3` a cell that fell to efficiency
+is **not** †: name the lead and the quota it would spend instead. At `R = 3` a cell that fell to efficiency
 follows its single measurement's lean and keeps its †.
 
 **`D = 3` analysis on a flagship tag** (reading, reviewing, auditing without running anything — the line stays Sonnet 5.5
 `xhigh`, Step 4) is read against the budget tier and lands in the table's cells: `agentic-code` has no comparable row (Hy4 n/p), efficiency decides → **OpenCode** †; `deep-reasoning` has a direction (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0) → **Claude**; `science` (52.4 / 57.5 vs MiMo-V2.6-Pro 5.7 / 34.0) → **Claude**.
 
 **`D ≤ 1` → OpenCode, whatever the Claude pick** (Haiku 5.5 included): skip the capability
-rows (except `latency-volume`, which keeps its own); price, cap and the Claude quota
+rows (except `latency-volume`, which keeps its own); Go cap and quota pressure
 decide, no †, and `R` doesn't change it. The Claude line still names what to run if the
 user goes there. Two dominant rows conflict → a benchmark **direction** beats a mechanism
 or an efficiency fall-through. Both arms gated alike or Step 0 blocked → no badge. Genuinely
@@ -776,7 +776,7 @@ Clarify: which file or function is broken, what does it do now, and what should 
 ```
 Claude: Sonnet 5.5 · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 MiMo-V2.6-Pro · effort: default
-Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so efficiency decides at USD 1.03 per AA task against Sonnet 5.5 `high`'s 1.64; low-confidence.
+Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.
 ```
 > One implementation phase → no `ultracode`. The same task at `D=3` (or after an OpenCode shortfall) flips the badge to Claude.
 

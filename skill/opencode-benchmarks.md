@@ -403,9 +403,8 @@ AA-Omniscience (11), ties TB 4.0 with GLM-5.3-Flash (33) and **is last on Automa
 It also streams the fastest (243 tok/s). On output volume it is the heaviest: 162k tokens vs DeepSeek 89k.
 
 **Findings.**
-1. **On the Claude line Haiku 5.5 is a real cost pick.** List USD 0.10 / USD 0.50 sits at or below the Go
-   Flash tier (DeepSeek USD 0.15–0.30 / 0.60–1.20, GLM-5.3-Flash 0.15 / 0.50, MiMo-V2.6-Flash 0.14 / 0.28)
-   with no dollar cap to burn, and at High it is **11× cheaper than Sonnet 5.5 High for −9 index points**.
+1. **On the Claude line Haiku 5.5 is the light-quota pick.** It gives up 9 index points to Sonnet 5.5 High
+   (38 vs 47, AA v4.3.2); the Claude arm is measured by its windows and by capability, never by dollars (iteration-40).
    Reading comprehension is a tie (AA-LCR 77 vs 78 High, 83 = 83 Max). → Rule H1.
 2. **Its gaps are exactly the agentic and knowledge-work anchors** (TB −22, AutomationBench −25,
    GDPval −131, Omniscience −15, GDP.pdf −8 at High) → H1's exclusion list. Anthropic itself recommends
@@ -943,7 +942,7 @@ published as such — hence `n/p`, not a guess.
 
 With Hy4 as OpenCode `#1` on `agentic-code` / `terminal-tool`, the `D = 2` badge cell loses its
 rung-matched OpenCode row (Hy4's rows are `n/p` at the rung the line writes), so the cell falls to
-efficiency (Hy4 USD 1.03 per AA task vs Sonnet 5.5 `high` 1.64) and **gains the dagger** (the same shape
+the SM1 default, OpenCode (iteration-40: no dollar comparison with Claude), and **gains the dagger** (the same shape
 as the workflow-automation cell). Side stays OpenCode (SM1); `D = 3` / `R = 3` cells unchanged. The
 dagger flips four goldens to `low-confidence` (`b1`, `b2`, `o2`, and the new `ter1`). The GM1 overlay
 changes `#2` in `c2`, `c3`, `d1`, `v1` to Hy4 and `#1` in `p1` to Hy4.

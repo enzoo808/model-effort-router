@@ -1050,7 +1050,7 @@
   ],
   "haiku_5_5": {
     "released": "2026-10-07",
-    "role": "Claude-arm cost pick (Rule H1). On Go it is a rated-but-dominated pool model (Rule E9).",
+    "role": "Claude-arm light-quota pick (Rule H1). On Go it is a rated-but-dominated pool model (Rule E9).",
     "anthropic_docs": {
       "id": "claude-haiku-5-5",
       "context": "1M",

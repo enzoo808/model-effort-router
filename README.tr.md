@@ -259,7 +259,7 @@ Windows'ta `%USERPROFILE%\.claude\skills\model-secici` klasörünü sil.
 ```text
 Claude:   Sonnet 5.5 · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max
-Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's lead on Vals TB 4.0 (65 / 64 vs 31 / 32) and Arena Agent only counts from D=3, and a real agent task costs USD 0.17 (MiMo-V2.6-Pro) against Sonnet 5.5's 3.38 and Opus 5.5's 5.38 (Arena, 10 Nov).
+Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's lead on Vals TB 4.0 (65 / 64 vs 31 / 32) and Arena Agent only counts from D=3, and Claude's quota is the scarcer one.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); …
 ```
 
@@ -333,7 +333,7 @@ Her kapı ve kural dahil adım adım ayrıntı: **[docs/how-it-works.md](docs/ho
 | Görev | Claude | OpenCode `#1` · `#2` | Önerilen |
 |---|---|---|---|
 | 200 yorumu olumlu/olumsuz etiketle | `Haiku 5.5 · low` | DeepSeek V4.1 Flash `low` · MiMo-V2.6-Flash `default` | **OpenCode** — `D=0` toplu iş; USD 60–100 limitli Flash katmanı Claude kotasını korur |
-| Ödeme modülünü 40 dosyada yeniden düzenle | `Sonnet 5.5 · high` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **OpenCode** — `D=2`; Sonnet 5.5 `high` önde ama AA görevi başına USD 1.64 vs 0.26 |
+| Ödeme modülünü 40 dosyada yeniden düzenle | `Sonnet 5.5 · high` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **OpenCode** — `D=2`; Sonnet 5.5 `high` önde ama SM1 işi OpenCode'ta tutar, Claude kotasını korur |
 | Staging'i sıfırdan kur (Terraform, 12 servis, seed, smoke) | `Sonnet 5.5 · high · ultracode` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **Claude** — derleme, seed ve dağıtılmış ortamda smoke koşusu birbirini besler; OpenCode'da workflow çalışma zamanı yok |
 | Prod'da ara sıra patlayan race condition'ı bul | `Opus 5.5 · xhigh` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **Claude** — `D=3`, uyumlu iki AA satırı |
 | Geri döndürülemez işlem sınırını tasarla | `Opus 5.5 · max` + inceleme notu | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **Claude** — `D=3`, `R=3` |
@@ -351,11 +351,11 @@ Daha fazla örnek (20 satırlık tam tablo) için [İngilizce README](README.md#
 
 | Model | Rol |
 |---|---|
-| **Haiku 5.5** | Küçük, sığ işler için maliyet seçimi (`D ≤ 1` okuma ve dönüştürme işleri) |
+| **Haiku 5.5** | Küçük, sığ işler için hafif-kota seçimi (`D ≤ 1` okuma ve dönüştürme işleri) |
 | **Sonnet 5.5** | Günlük iş, varsayılan başlangıç |
 | **Opus 5.5** | Zor ajan tabanlı kod için amiral gemisi (`D = 3`) |
 | **Opus 4.8** | Eski — yalnızca saldırgan güvenlik kapısı için tutulur (`/fast` 30 Kasım 2026'da bitiyor) |
-| **Fable 5.2** | Devasa ölçek (1000+ dosya) ve biyolojiye komşu Ar-Ge (USD 8/40; `/fast` var) |
+| **Fable 5.2** | Devasa ölçek (1000+ dosya) ve biyolojiye komşu Ar-Ge (`/fast` var) |
 | **Mythos 5.2** | Gevşek korumalı Fable 5.2 — yalnızca Life Sciences Verification Program |
 
 **OpenCode Go kolu** — **puanlanan 21 model**, katmanlara ayrılmış. Go'nun ücretli modelleri **tek** bir kotayı paylaşır (5 saatlik, haftalık ve aylık pencereler); her modelin aylık limiti o kotadaki ağırlığıdır, yani önemli olan kotanın o modelde kaç *gerçek* ajan görevi aldığıdır (Go Plus, USD 40, her limiti 2–4 kat artırır). Katman üyeliği **isimle** belirlenir (Kural BUD1); aşağıdaki görev sayıları 13 Kasım 2026 tarihli, her satırı aynı sayfadan alınmış tek bir Arena anlık görüntüsüdür ve yalnızca bilgi amaçlıdır:

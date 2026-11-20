@@ -259,7 +259,7 @@ On Windows, delete `%USERPROFILE%\.claude\skills\model-secici`.
 ```text
 Claude:   Sonnet 5.5 · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max
-Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's lead on Vals TB 4.0 (65 / 64 vs 31 / 32) and Arena Agent only counts from D=3, and a real agent task costs USD 0.17 (MiMo-V2.6-Pro) against Sonnet 5.5's 3.38 and Opus 5.5's 5.38 (Arena, 10 Nov).
+Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's lead on Vals TB 4.0 (65 / 64 vs 31 / 32) and Arena Agent only counts from D=3, and Claude's quota is the scarcer one.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); …
 ```
 
@@ -331,7 +331,7 @@ Step-by-step detail, with every gate and rule: **[docs/how-it-works.md](docs/how
 | Task | Claude | OpenCode `#1` · `#2` | Recommended |
 |---|---|---|---|
 | Label 200 reviews positive/negative | `Haiku 5.5 · low` | DeepSeek V4.1 Flash `low` · MiMo-V2.6-Flash `default` | **OpenCode** — `D=0` bulk work; Flash tier on USD 60–100 caps keeps Claude's quota |
-| Refactor the payment module across 40 files | `Sonnet 5.5 · high` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **OpenCode** — `D=2`; Sonnet 5.5 `high` leads, but USD 1.64 vs 0.26 per AA task |
+| Refactor the payment module across 40 files | `Sonnet 5.5 · high` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **OpenCode** — `D=2`; Sonnet 5.5 `high` leads, but SM1 keeps it on OpenCode and spares Claude's quota |
 | Stand up staging from scratch (Terraform, 12 services, seed, smoke) | `Sonnet 5.5 · high · ultracode` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **Claude** — build, seed and a smoke run on the deployed env feed each other; OpenCode has no workflow runtime |
 | Find the race condition that flakes in prod | `Opus 5.5 · xhigh` | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **Claude** — `D=3`, two agreeing AA rows |
 | Design the irreversible transaction boundary | `Opus 5.5 · max` + review note | MiMo-V2.6-Pro `default` · DeepSeek V4.1 Flash `max` | **Claude** — `D=3`, `R=3` |
@@ -369,11 +369,11 @@ Step-by-step detail, with every gate and rule: **[docs/how-it-works.md](docs/how
 
 | Model | Role |
 |---|---|
-| **Haiku 5.5** | The cost pick for small, shallow work (`D ≤ 1` reading and transform tasks) |
+| **Haiku 5.5** | The light-quota pick for small, shallow work (`D ≤ 1` reading and transform tasks) |
 | **Sonnet 5.5** | Daily work, the default start |
 | **Opus 5.5** | Flagship for hard agentic code (`D = 3`) |
 | **Opus 4.8** | Legacy — kept only for the offensive-security gate (`/fast` ends 30 Nov 2026) |
-| **Fable 5.2** | Frontier scale (1000+ files) and biology-adjacent R&D (USD 8/40; `/fast` available) |
+| **Fable 5.2** | Frontier scale (1000+ files) and biology-adjacent R&D (`/fast` available) |
 | **Mythos 5.2** | Fable 5.2 with permissive safeguards — Life Sciences Verification Program only |
 
 **OpenCode Go arm** — the **21 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by name** (Rule BUD1); the task counts below are one informational Arena snapshot (13 Nov 2026, every row from the same page):
