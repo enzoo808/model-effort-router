@@ -261,6 +261,20 @@ def main() -> int:
             if order != w[key]:
                 errors.append("PO1: %s %s column is %s, derived %s (%s)" % (tag, col, w[key], order, why))
 
+    # 2d -- iteration-40: the `#2` slot is derived head-to-head (derive_opencode_rows.second_slot): candidates
+    # are compared only on anchors that rate both, BD1 gives a direction, otherwise the cap-efficient one wins.
+    # A row with fewer than two candidates besides its leader is not evaluable and keeps its pair.
+    for tag in dr.TAGS:
+        w = want.get(tag)
+        if not w:
+            continue
+        leader, second, why = dr.second_slot(evidence, policy, tag)
+        if second is None:
+            continue
+        for col in ("r_le_2", "r_eq_3"):
+            if set(w[col]) != {leader, second}:
+                errors.append("#2 slot: %s %s is %s, derived {%s, %s} (%s)" % (tag, col, w[col], leader, second, why))
+
     # 3 -- badge table ------------------------------------------------------------
     # iteration-31: four cell columns (R = 3 split by depth) and a dagger per cell, e.g. "opencode†".
     brow = table_after(skill, "| Dominant capability | `D = 2`, `R ≤ 2` | `D = 3`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R = 3` | Evidence to name |", True)

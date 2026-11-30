@@ -3029,5 +3029,60 @@
       "v1.1 would reverse the MiMo-V2.6-Pro / GLM-5.3-Flash order (MiMo -4.47 / 60.2% vs GLM-5.3-Flash 0.67 / 38.3%), i.e. the R=3 research-synthesis pair order. Not applied: it would change the routing result. Decide at the 1 Dec refresh.",
       "Sonnet 5.5's v1.1 '19 / 21' has no row in this file; verify against the AA page at the refresh."
     ]
+  },
+  "iteration_40": {
+    "scope": "30 Nov 2026. No new model, price, limit or privacy fact. Re-derives the agentic-code / terminal-tool `#2` head-to-head (the iteration-32 pair put MiMo-V2.6-Pro there on a mean taken over unequal anchor sets that included saturated Terminal-Bench 2.1). derive_opencode_rows.py now ignores saturated anchors, gives a single-model anchor no percentile, ties overlapping published intervals, and derives each `#2` (second_slot); check_opencode_pool.py holds the policy to it.",
+    "saturated_anchors_not_read": [
+      "Terminal-Bench 2.1 (Vals)",
+      "SWE-bench Verified"
+    ],
+    "agentic_code_candidates_by_anchor": {
+      "AA Terminal-Bench 4.0": {
+        "Hy4": 37.4,
+        "MiMo-V2.6-Pro": 34.8,
+        "DeepSeek V4.1 Flash": 33.8,
+        "GLM-5.3-Flash": 32.8,
+        "interval": "none published"
+      },
+      "Terminal-Bench 4.0 (Vals, Mini-SWE-agent)": {
+        "Hy4": 39.39,
+        "MiMo-V2.6-Pro": 31.31,
+        "DeepSeek V4.1 Flash": 31.82,
+        "GLM-5.3-Flash": 37.37,
+        "interval": "none published"
+      },
+      "Arena Agent Arena (13 Nov snapshot, +-)": {
+        "Hy4": "5.67 +-1.25",
+        "MiMo-V2.6-Pro": "1.50 +-0.91",
+        "DeepSeek V4.1 Flash": "1.13 +-0.51",
+        "GLM-5.3-Flash": "3.70 +-0.73"
+      },
+      "DeepSWE v1.1": {
+        "Hy4": "n/p",
+        "MiMo-V2.6-Pro": "n/p",
+        "DeepSeek V4.1 Flash": "n/p (only a previous-revision row)",
+        "GLM-5.3-Flash": "64.3 +-6.5"
+      },
+      "FrontierSWE v2": {
+        "Hy4": "n/p",
+        "MiMo-V2.6-Pro": "n/p",
+        "DeepSeek V4.1 Flash": "n/p",
+        "GLM-5.3-Flash": 18.1
+      },
+      "Terminal-Bench 2.1 (Vals) - saturated, not read": {
+        "Hy4": "n/p",
+        "MiMo-V2.6-Pro": "n/p",
+        "DeepSeek V4.1 Flash": "n/p (previous revision only)",
+        "GLM-5.3-Flash": 62.9
+      }
+    },
+    "agentic_code_second_slot": "Hy4 leads every rival on AA TB 4.0, Vals TB 4.0 and Arena (disjoint intervals except GLM-5.3-Flash, which overlaps: a tie) - a BD1 direction. Among MiMo-V2.6-Pro, DeepSeek V4.1 Flash and GLM-5.3-Flash no pair has a BD1 direction on the anchors that rate both (MiMo vs DeepSeek: AA for MiMo, Vals for DeepSeek, Arena overlap; MiMo vs GLM-Flash: AA for MiMo, Vals and Arena for GLM-Flash; DeepSeek vs GLM-Flash: AA for DeepSeek, Vals and Arena for GLM-Flash) - tied, so the cap-efficient DeepSeek takes `#2` (tasks/mo 714 vs 429 and 94). MiMo-V2.6-Flash is beaten by all three.",
+    "other_rows_audited": {
+      "deep-reasoning": "MiMo-V2.6-Pro `#1` holds: AA-HLE 49.4 vs 43.3 (DeepSeek), 39.9 (GLM-Flash) and CritPt 26.6 vs 24.0 / 15.4 - two distinct benchmarks, same direction, none opposed (BD1). `#2` DeepSeek unchanged.",
+      "science": "MiMo-V2.6-Pro `#1`, DeepSeek `#2` unchanged on SciCode + CritPt. SciCode is under review at AA: without it only CritPt remains and the pair would tie (cap-efficient first). Not applied.",
+      "knowledge-work": "DeepSeek `#1` (two Elo rows with disjoint intervals), MiMo-V2.6-Pro `#2` unchanged (it beats GLM-5.3-Flash and MiMo-V2.6-Flash on both rows).",
+      "doc-data-understanding, long-context, research-synthesis, workflow-automation": "Not evaluable: fewer than two candidates besides the leader have two rows. Pairs unchanged.",
+      "anything else": "No evidence row: MiMo-V2.6-Pro / GLM-5.3-Flash is a default, not an anchor result. Unchanged."
+    }
   }
 }
