@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+OpenCode: unverified — use Claude — no pool model's biology safeguards are verified.
+Evidence: Biology-adjacent R&D (genomics) is a deciding gate; with Life Sciences Verification Program access Mythos 5.2 carries it, and no OpenCode model has independent biology evidence.

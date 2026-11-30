@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: Opus 5.5 · effort: xhigh
+OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: A CI-only failure reproduced in a container is D=3 agentic-code/terminal-tool work, but Hy4's rows carry no rung label (n/p at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).

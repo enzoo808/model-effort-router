@@ -1,0 +1,2 @@
+MODEL: claude-sonnet-5-5
+Clarify: what counts as inactive (an is_active flag, or no login for N days — and what N), and should the users be soft-deleted or permanently removed, from which table?

@@ -4,6 +4,17 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-40 (30 Nov 2026): quota, not dollars; the `agentic-code` `#2`; the gate fires on any phase
+
+Behaviour changes: one OpenCode pair, one gate sentence. No rule id added, removed or renamed; SKILL.md 77,431 → 77,400 bytes.
+
+- **No Claude-vs-OpenCode dollar comparison.** Claude is a subscription: it is measured by its windows and by capability. "Efficiency" between the arms is defined once (Step 6: quota pressure and the SM1 default). Removed: the `agentic-code` / `terminal-tool` badge cell's USD 1.03 vs 1.64 / 3.46, the same figures in the Step 7 example, README and ten golden Evidence strings, "the cheaper arm", "cost" in the Claude dominance order, the roster's API list prices and "Cost pick" (now "Light-quota pick"); E1/E3 keep AA cost per task as a labelled token proxy, E8 uses tokens. OpenCode-internal dollars (limits, `tasks/mo`, Arena costs, E9/E10) are untouched. No expected pair or badge changed for this.
+- **`agentic-code` / `terminal-tool` `#2`: MiMo-V2.6-Pro → DeepSeek V4.1 Flash.** `derive_opencode_rows.py` no longer reads saturated anchors (Terminal-Bench 2.1), gives a single-model anchor no percentile and ties overlapping published intervals; `second_slot()` picks each `#2` by comparing candidate pairs only on the anchors that rate both (BD1), cap-efficient on a tie, and `check_opencode_pool.py` holds the policy to it. Hy4 leads all three (AA TB 4.0, Vals TB 4.0, Arena; GLM-5.3-Flash's Arena interval overlaps); MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash split the scores, so DeepSeek (714 tasks/mo vs 429 and 94) takes the slot at `max` (E7). Other rows re-checked, unchanged (`deep-reasoning`, `science`, `knowledge-work`; four rows not evaluable). Nine goldens re-derived (`b1 b2 c1 c3 o2 o3 v1 ter1 al1`) and the DeepSeek line added to them. PO1 gains one sentence. Detail: `opencode-benchmarks.md` §25.
+- **Gate on any phase.** The computer-use gate and TG1 fire when any phase needs their means, even a small sub-phase such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Evals `tg5` (positive) and `tg6` (negative); 53 → 55 evals.
+- **Checks.** Self-test 55/55; the six CI commands green. Cold run (`results/iteration-40/`): English 54/55 (`ar1`, class A, open), Turkish 25/26 with the declared `/fast` lines (`j1`, declared). Proposed, not applied: a ≤ 40-word line keeping a workflow design with conflict and rollback decisions on `workflow-automation` alone. Open: the `science` row rests on SciCode, which is under review at AA; `c2` passed this round.
+
+---
+
 ## iteration-39 (19 Nov 2026): a clarity round
 
 No behaviour, model, price, limit or privacy fact changes; no rule id added, removed or renamed; no golden changed.

@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — the job runs on fresh Sonnet 5.5 subagents through Claude Code's Agent tool, and Go serves only Haiku 5.5, so no pool model can do it.
+Evidence: The Claude-only tool gate (TG1) is deciding: running and grading on fresh Sonnet 5.5 subagents needs the Agent tool, so OpenCode declines and Claude takes the badge.
