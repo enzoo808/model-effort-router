@@ -62,3 +62,10 @@ did not write `i1`. It was not re-attempted or written by hand. TR batch 1 is th
 
 ## Files
 `eval-<id>.txt` English first write (27) · `grading.json` (24/27) · `rerun/` (`j1`, `v1`, `tg6`; 2/3) · `tr-router/` Turkish raw (25) + `grading.json` (14/25) · `tr-router/fast-copies/` (22/25) · `tr-router/rerun/` (`tg1` pass, `tg2` fail).
+
+## Addendum — golden fix and re-grade (1 Dec 2026)
+
+Both open findings were closed in the goldens, not in the rule text (SKILL.md stays at 79,000 bytes). `v1` now carries the `d1` shape: `expected_recommended: claude`, Claude `Opus 5.5 · effort: xhigh`, the same OpenCode pair (`#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max`), no dagger, and an Evidence line with the two agreeing deep-reasoning AA rows (HLE-Diamond 64.0 vs 32.7, CritPt v2 67.5 vs 39.0). `tg2` now accepts `effort: medium` or `effort: high`; `tg1` is unchanged. **One deviation from the task's file list:** `grade_routing.py` gained a six-line `|` alternative in `check_effort` (its existing regex/list matching); without it `evals.json` alone cannot express "medium or high".
+
+Re-graded with the same grader call (`python evals/routing/grade_routing.py --results-dir …`) over the existing raw outputs only, no new agents; results in `regrade/` (`en-first`, `en-rerun`, `tr-first`, `tr-fast-copies`, `tr-rerun`). **English: 25/27 first write (`j1`, `tg6`), 27/27 after the re-run** — `v1` passes on the first write (both runs printed the `d1` shape; OpenCode pair identical to `d1`). **Turkish: raw 15/25; 22/25 with the declared `/fast` copies; 23/25 after the re-run** (`tg1` passes; `tg2` passes at `medium`). **TR `v1` now FAILS (badge on OpenCode, expected Claude):** the Turkish run scored the prompt `terminal-tool` with one AA row and still printed the old OpenCode † pair — **TR v1: karar/re-run gerekir (Claude).** Not fixed, hidden or accepted-both by this pass. `j1` TR stays the declared `opusplan` omission. Backlog: no eval covers the terminal-tool-only D=3 cell (the `v1` rewrite moved the badge test to deep-reasoning), and TR `i1` was not run.
+

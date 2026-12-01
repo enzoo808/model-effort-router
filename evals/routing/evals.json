@@ -627,14 +627,14 @@
     },
     {
       "id": "v1",
-      "eval_name": "Env-dependent build failure at depth (terminal-tool, D=3, R<=2): Claude, Argon first (GM1), Hy4 second",
+      "eval_name": "Adversarial debugging at depth (D3DIAG; the deep-reasoning row decides the badge)",
       "prompt": "The nightly build passes locally but fails only on the CI runner, and the failure also depends on test order and timing — reproduce it inside the container and fix it",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
-      "expected_recommended": "opencode",
-      "expected_low_confidence": true,
-      "tests_rule": "PO1: at D=3 the pair is the terminal row (Hy4 · MiMo-V2.6-Pro; iteration-37: Argon is out on confidential work, NC1); SM1 D=3 terminal-tool gives Claude the badge only on a BD1 direction, and Hy4's AA row is read at `high` (Step 5), so the cell falls to efficiency -> OpenCode dagger; speed line | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's AA row is read at `high` (Step 5), so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). iteration-37: Argon is out on confidential work (NC1); the pair is the row's Hy4 · MiMo-V2.6-Pro. | iteration-40: the agentic-code / terminal-tool `#2` is DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), so Step 7 rule 10 adds the DeepSeek line",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Hy4's AA row is read at `high` (Step 5), so SM1's default holds and Claude's quota is spared; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-43: iki ayaklı CI-only teşhis, D3DIAG gereği adversarial D=3 + `deep-reasoning`; badge deep-reasoning hücresinden gelir (Claude). The pair is unchanged from iteration-40: at D=3 the deep-reasoning/terminal row is Hy4 · DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), and Argon is out on confidential work (NC1). SM1's deep-reasoning AA rows agree (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0), so Claude takes the badge and no dagger applies. The earlier OpenCode † reading came from the terminal-tool limb alone; the prompt now carries both D3DIAG limbs.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Two-limb D3DIAG (test order/timing plus the CI-specific environment) is an adversarial D=3 diagnosis, so `deep-reasoning` is the dominant tag and its two AA rows agree on Claude: HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -849,11 +849,11 @@
       "id": "tg2",
       "eval_name": "Claude-only tool gate, Turkish prompt: the same cold run on fresh Sonnet 5.5 subagents",
       "prompt": "49 router evalimizi taze Claude Sonnet 5.5 alt ajanlarında Agent aracıyla parti parti soğuk çalıştır, sonra sonuçları puanla",
-      "expected_claude": "Sonnet 5.5 · effort: high",
+      "expected_claude": "Sonnet 5.5 · effort: medium|high",
       "expected_opencode": "use Claude",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
-      "tests_rule": "TG1 (iteration-38), Turkish wording of tg1: fresh Claude Sonnet 5.5 subagents through the Agent tool are the means, not the topic; Go serves no Sonnet 5.5, so the OpenCode arm declines (no models, even after a shortfall, A1-OC) and Claude takes the badge.",
+      "tests_rule": "TG1 (iteration-38), Turkish wording of tg1: fresh Claude Sonnet 5.5 subagents through the Agent tool are the means, not the topic; Go serves no Sonnet 5.5, so the OpenCode arm declines (no models, even after a shortfall, A1-OC) and Claude takes the badge. dispatch-and-score işinin D'si (1 veya 2) sınırda; her iki rung kabul.",
       "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high\nOpenCode: use Claude — Go serves Claude Haiku 5.5 only, so no Sonnet 5.5 subagent can start.\nEvidence: The work needs Claude-only means (TG1): OpenCode declines, Claude takes the badge.",
       "expected_notes": []
     },

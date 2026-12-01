@@ -91,8 +91,8 @@ def first_model(text: str, names: list[str]) -> str | None:
 
 
 def effort_of(text: str) -> str | None:
-    """The word after 'effort:' in a line, or None."""
-    m = re.search(r"effort:\s*(\w+)", text, re.IGNORECASE)
+    """The value after 'effort:' in a line, or None. Alternatives are joined by '|'."""
+    m = re.search(r"effort:\s*([\w|]+)", text, re.IGNORECASE)
     return m.group(1) if m else None
 
 
@@ -101,7 +101,8 @@ def check_effort(expected: str, actual: str, side: str) -> tuple[bool, str]:
     if want:
         if not got:
             return False, f"{side}: expected 'effort: {want}' but there is no effort field"
-        if got.lower() != want.lower():
+        # iteration-43: 'medium|high' in the expected line accepts either rung.
+        if got.lower() not in [w.lower() for w in want.split("|")]:
             return False, f"{side}: effort '{got}', expected '{want}'"
     elif got:
         return False, f"{side}: the expected line has no effort field but the output has one"
