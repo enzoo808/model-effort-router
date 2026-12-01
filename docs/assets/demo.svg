@@ -37,7 +37,7 @@
   <g class="step s8"><text x="28" y="382"><tspan class="ev">Evidence: D=3 reasoning half has two agreeing AA rows (HLE 61 vs 49, CritPt 32 vs 27); the</tspan></text></g>
   <g class="step s8"><text x="28" y="404"><tspan class="ev">          terminal half sets no direction, so the direction decides.</tspan></text></g>
   <g class="step s8"><text x="28" y="426"><tspan class="dim">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); …</tspan></text></g>
-  <g class="step s8"><text x="28" y="448"><tspan class="dim">⚡ Claude /fast available (2.5x faster, 2× price).</tspan></text></g>
+  <g class="step s8"><text x="28" y="448"><tspan class="dim">⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).</tspan></text></g>
 
   <text x="28" y="496" class="dim" style="font-size:13px">Abridged example output. The badge is computed, not habitual — make the task harder and it moves.</text>
 </svg>

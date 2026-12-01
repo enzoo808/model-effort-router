@@ -31,7 +31,7 @@ score once — do not re-derive. Emit only the output lines. `opencode-benchmark
 and `reference.md` (its Codex §9/§18 are stale) are audit data — never load them
 to route.
 
-**Claude roster (10 Nov 2026):**
+**Claude roster (1 Dec 2026):**
 
 | Model | Role |
 |---|---|
@@ -39,16 +39,16 @@ to route.
 | Haiku 4.5 | Legacy — **never selected** (still Active; the "not sooner than 15 Oct 2026" floor has passed, no retirement announced) |
 | Sonnet 5.5 | Daily work, **default start**. 1M |
 | **Opus 5.5** | **Flagship** for complex agentic code. 1M, API default effort `medium` |
-| Opus 4.8 | Legacy — only role: the offensive-security gate (Anthropic re-runs blocked cyber requests on it). Its `/fast` mode is removed **30 Nov 2026** |
+| Opus 4.8 | Legacy — only role: the offensive-security gate (Anthropic re-runs blocked cyber requests on it). Its fast mode was removed 30 Nov 2026 |
 | **Fable 5.2** | Frontier scale (1000+ files), biology-adjacent R&D. 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 is legacy. Its classifiers block high-risk cyber work and can block research biology (a blocked cyber request is re-run on Opus 4.8, a biology one on Opus 5) |
 | Mythos 5.2 | = Fable 5.2 without the cyber and biology safeguards; **verified organisations only** (Cyber Verification Program, Life Sciences Verification Program). Mythos 5.1 is legacy |
 
 **OpenCode pool — the 21 rated models** (plan: Go, USD 10/month — Go Plus, USD 40, raises each limit 2–4×; Go page and model catalogue read 1 Dec 2026). `II` = AA
 Intelligence Index **v4.3.2**, frozen (Max unless noted); `II v5` = AA Intelligence Index v5.0.1, read 10–17 Nov 2026,
 shown as `index (USD/task)` — **the two versions are never compared with each other**; `n/p` = not published or not
-re-read. `TB` = AA Terminal-Bench 4.0 (same in v4.3.2 and v5.0.1; the Index's v5.0.2 of 24 Nov moved to 4.1, same 66 tasks, new verifiers — not re-based here), `USD/task` = AA cost per index task,
+re-read. `TB` = AA Terminal-Bench 4.0 (same in v4.3.2 and v5.0.1; v5.0.2 of 24 Nov uses 4.1 — not re-based), `USD/task` = AA cost per index task,
 `cap` = the model's Go monthly limit, its weight on the shared allowance (`—` = not on Go), `tasks/mo` = `cap ÷ Arena p50 cost per real agent task` (order of
-magnitude: how many real tasks the month's allowance buys if spent on that model alone; ONE Arena snapshot for every row — the Agent Arena page headed 22 Nov 2026 (read 1 Dec), cost p50 only, the whole column refreshed together; Arena now scores on an index, so the Notes' Arena scores stay the dated 13 Nov net-improvement rows — informational only, Rule BUD1
+magnitude: how many real tasks the month's allowance buys if spent on that model alone; ONE Arena snapshot for every row — the Agent Arena page headed 22 Nov 2026 (read 1 Dec), cost p50 only, the whole column refreshed together (Arena now scores on an index; the Notes' Arena scores stay the dated 13 Nov rows) — informational only, Rule BUD1
 tier membership is by name). Tier: **B** budget, **P** premium (Rule BUD1), **G** Gemini (Go's Google flagship, hard
 cases only, NC1, Rule GM1), **N** non-confidential only (NC1), **D** dominated, **—** unrated (never selected). Full data, contexts and sources:
 `opencode-benchmarks.md`.
@@ -71,7 +71,7 @@ cases only, NC1, Rule GM1), **N** non-confidential only (NC1), **D** dominated, 
 | 14 | Kimi K2.7 Code | 26 | 1 | 0.54 | n/p | 60 | n/p | D | **Dominated** |
 | 15 | Qwen3.7 Plus | 25 | 1 | 0.22 | n/p | 60 | 353 | D | **Dominated** |
 | 16 | Claude Haiku 5.5 | 43 | 33 | 0.21 | 36 (0.41) | 15 | 100 | D | **Dominated** on Go (E9): mid-pack on every independent anchor, 30-day retention. Its home is the Claude line (H1) |
-| 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 50 (9.95) | 30 | 22 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 1 Dec 2026). Cap USD 30 stayed when the 50%-off offer ended 30 Nov 2026 (Go page and catalogue, 1 Dec); list prices (USD 4/20) buy ≈ 22 tasks/mo. Highest AutomationBench-AA (77.5); Omniscience v1 42, hallucination 15% (lowest rated); HLE 57; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
+| 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 50 (9.95) | 30 | 22 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 1 Dec 2026). Cap USD 30 unchanged after the 50%-off offer ended 30 Nov 2026; list prices (USD 4/20) buy ≈ 22 tasks/mo. Highest AutomationBench-AA (77.5); Omniscience v1 42, hallucination 15% (lowest rated); HLE 57; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
 | 18 | Gemini 3.8 Flash | 41 (High) | 20 | 1.24 | 31 (n/p) | — | — | D | **Dominated** (E10): 41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not offered on Go |
 | 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 46 (3.68) | 15 | n/p | **P** | `kimi-k3.1-pro`, USD 2/USD 10, 0-day, not trained on, 1M, takes images; `low`/`high`/`max` (default `max`). TB 4.0 67 (AA) / 63.6 (Vals); Arena Agent 3.95 ±1.11 at USD 1.13 (13 Nov). A1-OC only |
 | 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 29 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M (AA lists 984k), text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary); other rows in the evidence file. Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh`. A1-OC does not name it — never emitted |
@@ -723,8 +723,8 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
 
 ### Speed line
 
-Only when the Claude line is `Opus 5.5` / `Fable 5.2` (or `Opus 4.8` until 30 Nov 2026, when its fast mode is removed) and **not** `opusplan`:
-`⚡ Claude /fast available (2.5x faster, 2× price).` For `Opus 4.8` add ` Opus 4.8 fast mode ends 30 Nov 2026.` There is no OpenCode speed line
+Only when the Claude line is `Opus 5.5` / `Fable 5.2` and **not** `opusplan` (`Opus 4.8` has no fast mode since 30 Nov 2026):
+`⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).` There is no OpenCode speed line
 (the Codex speed line was retired with the Codex arm).
 
 ---
@@ -785,7 +785,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh
 OpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high
 Evidence: D=3 reasoning half has two agreeing AA rows at the rung each line runs (HLE-Diamond 64.0 vs MiMo-V2.6-Pro's 15.2, CritPt v2 67.5 vs 34.0).
-⚡ Claude /fast available (2.5x faster, 2× price).
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 > `D=3` (D3DIAG) but one phase → `xhigh`, not `ultracode`/`max`. Confidential by default, so Argon is out (NC1): the reasoning row's `#1`, MiMo-V2.6-Pro, leads and the terminal row's `#1`, Hy4, becomes `#2` (PO1); Opus 5.5 `xhigh` still leads MiMo-V2.6-Pro on HLE-Diamond, CritPt v2 and TB 4.0.
 
@@ -822,7 +822,6 @@ Do not apply without human review.
 Claude: ✅ RECOMMENDED AI · Opus 4.8 · effort: xhigh
 OpenCode: use Claude — the only open-model offensive evidence is vendor-reported and no pool model's safeguards are verified.
 Evidence: Offensive security is a deciding gate on both arms; only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so the other arm declines.
-⚡ Claude /fast available (2.5x faster, 2× price). Opus 4.8 fast mode ends 30 Nov 2026.
 ```
 
 ---

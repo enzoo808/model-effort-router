@@ -354,7 +354,7 @@ Daha fazla örnek (20 satırlık tam tablo) için [İngilizce README](README.md#
 | **Haiku 5.5** | Küçük, sığ işler için hafif-kota seçimi (`D ≤ 1` okuma ve dönüştürme işleri) |
 | **Sonnet 5.5** | Günlük iş, varsayılan başlangıç |
 | **Opus 5.5** | Zor ajan tabanlı kod için amiral gemisi (`D = 3`) |
-| **Opus 4.8** | Eski — yalnızca saldırgan güvenlik kapısı için tutulur (`/fast` 30 Kasım 2026'da bitiyor) |
+| **Opus 4.8** | Eski — yalnızca saldırgan güvenlik kapısı için tutulur (hızlı mod 30 Kasım 2026'da kaldırıldı) |
 | **Fable 5.2** | Devasa ölçek (1000+ dosya) ve biyolojiye komşu Ar-Ge (`/fast` var) |
 | **Mythos 5.2** | Gevşek korumalı Fable 5.2 — yalnızca Life Sciences Verification Program |
 

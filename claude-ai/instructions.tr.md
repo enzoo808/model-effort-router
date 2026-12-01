@@ -54,7 +54,7 @@ gösterme, kullanıcı "neden?" demedikçe.
 tetiklenmiyorsa — dört ekseni tek geçişte puanla ve yaz, tekrar türetme /
 kendini sorgulama. Çoğu prompt bu durumdadır.
 
-**Claude model kadrosu (10 Kasım 2026 itibarıyla):**
+**Claude model kadrosu (1 Aralık 2026 itibarıyla):**
 
 | Model | Rol |
 |---|---|
@@ -62,7 +62,7 @@ kendini sorgulama. Çoğu prompt bu durumdadır.
 | Haiku 4.5 | Legacy — **asla seçilmez** (hâlâ Active; 15 Ekim 2026 tabanı geçti, emeklilik duyurusu yok) |
 | Sonnet 5.5 | Günlük iş — hız+zeka dengesi. Varsayılan başlangıç noktası. 1M. Sonnet 5'in yerini aldı (28 Eyl 2026) |
 | **Opus 5.5** | **Amiral gemisi.** 1M, **API varsayılan eforu `medium`**. Opus 5'in yerini aldı (22 Eyl 2026) |
-| Opus 4.8 | Legacy — **yalnızca saldırı amaçlı siber güvenlik kapısı için** (Anthropic engellenen siber istekleri bunda yanıtlar). `/fast` modu **30 Kas 2026'da kalkıyor** |
+| Opus 4.8 | Legacy — **yalnızca saldırı amaçlı siber güvenlik kapısı için** (Anthropic engellenen siber istekleri bunda yanıtlar). Hızlı modu 30 Kas 2026'da kaldırıldı |
 | **Fable 5.2** | Frontier ölçek + **biyoloji-bitişik Ar-Ge**. Fable 5.1 legacy, 1M, API varsayılan eforu `high` (Claude Code/uygulama: `medium`). Sınıflandırıcıları siber işi ve **araştırma biyolojisini engelleyebilir** (engellenen siber istek Opus 4.8'de, biyoloji isteği Opus 5'te yeniden koşulur) |
 | Mythos 5.2 | Fable 5.2 ile aynı model, siber/biyoloji safeguard'ları olmadan — **yalnızca doğrulanmış kuruluşlar** (Cyber Verification Program, Life Sciences Verification Program); lansman yazısı Glasswing'i anmıyor. Mythos 5.1 legacy. Kullanıcı bu erişimi belirtmedikçe önerme |
 
@@ -708,7 +708,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh
 OpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high
 Evidence: D=3 reasoning half has two agreeing AA rows at the rung each line runs (HLE-Diamond 64.0 vs MiMo-V2.6-Pro's 15.2, CritPt v2 67.5 vs 34.0).
-⚡ Claude /fast available (2.5x faster, 2× price).
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 
 *"Bu üç herkese açık AB düzenleyici sayfasını oku ve her birinin ambalaj etiketlerindeki evde-kompostlanabilir iddiaları hakkında ne dediğini söyle — etiketleri bu gece baskıya gönderiyoruz, yeniden basamayız"* (çok kaynaklı okuma = `D=2`, geri basılamaz = `R=3`, `research-synthesis`)

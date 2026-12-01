@@ -1522,3 +1522,32 @@ Recorded in `skill/opencode-evidence.json` → `iteration_41`.
 ### 26.9 Not read — the user should verify
 `opencode.ai/console/go#limits` (GLM-5.3 USD 200 / 400 and every limit: login), `#privacy` per model (login), the Zen deprecation table and privacy section verbatim (page text was cut at
 40k characters; the summary says GLM 5.2 and 5.1 on 19 Nov, LongCat-2.0 on 22 Nov), AA changelog entries of 14–15 Nov, the AA methodology SciCode / CritPt v2 / Version-history sections, the rest of the Zen `/v1/models` list (about 100k characters).
+
+### 26.10 Claude side (read 2026-12-01)
+
+- **Opus 4.8 fast mode**: deprecated 30 Oct, **removed 30 Nov 2026** (release notes: `speed: "fast"` on `claude-opus-4-8` now errors; the model stays Active, not sooner than 28 May 2027).
+  Fast mode is on **Fable 5.2** (launched 9 Nov), **Opus 5.5** and Mythos 5.2 (Opus 5 research preview): "up to 2.5x higher output tokens per second at premium pricing". The speed line now
+  fires for Opus 5.5 / Fable 5.2 only and, per the iteration-40 principle, carries no price: the Claude Code fast-mode page says subscription plans get it "via usage credits only and not
+  included in the subscription rate limits", so the line says so in quota words (the API prices are exactly 2x standard: Fable 5.2 16/80 vs 8/40, Opus 5.5 8/40 vs 4/20 — recorded, not routed on).
+- **Model table** (platform.claude.com/docs/en/about-claude/models/overview, model-deprecations): Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Haiku 5.5 **Active**;
+  Opus 4.5 **deprecated** 23 Nov (retires 22 Jan 2027); Sonnet 4.5 **retired** 30 Nov; Haiku 4.5 Active with "not sooner than October 15, 2026" (a past floor the page does not reconcile — the router's
+  Haiku 4.5 row says exactly that and stays). The table has no "Legacy" status: the router's "Legacy" is its own role label (never selected / gate only), not a platform status; no row contradicts the platform.
+- **Claude Code 2.1.333** (30 Nov). Aliases (`/model opus|sonnet|haiku|fable`): Opus 5.5 v2.1.280+, Sonnet 5.5 v2.1.284+, Haiku 5.5 v2.1.293+, Fable 5.2 v2.1.321+ — Step 7 rule 8 unchanged.
+  Default effort in Claude Code, verbatim: "Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to medium" — the roster's "medium" holds (the API overview page: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium).
+  `ultrathink` raises that turn to `xhigh` (terminal v2.1.311+, VS Code and the desktop Code tab v2.1.316+); the page states no model restriction and Fable models support `xhigh`, so Step 7 rule 5 stands.
+  Not found on the pages read: the words `ultracode` and "5-hour" (the windows wording stays as is).
+
+### 26.11 End map — what is date-bound, and when to look again
+
+| sentence in the router | ends | next check |
+|---|---|---|
+| DeepSeek zero-retention agreement "valid through 31 Dec 2026" (Step 7 rule 10, README, goldens, TR) | 31 Dec 2026 | 1 Jan 2027: docs/go footnote (renewed monthly; expect 31 Jan) |
+| Zen "Gemini 3.8 / 3.7 / 3.6 Flash 50% off" (not in the router) | 31 Dec 2026 | 1 Jan 2027, only to keep the record |
+| Argon's 50% discount | ended 30 Nov 2026 | done — list prices; recheck Arena p50 (if 1.35 turns out half-price, 22 → about 11) |
+| GLM-5.3 limit USD 200 (no stated end) | none stated | every refresh: it changed three times in three weeks |
+| "limited time" free models (Beam Free, Iceman Contributor Free, Zen free list) | none stated | every refresh |
+| Arena "22 Nov" snapshot (cost p50; score now an index) | the page updates live | next refresh; re-base the score anchor on the Index (± per model page) |
+| AA `II v5` column at v5.0.1 (read 10–17 Nov); AA now v5.0.2 | — | next refresh: re-base the whole v5 column and the badge cells in one pass (needs Claude rows too); SciCode status |
+| Haiku 4.5 "not sooner than 15 Oct 2026" (floor passed) | — | next refresh: any retirement date |
+| Opus 4.5 deprecated, retires 22 Jan 2027; Opus 4.8 not sooner than 28 May 2027 | 22 Jan 2027 | before 22 Jan 2027 (roster does not list Opus 4.5) |
+| Claude roster (1 Dec 2026), Go catalogue (1 Dec 2026) | — | next refresh |

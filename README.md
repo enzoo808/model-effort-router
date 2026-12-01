@@ -372,7 +372,7 @@ Step-by-step detail, with every gate and rule: **[docs/how-it-works.md](docs/how
 | **Haiku 5.5** | The light-quota pick for small, shallow work (`D ≤ 1` reading and transform tasks) |
 | **Sonnet 5.5** | Daily work, the default start |
 | **Opus 5.5** | Flagship for hard agentic code (`D = 3`) |
-| **Opus 4.8** | Legacy — kept only for the offensive-security gate (`/fast` ends 30 Nov 2026) |
+| **Opus 4.8** | Legacy — kept only for the offensive-security gate (fast mode removed 30 Nov 2026) |
 | **Fable 5.2** | Frontier scale (1000+ files) and biology-adjacent R&D (`/fast` available) |
 | **Mythos 5.2** | Fable 5.2 with permissive safeguards — Life Sciences Verification Program only |
 
