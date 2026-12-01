@@ -307,7 +307,7 @@ rozet kararına kanıt getirebilir (Kural B1).
 | **research-synthesis** | çok kaynaklı araştırma, arama, çelişen kaynakları uzlaştırma | AA-Omniscience v1.1 indeksi |
 | **long-context** | büyük külliyat okuma/haritalama | AA-LCR v1.1 · MLCR-AA + sert bağlam-penceresi speci |
 | **computer-use** | tarayıcı/masaüstü GUI sürmek | OSWorld (⚠️ sürüm + skorlama modu) — OpenCode kolunda kapı |
-| **science** | genomik, kimya, fizik, araştırma mühendisliği | Terminal-Bench-Science 0.1 · CritPt v2 · SciCode (incelemede) |
+| **science** | genomik, kimya, fizik, araştırma mühendisliği | Terminal-Bench-Science 0.1 · CritPt v2 · HLE-Diamond · SciCode (incelemede) |
 | **workflow-automation** | iş akışı/entegrasyon kurma, çok araçlı orkestrasyon | AutomationBench-AA · ITBench · EnterpriseOps-Gym |
 | **doc-data-understanding** | taranmış belge, PDF, grafik, iç içe tablo | GDP.pdf (tek bağımsız satır) |
 | **parallel-independent** | 3+ birbirinden habersiz hedef | *artık hiçbir arm'da ürün mekanizması yok — etkisiz; alttaki etikete göre yönlendir* |
