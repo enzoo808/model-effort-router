@@ -1,0 +1,2 @@
+MODEL: claude-sonnet-5-5
+Clarify: what makes a user "inactive" (an is_active flag, or no login for N days, and what N), and should they be hard-deleted or soft-deleted?

@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+OpenCode: use Claude — the screenshot phase needs Claude Code's preview tools, a Claude-only means, so no OpenCode model can do the whole job.
+Evidence: TG1 fires on the preview-tool screenshot sub-phase, so OpenCode declines and Claude takes the badge; the theme change itself is D=1 across 14 components.

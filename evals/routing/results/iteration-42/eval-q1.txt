@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: Haiku 5.5 · effort: low
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
+Evidence: Classifying 5,000 tickets is D=0 bulk work, so OpenCode runs it; non-confidential (NC1) lets GPT 6 Luna take #2, and the Flash tier keeps Claude's quota free.
+Data: GPT 6 Luna keeps prompts for 30 days.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).

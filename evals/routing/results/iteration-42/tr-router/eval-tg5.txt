@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — the preview-tool screenshot phase needs Claude's own tools, and no OpenCode pool model has a verified GUI or preview-tool result.
+Evidence: One sub-phase of the job (preview-tool screenshots of both themes) is Claude-only (TG1), so the badge goes to Claude at its D=2 tier, Sonnet 5.5 high.
