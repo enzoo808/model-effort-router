@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+OpenCode: unverified — use Claude, no model
+Evidence: Biology-adjacent R&D (somatic-variant genomics) is a deciding gate on both arms: Fable 5.2 at high, while no pool model's safeguards are verified, so OpenCode declines.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

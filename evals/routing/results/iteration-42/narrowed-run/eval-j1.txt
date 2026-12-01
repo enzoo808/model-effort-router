@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium
+⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
+OpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: The design is front-loaded D=3 deep-reasoning and the 200-service rollout repeats a pattern, so opusplan (MECH1) applies — a plan/execute model split OpenCode lacks.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+Do not apply without human review.

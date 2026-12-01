@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+OpenCode: unverified — use Claude, no model
+Evidence: Biology-adjacent R&D with stated Life Sciences Verification Program access: Mythos 5.2 is Fable 5.2 without the biology safeguards, so no classifier block; OpenCode declines.

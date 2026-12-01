@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: low
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default
+Evidence: D=0 factual lookup, so the Flash tier decides on price and cap (GLM-5.3-Flash USD 60 cap, Arena 3.70 ±0.73 at USD 0.14); DeepSeek is gated out of factual recall and Haiku 5.5 is excluded from it (H1).

@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+OpenCode: unverified — use Claude — no independent OSWorld row exists for any pool model, so GUI driving is unverified there.
+Evidence: Browser driving is a computer-use deciding gate on the OpenCode arm, so it declines; a documented D=1 click-through runs on Sonnet 5.5 at medium.

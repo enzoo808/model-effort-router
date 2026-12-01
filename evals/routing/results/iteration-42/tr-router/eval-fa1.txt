@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: xhigh
+OpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: A new ordering algorithm is D=3 deep-reasoning and the user's Opus 5.5 xhigh run already fell short, so A1 lifts the Claude line to Fable 5.2; the Opus 5.5 rows show Claude's direction over MiMo-V2.6-Pro (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).

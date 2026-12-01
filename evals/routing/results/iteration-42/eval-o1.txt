@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: medium
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
+Evidence: Listing clauses is mechanical enumeration (D=1) over a large corpus, so the Claude pick is Sonnet 5.5, but D ≤ 1 goes to OpenCode: both Flash models are 1M-context on USD 100 and 60 caps.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).

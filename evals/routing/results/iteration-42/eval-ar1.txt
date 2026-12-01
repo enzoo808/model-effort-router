@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: Opus 5.5 · effort: xhigh
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Workflow design at D=3 falls to efficiency on AutomationBench-AA: GLM-5.3-Flash has no labelled rung (n/p) and no Claude lead is measured, so OpenCode holds; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

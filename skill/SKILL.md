@@ -11,7 +11,7 @@ description: >-
 
 # Claude & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-41 -->
+<!-- routing-policy-version: iteration-42 -->
 
 Route the user's prompt — **do not run it**. Say which model + effort to use on
 **Claude** and on **OpenCode** (**two** models, `#1` / `#2`, each with its own
@@ -56,7 +56,7 @@ cases only, NC1, Rule GM1), **N** non-confidential only (NC1), **D** dominated, 
 | # | Model | II | TB | USD/task | II v5 (USD/task) | cap | tasks/mo | tier | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | **MiMo-V2.6-Pro** | **46** | 35 | **0.13** | 30 (0.26) | 15 | 79 | B | Best index per dollar; leads HLE / CritPt / SciCode and AA TB 4.0 in the budget tier; no independent coding row beyond AA / Arena; takes images; **no effort variant** |
-| 2 | **GLM-5.3** | 45 | **42** | 2.01 | 32 (5.01) | 200 | 155 | **P** | Best open coder (TB 4.0, FrontierSWE v2), lowest hallucination — ~2% of the allowance per AA task. Text-only. Cap USD 100: console and catalogue agree (17 Nov, §19); premium by name (BUD1) |
+| 2 | **GLM-5.3** | 45 | **42** | 2.01 | 32 (5.01) | 200 | 155 | **P** | Best open coder (TB 4.0, FrontierSWE v2), lowest hallucination — ~2% of the allowance per AA task. Text-only. Cap USD 200: console and catalogue agree (1 Dec 2026); premium by name (BUD1) |
 | 3 | **Kimi K3** | 44 | 13 | 2.00 | n/p | 15 | 9 | **P** | Contested coder; best AA-LCR / MMMU-Pro; weak prompt-injection resistance; `max` only; no AA v5 row — A1-OC uses Kimi K3.1 Pro instead |
 | 4 | **Grok 4.7** | 46 | 26 | 3.74 | 35 (7.77) | 15 | 4 | **P** | Knowledge-work leader; ~25% of its cap per AA task; **30-day retention**; 500k context |
 | 5 | **Muse Spark 1.3 Contributor** | **48** | 33 | ~0.10 | n/p | 60 | 103 | N | **Trains on your prompts** — NC1 only |
@@ -68,12 +68,12 @@ cases only, NC1, Rule GM1), **N** non-confidential only (NC1), **D** dominated, 
 | 11 | **Qwen3.8 Max** | 45 | 39 | 5.41 | 34 (10.02) † | 15 | 10 | **P** | ~36% of its cap per AA task; A1-OC only. † AA tests the "0902" revision; Go's is n/p |
 | 12 | DeepSeek V4 Pro | 36 | 14 | 0.67 | n/p | 15 | n/p | D | **Dominated** by V4.1 Flash |
 | 13 | MiniMax M3 | 29 | 2 | 0.51 | 19 (1.29) | 60 | 75 | D | **Dominated** |
-| 14 | Kimi K2.7 Code | 26 | 1 | 0.54 | n/p | 60 | n/p | D | **Dominated** |
+| 14 | Kimi K2.7 Code | 26 | 1 | 0.54 | n/p | — | n/p | D | **Dominated**. Left Go (console, 1 Dec 2026) |
 | 15 | Qwen3.7 Plus | 25 | 1 | 0.22 | n/p | 60 | 353 | D | **Dominated** |
 | 16 | Claude Haiku 5.5 | 43 | 33 | 0.21 | 36 (0.41) | 15 | 100 | D | **Dominated** on Go (E9): mid-pack on every independent anchor, 30-day retention. Its home is the Claude line (H1) |
 | 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 50 (9.95) | 30 | 22 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 1 Dec 2026). Cap USD 30 unchanged after the 50%-off offer ended 30 Nov 2026; list prices (USD 4/20) buy ≈ 22 tasks/mo. Highest AutomationBench-AA (77.5); Omniscience v1 42, hallucination 15% (lowest rated); HLE 57; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
 | 18 | Gemini 3.8 Flash | 41 (High) | 20 | 1.24 | 31 (n/p) | — | — | D | **Dominated** (E10): 41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not offered on Go |
-| 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 46 (3.68) | 15 | n/p | **P** | `kimi-k3.1-pro`, USD 2/USD 10, 0-day, not trained on, 1M, takes images; `low`/`high`/`max` (default `max`). TB 4.0 67 (AA) / 63.6 (Vals); Arena Agent 3.95 ±1.11 at USD 1.13 (13 Nov). A1-OC only |
+| 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 46 (3.68) | 60 | n/p | **P** | `kimi-k3.1-pro`, USD 2/USD 10, 0-day, not trained on, 1M, takes images; `low`/`high`/`max` (default `max`). TB 4.0 67 (AA) / 63.6 (Vals); Arena Agent 3.95 ±1.11 at USD 1.13 (13 Nov). A1-OC only |
 | 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 29 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M (AA lists 984k), text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary); other rows in the evidence file. Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh`. A1-OC does not name it — never emitted |
 | 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 150 | **B** | `hy4`, Tencent proprietary, on Go 4 Nov, 0-day, not trained on, 1M, text+image; `none`/`high` → `high`. AA v5 35 @ USD 1.03 at an **unstated rung** (n/p for the badge), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.4; Arena 5.67 ±1.25 at USD 0.55 (13 Nov, Preliminary) — leads the budget tier on all three coding anchors |
 
@@ -93,7 +93,7 @@ Row 10 (Qwen3.8 Flash) is never selected — unrated for the served model. Rows 
 never emitted; tier **P** only through A1-OC (which names no row-20 model) — if a task already runs on one, name the budget model that replaces it. DeepSeek's zero-retention agreement is **renewed monthly (valid
 through 31 Dec 2026)**. **Never selected** (legacy, preview, unmeasured or free-and-unmeasured): GPT 5.6 Luna,
 GLM-5.2, MiMo-V2.5 (+ Pro, Free), Muse Spark 1.2, MiniMax M3.1 Flash (paid, USD 20 cap), Hy4 Preview,
-LongCat-2.0, Hy3, Step 5 (paid, USD 15 cap), Hy4 flash (paid, USD 100 cap), Beam Free, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free,
+LongCat-2.0, LongCat-2.5 (paid, USD 60 cap), Hy3, Step 5 (paid, USD 15 cap), Hy4 flash (paid, USD 100 cap), Beam Free, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free,
 Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 40B Free, Jev 1.13, Nemotron 3.5 Lightning / 3.5 Super VL
 Free (Grok 4.6, Kimi K2.6, MiniMax M2.7, MiMo-V2.5 / Pro, LL Alpha Free and Exo Free left Go). Model ids: `opencode-go/<id>` (Zen free
 twins `opencode/<id>`).
@@ -273,7 +273,9 @@ decision (Rule B1).
 
 > Cybersecurity: **offensive** is a Step 1 gate. **Defensive** hunting is
 > `deep-reasoning` (adversarial correctness) plus whichever of `agentic-code` /
-> `terminal-tool` the scale demands.
+> `terminal-tool` the scale demands. A workflow design whose decisions are
+> conflict resolution and rollback is `workflow-automation` alone; add
+> `deep-reasoning` only for a proof, a new algorithm or a derivation.
 >
 > `parallel-independent` is **inert** (neither arm has a mechanism for it): route by the underlying tag.
 >
@@ -340,7 +342,7 @@ being made between?*
 > - **Mechanical enumeration = D=1**, not D=3.
 
 <!-- rule:D3DIAG -->
-**D3DIAG · diagnosis.** The coding column is written for building, so debugging scores on its own test: bounded diagnosis is `D=2`, and adversarial diagnosis is `D=3` when at least two of these hold — the root cause is non-local or depends on timing or ordering; reproduction is intermittent or environment-dependent; several plausible causes must be ruled out by constructing competing hypotheses; a local-looking fix could mask a deeper invariant violation. Diagnosis that bisects, reproduces or runs the system drives the artefact and stays on the flagship list; only diagnosis read from code, logs or a write-up alone is analysis.
+**D3DIAG · diagnosis.** The coding column is written for building, so debugging scores on its own test: bounded diagnosis is `D=2`, and adversarial diagnosis is `D=3` when at least two of these hold — the root cause is non-local or depends on timing or ordering; reproduction is intermittent or environment-dependent; several plausible causes must be ruled out by constructing competing hypotheses; a local-looking fix could mask a deeper invariant violation. Diagnosis that bisects, reproduces or runs the system drives the artefact and stays on the flagship list; only diagnosis read from code, logs or a write-up alone is analysis. An adversarial `D = 3` diagnosis carries `deep-reasoning` as a dominant tag, with `agentic-code` or `terminal-tool` when it bisects or runs the system; the `D = 3` deep-reasoning cell then decides the badge. A diagnosis that only reproduces an environment-dependent failure and fixes it, with no competing hypotheses or invariant risk, is `terminal-tool` alone; add `deep-reasoning` only when hypotheses must be ruled out or proved.
 <!-- /rule:D3DIAG -->
 
 > **`D=2` — bounded diagnosis.** The symptom is local, the failure is loud and
@@ -714,7 +716,7 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
 10. **DeepSeek line (auto).** If **DeepSeek V4.1 Flash** is on the OpenCode line:
     `DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).`
 11. **Gemini line (auto).** If **Gemini 4 Argon** is on the OpenCode line (NC1 only):
-    `Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at list prices (the half-price offer ended 30 Nov 2026); a request draws about 6× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 566 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.`
+    `Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at list prices (the half-price offer ended 30 Nov 2026); a request draws about 11× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 283 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.`
 12. **Ultracode line (auto).** If the Claude line carries `ultracode`:
     `Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.`
 13. **Fable biology line (auto).** If the Claude line is **Fable 5.2** and the
