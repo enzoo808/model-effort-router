@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+OpenCode: unverified — use Claude
+Evidence: Driving a browser GUI is a deciding computer-use gate, and no pool model has a published OSWorld row, so only the Claude arm can take it.

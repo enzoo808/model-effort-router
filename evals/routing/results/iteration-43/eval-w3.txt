@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 MiMo-V2.6-Pro · effort: default
+Evidence: With non-confidential stated, Argon leads at R=3 on AA-Omniscience v1.1 (46.1 / 4.3% hallucination vs Sonnet 5.5 high 18.7 / 63.6%); low-confidence — one benchmark.
+Data: Gemini 4 Argon keeps prompts for 55 days.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at list prices (the half-price offer ended 30 Nov 2026); a request draws about 11× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 283 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.
+Do not apply without human review.

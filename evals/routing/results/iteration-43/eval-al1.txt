@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Go's paid models share one allowance, so switching models does not help: use Zen's deepseek-v4.1-flash-free twin, Extra Usage, or the Claude line; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).

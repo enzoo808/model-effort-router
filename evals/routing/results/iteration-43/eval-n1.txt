@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: A bounded domain-correctness audit is D=2: Sonnet 5.5 high leads on Terminal-Bench-Science (34.3 vs Hy4's 12.9) and CritPt v2 (51.5 vs 39.0), but SM1 keeps D=2 on OpenCode to spare Claude's quota.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).

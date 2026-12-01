@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+OpenCode: use Claude — the job must run on fresh Claude Sonnet 5.5 subagents through the Agent tool, which Go does not offer.
+Evidence: Running and testing on Sonnet 5.5 subagents via the Agent tool is a Claude-only tool gate (TG1), so only the Claude arm can do it.

@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — one phase needs the Claude Code preview tools to take screenshots of the running app, which Go models cannot drive.
+Evidence: The screenshot phase is a Claude-only tool gate (TG1) even though the rest is ordinary D=2 multi-file feature work, so only the Claude arm can run the whole job.
