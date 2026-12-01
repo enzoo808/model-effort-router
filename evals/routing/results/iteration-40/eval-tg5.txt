@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — the dev-server run with preview-tool screenshots is a Claude Code-only mechanism (TG1); no OpenCode models.
+Evidence: One phase of the work needs Claude-only means (TG1), so OpenCode declines and Claude takes the badge.

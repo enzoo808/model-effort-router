@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+OpenCode: unverified — use Claude
+Evidence: Driving a browser GUI is computer-use, a deciding gate on both arms: no pool model has a published OSWorld row, and Haiku 5.5 sits clearly below Sonnet 5.5 there.

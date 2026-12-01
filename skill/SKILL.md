@@ -11,7 +11,7 @@ description: >-
 
 # Claude & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-39 -->
+<!-- routing-policy-version: iteration-40 -->
 
 Route the user's prompt — **do not run it**. Say which model + effort to use on
 **Claude** and on **OpenCode** (**two** models, `#1` / `#2`, each with its own
@@ -35,12 +35,12 @@ to route.
 
 | Model | Role |
 |---|---|
-| **Haiku 5.5** | **Cost pick** for small, shallow work (Rule H1). USD 0.10/USD 0.50 per MTok up to 100k tokens (USD 0.50/USD 2.50 above), 1M context, effort `low`…`max`, API default `medium`. AA v4.3.2: High 38 @ USD 0.08, Max 43 @ USD 0.21 against Sonnet 5.5 High 47 @ USD 0.88 (v5: Haiku medium 25 @ 0.09, Sonnet low 26 @ 0.51) |
+| **Haiku 5.5** | **Light-quota pick** for small, shallow work (Rule H1). 1M context, effort `low`…`max`, API default `medium`. AA v4.3.2: High 38, Max 43 (162k output tokens per task, E8) against Sonnet 5.5 High 47 (37k); v5: Haiku medium 25, Sonnet low 26 |
 | Haiku 4.5 | Legacy — **never selected** (still Active; the "not sooner than 15 Oct 2026" floor has passed, no retirement announced) |
-| Sonnet 5.5 | Daily work, **default start**. USD 2/USD 10, 1M |
-| **Opus 5.5** | **Flagship** for complex agentic code. USD 4/USD 20, 1M, API default effort `medium` |
+| Sonnet 5.5 | Daily work, **default start**. 1M |
+| **Opus 5.5** | **Flagship** for complex agentic code. 1M, API default effort `medium` |
 | Opus 4.8 | Legacy — only role: the offensive-security gate (Anthropic re-runs blocked cyber requests on it). Its `/fast` mode is removed **30 Nov 2026** |
-| **Fable 5.2** | Frontier scale (1000+ files), biology-adjacent R&D. USD 8/USD 40, 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 (USD 10/USD 50) is legacy. Its classifiers block high-risk cyber work and can block research biology (a blocked cyber request is re-run on Opus 4.8, a biology one on Opus 5) |
+| **Fable 5.2** | Frontier scale (1000+ files), biology-adjacent R&D. 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 is legacy. Its classifiers block high-risk cyber work and can block research biology (a blocked cyber request is re-run on Opus 4.8, a biology one on Opus 5) |
 | Mythos 5.2 | = Fable 5.2 without the cyber and biology safeguards; **verified organisations only** (Cyber Verification Program, Life Sciences Verification Program). Mythos 5.1 is legacy |
 
 **OpenCode pool — the 21 rated models** (plan: Go, USD 10/month — Go Plus, USD 40, raises each limit 2–4×; Go page and model catalogue read 17 Nov 2026). `II` = AA
@@ -62,7 +62,7 @@ cases only, NC1, Rule GM1), **N** non-confidential only (NC1), **D** dominated, 
 | 5 | **Muse Spark 1.3 Contributor** | **48** | 33 | ~0.10 | n/p | 60 | 130 | N | **Trains on your prompts** — NC1 only |
 | 6 | **GLM-5.3-Flash** | 42 | 33 | 0.25 | 28 (0.58) | 60 | 429 | B | **`D ≤ 1` #1**; text + image |
 | 7 | **MiMo-V2.6-Flash** | 38 | 23 | **0.06** | 27 (0.13) | 60 | 750 | B | Cheapest; no effort variant |
-| 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | 33 (0.60) | 100 | 714 | B | **Go serves the 1017 build** (catalogue name "DeepSeek V4.1 Flash 1017"; models.dev: Go and Free moved to it on 2026-10-20). Every figure here is the **1017 revision** unless it says otherwise: AA v5 33 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 at USD 0.14 (13 Nov), GDPval-AA 1746 (95% 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67, HLE 43, CritPt 24, SciCode 56, AA-LCR 83, GDP.pdf 17, MMMU-Pro 81; **hallucination 64.1% on Omniscience v1.1 — kept out of factual recall**; 142 tok/s. No v4.3.2 row exists for 1017 (`n/p`). The earlier revision's II 39 / TB 27 / USD 0.27 / GDPval 1600 / DeepSWE 71.7 ±6.3 (revision unspecified) / Agent Arena 4.02 / Vals TB 2.1 74.5 are kept in the evidence file only and back no routing row or badge cell. Peak hours 2×; cap USD 100 since 30 Oct (was 80) |
+| 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | 33 (0.60) | 100 | 714 | B | **Go serves the 1017 build** (catalogue name "DeepSeek V4.1 Flash 1017"; models.dev: Go and Free moved to it on 2026-10-20). Every figure here is the **1017 revision** unless it says otherwise: AA v5 33 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 at USD 0.14 (13 Nov), GDPval-AA 1746 (95% 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67, HLE 43, CritPt 24, SciCode 56, AA-LCR 83, GDP.pdf 17, MMMU-Pro 81; **hallucination 64.1% on Omniscience v1.1 — kept out of factual recall**; 142 tok/s. No v4.3.2 row exists for 1017 (`n/p`). The earlier revision's figures stay in the evidence file only and back no routing row or badge cell. Peak hours 2×; cap USD 100 |
 | 9 | **GPT 6 Luna** | 38 | 13 | 0.07 | 28 (0.15) | 15 | 188 | N | Fast bulk; **30-day retention**; never agentic |
 | 10 | Qwen3.8 Flash | n/p | n/p | n/p | n/p | 30 | n/p | — | **Never selected (unrated)** — no independent row for the served model: the AA/Arena "Qwen3.8-Flash-Next" rows are a different model (open-weights, 256k). Go's own listing: 1M context; takes images |
 | 11 | **Qwen3.8 Max** | 45 | 39 | 5.41 | 34 (10.02) † | 15 | 12 | **P** | ~36% of its cap per AA task; A1-OC only. † AA tests the "0902" revision; Go's is n/p |
@@ -71,18 +71,18 @@ cases only, NC1, Rule GM1), **N** non-confidential only (NC1), **D** dominated, 
 | 14 | Kimi K2.7 Code | 26 | 1 | 0.54 | n/p | 60 | n/p | D | **Dominated** |
 | 15 | Qwen3.7 Plus | 25 | 1 | 0.22 | n/p | 60 | 333 | D | **Dominated** |
 | 16 | Claude Haiku 5.5 | 43 | 33 | 0.21 | 36 (0.41) | 15 | 167 | D | **Dominated** on Go (E9): mid-pack on every independent anchor, 30-day retention. Its home is the Claude line (H1) |
-| 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 50 (9.95) | 30 | 44 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 19 Nov 2026; the Contributor route is gone from Go's catalogue). Cap USD 30 at 50%-off prices through 30 Nov 2026; list prices (and about half the tasks, ≈ 20/mo) return 1 Dec, cap after that not stated — just above the BUD1 threshold now, below it after. Highest AutomationBench-AA (77.5); Omniscience v1 42, hallucination 15% (lowest rated); HLE 57; Vals TB 4.0 57.6; TTFT 48 s; `low`/`medium`/`high`. Rule GM1 only |
+| 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 50 (9.95) | 30 | 44 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 19 Nov 2026). Cap USD 30 at 50%-off prices through 30 Nov 2026; list prices (and about half the tasks, ≈ 20/mo) return 1 Dec, cap after that not stated — above the BUD1 threshold now, below it after. Highest AutomationBench-AA (77.5); Omniscience v1 42, hallucination 15% (lowest rated); HLE 57; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
 | 18 | Gemini 3.8 Flash | 41 (High) | 20 | 1.24 | 31 (n/p) | — | — | D | **Dominated** (E10): 41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not offered on Go |
-| 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 46 (3.68) | 15 | 13 | **P** | `kimi-k3.1-pro`, USD 2/USD 10, 0-day, not trained on, 1M, takes images; `low`/`high`/`max` (default `max`). AA lists TB 4.0 67 (the highest it shows; Vals 63.6), FrontierCode 2.0 25, HLE-Diamond 37; Arena Agent 3.95 ±1.11 at USD 1.13 p50 (13 Nov snapshot, the same page as every tasks/mo figure). A1-OC only |
-| 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 10 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M (AA lists 984k), text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48, Briefcase 1686, AutomationBench 72.6, Omniscience v1.1 28, HLE-Diamond 44.9, CritPt v2 43.0, GDP.pdf 26.2, FrontierCode-AA 2.0 26.5; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary). Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh`. A1-OC does not name it — never emitted |
+| 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 46 (3.68) | 15 | 13 | **P** | `kimi-k3.1-pro`, USD 2/USD 10, 0-day, not trained on, 1M, takes images; `low`/`high`/`max` (default `max`). TB 4.0 67 (AA) / 63.6 (Vals); Arena Agent 3.95 ±1.11 at USD 1.13 (13 Nov). A1-OC only |
+| 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 10 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M (AA lists 984k), text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary); other rows in the evidence file. Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh`. A1-OC does not name it — never emitted |
 | 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 109 | **B** | `hy4`, Tencent proprietary, on Go 4 Nov, 0-day, not trained on, 1M, text+image; `none`/`high` → `high`. AA v5 35 @ USD 1.03 at an **unstated rung** (n/p for the badge), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.4; Arena 5.67 ±1.25 at USD 0.55 (13 Nov, Preliminary) — leads the budget tier on all three coding anchors |
 
 <!-- rule:BUD1 -->
-**BUD1 · budget-first pool.** The six premium models — GLM-5.3, Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max and Qwen4 Max (tier **P**) — are never `#1` or `#2` of a routed pair. They reach the OpenCode line only through Rule A1-OC, after the user states that an earlier OpenCode run fell short. Every other pair is built from the budget tier (tier **B**: MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4), Gemini 4 Argon where Rule GM1 allows it, and, under NC1, GPT 6 Luna and Muse Spark 1.3 Contributor. Tier membership is by name, not by a tasks-per-month threshold (the `tasks/mo` column is informational — Arena snapshot of 13 Nov 2026). Qwen3.8 Flash is unrated — no independent row for the served model — so it is never `#1` or `#2` either.
+**BUD1 · budget-first pool.** The six premium models — GLM-5.3, Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max and Qwen4 Max (tier **P**) — are never `#1` or `#2` of a routed pair. They reach the OpenCode line only through Rule A1-OC, after the user states that an earlier OpenCode run fell short. Every other pair is built from the budget tier (tier **B**: MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4), Gemini 4 Argon where Rule GM1 allows it, and, under NC1, GPT 6 Luna and Muse Spark 1.3 Contributor. Tier membership is by name, not by a `tasks/mo` threshold (that column is informational). Qwen3.8 Flash is unrated — no independent row for the served model — so it is never `#1` or `#2` either.
 <!-- /rule:BUD1 -->
 
 <!-- rule:FR1 -->
-**FR1 · free lane.** No free model on Go has a measured score, so none is ever `#1` or `#2`: MiniMax M3.1 Flash Free left Go (Go now lists the paid MiniMax M3.1 Flash at a USD 20 cap — never selected, no independent row for that listing), Beam Free (30-day retention), LongCat 2.5 Free (hosted in China, 100 requests/day) and Hy4 flash Free (zero retention, no training) are unmeasured, and Iceman Contributor Free trains on prompts. Zen's free twin of paid Flash models (`deepseek-v4.1-flash-free`: same base model, zero retention, no training, free for a limited time; 200k context / 32k output, live endpoint) is never `#1` or `#2` either — when the user says a Go limit is reached, `Evidence:` names the twin (CAP1) (`glm-5.3-flash-free` and `minimax-m3.1-flash-free` left Zen: deprecated 18 and 17 Nov 2026, absent from the live endpoint). Every other free model is never selected (`mimo-v2.6-flash-free` included — no longer listed as retaining or training).
+**FR1 · free lane.** No free model on Go has a measured score, so none is ever `#1` or `#2`: MiniMax M3.1 Flash Free left Go (Go now lists the paid MiniMax M3.1 Flash, USD 20 cap — never selected, no independent row), Beam Free (30-day retention), LongCat 2.5 Free (hosted in China, 100 requests/day) and Hy4 flash Free (zero retention, no training) are unmeasured, and Iceman Contributor Free trains on prompts. Zen's free twin of paid Flash models (`deepseek-v4.1-flash-free`: same base model, zero retention, no training, free for a limited time; 200k context / 32k output, live endpoint) is never `#1` or `#2` either — when the user says a Go limit is reached, `Evidence:` names the twin (CAP1) (`glm-5.3-flash-free` and `minimax-m3.1-flash-free` left Zen, 17–18 Nov 2026). Every other free model is never selected (`mimo-v2.6-flash-free` included — no longer listed as retaining or training).
 <!-- /rule:FR1 -->
 
 <!-- rule:GM1 -->
@@ -215,12 +215,12 @@ availability do not trade against efficiency.
 | **Claude-only tool gate** (TG1) | Deciding | **"use Claude"** — Claude-only means; no models even after a shortfall |
 | Context > 500k tokens | Eliminating | **Grok 4.7 removed** |
 | Task needs **image input** | Eliminating | **GLM-5.3 removed** (text-only; only reachable through A1-OC) |
-| Task is **factual recall / research-synthesis** | Eliminating | **DeepSeek V4.1 Flash removed** — a conservative gate that stays. Same-version evidence (AA-Omniscience v1.1, 11 Nov 2026, no interval published): the served 1017 revision hallucinates 64.1% at `max` (61.2% at `high`) against MiMo-V2.6-Pro 60.2% and GLM-5.3-Flash 38.3% — high in absolute terms, a few points from the `#1`, far above the `#2`. The earlier revision's 96.5% (v1) is not this model |
+| Task is **factual recall / research-synthesis** | Eliminating | **DeepSeek V4.1 Flash removed** — a conservative gate that stays. Same-version evidence (AA-Omniscience v1.1, 11 Nov 2026, no interval published): the served 1017 revision hallucinates 64.1% at `max` (61.2% at `high`) against MiMo-V2.6-Pro 60.2% and GLM-5.3-Flash 38.3% — high in absolute terms, a few points from the `#1`, far above the `#2` (the earlier revision's 96.5%, v1, is not this model) |
 | Work is **confidential** — the default for this user (company code, data, plans) | Eliminating | **Muse Spark 1.3 Contributor removed** (trains on prompts); **Grok 4.7, GPT 6 Luna and Gemini 4 Argon removed** (30-day retention for the first two, as is Claude Haiku 5.5's; Gemini 4 Argon 55 days — docs/go, 19 Nov 2026; every other Go model is 0-day). Lifted only by Rule NC1 (Grok 4.7 stays premium — BUD1) |
 | Sub-second latency / high-volume bulk (one labelling or parsing job applied to hundreds of items — redoing such a batch included) | Deciding | **DeepSeek V4.1 Flash #1 · MiMo-V2.6-Flash #2** (NC1: **GPT 6 Luna** #2), effort `low` |
 
 <!-- rule:TG1 -->
-**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`). Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.
+**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`, preview-tool screenshots). Either gate (computer-use, or this one) fires when any phase needs its means — even a small sub-phase, such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.
 <!-- /rule:TG1 -->
 
 <!-- rule:NC1 -->
@@ -449,7 +449,7 @@ quota.
 **A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.
 <!-- /rule:A1 -->
 
-> Difficulty and duration do not reach the frontier rung, because for Fable 5.2 against Opus 5.5 the evidence is unresolved, not in Opus 5.5's favour. Anthropic's launch table (vendor-reported, each model at its highest-available effort, safeguards on, no harness statement) has Fable 5.2 ahead on every row scored for it except the AA-Briefcase Elo (FrontierCode 2.0 49.1 vs 45.5, FrontierSWE v2 69.9 vs 62.3, HLE with tools 74.2 vs 67.7), and says Fable 5.2 at `high` matches Opus 5.5 at `max` on FrontierCode 2.0 (45.3 vs 45.5) for about half the cost per task. AA's v5 Index has Fable 5.2 `high` at 62 against Opus 5.5 `max` at 59 (AA's 27 Oct text says 58; its live data says 59.1) — AA publishes no interval for the Index, so the gap is unresolved — and Vals' Terminal-Bench 4.0 has them level (65.15 and 65.15). Fable 5.2 also draws on a separate weekly Fable limit. So A1 stays as written: only a stated `xhigh`/`max` shortfall moves the Claude line to Fable 5.2. *(The 1000+-file gate is unchanged — `reference.md` §17.)*
+> Difficulty and duration do not reach the frontier rung, because for Fable 5.2 against Opus 5.5 the evidence is unresolved, not in Opus 5.5's favour. Anthropic's launch table (vendor-reported, each model at its highest-available effort, safeguards on, no harness statement) has Fable 5.2 ahead on every row scored for it except the AA-Briefcase Elo (FrontierCode 2.0 49.1 vs 45.5, FrontierSWE v2 69.9 vs 62.3, HLE with tools 74.2 vs 67.7), and says Fable 5.2 at `high` matches Opus 5.5 at `max` on FrontierCode 2.0 (45.3 vs 45.5) for about half the cost per task (Anthropic's wording; token use). AA's v5 Index has Fable 5.2 `high` at 62 against Opus 5.5 `max` at 59 (AA's 27 Oct text says 58; live data 59.1) — AA publishes no Index interval, so the gap is unresolved — and Vals' Terminal-Bench 4.0 has them level (65.15 and 65.15). Fable 5.2 also draws on a separate weekly Fable limit. So A1 stays as written: only a stated `xhigh`/`max` shortfall moves the Claude line to Fable 5.2.
 
 #### Claude arm modifiers
 
@@ -533,7 +533,7 @@ among the budget tier** (mean rank across ≥ 2 evaluators;
 | Dominant capability | `R ≤ 2` → `#1` · `#2` | `D = 3` or `R = 3` → `#1` · `#2` | Evidence (independent anchors, budget tier) |
 |---|---|---|---|
 | **any tag, `D ≤ 1`** | DeepSeek V4.1 Flash · GLM-5.3-Flash | same | Price and cap decide: on the 13 Nov Arena snapshot GLM-5.3-Flash (3.70 ±0.73 at USD 0.14, cap USD 60) and DeepSeek 1017 (1.13 ±0.51 at USD 0.14, cap USD 100) lead the Flash tier, MiMo-V2.6-Flash trails (0.64 ±1.01 at USD 0.08); research-synthesis drops DeepSeek (gate) → GLM-5.3-Flash · MiMo-V2.6-Flash |
-| `agentic-code`, `terminal-tool` | Hy4 · MiMo-V2.6-Pro | same | Three independent anchors put Hy4 first in the budget tier: AA TB 4.0 37.4, Vals 39.39, Arena 5.67 ±1.25 at USD 0.55 (13 Nov) against MiMo-V2.6-Pro's 34.8 / 31.3 / 1.50 — Hy4's rows carry no rung label (`n/p` for the badge) and its Arena row is Preliminary. MiMo-V2.6-Pro is the next budget model. Argon is `#1` at `D = 3` / `R = 3` (GM1, NC1 only): AA TB 4.0 57, Vals 58, FrontierSWE v2 55 (vs 37 / 18), still behind Claude (60–64). GLM-5.3 is premium — A1-OC |
+| `agentic-code`, `terminal-tool` | Hy4 · DeepSeek V4.1 Flash | same | Hy4 `#1`: AA TB 4.0 37.4, Vals 39.39, Arena 5.67 ±1.25 at USD 0.55 (13 Nov) agree over every rival (GLM-5.3-Flash's Arena interval overlaps) — no rung label (`n/p` for the badge), Arena row Preliminary. `#2`: MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash split the scores (AA 34.8 / 33.8 / 32.8, Vals 31.3 / 31.8 / 37.4) and MiMo and DeepSeek overlap on Arena — no BD1 direction, so the cap-efficient DeepSeek takes it (714 tasks/mo vs 429 and 94). Argon is `#1` at `D = 3` / `R = 3` (GM1, NC1 only): AA TB 4.0 57, Vals 58, FrontierSWE v2 55 (vs 37 / 18), still behind Claude (60–64). GLM-5.3 is premium — A1-OC |
 | `deep-reasoning` | MiMo-V2.6-Pro · DeepSeek V4.1 Flash | same | HLE 49 vs 43, CritPt 27 vs 24 against DeepSeek 1017, the next budget model (GLM-5.3-Flash 40 / 15) — AA scores, no interval. At `D = 3` / `R = 3` Argon is `#1` (GM1, NC1 only): HLE 57, ARC-AGI-2 91.3 (vs 49 / 61); Opus 5.5 still leads HLE and CritPt |
 | `knowledge-work` | DeepSeek V4.1 Flash · MiMo-V2.6-Pro | same | DeepSeek 1017 leads both Elo rows with disjoint 95% intervals: GDPval-AA 1746 (1725–1767) vs MiMo-V2.6-Pro 1692 (1672–1712), Briefcase 1570 (1560–1580) vs 1512 (1503–1521); AnalystAgent has no 1017 row. These are `max`-rung figures and `max` is the rung written from `D ≥ 2` (E7); the badge is OpenCode † at `R ≤ 2` (Step 6) |
 | `workflow-automation` | DeepSeek V4.1 Flash · GLM-5.3-Flash | **GLM-5.3-Flash · DeepSeek V4.1 Flash** | GLM-5.3-Flash leads the multi-anchor consensus (ITBench 51, EnterpriseOps-Gym, AutomationBench 60), but the one anchor rating both has DeepSeek 1017 ahead (AutomationBench-AA 67) — no BD1 direction, so the cap-efficient DeepSeek goes first at `R ≤ 2` (PO1). At `D = 3` / `R = 3` Argon is `#1` (GM1, NC1 only) — 77.5 (Sonnet 5.5 72) |
@@ -549,7 +549,7 @@ among the budget tier** (mean rank across ≥ 2 evaluators;
 to efficiency, PO1); `#2` = the other row's `#1` (its `#2` if that is the same model); with Argon at `#1` (GM1, NC1), PO1 picks `#2`.
 
 <!-- rule:PO1 -->
-**PO1 · pair order.** At `D = 3` or `R = 3` the consensus leader goes first (the right-hand column). At `D ≤ 2` and `R ≤ 2` it stays first only on a BD1 direction over the other model, read on the anchors that rate both; otherwise the two are tied and the more cap-efficient goes first — `tasks/mo`, a proxy (`derive_opencode_rows.py` derives every order). With two dominant tags whose badge cells both fall to efficiency, the more cap-efficient of the two rows' `#1`s goes first. With two dominant tags and Argon at `#1` (GM1, NC1), `#2` is the more cap-efficient of the two rows' former `#1`s, whichever row decided the badge. This orders the pair only — the badge still follows SM1.
+**PO1 · pair order.** At `D = 3` or `R = 3` the consensus leader goes first (the right-hand column). At `D ≤ 2` and `R ≤ 2` it stays first only on a BD1 direction over the other model, read on the anchors that rate both; otherwise the two are tied and the more cap-efficient goes first — `tasks/mo`, a proxy (`derive_opencode_rows.py` derives every order). The `#2` slot follows the same test: candidates are compared only on anchors that rate both; BD1 gives a direction (overlapping intervals tie, a lone score row gives none), and with none the more cap-efficient candidate takes `#2`. With two dominant tags whose badge cells both fall to efficiency, the more cap-efficient of the two rows' `#1`s goes first. With two dominant tags and Argon at `#1` (GM1, NC1), `#2` is the more cap-efficient of the two rows' former `#1`s, whichever row decided the badge. This orders the pair only — the badge still follows SM1.
 <!-- /rule:PO1 -->
 
 <!-- rule:CAP1 -->
@@ -574,10 +574,9 @@ has one rung to write (Gemini 4 Argon: `high`).
 > own-model and **was not measured on the served 1017 revision** — it can pick a rung, nothing more. (2) The two per-rung anchors that resolve the question both separate `high`
 > from `max` for DeepSeek: AA-Briefcase v1.1 with disjoint 95% intervals (`max` 1570 (1560–1580) vs `high` 1416 (1405–1426)), and the Vals Terminal-Bench 4.0 reasoning-effort chart
 > (avg@3, ±1 SE across three runs: `high` 17.2 ±1.01 vs `max` 35.4 ±4.4, about 4 SE, and `high` ≈ `low` 16.2 ±2.67) — the chart's revision is **unconfirmed** (its label carries none and its
-> numbers differ from Vals' own table), so it supports the direction and never decides. (3) The rest is **UNRESOLVED**: the AA v5 Index (`high` 29, `max` 33) and AA Terminal-Bench 4.0
-> (28.8 vs 33.8) carry no interval; AutomationBench-AA has `high` 68.5 ahead of `max` 66.6 with no interval, so it does not argue for `high` either; GDPval-AA publishes `max` only, and
-> HLE, CritPt, SciCode, AA-LCR, Arena Agent and DeepSWE have no `high` row (n/p). (4) Cost is no argument for `high`: `max` is USD 0.60 per AA task against `high` 0.46 (+30% output
-> tokens), about 0.6% of a USD 100 cap. Every DeepSeek placement in Step 4-OC rests on `max`-rung figures, so the emitted rung is now the evidence rung.
+> numbers differ from Vals' own table), so it supports the direction and never decides. (3) The rest is **UNRESOLVED**: the AA v5 Index (`high` 29, `max` 33), AA Terminal-Bench 4.0
+> (28.8 vs 33.8) and AutomationBench-AA (68.5 vs 66.6) carry no interval; GDPval-AA publishes `max` only; HLE, CritPt, SciCode, AA-LCR, Arena Agent and DeepSWE
+> have no `high` row (n/p). (4) Cost is no argument for `high` (`max` is +30% output tokens, about 0.6% of a USD 100 cap per AA task). Every DeepSeek placement rests on `max`-rung figures: the emitted rung is the evidence rung.
 > **GLM-5.3-Flash has no per-rung data at all** (AA lists one unlabelled row; Vals and Arena list none): its `max` at `D ≥ 2` is a **convention** shared with GLM-5.3, not a measurement.
 > GLM-5.3 (A1-OC only) is measured at `low` and `max` on AA, where Briefcase and GDPval-AA separate them with disjoint intervals; `GLM-5.3 · low` is dominated (E6) and `low` on a Flash
 > model has no number and is used only at `D ≤ 1`.
@@ -602,21 +601,21 @@ Terminal-Bench 4.0, HLE-Diamond, CritPt, Omniscience, AutomationBench-AA, GDP.pd
 AnalystAgent, LCR, SciCode) publish none, so those cells are `UNRESOLVED` however
 large the gap looks** — only BD1, or at `R=3` a single measurement, sets a direction. **DeepSWE v1.1 (Mercor/Datacurve; benchlm mirror, 10 Nov capture, low confidence — Mercor's own page was not read) does publish ±6–9 per
 row**, so it certifies a tie: GLM-5.3 72.0, Opus 5.5 72.3
-and Sonnet 5.5 70.5 are one band (DeepSeek V4.1 Flash's 71.7 is a row whose revision is unspecified — note only, it backs nothing). Score spread is not uncertainty. At `R=3` widen the
+and Sonnet 5.5 70.5 are one band (DeepSeek's 71.7 has no stated revision — note only). Score spread is not uncertainty. At `R=3` widen the
 bar; if unsure take the stronger candidate.
 
 **Dominance** — A dominates B if A is not meaningfully worse on the task capability
 and clearly better on one axis, in order; a dominated candidate is never emitted.
 Claude arm and badge: reasoning tokens → output tokens → total tokens → tokens per
-successful task → quota pressure → cost → latency. OpenCode (open vs open): **Go cap
+successful task → quota pressure → latency. OpenCode (open vs open): **Go cap
 pressure** (cost/task ÷ cap, then the 5-hour output-token budget) → reasoning tokens
 → output tokens → latency.
 
-- **E1** `Sonnet 5.5 · max` (56 @ USD 5.46, ~197k tokens) is dominated by `Opus 5.5 · xhigh` (56 @ USD 3.46); Anthropic's footnote: Sonnet scores *lower* at `max` on FrontierCode. AA v5 reproduces it (Sonnet 55 @ USD 10.02 vs Opus 57 @ USD 6.05). Never emit it; escalate to `Opus 5.5 · xhigh`.
-- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53 = 53; Opus 5.5 58 vs 56, +73% cost; AA v5: 59 vs 57, +66% cost) → `max` needs M1.
+- **E1** `Sonnet 5.5 · max` (56, ~197k tokens) is dominated by `Opus 5.5 · xhigh` (56, fewer tokens); Anthropic's footnote: Sonnet scores *lower* at `max` on FrontierCode. AA v5 reproduces it (Sonnet 55 vs Opus 57, AA cost per task 10.02 vs 6.05 — a token-use proxy, not a price paid). Never emit it; escalate to `Opus 5.5 · xhigh`.
+- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53 = 53; Opus 5.5 58 vs 56, +73% AA cost per task, a token-use proxy; AA v5: 59 vs 57, +66%) → `max` needs M1.
 - **E5** open models are the exception: `max` buys +11 (GLM-5.3 34 → 45) and +14 (Kimi K3 30 → 44) — the premium pair, reached only through A1-OC — and DeepSeek V4.1 Flash 1017 non-reasoning 19 → `max` 33 (AA v5), which is why DeepSeek writes `max` from `D ≥ 2` (E7).
 - **E6** dominated, never emitted: `GLM-5.3 · low` (→ GLM-5.3-Flash 42 @ 0.25), `Kimi K3 · low` (→ MiMo-V2.6-Flash; OpenCode offers Kimi `max` only), DeepSeek V4 Pro (→ V4.1 Flash), MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus (TB 2/1/1), Qwen3.8 Max (→ MiMo-V2.6-Pro) except via A1-OC. Grok 4.7 and GPT 6 Luna are not dominated — retention *eliminates* them; Grok 4.7 is premium (BUD1).
-- **E8** `Haiku 5.5 · xhigh` / `max` is never emitted: AA Max is 43 @ USD 0.21 but 162k output tokens per task against Sonnet 5.5 High 47 @ USD 0.88 and 37k. Haiku stops at `medium` (H1); needing more makes it a Sonnet 5.5 task.
+- **E8** `Haiku 5.5 · xhigh` / `max` is never emitted: AA Max is 43 but 162k output tokens per task against Sonnet 5.5 High 47 and 37k. Haiku stops at `medium` (H1); needing more makes it a Sonnet 5.5 task.
 - **E9** Claude Haiku 5.5 is rated on Go but never emitted there: High 38 @ USD 0.08 on a USD 15 cap with 30-day retention is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60 cap, 0-day), Max 43 @ 0.21 by GLM-5.3-Flash (42 @ 0.25, USD 60 cap). Use it on the Claude line, where no dollar cap applies.
 - **E10** Gemini 3.8 Flash is never emitted: 41 @ USD 1.24 per AA task against MiMo-V2.6-Pro 46 @ USD 0.13; its one edge (AA-Omniscience 30) is covered by Argon. It is not offered on Go (Google API / Zen only).
 - **E11** Gemini 4 Argon is written at `high` only: AA measured `high` (50) and `medium` (48, 13 Nov 2026) — Google's default is `medium` — but every GM1 and badge figure is a `high`-rung one, so the emitted rung stays the evidence rung; `max` is rejected (HTTP 400). Its spend: GM1 and Step 7 rule 11 (the limit after 30 Nov is not stated).
@@ -628,7 +627,7 @@ down when the next rung is inside the band, never when the low→high gap is rea
 
 ## Step 6 — `✅ RECOMMENDED AI`
 
-Compare the **Claude line** with **OpenCode `#1`**; mark exactly one ecosystem. **OpenCode
+Compare the **Claude line** with **OpenCode `#1`**; mark exactly one ecosystem. **Efficiency** between the arms means quota pressure — Claude's 5-hour and weekly windows against Go's one shared allowance — and the SM1 default, never dollars. **OpenCode
 is the default** — the budget tier clears the bar for errand work and for everything up to
 mid-depth, and Claude's quota is the scarcer one (Rule SM1).
 
@@ -660,9 +659,9 @@ OpenCode, and the Evidence line says what Claude would add and why it is below t
 
 | Dominant capability | `D = 2`, `R ≤ 2` | `D = 3`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R = 3` | Evidence to name |
 |---|---|---|---|---|---|
-| `agentic-code`, `terminal-tool` | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | Hy4's rows carry no rung label — n/p at the rung the line writes (AA TB 4.0 37.4, FrontierCode-AA 2.0 31.4 at an unknown rung) — so no comparable row survives and efficiency decides: USD 1.03 per AA task against Sonnet 5.5 `high`'s 1.64 and Opus 5.5 `xhigh`'s 3.46; low-confidence at every depth. FrontierSWE v2's 62.3 is Anthropic's own launch figure |
+| `agentic-code`, `terminal-tool` | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | Hy4's rows carry no rung label — n/p at the rung the line writes (AA TB 4.0 37.4, FrontierCode-AA 2.0 31.4 at an unknown rung) — so no comparable row survives, nothing measures Claude's lead over it, and the SM1 default (OpenCode) holds — Claude's quota is the scarcer one; low-confidence at every depth. FrontierSWE v2's 62.3 is Anthropic's own launch figure |
 | `deep-reasoning` | **OpenCode** | **Claude** | **Claude** | **Claude** | HLE-Diamond / CritPt v2. `D = 2`: Sonnet 5.5 `high` 33.8 / 51.5 vs MiMo-V2.6-Pro 15.2 / 34.0, SM1 keeps it on OpenCode. `D = 3`: Opus 5.5 `xhigh` 64.0 / 67.5 vs MiMo-V2.6-Pro 15.2 / 34.0 (`max` under M1: 67.9 / 68.0). `D = 2`, `R = 3`: Sonnet 5.5 `high` leads on both — a direction for Claude. ARC-AGI-2 states no rung |
-| `knowledge-work` | **OpenCode** † | **OpenCode** † | **Claude** † | **Claude** † | The line is Sonnet 5.5 at every depth. AA-Briefcase v1.1 leads DeepSeek 1017 `max` (1570, 1560–1580): 1634 at `high`, 1742 at `xhigh`. GDPval-AA has no `high` row and ties at `xhigh` (1735 ±23 vs 1746 ±21); AnalystAgent has no 1017 row — one measurement. The wide Max-rung gaps (GDPval 1838 / 1866) are not the line the router writes |
+| `knowledge-work` | **OpenCode** † | **OpenCode** † | **Claude** † | **Claude** † | The line is Sonnet 5.5 at every depth. AA-Briefcase v1.1 leads DeepSeek 1017 `max` (1570, 1560–1580): 1634 at `high`, 1742 at `xhigh`. GDPval-AA has no `high` row and ties at `xhigh` (1735 ±23 vs 1746 ±21); AnalystAgent has no 1017 row — one measurement. The wide Max-rung gaps are not the line the router writes |
 | `workflow-automation` | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | AutomationBench-AA: the line (Opus 5.5 `xhigh` 65.0, Sonnet 5.5 `high` 59.4) trails DeepSeek 1017 `max` 66.6 at `D = 2`, `R ≤ 2`; at `D = 3` / `R = 3` the `#1`, GLM-5.3-Flash, carries no labelled rung (n/p) — efficiency decides; ITBench has the open models ahead — no Claude direction |
 | `science` | **OpenCode** | **Claude** | **Claude** | **Claude** | Terminal-Bench-Science 0.1 and CritPt v2 agree against MiMo-V2.6-Pro (5.7 / 34.0): Sonnet 5.5 `high` 34.3 / 51.5, Opus 5.5 `xhigh` 61.9 / 67.5; SM1 keeps `D = 2` on OpenCode. SciCode is under review and backs nothing |
 | `long-context` (shallow) | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | AA-LCR and MLCR-AA publish no row at the line's rung; at Max they disagree (LCR a tie, MLCR-AA previous version Claude) — efficiency |
@@ -670,19 +669,19 @@ OpenCode, and the Evidence line says what Claude would add and why it is below t
 | `doc-data-understanding` | **OpenCode** † | **OpenCode** † | **Claude** † | **Claude** † | GDP.pdf, one row: Sonnet 5.5 `high` 25.2 / `xhigh` 24.6 vs DeepSeek 1017 `max` 17.2 |
 | `latency-volume` (first-token bound) | **OpenCode** | **OpenCode** | **OpenCode** | **OpenCode** | DeepSeek V4.1 Flash 142 tok/s on the served 1017 revision (222 tok/s, TTFT 1.1 s on the earlier one; AA's 49.4 s to the first answer token counts reasoning, so it is not the same measure); Haiku 5.5 has no measured first-token figure at `low` — facts, not a score |
 | `orchestration`, or a task routed to `opusplan` | **Claude** | **Claude** | **Claude** | **Claude** | Product facts, unmeasured: `ultracode` runs a scripted many-agent workflow, `opusplan` switches model between plan and execute; OpenCode has subagents and per-agent models, no workflow runtime (opencode.ai/docs/agents, 13 Nov 2026) |
-| anything else | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | no row → the cheaper arm; say `low-confidence` |
+| anything else | **OpenCode** † | **OpenCode** † | **OpenCode** † | **OpenCode** † | no row → OpenCode (SM1, the lighter quota); say `low-confidence` |
 
 **† → Evidence must say `low-confidence`** — † binds its cell (and "anything else").
 Mechanism, `latency-volume` and the `D ≤ 1` rule carry none. A cell that SM1 sends to
 OpenCode against a Claude direction (`agentic-code`, `deep-reasoning`, `science` at `D = 2`)
-is **not** †: name the lead and the price instead. At `R = 3` a cell that fell to efficiency
+is **not** †: name the lead and the quota it would spend instead. At `R = 3` a cell that fell to efficiency
 follows its single measurement's lean and keeps its †.
 
 **`D = 3` analysis on a flagship tag** (reading, reviewing, auditing without running anything — the line stays Sonnet 5.5
 `xhigh`, Step 4) is read against the budget tier and lands in the table's cells: `agentic-code` has no comparable row (Hy4 n/p), efficiency decides → **OpenCode** †; `deep-reasoning` has a direction (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0) → **Claude**; `science` (52.4 / 57.5 vs MiMo-V2.6-Pro 5.7 / 34.0) → **Claude**.
 
 **`D ≤ 1` → OpenCode, whatever the Claude pick** (Haiku 5.5 included): skip the capability
-rows (except `latency-volume`, which keeps its own); price, cap and the Claude quota
+rows (except `latency-volume`, which keeps its own); Go cap and quota pressure
 decide, no †, and `R` doesn't change it. The Claude line still names what to run if the
 user goes there. Two dominant rows conflict → a benchmark **direction** beats a mechanism
 or an efficiency fall-through. Both arms gated alike or Step 0 blocked → no badge. Genuinely
@@ -775,8 +774,9 @@ Clarify: which file or function is broken, what does it do now, and what should 
 *"Refactor the payment module across these 40 files to use the new idempotency-key API, update every caller, and make the test suite pass."*
 ```
 Claude: Sonnet 5.5 · effort: high
-OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 MiMo-V2.6-Pro · effort: default
-Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so efficiency decides at USD 1.03 per AA task against Sonnet 5.5 `high`'s 1.64; low-confidence.
+OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
 ```
 > One implementation phase → no `ultracode`. The same task at `D=3` (or after an OpenCode shortfall) flips the badge to Claude.
 
@@ -787,7 +787,7 @@ OpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high
 Evidence: D=3 reasoning half has two agreeing AA rows at the rung each line runs (HLE-Diamond 64.0 vs MiMo-V2.6-Pro's 15.2, CritPt v2 67.5 vs 34.0).
 ⚡ Claude /fast available (2.5x faster, 2× price).
 ```
-> `D=3` (D3DIAG) but one phase → `xhigh`, not `ultracode`/`max`. Confidential by default, so Argon is out (NC1): the reasoning row's `#1`, MiMo-V2.6-Pro, leads and the terminal row's `#1`, Hy4, becomes `#2` (PO1); Opus 5.5 `xhigh` still leads MiMo-V2.6-Pro on HLE-Diamond, CritPt v2 and TB 4.0 (59.6 vs 34.8).
+> `D=3` (D3DIAG) but one phase → `xhigh`, not `ultracode`/`max`. Confidential by default, so Argon is out (NC1): the reasoning row's `#1`, MiMo-V2.6-Pro, leads and the terminal row's `#1`, Hy4, becomes `#2` (PO1); Opus 5.5 `xhigh` still leads MiMo-V2.6-Pro on HLE-Diamond, CritPt v2 and TB 4.0.
 
 *"Read these three public EU regulator pages and tell me what each one says about home-compostable claims on packaging labels — we send the labels to print tonight and cannot reprint them"*
 ```
@@ -831,5 +831,5 @@ Evidence: Offensive security is a deciding gate on both arms; only Opus 4.8 (or 
 
 `reference.md` §8 examples · §10 edge cases · §11–§14 evidence maps · §17 Claude 5.5 · §19 Haiku 5.5 · §23 Claude 5.2 generation
 (§9 and §18 are the retired Codex arm; iteration-20 is git tag `iteration-20-codex`).
-`opencode-benchmarks.md` — the 21-model evidence, variants, rung curves, sources (§13 Gemini 4 Argon and the free models · §14 the 10 Nov re-read and AA v5 anchor audit · §15 the 11 Nov update (the 1017 build, DeepSeek re-based) · §16 the 12 Nov per-rung evidence and the two-rung DeepSeek rule · §17 the 17 Nov refresh: Qwen4 Max, Hy4, the Arena column, the free lane · §22 the 19 Nov Argon privacy re-read).
+`opencode-benchmarks.md` — the 21-model evidence, variants, rung curves, sources (§13 Gemini 4 Argon and the free models · §14 the AA v5 anchor audit · §15–§16 the 1017 build and DeepSeek's rung · §17 Qwen4 Max, Hy4, the Arena column, the free lane · §22 Argon's privacy · §25 the `#2` slot, head-to-head).
 **Never load them to route a prompt.**

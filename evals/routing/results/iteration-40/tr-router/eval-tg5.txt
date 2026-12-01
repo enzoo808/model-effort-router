@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — the last phase needs Claude Code's preview tools to take screenshots at three widths, and no OpenCode pool model offers them.
+Evidence: The Claude-only tool gate (TG1) is deciding: even a small preview-tool screenshot phase closes the OpenCode arm, so Claude takes the badge for this D=2 feature job.

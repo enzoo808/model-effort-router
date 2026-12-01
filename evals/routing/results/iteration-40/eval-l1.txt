@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+OpenCode: unverified — use Claude — no independent OSWorld row exists for any pool model.
+Evidence: Driving a browser GUI is computer-use, a deciding gate on the OpenCode arm; Claude takes the badge, at the D=1 rung since the click-through is a documented routine.

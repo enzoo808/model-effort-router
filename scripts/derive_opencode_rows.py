@@ -34,6 +34,18 @@ Method (deliberately simple, so that it can be audited by eye):
 Where an anchor publishes error margins (DeepSWE) a difference smaller than the combined
 margin is reported as a tie, not a ranking.
 
+iteration-40 -- three corrections to the consensus and a head-to-head rule for the `#2` slot:
+  * SATURATED anchors (Terminal-Bench 2.1, SWE-bench Verified) are not read by any row (Step 5).
+  * An anchor that rates only one eligible model gives it no percentile (nobody to compare with):
+    a single-row champion no longer inflates a mean taken over unequal anchor sets.
+  * On an anchor that publishes intervals, two models whose intervals overlap TIE (half a point
+    each); a score row without an interval still ranks by value (BD1 decides what that is worth).
+  * second_slot(): the `#2` of a row is picked among the candidates that have >= MIN_ANCHORS rows,
+    comparing pairs ONLY on the anchors that rate both (head_to_head, Rule BD1: two agreeing
+    measurements, none opposed). A candidate with a direction against it is out; among the rest the
+    more cap-efficient (tasks/mo, the PO1 principle) takes the slot. A row with fewer than two
+    candidates besides its leader is not evaluable and keeps its pair.
+
     python scripts/derive_opencode_rows.py --selftest   # PO1 unit cases (check_opencode_pool runs them too)
 """
 from __future__ import annotations
@@ -46,13 +58,16 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "skill" / "opencode-evidence.json"
 POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 ARENA = "Arena Agent Arena (net outcome vs avg model, %)"
+# Saturated anchors are never read (SKILL.md Step 5). They stay in opencode-evidence.json as data.
+SATURATED = {"Terminal-Bench 2.1 (Vals)", "SWE-bench Verified"}
+GATED = {"research-synthesis": ["DeepSeek V4.1 Flash"]}   # Step 1 gate: DeepSeek never takes a factual-recall slot
 MIN_ANCHORS = 2
 TIE = 0.10  # consensus points that still count as "the same band"
 
 # which anchors feed which capability's consensus (aggregates / partial versions excluded)
 TAGS = {
     "agentic-code": ["AA Terminal-Bench 4.0", "DeepSWE v1.1 (Mercor/Datacurve)",
-                     "Arena Agent Arena (net outcome vs avg model, %)", "Terminal-Bench 2.1 (Vals)",
+                     "Arena Agent Arena (net outcome vs avg model, %)",
                      "Terminal-Bench 4.0 (Vals)",   # iteration-29: wired in (it was in the evidence file since iteration-28 but not read here)
                      "FrontierSWE v2"],
     "deep-reasoning": ["AA-HLE", "CritPt", "ARC-AGI-2"],
@@ -89,13 +104,27 @@ UNRATED = ["MiniMax M3.1 Flash",   # AA entity of the Free listing; the paid Go 
            "Qwen3.8 Flash"]        # no row for the served model ('Qwen3.8-Flash-Next' rows are n/p for it)
 
 
-def percentiles(values: dict[str, float], higher_better: bool, models: list[str]) -> dict[str, float]:
-    items = [(m, values[m]) for m in models if m in values]
-    items.sort(key=lambda kv: kv[1], reverse=higher_better)
-    n = len(items)
+def percentiles(values: dict[str, float], higher_better: bool, models: list[str],
+                anc: dict | None = None) -> dict[str, float]:
+    """Pairwise score in [0, 1] (1.0 = beats every other rated model). With one rated model there is
+    nobody to compare with: no score. When the anchor publishes intervals, overlapping intervals and
+    equal values are a tie (0.5), never a ranking. Without intervals this is the plain rank percentile."""
+    rated = [m for m in models if m in values]
+    n = len(rated)
+    if n < 2:
+        return {}
     out = {}
-    for i, (m, _v) in enumerate(items):
-        out[m] = 1.0 if n == 1 else (n - 1 - i) / (n - 1)
+    for m in rated:
+        pts = 0.0
+        for o in rated:
+            if o == m:
+                continue
+            im, io = (interval(anc, m), interval(anc, o)) if anc else (None, None)
+            if (im and io and not (im[1] < io[0] or io[1] < im[0])) or values[m] == values[o]:
+                pts += 0.5
+            elif (values[m] > values[o]) == higher_better:
+                pts += 1.0
+        out[m] = pts / (n - 1)
     return out
 
 
@@ -103,7 +132,7 @@ def consensus(data: dict, tag: str, models: list[str]) -> list[tuple[str, float,
     per: dict[str, list[tuple[str, float]]] = {m: [] for m in models}
     for a in TAGS[tag]:
         anc = data["anchors"][a]
-        pct = percentiles(anc["values"], anc["higher_better"], models)
+        pct = percentiles(anc["values"], anc["higher_better"], models, anc)
         for m, p in pct.items():
             per[m].append((a, p))
     rows = []
@@ -187,6 +216,30 @@ def po1_order(data: dict, policy: dict, tag: str, pair: list[str], column: str) 
     first = [q2, q1] if e2 > e1 else [q1, q2]
     return first, (f"tie (agree {h['agree'] or '-'}, disagree {h['disagree'] or '-'}) -> cap-efficient first "
                    f"({first[0]} {max(e1, e2):.0f} vs {min(e1, e2):.0f} tasks/mo)")
+
+
+def second_slot(data: dict, policy: dict, tag: str) -> tuple[str | None, str | None, str]:
+    """iteration-40: (leader, `#2`, why) for a row, or (leader, None, why) when it is not evaluable.
+    Candidates are the budget models with >= MIN_ANCHORS rows on the tag (a gated model is out); a
+    pair is compared only on the anchors that rate both; BD1 gives a direction, otherwise the pair is
+    tied and the more cap-efficient candidate wins."""
+    tag = "agentic-code" if tag == "terminal-tool" else tag
+    rows = [r for r in consensus(data, tag, ROUTABLE + NC1_ONLY) if r[0] in ROUTABLE]   # main()'s percentile frame
+    elig = [m for m, _s, k, _d in rows if k >= MIN_ANCHORS]
+    if not elig:
+        return None, None, "no model has two rows"
+    leader = elig[0]
+    cands = [m for m in elig[1:] if m not in GATED.get(tag, [])]
+    if len(cands) < 2:
+        return leader, None, f"not evaluable: {len(cands)} candidate(s) with >= {MIN_ANCHORS} rows besides {leader}"
+    beaten = {c: o for c in cands for o in cands
+              if o != c and bd1_direction(head_to_head(data, tag, o, c))}
+    live = [c for c in cands if c not in beaten] or cands
+    pick = max(live, key=lambda m: (tasks_per_month(data, policy, m), -cands.index(m)))
+    if len(live) == 1:
+        return leader, pick, f"{pick} is the only candidate without a BD1 direction against it"
+    ties = ", ".join(f"{m} {tasks_per_month(data, policy, m):.0f}" for m in live)
+    return leader, pick, f"no BD1 direction among {', '.join(live)} -> cap-efficient first (tasks/mo: {ties})"
 
 
 def selftest() -> list[str]:
@@ -284,6 +337,8 @@ def main() -> int:
             print("    gemini reference (Rule GM1, percentiles with the budget tier):", ", ".join(gtxt) or "no row")
             for col, v in po1.items():
                 print(f"    PO1 {col:5s}> {' · '.join(v['order'])}   [{v['why']}]")
+            ld, sec, why = second_slot(data, policy, tag)
+            print(f"    #2 slot > {ld} · {sec or '-'}   [{why}]")
             for line in result[tag]["claude"]:
                 print("    claude>", line)
     if as_json:

@@ -403,9 +403,8 @@ AA-Omniscience (11), ties TB 4.0 with GLM-5.3-Flash (33) and **is last on Automa
 It also streams the fastest (243 tok/s). On output volume it is the heaviest: 162k tokens vs DeepSeek 89k.
 
 **Findings.**
-1. **On the Claude line Haiku 5.5 is a real cost pick.** List USD 0.10 / USD 0.50 sits at or below the Go
-   Flash tier (DeepSeek USD 0.15–0.30 / 0.60–1.20, GLM-5.3-Flash 0.15 / 0.50, MiMo-V2.6-Flash 0.14 / 0.28)
-   with no dollar cap to burn, and at High it is **11× cheaper than Sonnet 5.5 High for −9 index points**.
+1. **On the Claude line Haiku 5.5 is the light-quota pick.** It gives up 9 index points to Sonnet 5.5 High
+   (38 vs 47, AA v4.3.2); the Claude arm is measured by its windows and by capability, never by dollars (iteration-40).
    Reading comprehension is a tie (AA-LCR 77 vs 78 High, 83 = 83 Max). → Rule H1.
 2. **Its gaps are exactly the agentic and knowledge-work anchors** (TB −22, AutomationBench −25,
    GDPval −131, Omniscience −15, GDP.pdf −8 at High) → H1's exclusion list. Anthropic itself recommends
@@ -943,7 +942,7 @@ published as such — hence `n/p`, not a guess.
 
 With Hy4 as OpenCode `#1` on `agentic-code` / `terminal-tool`, the `D = 2` badge cell loses its
 rung-matched OpenCode row (Hy4's rows are `n/p` at the rung the line writes), so the cell falls to
-efficiency (Hy4 USD 1.03 per AA task vs Sonnet 5.5 `high` 1.64) and **gains the dagger** (the same shape
+the SM1 default, OpenCode (iteration-40: no dollar comparison with Claude), and **gains the dagger** (the same shape
 as the workflow-automation cell). Side stays OpenCode (SM1); `D = 3` / `R = 3` cells unchanged. The
 dagger flips four goldens to `low-confidence` (`b1`, `b2`, `o2`, and the new `ter1`). The GM1 overlay
 changes `#2` in `c2`, `c3`, `d1`, `v1` to Hy4 and `#1` in `p1` to Hy4.
@@ -1335,3 +1334,67 @@ Recorded, not acted on: v1.1 would reverse the MiMo-V2.6-Pro / GLM-5.3-Flash ord
 vs 0.7 / 38.3%), which moves the `R = 3` research-synthesis pair; and Sonnet 5.5's v1.1 "19 / 21"
 has no row in `opencode-evidence.json`. Both wait for the 1 Dec refresh. Recorded in
 `skill/opencode-evidence.json` → `iteration_39`.
+
+## 25. Iteration-40 — the `#2` slot, re-derived head-to-head (30 November 2026)
+
+No new fact. The iteration-32 pair `Hy4 · MiMo-V2.6-Pro` for `agentic-code` / `terminal-tool` rested on a
+mean taken over unequal anchor sets (MiMo-V2.6-Pro 0.63 over three rows, GLM-5.3-Flash 0.49 over six,
+counting the saturated Terminal-Bench 2.1 and single-model rows). The method now: saturated anchors
+(Terminal-Bench 2.1, SWE-bench Verified) are not read; an anchor that rates one eligible model gives it no
+percentile; overlapping published intervals tie; and a `#2` is picked by comparing candidate pairs **only on the
+anchors that rate both** (Rule BD1: two agreeing measurements, none opposed; a lone score row gives no
+direction), then the more cap-efficient candidate wins a tie (`tasks/mo`).
+
+### 25.1 Candidates × anchors (`agentic-code` / `terminal-tool`)
+
+| anchor | Hy4 | MiMo-V2.6-Pro | DeepSeek V4.1 Flash | GLM-5.3-Flash |
+|---|---|---|---|---|
+| AA Terminal-Bench 4.0 (no interval) | 37.4 | 34.8 | 33.8 | 32.8 |
+| Terminal-Bench 4.0, Vals (no interval) | 39.39 | 31.31 | 31.82 | 37.37 |
+| Arena Agent, 13 Nov (± published) | 5.67 ±1.25 | 1.50 ±0.91 | 1.13 ±0.51 | 3.70 ±0.73 |
+| DeepSWE v1.1 (± published) | n/p | n/p | n/p (previous revision only) | 64.3 ±6.5 |
+| FrontierSWE v2 | n/p | n/p | n/p | 18.1 |
+| Terminal-Bench 2.1, Vals — saturated, not read | n/p | n/p | n/p | 62.9 |
+| tasks/mo (cap ÷ Arena p50) | 109 | 94 | 714 | 429 |
+
+### 25.2 Pairs on the anchors that rate both
+
+| pair | AA TB 4.0 | Vals TB 4.0 | Arena (intervals) | BD1 direction |
+|---|---|---|---|---|
+| Hy4 vs MiMo-V2.6-Pro | Hy4 | Hy4 | Hy4 (disjoint) | **Hy4** |
+| Hy4 vs DeepSeek V4.1 Flash | Hy4 | Hy4 | Hy4 (disjoint) | **Hy4** |
+| Hy4 vs GLM-5.3-Flash | Hy4 | Hy4 | tie (overlap) | **Hy4** (two agree, none opposed) |
+| MiMo-V2.6-Pro vs DeepSeek | MiMo | DeepSeek | tie (overlap) | none — tied |
+| MiMo-V2.6-Pro vs GLM-5.3-Flash | MiMo | GLM-Flash | GLM-Flash (disjoint) | none — tied |
+| DeepSeek vs GLM-5.3-Flash | DeepSeek | GLM-Flash | GLM-Flash (disjoint) | none — tied |
+
+Hy4 stays `#1`. The other three are tied, so the cap-efficient DeepSeek V4.1 Flash (714) takes `#2` ahead of
+GLM-5.3-Flash (429) and MiMo-V2.6-Pro (94); MiMo-V2.6-Flash is beaten by all three. Effort follows E7:
+DeepSeek `max` at `D ≥ 2`, Hy4 `high`. Pair `Hy4 · DeepSeek V4.1 Flash`, both columns.
+
+### 25.3 The other rows MiMo-V2.6-Pro appears in
+
+| row | result |
+|---|---|
+| `deep-reasoning` `#1` | holds: AA-HLE 49.4 vs 43.3 / 39.9 and CritPt 26.6 vs 24.0 / 15.4 — two distinct benchmarks, one direction, none opposed (BD1) |
+| `science` `#1` | holds on SciCode + CritPt; SciCode is under review at AA — without it one measurement remains and the pair ties (open, not applied) |
+| `knowledge-work` `#2` | holds: it beats GLM-5.3-Flash and MiMo-V2.6-Flash on both Elo rows |
+| `doc-data-understanding`, `long-context`, `research-synthesis`, `workflow-automation` | not evaluable (fewer than two candidates besides the leader with two rows) — pairs unchanged |
+| anything else | a default (no anchor): unchanged |
+
+### 25.4 Consensus before → after the script fix
+
+| tag | before: ranking (consensus, n) | band | after: ranking | band |
+|---|---|---|---|---|
+| agentic-code | Hy4 1.00/3 > MiMo-V2.6-Pro 0.63/3 > DeepSeek V4.1 Flash 0.53/3 > GLM-5.3-Flash 0.49/6 > MiMo-V2.6-Flash 0.12/3 | Hy4 | Hy4 0.97/3 > GLM-5.3-Flash 0.64/4 > DeepSeek V4.1 Flash 0.53/3 > MiMo-V2.6-Pro 0.52/3 > MiMo-V2.6-Flash 0.23/3 | Hy4 |
+| deep-reasoning | MiMo-V2.6-Pro 1.00/2 > DeepSeek V4.1 Flash 0.60/2 > GLM-5.3-Flash 0.30/2 > MiMo-V2.6-Flash 0.00/2 | MiMo-V2.6-Pro | MiMo-V2.6-Pro 1.00/2 > DeepSeek V4.1 Flash 0.60/2 > GLM-5.3-Flash 0.30/2 > MiMo-V2.6-Flash 0.00/2 | MiMo-V2.6-Pro |
+| knowledge-work | DeepSeek V4.1 Flash 0.92/2 > MiMo-V2.6-Pro 0.73/2 > GLM-5.3-Flash 0.37/2 > MiMo-V2.6-Flash 0.35/2 > Hy4 0.17/1 | DeepSeek V4.1 Flash | DeepSeek V4.1 Flash 0.92/2 > MiMo-V2.6-Pro 0.73/2 > GLM-5.3-Flash 0.37/2 > MiMo-V2.6-Flash 0.35/2 > Hy4 0.17/1 | DeepSeek V4.1 Flash |
+| workflow-automation | DeepSeek V4.1 Flash 1.00/1 > Hy4 0.83/1 > MiMo-V2.6-Flash 0.67/1 > GLM-5.3-Flash 0.62/4 > MiMo-V2.6-Pro 0.33/1 | GLM-5.3-Flash | DeepSeek V4.1 Flash 1.00/1 > Hy4 0.83/1 > MiMo-V2.6-Flash 0.67/1 > GLM-5.3-Flash 0.50/3 > MiMo-V2.6-Pro 0.33/1 | GLM-5.3-Flash |
+| long-context | MiMo-V2.6-Pro 0.67/2 > GLM-5.3-Flash 0.60/2 > DeepSeek V4.1 Flash 0.40/1 > MiMo-V2.6-Flash 0.00/1 | MiMo-V2.6-Pro, GLM-5.3-Flash | MiMo-V2.6-Pro 0.67/2 > GLM-5.3-Flash 0.60/2 > DeepSeek V4.1 Flash 0.40/1 > MiMo-V2.6-Flash 0.00/1 | MiMo-V2.6-Pro, GLM-5.3-Flash |
+| research-synthesis | MiMo-V2.6-Pro 0.71/2 > GLM-5.3-Flash 0.50/1 > MiMo-V2.6-Flash 0.17/2 | MiMo-V2.6-Pro | MiMo-V2.6-Pro 0.71/2 > GLM-5.3-Flash 0.50/1 > MiMo-V2.6-Flash 0.17/2 | MiMo-V2.6-Pro |
+| science | MiMo-V2.6-Pro 1.00/2 > DeepSeek V4.1 Flash 0.60/2 > GLM-5.3-Flash 0.20/2 > MiMo-V2.6-Flash 0.00/2 | MiMo-V2.6-Pro | MiMo-V2.6-Pro 1.00/2 > DeepSeek V4.1 Flash 0.60/2 > GLM-5.3-Flash 0.20/2 > MiMo-V2.6-Flash 0.00/2 | MiMo-V2.6-Pro |
+| doc-data-understanding | DeepSeek V4.1 Flash 0.60/2 > Hy4 0.60/1 > MiMo-V2.6-Pro 0.40/1 > GLM-5.3-Flash 0.00/1 > MiMo-V2.6-Flash 0.00/1 | DeepSeek V4.1 Flash | DeepSeek V4.1 Flash 0.60/2 > Hy4 0.60/1 > MiMo-V2.6-Pro 0.40/1 > GLM-5.3-Flash 0.00/1 > MiMo-V2.6-Flash 0.00/1 | DeepSeek V4.1 Flash |
+
+(“before” is the iteration-39 script; the `[NC1]` models are left out of the lists. Hy4 stays the `agentic-code` leader;
+GLM-5.3-Flash overtakes MiMo-V2.6-Pro and DeepSeek in the mean once single-model anchors and TB 2.1 leave, which is why
+`#2` is decided head-to-head and not by the mean.) Recorded in `skill/opencode-evidence.json` → `iteration_40`.
