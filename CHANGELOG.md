@@ -4,6 +4,10 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-43 (1 Dec 2026): same-version evidence, the approved Hy4 rung rule, the split agentic-code / terminal-tool badge row
+
+AA v5.0.2 (24 Nov, read 1 Dec) same-version rows added to `skill/opencode-evidence.json` as separate version-labelled anchors; `scripts/derive_opencode_rows.py` now reads HLE-Diamond / CritPt v2 (Hard) / Terminal-Bench-Science 0.1 for `deep-reasoning` and `science`, whose pairs move to `Hy4 · DeepSeek V4.1 Flash` (only those two rows; every other pair stays). An AA row with no effort label now belongs to the model's only reasoning rung (Hy4 `high`, MiMo-V2.6 `default`); Hy4's FrontierCode-AA 2.0 is 31.2. The `agentic-code`, `terminal-tool` badge row is split: `agentic-code` D=3 cells read Claude (BD1 from two AA measures), `terminal-tool` R=3 cells read Claude † (one measure). AA-Omniscience v1.1 replaces the stale 19 / 21 figures; GLM-5.3-Flash is read at `max`; DeepSWE is the 27 Nov mirror capture. Goldens changed by script. Cold run pending (`cold-run-todo.md`).
+
 ## iteration-42 (1 Dec 2026): console limits and two clarity sentences
 
 No rule id added, removed or renamed; no routed pair or badge cell changed. SKILL.md 77,399 → 78,074 bytes (+0.87%, within the +1% ceiling). Cold run (fresh Sonnet 5.5 agents, `results/iteration-42/`): the first pass gave English 54/55 (`ar1` and `c2` now pass) and Turkish 24/26 with the declared `/fast` lines, with `v1` open (class A: the new `c2` sentence pulled this environment-dependent fix onto `deep-reasoning`). A third D3DIAG sentence closed it; the re-run of the 14 affected evals (`results/iteration-42/narrowed-run/`) is English 13/14 on the first write and 14/14 after one re-run (`v1` first wrote `D = 2`, re-ran `D = 3`), Turkish 11/13 on the first write with the declared `/fast` lines and 12/13 after one re-run (open: the declared `j1`). The benchmark refresh (AA v5.0.2, Arena index, TB 4.1, the twelve re-derived goldens) is deferred to iteration-43 with screenshots.

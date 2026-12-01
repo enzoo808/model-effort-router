@@ -1,4 +1,26 @@
 {
+  "iteration_43": {
+    "date": "2026-12-01 (date: 1 Aral\u0131k 2026 Sal\u0131 12:13:00)",
+    "method": "manager-evidence.md (manager validation) + evidence-complete.md and sources3/*.csv (worker collection); no web reads in this pass",
+    "aa_v5_0_2_score_rows": "Index | TB 4.0 | TB 4.1 | HLE-Diamond | CritPt v2 Hard | FrontierCode 2.0 | TB-Science 0.1 | Omniscience v1.1 index; 0-100 scale, no interval. Hy4 34.6|37.4|37.9|32.7|39.0|31.2|12.9|5.4; MiMo-V2.6-Pro 29.9|34.8|35.4|15.2|34.0|24.0|5.7|-4.5; DeepSeek V4.1 Flash 1017 max 32.4|33.8|32.3|25.3|25.0|28.2|12.9|0.9; GLM-5.3-Flash max 27.7|32.8|32.8|18.2|24.5|17.2|4.8|0.7; MiMo-V2.6-Flash 26.8|n/p|n/p|n/p|n/p|n/p|4.3|n/p; Gemini 4 Argon high 50.5|57.1|58.1|56.7|52.5|25.7|52.9|46.1; Sonnet 5.5 high 41.5|43.9|43.9|33.8|51.5|25.5|34.3|18.7; Sonnet xhigh 49.9|57.1|56.6|44.1|57.5|35.6|52.4|20.6; Opus 5.5 xhigh 57.5|59.6|59.6|64.0|67.5|44.2|61.9|43.1",
+    "omniscience_v1_1_accuracy_hallucination": "Sonnet high 50.3% / 63.6%; Sonnet xhigh 50.9% / 61.7%; Opus xhigh 65.5% / 65.0%; Argon high 48.3% / 4.3%; MiMo-Pro 34.8% / 60.2%; GLM-5.3-Flash max 28.2% / 38.3%; DeepSeek max 39.6% / 64.1%; Hy4 50.0% / 89.1%",
+    "usd_per_task_v5_0_2": "Argon high 7.06 (router 9.95); every other row equals the router's parenthesised value",
+    "vals_terminal_bench_4_0": "version 4.0, Updated 11/19/2026, no rung label -> n/p for the badge (existing rule): Hy4 39.39, GLM-5.3-Flash 37.37, DeepSeek 31.82, MiMo-Pro 31.31, MiMo-Flash 24.24, Argon 57.58, Opus 5.5 65.15, Sonnet 5.5 64.14",
+    "worker_collection": {
+      "AA-LCR": "MiMo-Pro 86.33, GLM-5.3-Flash 80.00, DeepSeek 82.67, Hy4 74.33 (işçi toplaması)",
+      "GLM-5.3-Flash GDP.pdf": "15.4 (işçi toplaması)",
+      "DeepSWE": "official page 403; mirror '27 Nov capture' (57 configurations) (işçi toplaması)",
+      "FrontierSWE v2 GLM-5.3 Flash": "18.1 (frontierswe.com) (işçi toplaması)"
+    },
+    "same_version_differences_not_overwritten": [
+      "AA Terminal-Bench 4.0 anchor: MiMo-V2.6-Flash 23.0 stored, verified v5.0.2 row reads n/p; not overwritten (notes.md)",
+      "Hy4 FrontierCode-AA 2.0: iteration_32 v5.0.1 row 31.4, verified v5.0.2 row 31.2; rule text now 31.2, frozen row kept",
+      "AA-LCR v1.1: router 86 / 80 / 83 vs worker 86.33 / 80.00 / 82.67 / 74.33; not overwritten (notes.md)",
+      "Sonnet 5.5 high Omniscience v1.1 hallucination: old router 21% -> verified 63.6%; corrected in rule text"
+    ],
+    "arena_22_nov_indices": "NOT entered in the evidence JSON (per task A); see opencode-benchmarks.md new section",
+    "derive": "scripts/derive_opencode_rows.py TAGS for deep-reasoning and science now read the AA v5.0.2 anchors above; the frozen v1 anchors (AA-HLE, CritPt, AA-SciCode, AA-Omniscience Index) stay separate"
+  },
   "_about": "Independent multi-source evidence for the OpenCode Go pool (+ Claude reference rows). Audit data only - never loaded to route. Values are as published on the source page on 2026-10-06 (Claude Haiku 5.5 rows and the Arena cost refresh: 2026-10-08); null/absent = not published or not re-read. 'indep' = run by an evaluator that is not the model's vendor. Sources are listed per anchor. Compiled into rows by scripts/derive_opencode_rows.py. Iteration-27 (2026-11-10): the `iteration_27` block holds what was re-read on 2026-11-10 (AA Intelligence Index v5.0.1, Go page and catalogue, Arena 2026-11-08, Vals 2026-11-09). Values from different dates or different benchmark versions are never compared. Qwen3.8 Flash: every benchmark-derived cell is removed (n/p) - AA and Arena publish no row for the served model, only 'Qwen3.8-Flash-Next' (a different, open-weights 256k model); Go-derived facts stay. The Arena cost column is the single 8 Nov 2026 snapshot.",
   "models": [
     "MiMo-V2.6-Pro",
@@ -25,6 +47,114 @@
     "Hy4"
   ],
   "anchors": {
+    "AA-HLE-Diamond": {
+      "tags": ["deep-reasoning", "science"],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "HLE-Diamond; AA Intelligence Index v5.0.2 (24 Nov 2026), read 1 Dec 2026; no interval published",
+      "values": {
+        "Hy4": 32.7, "MiMo-V2.6-Pro": 15.2, "DeepSeek V4.1 Flash": 25.3,
+        "GLM-5.3-Flash": 18.2, "Gemini 4 Argon": 56.7,
+        "Claude Opus 5.5": 64.0, "Claude Sonnet 5.5": 33.8
+      }
+    },
+    "AA-CritPt v2 (Hard)": {
+      "tags": ["deep-reasoning", "science"],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "CritPt v2 (Hard Subset); AA v5.0.2, read 1 Dec 2026; no interval published",
+      "values": {
+        "Hy4": 39.0, "MiMo-V2.6-Pro": 34.0, "DeepSeek V4.1 Flash": 25.0,
+        "GLM-5.3-Flash": 24.5, "Gemini 4 Argon": 52.5,
+        "Claude Opus 5.5": 67.5, "Claude Sonnet 5.5": 51.5
+      }
+    },
+    "AA-Terminal-Bench-Science 0.1": {
+      "tags": ["science"],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "Terminal-Bench-Science 0.1; AA v5.0.2, read 1 Dec 2026; no interval published",
+      "values": {
+        "Hy4": 12.9, "MiMo-V2.6-Pro": 5.7, "DeepSeek V4.1 Flash": 12.9,
+        "GLM-5.3-Flash": 4.8, "MiMo-V2.6-Flash": 4.3, "Gemini 4 Argon": 52.9,
+        "Claude Opus 5.5": 61.9, "Claude Sonnet 5.5": 34.3
+      }
+    },
+    "AA Intelligence Index v5.0.2": {
+      "tags": [],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "v5.0.2 (24 Nov 2026), read 1 Dec 2026; USD/task in parentheses re-read 1 Dec (only Gemini 4 Argon moved)",
+      "values": {
+        "Hy4": 34.6, "MiMo-V2.6-Pro": 29.9, "DeepSeek V4.1 Flash": 32.4,
+        "GLM-5.3-Flash": 27.7, "MiMo-V2.6-Flash": 26.8, "Gemini 4 Argon": 50.5,
+        "Claude Sonnet 5.5 high": 41.5, "Claude Sonnet 5.5 xhigh": 49.9,
+        "Claude Opus 5.5 xhigh": 57.5
+      }
+    },
+    "AA Terminal-Bench 4.1": {
+      "tags": ["agentic-code"],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "Terminal-Bench 4.1 (same 66 tasks, updated verifiers); NOT a second measurement of a 4.0 row; the TB column stays 4.0, the version Vals rows share; not wired into any consensus",
+      "values": {
+        "Hy4": 37.9, "MiMo-V2.6-Pro": 35.4, "DeepSeek V4.1 Flash": 32.3,
+        "GLM-5.3-Flash": 32.8, "Gemini 4 Argon": 58.1,
+        "Claude Sonnet 5.5 xhigh": 56.6, "Claude Opus 5.5 xhigh": 59.6
+      }
+    },
+    "AA FrontierCode-AA 2.0": {
+      "tags": ["agentic-code"],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "FrontierCode-AA 2.0; AA v5.0.2, read 1 Dec 2026; no interval published",
+      "values": {
+        "Hy4": 31.2, "MiMo-V2.6-Pro": 24.0, "DeepSeek V4.1 Flash": 28.2,
+        "GLM-5.3-Flash": 17.2, "Gemini 4 Argon": 25.7,
+        "Claude Sonnet 5.5 high": 25.5, "Claude Sonnet 5.5 xhigh": 35.6,
+        "Claude Opus 5.5 xhigh": 44.2
+      }
+    },
+    "AA-Omniscience v1.1 index": {
+      "tags": ["research-synthesis"],
+      "higher_better": true,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "AA-Omniscience v1.1; read 1 Dec 2026; v1 rows stay separate; no interval published",
+      "values": {
+        "Hy4": 5.4, "MiMo-V2.6-Pro": -4.5, "DeepSeek V4.1 Flash": 0.9,
+        "GLM-5.3-Flash": 0.7, "Gemini 4 Argon": 46.1,
+        "Claude Sonnet 5.5 high": 18.7, "Claude Sonnet 5.5 xhigh": 20.6,
+        "Claude Opus 5.5 xhigh": 43.1
+      }
+    },
+    "AA-Omniscience v1.1 hallucination rate (lower better)": {
+      "tags": ["research-synthesis"],
+      "higher_better": false,
+      "evaluator": "Artificial Analysis",
+      "indep": true,
+      "ci": null,
+      "version": "AA-Omniscience v1.1 hallucination rate; read 1 Dec 2026; v1 rows stay separate",
+      "values": {
+        "Hy4": 89.1, "MiMo-V2.6-Pro": 60.2, "DeepSeek V4.1 Flash": 64.1,
+        "GLM-5.3-Flash": 38.3, "Gemini 4 Argon": 4.3,
+        "Claude Sonnet 5.5 high": 63.6, "Claude Sonnet 5.5 xhigh": 61.7,
+        "Claude Opus 5.5 xhigh": 65.0
+      }
+    },
     "AA Terminal-Bench 4.0": {
       "tags": [
         "agentic-code",

@@ -1551,3 +1551,54 @@ Recorded in `skill/opencode-evidence.json` → `iteration_41`.
 | Haiku 4.5 "not sooner than 15 Oct 2026" (floor passed) | — | next refresh: any retirement date |
 | Opus 4.5 deprecated, retires 22 Jan 2027; Opus 4.8 not sooner than 28 May 2027 | 22 Jan 2027 | before 22 Jan 2027 (roster does not list Opus 4.5) |
 | Claude roster (1 Dec 2026), Go catalogue (1 Dec 2026) | — | next refresh |
+
+
+## 27. Iteration-43 — same-version evidence, 22 Nov Arena Indices (read 2026-12-01)
+
+Extends §26 (iteration-41). Method: AA model / evaluation pages read with a plain HTTP GET
+(embedded model data, no browser); Arena model pages return 403 to a plain GET — **Arena needs a
+browser**, so its 22 Nov 2026 Indices are recorded here only, never entered into
+`opencode-evidence.json`, and carry no published interval that could set a direction. `date`:
+1 Aralık 2026 Salı 12:13:00. Manager validation: `manager-evidence.md`; worker collection:
+`evidence-complete.md` and `sources3/*.csv` (işçi toplaması).
+
+### 27.1 Agent Arena, 22 Nov 2026 (Index / median USD per task, no interval published)
+
+| model | Index | USD/task |
+|---|---|---|
+| Claude Fable 5.2 Max | 1,449 | 20.47 |
+| Claude Opus 5.5 Max | 1,342 | 7.12 |
+| Claude Sonnet 5.5 Max | 1,292 | 6.00 |
+| Claude Opus 5.5 High | 1,275 | 2.44 |
+| Gemini 4 Argon High | 1,229 | 1.35 |
+| Claude Sonnet 5.5 High | 1,202 | 0.96 |
+| Qwen4-Max xHigh (Preliminary) | 1,190 | 0.55 |
+| Hy4 (Preliminary) | 1,176 | 0.40 |
+| Kimi K3.1 Pro Max | 1,146 | n/a |
+| MiMo-V2.6-Pro | 1,112 | 0.19 |
+| DeepSeek V4.1 Flash 1017 Max | 1,108 | 0.17 |
+| Grok 4.7 xHigh | 1,112 | 3.44 |
+| GLM-5.3 Max | 1,098 | 1.30 |
+| Claude Haiku 5.5 High | 1,097 | 0.16 |
+| Hy4 preview | 1,094 | 0.44 |
+| MiMo-V2.6-Flash | 1,090 | 0.08 |
+| GLM-5.3-Flash | 1,047 | 0.22 |
+
+No ± was read for these Index rows, so no tie or BD1 direction is claimed from Arena.
+
+### 27.2 Same-version AA v5.0.2 rows (separate labels; v1 rows stay separate)
+
+Index v5.0.2 / TB 4.0 / TB 4.1 / HLE-Diamond / CritPt v2 Hard / FrontierCode-AA 2.0 /
+TB-Science 0.1 / Omniscience v1.1 index — see `opencode-evidence.json` → `iteration_43` and the
+new anchors. TB 4.1 is the same 66 tasks with updated verifiers; it is **never** a second
+measurement of a TB 4.0 row, and the derive consensus does not read it. Vals Terminal-Bench 4.0
+(Updated 11/19/2026) carries no rung label, so it stays n/p for the badge.
+
+### 27.3 Worker collection (işçi toplaması)
+
+AA-LCR v1.1: MiMo-V2.6-Pro 86.33, GLM-5.3-Flash 80.00, DeepSeek 82.67, Hy4 74.33.
+GLM-5.3-Flash GDP.pdf 15.4. DeepSWE v1.1 official page 403; mirror "27 Nov capture"
+(57 configurations). FrontierSWE v2 GLM-5.3 Flash 18.1 (frontierswe.com). AA-Omniscience
+v1.1 accuracy / hallucination: Sonnet high 50.3% / 63.6%, Sonnet xhigh 50.9% / 61.7%,
+Opus xhigh 65.5% / 65.0%, Argon high 48.3% / 4.3%, MiMo-Pro 34.8% / 60.2%,
+GLM-5.3-Flash max 28.2% / 38.3%, DeepSeek max 39.6% / 64.1%, Hy4 50.0% / 89.1%.

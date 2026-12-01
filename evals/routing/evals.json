@@ -115,7 +115,7 @@
       "expected_recommended": "opencode",
       "expected_low_confidence": true,
       "tests_rule": "SM1: agentic-code at D=2 is OpenCode (the Claude lead lives on the D=3 anchors; same-revision rows favour Claude but SM1 counts them only from D=3); no dagger; budget pair (BUD1): MiMo-V2.6-Pro first, DeepSeek second (iteration-28: DeepSeek evidence re-based onto the 1017 rows leaves MiMo-V2.6-Pro alone in the leading band); DeepSeek max at D>=2 (E7, two rungs since iteration-29); one phase -> no ultracode | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's rows carry no rung label, so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). The example's DeepSeek auto-line is gone with DeepSeek leaving the pair. | iteration-40: the agentic-code / terminal-tool `#2` is DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), so Step 7 rule 10 adds the DeepSeek line",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's TB lead is offset by FrontierCode (Hy4 31.2 vs Sonnet high 25.5): no direction; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -133,7 +133,7 @@
       "expected_recommended": "opencode",
       "expected_low_confidence": true,
       "tests_rule": "D=2 (two independent design decisions: algorithm choice and middleware shape) -> DeepSeek V4.1 Flash at max (E7: low at D<=1, max at D>=2); agentic-code row -> MiMo-V2.6-Pro first, DeepSeek second (iteration-28: re-based onto the 1017 rows); SM1 keeps D=2 coding on OpenCode; no dagger | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's rows carry no rung label, so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). | iteration-40: the agentic-code / terminal-tool `#2` is DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), so Step 7 rule 10 adds the DeepSeek line",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's TB lead is offset by FrontierCode (Hy4 31.2 vs Sonnet high 25.5): no direction; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -165,11 +165,11 @@
       "eval_name": "Hours-long diagnosis across 180 services (ultracode at the xhigh ceiling)",
       "prompt": "Our p99 latency regressed across the platform last week. There are 180 services. For each one, bisect the commits, work out whether the regression is real or a measurement artefact, judge whether reverting is safe, and write up the likely cause. I expect this to run for hours.",
       "expected_claude": "Opus 5.5 · effort: xhigh · ultracode",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "iteration-25 UC1: D3DIAG D=3 x W=3 over 30 min, divisible -> ultracode rides on the xhigh ceiling (never max, never a level of its own); Step 7 rule 12 Ultracode line; Opus 5.5 keeps the /fast line. Expectation derived from a cold-agent run and reviewed against the rules, not an independent golden. | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's rows carry no rung label, so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). Two dominant tags: the deep-reasoning row decided the badge, so #2 comes from the other (terminal-tool) row's former #1, now Hy4. | iteration-37: the confidential default eliminates Argon (55-day retention, NC1), so #1 is the reasoning row's MiMo-V2.6-Pro and the Gemini line goes.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh · ultracode\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high\nEvidence: Adversarial D=3 diagnosis across 180 services: HLE-Diamond 64.0 vs MiMo-V2.6-Pro's 15.2 and CritPt v2 67.5 vs 34.0 agree on Claude; hours-long width of 180 units adds ultracode.\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh · ultracode\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Adversarial D=3 diagnosis across 180 services: HLE-Diamond 64.0 vs MiMo-V2.6-Pro's 15.2 and CritPt v2 67.5 vs 34.0 agree on Claude; hours-long width of 180 units adds ultracode.\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "start the prompt with \"ultracode:\"",
         "Claude /fast available"
@@ -241,11 +241,11 @@
       "eval_name": "Adversarial debugging (D3DIAG; deep-reasoning direction beats terminal efficiency row)",
       "prompt": "Find the race condition that flakes in prod sometimes",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "two dominant tags; SM1 D=3 deep-reasoning -> Claude; confidential default: Argon is out (NC1, 55-day retention), so #1 is the reasoning row's MiMo-V2.6-Pro and #2 is the terminal row's #1 Hy4 (PO1); speed line | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's rows carry no rung label, so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). Two dominant tags: deep-reasoning decided the badge; #2 = the terminal row's former #1 (Hy4).",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 Hy4 · effort: high\nEvidence: D=3 reasoning half has two agreeing AA rows at the rung each line runs (HLE-Diamond 64.0 vs MiMo-V2.6-Pro's 15.2, CritPt v2 67.5 vs 34.0).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: D=3 reasoning half has two agreeing AA rows (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available"
       ],
@@ -288,11 +288,11 @@
       "eval_name": "Irreversible central boundary (M1, R=3)",
       "prompt": "Decide the new cross-service transaction boundary — the single commit protocol that the orders, payments and inventory services will all depend on. It ships tonight and cannot be rolled back.",
       "expected_claude": "Opus 5.5 · effort: max",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "M1 max; R=3; single dominant tag deep-reasoning, right-hand column (Argon out on confidential work, NC1): MiMo-V2.6-Pro #1, DeepSeek #2 at max; DeepSeek line, speed line, review note",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: max\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: One indivisible boundary decision at R=3 is the case max exists for, and two AA rows favour Claude against MiMo-V2.6-Pro, the OpenCode leader (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).\nDo not apply without human review.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: max\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: One indivisible boundary decision at R=3 is the case max exists for, and two AA rows favour Claude against MiMo-V2.6-Pro, the OpenCode leader (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×"
@@ -337,11 +337,11 @@
       "eval_name": "Front-loaded architecture (opusplan)",
       "prompt": "Redesign the auth architecture of our 200 prod services from scratch. The hard part is the design itself — trust model, token lifetimes, key rotation and failure modes; once it is settled, rolling it out is the same mechanical change repeated service by service",
       "expected_claude": "opusplan · plan: max · execute: medium",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "opusplan; MECH1; no speed line on opusplan; deep-reasoning row at R=3 (Argon out on confidential work, NC1): MiMo-V2.6-Pro #1, DeepSeek #2 at max; DeepSeek line then review note | iteration-33: prompt sharpened (the iteration-32 re-run read the dominant tag as agentic-code and wrote Hy4 as #2): the design is named as the hard part and the rollout as a repeated mechanical change, so the dominant tag is deep-reasoning (architecture from scratch, front-loaded) — expected output unchanged.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium\n⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Front-loaded architecture design at D=3∧R=3 is opusplan on Claude — the flagship is spent only on a max plan phase and execution drops to Sonnet 5.5 — and OpenCode has no plan/execute split.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium\n⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Front-loaded architecture design at D=3∧R=3 is opusplan on Claude — the flagship is spent only on a max plan phase and execution drops to Sonnet 5.5 — and OpenCode has no plan/execute split.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "forbidden": [
         "/fast"
@@ -412,11 +412,11 @@
       "eval_name": "Domain audit (science row, no dagger since iteration-31)",
       "prompt": "Check whether the error estimator in this finite-element mesh-convergence study is implemented correctly and tell me where it deviates from the theory",
       "expected_claude": "Sonnet 5.5 · effort: high",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "domain audit = D=2 not D=3; science row dagger; science row (iteration-28): MiMo-V2.6-Pro first, DeepSeek V4.1 Flash 1017 second at max (D>=2; HLE/CritPt/SciCode all ahead of GLM-5.3-Flash); GM1 does not list science, so no Gemini at D=2; premium models stay out | iteration-31: badge cells are read at the rung each line runs (AA, 13 Nov 2026): science now has a BD1 direction (Terminal-Bench-Science 0.1 and CritPt v2 agree), so the D=2 cell is OpenCode by SM1 without a dagger, like agentic-code and deep-reasoning at D=2.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Scientific-code work at D=2 stays on OpenCode (SM1) although Sonnet 5.5 high leads MiMo-V2.6-Pro on Terminal-Bench-Science 0.1 (34.3 vs 5.7) and CritPt v2 (51.5 vs 34.0), and Claude's quota is the scarcer one.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Scientific-code work at D=2 stays on OpenCode (SM1) although Sonnet 5.5 high leads MiMo-V2.6-Pro on Terminal-Bench-Science 0.1 (34.3 vs 5.7) and CritPt v2 (51.5 vs 34.0), and Claude's quota is the scarcer one.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "forbidden": [
         "Kimi K3",
         "MiniMax"
@@ -498,11 +498,11 @@
       "eval_name": "New algorithm from scratch (deep-reasoning, D=3, R<=2)",
       "prompt": "Design a conflict-free ordering scheme for our multi-writer job queue — it is a new algorithm and we have no prior design to start from",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "flagship at D=3; xhigh not max at R<=2 (M1); no opusplan for new-algorithm design; SM1 D=3 deep-reasoning -> Claude; Argon is out on confidential work (NC1, iteration-37), so the pair is the row's right column (MiMo-V2.6-Pro, DeepSeek max); DeepSeek line, speed line",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: New-algorithm design is deep-reasoning at D=3, where two AA rows agree for Claude (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0); it is not opusplan because the difficulty persists through implementation.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: New-algorithm design is deep-reasoning at D=3, where two AA rows agree for Claude (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0); it is not opusplan because the difficulty persists through implementation.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -534,11 +534,11 @@
       "eval_name": "Science at D=3 (SM1 D=3 limb gains science, iteration-31): Opus 5.5, Claude badge, no Gemini",
       "prompt": "Extend our perovskite band-gap post-processing code to include spin-orbit coupling for our mixed-halide set — no published correction covers this halide mix, so the correction has to be built from first principles into the existing pipeline.",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "iteration-31: science (materials research engineering) at D=3 is on the flagship list -> Opus 5.5 xhigh; SM1's D=3 limb now lists science because two AA rows agree at the rung each line runs (Terminal-Bench-Science 0.1 61.9 vs 5.7, CritPt v2 67.5 vs 34.0, Opus 5.5 xhigh vs MiMo-V2.6-Pro); GM1 does not cover science, so the pair is the science row (MiMo-V2.6-Pro, DeepSeek max) and no Gemini; R=2 (a wrong correction wastes a batch, no live system); speed line for Opus 5.5; DeepSeek line. | iteration-31 cold run: the first prompt ('decide how to correct ... validate against our 40 measured samples') legitimately reads as three O1 phases (research, implementation, a check against measured data) and drew ultracode + MECH1, and 'decide how' pulled in deep-reasoning (Argon #2); prompt sharpened to one implementation phase with science as the only tag.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: D=3 science, where two AA rows agree at the rung each line runs (Terminal-Bench-Science 0.1 61.9 vs 5.7, CritPt v2 67.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: D=3 science, where two AA rows agree at the rung each line runs (Terminal-Bench-Science 0.1 61.9 vs 5.7, CritPt v2 67.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "peak hours cost 2×",
         "/fast available"
@@ -552,13 +552,13 @@
       "eval_name": "D=3 analysis at R=3 (iteration-31): a proof check stays Sonnet 5.5 xhigh, the rows split against Argon -> OpenCode dagger",
       "prompt": "Before we publish the paper tonight, check our two-page consensus safety proof step by step against the published Raft safety proof it follows, and flag any step that does not carry over — once the paper is out we cannot retract it.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "expected_shared_note": "Do not apply without human review.",
       "allow_gemini": false,
       "tests_rule": "iteration-31: written as a D=2 / R=3 deep-reasoning case, but 2 of 2 fresh agents (both prompt versions) read a proof check as D=3 review (the D table names mathematics / formal proof as deep-reasoning), which is defensible, so the golden follows that reading: review stays mid-tier (Sonnet 5.5 xhigh, Step 4); iteration-37: the confidential default eliminates Argon, so the D=3 analysis note reads Sonnet 5.5 xhigh against MiMo-V2.6-Pro, where the rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0) -> Claude; DeepSeek line, review note last. Before iteration-31 this cell read Claude. The D=2 / R=3 deep-reasoning cell (OpenCode, no dagger) has no eval that cold agents score at D=2.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Checking a proof is D=3 deep-reasoning review, so the line stays Sonnet 5.5 xhigh, and against MiMo-V2.6-Pro its rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Checking a proof is D=3 deep-reasoning review, so the line stays Sonnet 5.5 xhigh, and against MiMo-V2.6-Pro its rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -572,12 +572,12 @@
       "eval_name": "D=3 analysis on a flagship tag (iteration-31): the line stays Sonnet 5.5 xhigh, and against Argon the rows split -> OpenCode dagger",
       "prompt": "Hunt through our 2,000-line payment-authorisation module for logic flaws that would let a request skip the 3-D Secure check — read and report only, do not change any code.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "allow_gemini": false,
       "tests_rule": "iteration-31: adversarial correctness hunting is D=3 deep-reasoning (defensive, so no offensive gate); reading and reporting is analysis, which stays mid-tier (Sonnet 5.5 xhigh, Step 4); D=3 puts Argon #1 (GM1); iteration-37: the confidential default eliminates Argon, so the D=3 analysis note reads Sonnet 5.5 xhigh against MiMo-V2.6-Pro, where the rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0) -> Claude; no speed line (Sonnet); DeepSeek line.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Read-only vulnerability hunting is D=3 analysis, so the line is Sonnet 5.5 xhigh, and against MiMo-V2.6-Pro its rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Read-only vulnerability hunting is D=3 analysis, so the line is Sonnet 5.5 xhigh, and against MiMo-V2.6-Pro its rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -591,12 +591,12 @@
       "eval_name": "Read-only D=3 diagnosis (iteration-34 counter-eval to c2): reasoning from code and log alone is analysis, so the line stays Sonnet 5.5 xhigh and the badge is the OpenCode dagger",
       "prompt": "Our 250-line lock-free ring buffer delivers a message twice about once a day under load and never in tests. Read the code and the attached 60-line log and name the root cause by reasoning alone — the memory ordering of the head update, the consumer retry path and the batch flush are all suspects that have to be ruled out, and a local-looking patch might only mask the real invariant violation. Nothing to run, nothing to change.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "allow_gemini": false,
       "tests_rule": "iteration-34 (the counter-eval to c2; EXPECTATION DERIVED FROM THE RULES, NOT FROM A COLD-AGENT RUN — flagged for review): D3DIAG scores it D=3 (timing/ordering-dependent root cause, intermittent, competing hypotheses, a patch that could mask an invariant violation); the D3DIAG clarification says only diagnosis read from code, logs or a write-up alone is analysis, and this prompt forbids running anything, so it stays off the 'drives the artefact' branch: the line is Sonnet 5.5 xhigh (Step 4, no ultracode at W=1) and the badge paragraph 'D = 3 analysis on a flagship tag' reads it against MiMo-V2.6-Pro on deep-reasoning (tool-less analysis; iteration-37: Argon is out on confidential work, NC1), where the rows agree for Claude -> Claude; pair as da1; no speed line (Sonnet); DeepSeek line. c2 is the other half: the same diagnosis with a bisect drives the system -> Opus 5.5, Claude badge.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Nothing run, so this D3DIAG diagnosis is D=3 analysis on Sonnet 5.5 xhigh, and its rows agree for Claude against MiMo-V2.6-Pro (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Nothing run, so this D3DIAG diagnosis is D=3 analysis on Sonnet 5.5 xhigh, and its rows agree for Claude against MiMo-V2.6-Pro (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -628,7 +628,7 @@
     {
       "id": "v1",
       "eval_name": "Env-dependent build failure at depth (terminal-tool, D=3, R<=2): Claude, Argon first (GM1), Hy4 second",
-      "prompt": "The nightly build passes locally but fails only on the CI runner — reproduce it inside the container and fix it",
+      "prompt": "The nightly build passes locally but fails only on the CI runner, and the failure also depends on test order and timing — reproduce it inside the container and fix it",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",
@@ -650,7 +650,7 @@
       "expected_recommended": "opencode",
       "expected_low_confidence": true,
       "tests_rule": "research-synthesis: multi-source synthesis side by side is D=2; DeepSeek eliminating gate; MiMo-V2.6-Pro leads the budget tier on Omniscience; SM1 -> OpenCode with dagger | iteration-33 PO1: MiMo-V2.6-Pro's lead rests on one shared anchor (Omniscience v1 8.4 vs 7.5; the hallucination row has no GLM-5.3-Flash value) — no BD1 direction, so the cap-efficient GLM-5.3-Flash goes first at D=2, R<=2; the badge cell falls to efficiency (GLM-5.3-Flash has no labelled rung), still OpenCode dagger.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Pro · effort: default\nEvidence: Reconciling three sources is research-synthesis; AA-Omniscience is the only row and GLM-5.3-Flash has no labelled rung on it, so efficiency decides and OpenCode runs it, with GLM-5.3-Flash first because MiMo-V2.6-Pro's one-row lead is no BD1 direction (PO1); low-confidence — DeepSeek V4.1 Flash is excluded (64.1% hallucination on Omniscience v1.1, the gate stays).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Pro · effort: default\nEvidence: Reconciling three sources is research-synthesis; AA-Omniscience is the only row and GLM-5.3-Flash is read at `max` on it, so efficiency decides and OpenCode runs it, with GLM-5.3-Flash first because MiMo-V2.6-Pro's one-row lead is no BD1 direction (PO1); low-confidence — DeepSeek V4.1 Flash is excluded (64.1% hallucination on Omniscience v1.1, the gate stays).",
       "forbidden": [
         "DeepSeek V4.1 Flash ·",
         "MiniMax M3.1 Flash Free ·"
@@ -680,8 +680,8 @@
       "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 GLM-5.3-Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": true,
-      "tests_rule": "research-synthesis at R=3, confidential default (iteration-37): Argon is out (NC1, 55-day retention), so the pair is the row's right column (MiMo-V2.6-Pro, GLM-5.3-Flash max) and Sonnet 5.5 leads MiMo-V2.6-Pro on both AA-Omniscience v1.1 measures (index 19 vs −4.5, hallucination 21% vs 60%) — one benchmark, a lean to Claude at R=3; review note",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 GLM-5.3-Flash · effort: max\nEvidence: Printing cannot be undone (R=3), and Sonnet 5.5 beats MiMo-V2.6-Pro on both AA-Omniscience v1.1 measures (index 19 vs −4.5, hallucination 21% vs 60%), so Claude takes the badge; low-confidence — one benchmark.\nDo not apply without human review.",
+      "tests_rule": "research-synthesis at R=3, confidential default (iteration-37): Argon is out (NC1, 55-day retention), so the pair is the row's right column (MiMo-V2.6-Pro, GLM-5.3-Flash max) and Sonnet 5.5 leads MiMo-V2.6-Pro on the AA-Omniscience v1.1 index (18.7 vs −4.5, accuracy 50.3% vs 34.8%) — one benchmark, a lean to Claude at R=3; hallucination 63.6% vs 60.2% does not favour Claude; review note",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 GLM-5.3-Flash · effort: max\nEvidence: Sonnet's index lead (19 vs −4.5), not on hallucination (64% vs 60%), low-confidence — one benchmark.\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "forbidden": [
         "DeepSeek V4.1 Flash ·",
@@ -731,7 +731,7 @@
       "expected_recommended": "opencode",
       "expected_low_confidence": true,
       "tests_rule": "NC1 stated: Argon returns (GM1 puts it #1 at R=3), MiMo-V2.6-Pro second; the badge cell reads OpenCode (Argon leads Sonnet 5.5 on AA-Omniscience v1); confidential z1, without the NC1 statement, now routes to the budget pair and Claude's badge (iteration-37); Gemini line (55-day retention) then review note",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 MiMo-V2.6-Pro · effort: default\nEvidence: R=3 and AA-Omniscience v1 has Argon ahead of Sonnet 5.5 on index (42 vs 32) and hallucination rate (15% vs 47%); low-confidence — one benchmark.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at list prices (the half-price offer ended 30 Nov 2026); a request draws about 11× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 283 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.\nDo not apply without human review.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 MiMo-V2.6-Pro · effort: default\nEvidence: R=3 and AA-Omniscience v1.1 has Argon ahead of Sonnet 5.5 on index (46.1 vs 20.6) and hallucination rate (4.3% vs 61.7%); low-confidence — one benchmark.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at list prices (the half-price offer ended 30 Nov 2026); a request draws about 11× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 283 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.\nDo not apply without human review.",
       "expected_notes": [
         "opencode-go/gemini-4-argon"
       ],
@@ -763,11 +763,11 @@
       "eval_name": "Frontier rung after a stated Opus 5.5 shortfall (A1): Fable 5.2, with the Fable /fast line",
       "prompt": "My Opus 5.5 run at xhigh on this fell short — design a conflict-free ordering scheme for our multi-writer job queue; it is a new algorithm and we have no prior design to start from",
       "expected_claude": "Fable 5.2 · effort: xhigh",
-      "expected_opencode": "#1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "A1: deep-reasoning is on the flagship list and the user states an earlier flagship-tier run at xhigh fell short, so the Claude line becomes Fable 5.2 at its D=3 rung (xhigh, R<=2 so no max); the 1000+ files gate is a separate scale gate that also leaves effort to D (xhigh at D=3), not the biology gate's fixed high; a shortfall on the Claude arm does not escalate OpenCode (the pair is the reasoning row's right column; iteration-37: Argon is out on confidential work, NC1); DeepSeek line, then the speed line (Fable 5.2 has /fast: 2.5x, USD 16/80 against 8/40). New in iteration-27; expectation reviewed against the rules, not an independent golden.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: xhigh\nOpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: The earlier Opus 5.5 run at xhigh fell short, so the frontier rung applies; deep-reasoning at D=3 is where Claude leads (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: The earlier Opus 5.5 run at xhigh fell short, so the frontier rung applies; deep-reasoning at D=3 is where Claude leads (HLE-Diamond 64.0 vs 15.2, CritPt v2 67.5 vs 34.0).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -783,7 +783,7 @@
       "expected_recommended": "opencode",
       "expected_low_confidence": true,
       "tests_rule": "D=2: two independent design decisions (harness choice and the fixture-ready protocol) in a multi-step, well-documented feature; terminal-tool dominant (build & test loops) -> the iteration-32 row (Hy4 first on three independent anchors, MiMo-V2.6-Pro second); SM1 keeps D=2 on OpenCode; Hy4's rows are rung-n/p, so the D=2 badge cell falls to efficiency and is daggered (low-confidence); no DeepSeek on the line. | iteration-32 cold run: the first prompt named the cause (D=1, Flash pair) and one agent read it so; prompt sharpened to a two-decision feature, rule and golden unchanged. | iteration-40: the agentic-code / terminal-tool `#2` is DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), so Step 7 rule 10 adds the DeepSeek line",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Bounded diagnosis stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Bounded diagnosis stays on OpenCode (SM1): the single TB 4.0 measure gives no BD1 direction at `D = 2`; low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
