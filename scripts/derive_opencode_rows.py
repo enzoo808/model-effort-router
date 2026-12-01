@@ -64,19 +64,21 @@ GATED = {"research-synthesis": ["DeepSeek V4.1 Flash"]}   # Step 1 gate: DeepSee
 MIN_ANCHORS = 2
 TIE = 0.10  # consensus points that still count as "the same band"
 
+# iteration-43: deep-reasoning / science read the AA v5.0.2 same-version anchors
+# (HLE-Diamond, CritPt v2 Hard, Terminal-Bench-Science 0.1); frozen v1 anchors stay.
 # which anchors feed which capability's consensus (aggregates / partial versions excluded)
 TAGS = {
     "agentic-code": ["AA Terminal-Bench 4.0", "DeepSWE v1.1 (Mercor/Datacurve)",
                      "Arena Agent Arena (net outcome vs avg model, %)",
                      "Terminal-Bench 4.0 (Vals)",   # iteration-29: wired in (it was in the evidence file since iteration-28 but not read here)
                      "FrontierSWE v2"],
-    "deep-reasoning": ["AA-HLE", "CritPt", "ARC-AGI-2"],
+    "deep-reasoning": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "ARC-AGI-2"],
     "knowledge-work": ["GDPval-AA (Elo)", "AA-Briefcase", "AA-AnalystAgent", "AA Harvey LAB (legal)"],
     "workflow-automation": ["AA AutomationBench", "AA Tau3 Banking", "AA ITBench", "AA EnterpriseOps-Gym",
                             "tau2-bench"],
     "long-context": ["AA-LCR", "MLCR-AA"],
     "research-synthesis": ["AA-Omniscience Index", "AA-Omniscience hallucination rate (lower better)"],
-    "science": ["AA-SciCode", "CritPt"],
+    "science": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "AA-Terminal-Bench-Science 0.1"],
     "doc-data-understanding": ["GDP.pdf", "AA-MMMU-Pro (multimodal)"],
 }
 

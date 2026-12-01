@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: Opus 5.5 · effort: xhigh
+OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Reproducing and fixing an order- and timing-dependent CI-only failure is D=3 terminal-tool work, but only one AA row (TB 4.0: Opus 5.5 xhigh 59.6 vs Hy4 37.4) exists, so BD1 gives no direction and efficiency keeps it on OpenCode; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

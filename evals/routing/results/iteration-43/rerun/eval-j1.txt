@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium
+⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
+OpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: D=3, R=3 design work: Opus 5.5 at max leads Hy4 high on HLE-Diamond (67.9 vs 32.7) and CritPt v2 (68.0 vs 39.0); opusplan has no OpenCode equivalent.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+Do not apply without human review.
