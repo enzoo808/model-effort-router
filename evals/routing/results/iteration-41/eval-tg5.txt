@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — the screenshot phase needs Claude Code's preview tools, which OpenCode does not have.
+Evidence: One phase needs Claude-only means (TG1, preview-tool screenshots): OpenCode declines, Claude takes the badge.

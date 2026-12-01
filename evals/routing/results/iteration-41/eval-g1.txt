@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: max
+OpenCode: #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Irreversible central commit protocol is D=3, R=3 deep-reasoning, an indivisible decision (M1): Opus 5.5 at max leads MiMo-V2.6-Pro on HLE-Diamond 67.9 vs 15.2 and CritPt v2 68.0 vs 34.0.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
+Do not apply without human review.

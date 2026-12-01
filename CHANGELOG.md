@@ -4,6 +4,17 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-41 (1 Dec 2026): the 1 December refresh — facts only
+
+No rule logic, rule id or routed pair changed; SKILL.md 77,400 → 77,399 bytes. Every changed fact was re-read live on 1 Dec 2026 (`opencode-benchmarks.md` §26, `opencode-evidence.json` → `iteration_41`).
+
+- **OpenCode.** DeepSeek's zero-retention agreement is valid through 31 Dec 2026 (Go also asks for the Global region for DeepSeek: README note, not an output line). Gemini 4 Argon's 50% offer ended 30 Nov: list prices (USD 4 / 20), limit still USD 30, about 22 tasks a month (was 44); the Zen table's "(50% off)" label is static and superseded by the catalogue. GLM-5.3's Go limit is USD 200 / 400 (155 tasks a month, was 105; premium by name, BUD1 untouched — a decision for the user). The `tasks/mo` column was refreshed whole from the Agent Arena page of 22 Nov (cost p50; Arena now scores on an index, so the scores in the Notes stay the dated 13 Nov rows; Kimi K3.1 Pro has no cost there, `n/p`). Never-selected lists: Step 5 and Hy4 flash (both paid), Tidepool / Seaglass / Iceman Free added; GLM-5.2 is gone from the live catalogue.
+- **Claude.** Opus 4.8's fast mode was removed 30 Nov: the speed line fires only for Opus 5.5 / Fable 5.2 and says "usage credits only, outside plan limits" instead of a price; the Opus 4.8 offensive-security output carries no speed line (golden `i1`, class G). Roster dated 1 Dec; the `/model` alias thresholds, Claude Code's `medium` default effort and `ultrathink` were re-read and are unchanged.
+- **Not done, recorded.** Arena score anchor and AA `II v5` column stay on their dated versions (Arena index and AA v5.0.2 need one whole-column pass); `console/go#limits` and `#privacy` need a login and were not read.
+- **Checks.** Self-test 55/55; the six CI commands green. Cold run (`results/iteration-41/`): English 54/55 (`ar1`, class A, open), Turkish 24/26 with the declared `/fast` lines (`c2` class A, `j1` declared). `docs/social-preview.png` regenerated (it said 53 evals).
+
+---
+
 ## iteration-40 (30 Nov 2026): quota, not dollars; the `agentic-code` `#2`; the gate fires on any phase
 
 Behaviour changes: one OpenCode pair, one gate sentence. No rule id added, removed or renamed; SKILL.md 77,431 → 77,400 bytes.

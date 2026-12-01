@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+OpenCode: unverified — use Claude
+Evidence: Somatic-variant pipeline design is biology-adjacent R&D, a deciding gate: OpenCode declines as unverified, so Claude takes the badge, with Fable 5.2 at high.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

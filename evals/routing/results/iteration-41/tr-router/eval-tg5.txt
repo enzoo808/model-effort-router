@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: use Claude — one phase needs Claude Code's preview tools for screenshots, a Claude-only tool, so no pool model can carry the whole job.
+Evidence: The screenshot phase triggers the Claude-only tool gate (TG1) even though the main work is mid-difficulty feature work, so the badge goes to Claude at D=2 Sonnet 5.5.

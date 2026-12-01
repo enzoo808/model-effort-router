@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: #1 Hy4 · effort: high · #2 GLM-5.3 · effort: max
+Evidence: The first OpenCode run fell short on D=2 agentic-code work, so the badge moves to Claude (A1-OC) and #2 upgrades to GLM-5.3, which costs under 1% of the monthly Go quota per real agent task.
