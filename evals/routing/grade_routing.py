@@ -56,7 +56,7 @@ OPENCODE_MODELS = sorted([
     "LongCat 2.5 Preview", "LongCat-2.0", "Hy4 Preview", "Hy3", "Space Bunny",
     "MiniMax M3.1 Flash Free", "MiniMax M3.1 Flash", "Kimi K3.1 Pro", "Hy4", "Iceman Contributor Free", "LongCat 2.5 Free",
     "Gemini 4 Argon Contributor", "Gemini 4 Argon", "Gemini 3.8 Flash",
-    "Step 5 Preview", "Beam Free", "Big Pickle", "LL Alpha Free", "Exo Free", "Jev 1.13",
+    "Step 5 Preview", "Step 5", "Hy4 flash", "Tidepool Alpha Free", "Seaglass Alpha Free", "Iceman Free", "Beam Free", "Big Pickle", "LL Alpha Free", "Exo Free", "Jev 1.13",
     "Nemotron 3 Ultra", "Nemotron 3.5 Lightning", "Nemotron 3.5 Super VL",
 ], key=len, reverse=True)
 
@@ -69,7 +69,7 @@ PREMIUM_PATTERNS = (r"GLM-5\.3(?!-Flash)", r"Kimi K3", r"Grok 4\.7", r"Qwen3\.8 
 # "allow_gemini": true -- the NC1 evals, whose prompts state the work is non-confidential. Everywhere else it is a regression.
 GEMINI_PATTERN = r"Gemini"
 # Rule FR1: no free model (Go or Zen) is ever #1 or #2; the paid MiniMax M3.1 Flash and Hy4 Preview are never selected.
-NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"MiniMax M3\.1", r"Hy4 Preview", r"LongCat 2\.5")
+NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"MiniMax M3\.1", r"Hy4 Preview", r"LongCat 2\.5", r"Step 5", r"Hy4 flash", r"Tidepool", r"Seaglass")
 BADGE_TEXT = "recommended ai"
 MIN_EVIDENCE_CHARS = 20
 

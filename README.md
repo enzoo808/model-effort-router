@@ -376,18 +376,18 @@ Step-by-step detail, with every gate and rule: **[docs/how-it-works.md](docs/how
 | **Fable 5.2** | Frontier scale (1000+ files) and biology-adjacent R&D (`/fast` available) |
 | **Mythos 5.2** | Fable 5.2 with permissive safeguards — Life Sciences Verification Program only |
 
-**OpenCode Go arm** — the **21 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by name** (Rule BUD1); the task counts below are one informational Arena snapshot (13 Nov 2026, every row from the same page):
+**OpenCode Go arm** — the **21 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by name** (Rule BUD1); the task counts below are one informational Arena snapshot (22 Nov 2026, cost p50, every row from the same page):
 
 | Tier | Models | Role |
 |---|---|---|
-| **Budget** — the default pairs | MiMo-V2.6-Flash 750 · DeepSeek V4.1 Flash 714 · GLM-5.3-Flash 429 · Hy4 109 · MiMo-V2.6-Pro 94 | 94–750 tasks a month on the allowance |
-| **Non-confidential only** | GPT 6 Luna 188 · Muse Spark 1.3 130 | Offered only if you say the work isn't confidential — some of them train on prompts |
-| **Premium** — escalation only | GLM-5.3 105 · Kimi K3 16 · Kimi K3.1 Pro 13 · Qwen3.8 Max 12 · Qwen4 Max 10 · Grok 4.7 4 | 4–16 tasks a month (GLM-5.3 105 since its limit rose to USD 100 — premium by name); never in a routed pair, only as `#2` after a stated shortfall |
-| **Gemini (GM1)** — overlay | Gemini 4 Argon | Go's plain `gemini-4-argon` (Not used / 55 days — docs/go, 19 Nov 2026): the confidential default eliminates it, Rule NC1 returns it; `#1` only at `D = 3` / `R = 3` on five rows, USD 30 limit — not a default pair |
+| **Budget** — the default pairs | MiMo-V2.6-Flash 750 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 273 · Hy4 150 · MiMo-V2.6-Pro 79 | 79–750 tasks a month on the allowance |
+| **Non-confidential only** | GPT 6 Luna 136 · Muse Spark 1.3 103 | Offered only if you say the work isn't confidential — some of them train on prompts |
+| **Premium** — escalation only | GLM-5.3 155 · Qwen4 Max 29 · Qwen3.8 Max 10 · Kimi K3 9 · Grok 4.7 4 · Kimi K3.1 Pro n/p | 4–29 tasks a month (GLM-5.3 155 since its limit rose to USD 100, then 200 — premium by name); never in a routed pair, only as `#2` after a stated shortfall |
+| **Gemini (GM1)** — overlay | Gemini 4 Argon | Go's plain `gemini-4-argon` (Not used / 55 days — docs/go, 1 Dec 2026): the confidential default eliminates it, Rule NC1 returns it; `#1` only at `D = 3` / `R = 3` on five rows, USD 30 limit — not a default pair |
 | **Unrated** — never selected | Qwen3.8 Flash | Every row under that name is "Qwen3.8-Flash-Next", a different open-weights model; `n/p` |
 | **Dominated** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Rated and tracked; no row ever emits them |
 
-> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash writes `D ≤ 1` `low` and `D ≥ 2` `max` (`high` is offered but never emitted: AA-Briefcase and the Vals Terminal-Bench 4.0 effort chart separate it from `max`; this reverts the iteration-26 three-rung rule). DeepSeek's cap is USD 100 and its zero-retention agreement is valid through 30 Nov 2026. Go serves the **1017** build of DeepSeek V4.1 Flash, so every DeepSeek figure the router cites is a 1017 figure (older-revision numbers back no row or badge).
+> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash writes `D ≤ 1` `low` and `D ≥ 2` `max` (`high` is offered but never emitted: AA-Briefcase and the Vals Terminal-Bench 4.0 effort chart separate it from `max`; this reverts the iteration-26 three-rung rule). DeepSeek's cap is USD 100 and its zero-retention agreement is valid through 31 Dec 2026 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go serves the **1017** build of DeepSeek V4.1 Flash, so every DeepSeek figure the router cites is a 1017 figure (older-revision numbers back no row or badge).
 
 <br>
 

@@ -358,18 +358,18 @@ Daha fazla örnek (20 satırlık tam tablo) için [İngilizce README](README.md#
 | **Fable 5.2** | Devasa ölçek (1000+ dosya) ve biyolojiye komşu Ar-Ge (`/fast` var) |
 | **Mythos 5.2** | Gevşek korumalı Fable 5.2 — yalnızca Life Sciences Verification Program |
 
-**OpenCode Go kolu** — **puanlanan 21 model**, katmanlara ayrılmış. Go'nun ücretli modelleri **tek** bir kotayı paylaşır (5 saatlik, haftalık ve aylık pencereler); her modelin aylık limiti o kotadaki ağırlığıdır, yani önemli olan kotanın o modelde kaç *gerçek* ajan görevi aldığıdır (Go Plus, USD 40, her limiti 2–4 kat artırır). Katman üyeliği **isimle** belirlenir (Kural BUD1); aşağıdaki görev sayıları 13 Kasım 2026 tarihli, her satırı aynı sayfadan alınmış tek bir Arena anlık görüntüsüdür ve yalnızca bilgi amaçlıdır:
+**OpenCode Go kolu** — **puanlanan 21 model**, katmanlara ayrılmış. Go'nun ücretli modelleri **tek** bir kotayı paylaşır (5 saatlik, haftalık ve aylık pencereler); her modelin aylık limiti o kotadaki ağırlığıdır, yani önemli olan kotanın o modelde kaç *gerçek* ajan görevi aldığıdır (Go Plus, USD 40, her limiti 2–4 kat artırır). Katman üyeliği **isimle** belirlenir (Kural BUD1); aşağıdaki görev sayıları 22 Kasım 2026 tarihli (maliyet p50), her satırı aynı sayfadan alınmış tek bir Arena anlık görüntüsüdür ve yalnızca bilgi amaçlıdır:
 
 | Katman | Modeller | Rol |
 |---|---|---|
-| **Bütçe** — varsayılan çiftler | MiMo-V2.6-Flash 750 · DeepSeek V4.1 Flash 714 · GLM-5.3-Flash 429 · Hy4 109 · MiMo-V2.6-Pro 94 | Kotayla ayda 94–750 görev |
-| **Yalnızca gizli olmayan iş** | GPT 6 Luna 188 · Muse Spark 1.3 130 | İşin gizli olmadığını söylersen sunulur — bazıları istemlerle eğitilir |
-| **Premium** — yalnızca yükseltme | GLM-5.3 105 · Kimi K3 16 · Kimi K3.1 Pro 13 · Qwen3.8 Max 12 · Qwen4 Max 10 · Grok 4.7 4 | Kotayla ayda 4–16 görev (GLM-5.3'ün limiti USD 100'e çıktığından 105 — premium isimle); yönlendirilen çiftte asla yok, yalnızca bildirilen bir yetersizlikten sonra `#2` |
-| **Gemini (GM1)** — kaplama | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (Not used / 55 gün — docs/go, 19 Kas 2026): gizli-varsayılan eler, NC1 döndürür; yalnızca beş satırda `D = 3` / `R = 3` için `#1`, USD 30 limit (kotadaki ağırlığı) — varsayılan çift değil |
+| **Bütçe** — varsayılan çiftler | MiMo-V2.6-Flash 750 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 273 · Hy4 150 · MiMo-V2.6-Pro 79 | Kotayla ayda 79–750 görev |
+| **Yalnızca gizli olmayan iş** | GPT 6 Luna 136 · Muse Spark 1.3 103 | İşin gizli olmadığını söylersen sunulur — bazıları istemlerle eğitilir |
+| **Premium** — yalnızca yükseltme | GLM-5.3 155 · Qwen4 Max 29 · Qwen3.8 Max 10 · Kimi K3 9 · Grok 4.7 4 · Kimi K3.1 Pro n/p | Kotayla ayda 4–29 görev (GLM-5.3'ün limiti USD 100'e, sonra 200'e çıktığından 155 — premium isimle); yönlendirilen çiftte asla yok, yalnızca bildirilen bir yetersizlikten sonra `#2` |
+| **Gemini (GM1)** — kaplama | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (Not used / 55 gün — docs/go, 1 Ara 2026): gizli-varsayılan eler, NC1 döndürür; yalnızca beş satırda `D = 3` / `R = 3` için `#1`, USD 30 limit (kotadaki ağırlığı) — varsayılan çift değil |
 | **Puanlanmamış** — asla seçilmez | Qwen3.8 Flash | Bu ad altındaki her satır "Qwen3.8-Flash-Next", farklı bir açık ağırlıklı model; `n/p` |
 | **Baskın olunan** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Puanlanır ve izlenir; hiçbir satır bunları üretmez |
 
-> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (`high` sunulur, asla yazılmaz: AA-Briefcase ve Vals Terminal-Bench 4.0 etkinlik grafiği onu `max`'tan ayırır; iteration-26'nın üç kademeli kuralı geri alındı). DeepSeek'in limiti USD 100 ve sıfır-saklama anlaşması 30 Kasım 2026'ya kadar geçerli. Go DeepSeek V4.1 Flash'ın **1017** sürümünü sunuyor; router'ın andığı her DeepSeek rakamı 1017 rakamıdır (eski sürüm rakamları hiçbir satırı veya rozeti desteklemez).
+> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (`high` sunulur, asla yazılmaz: AA-Briefcase ve Vals Terminal-Bench 4.0 etkinlik grafiği onu `max`'tan ayırır; iteration-26'nın üç kademeli kuralı geri alındı). DeepSeek'in limiti USD 100 ve sıfır-saklama anlaşması 31 Aralık 2026'ya kadar geçerli (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go DeepSeek V4.1 Flash'ın **1017** sürümünü sunuyor; router'ın andığı her DeepSeek rakamı 1017 rakamıdır (eski sürüm rakamları hiçbir satırı veya rozeti desteklemez).
 
 <br>
 

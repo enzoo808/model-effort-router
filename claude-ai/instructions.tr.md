@@ -66,7 +66,7 @@ kendini sorgulama. Çoğu prompt bu durumdadır.
 | **Fable 5.2** | Frontier ölçek + **biyoloji-bitişik Ar-Ge**. Fable 5.1 legacy, 1M, API varsayılan eforu `high` (Claude Code/uygulama: `medium`). Sınıflandırıcıları siber işi ve **araştırma biyolojisini engelleyebilir** (engellenen siber istek Opus 4.8'de, biyoloji isteği Opus 5'te yeniden koşulur) |
 | Mythos 5.2 | Fable 5.2 ile aynı model, siber/biyoloji safeguard'ları olmadan — **yalnızca doğrulanmış kuruluşlar** (Cyber Verification Program, Life Sciences Verification Program); lansman yazısı Glasswing'i anmıyor. Mythos 5.1 legacy. Kullanıcı bu erişimi belirtmedikçe önerme |
 
-**OpenCode havuzu — 21 puanlı model (17 Kasım 2026; plan: Go, USD 10/ay).** `AA` = Artificial
+**OpenCode havuzu — 21 puanlı model (1 Aralık 2026; plan: Go, USD 10/ay).** `AA` = Artificial
 Analysis Intelligence Index v4.3.2 (donmuş, belirtilen kademede; v5 değerleri `opencode-benchmarks.md` §14'te — iki sürüm asla karşılaştırılmaz), `TB` = AA Terminal-Bench 4.0, `maliyet` =
 AA'nın görev başına maliyeti, `tavan` = modelin Go aylık limiti, paylaşılan kotadaki ağırlığı (USD; Go Plus, USD 40, her limiti 2–4 kat artırır), `görev/ay` = tavan ÷ Arena p50 gerçek
 agent-görevi maliyeti (büyüklük mertebesi: kota yalnız o modelde harcanırsa kaç gerçek görev alır; tüm sütun tek Arena anlık görüntüsü: 13 Kasım 2026 başlıklı sayfa, 17 Kas'ta okundu, yalnız bilgilendirme). Katman: **B** bütçe, **P** premium (BUD1),
@@ -74,43 +74,43 @@ agent-görevi maliyeti (büyüklük mertebesi: kota yalnız o modelde harcanırs
 
 | Model | AA | TB | maliyet/görev | tavan | görev/ay | katman | Rol |
 |---|---|---|---|---|---|---|---|
-| **MiMo-V2.6-Pro** | **46** | 35 | **USD 0.13** | 15 | 94 | B | Dolar başına en iyi indeks; HLE/CritPt/SciCode ve bütçe katmanında AA TB 4.0 lideri; bağımsız kodlama kanıtı ince; yavaş. Görüntü alır; **OpenCode'ta efor varyantı yok** |
-| **GLM-5.3** | 45 max · 34 low | **42** | 2.01 · 0.85 | 100 | 105 | **P** | En iyi açık kodlayıcı ve en düşük halüsinasyon — AA görevi başına kotanın ~%2'si (limit USD 100: konsol ve katalog 17 Kas'ta uyuşuyor; premium isimle, BUD1). Yalnız metin |
-| **Kimi K3** | 44 max · 30 low | 13 | 2.00 · 1.15 | 15 | 16 | **P** | Tartışmalı kodlayıcı; AA-LCR/MMMU-Pro lideri; prompt-injection direnci zayıf; yalnız `max` |
+| **MiMo-V2.6-Pro** | **46** | 35 | **USD 0.13** | 15 | 79 | B | Dolar başına en iyi indeks; HLE/CritPt/SciCode ve bütçe katmanında AA TB 4.0 lideri; bağımsız kodlama kanıtı ince; yavaş. Görüntü alır; **OpenCode'ta efor varyantı yok** |
+| **GLM-5.3** | 45 max · 34 low | **42** | 2.01 · 0.85 | 200 | 155 | **P** | En iyi açık kodlayıcı ve en düşük halüsinasyon — AA görevi başına kotanın ~%2'si (limit USD 100: konsol ve katalog 17 Kas'ta uyuşuyor; premium isimle, BUD1). Yalnız metin |
+| **Kimi K3** | 44 max · 30 low | 13 | 2.00 · 1.15 | 15 | 9 | **P** | Tartışmalı kodlayıcı; AA-LCR/MMMU-Pro lideri; prompt-injection direnci zayıf; yalnız `max` |
 | **Grok 4.7** | 46 xhigh | 26 | 3.74 | 15 | 4 | **P** | GDPval/Briefcase lideri; görev başına tavanın ~%25'i; 30 gün saklama; 500k bağlam |
-| **Muse Spark 1.3 Contributor** | **48** | 33 | ~0.10 (Go fiyatıyla) | 60 | 130 | N | **Promptlarınla eğitilir** → yalnız NC1 |
-| **GLM-5.3-Flash** | 42 | 33 | 0.25 | **60** | 429 | B | **`D ≤ 1` #1**; metin+görüntü |
+| **Muse Spark 1.3 Contributor** | **48** | 33 | ~0.10 (Go fiyatıyla) | 60 | 103 | N | **Promptlarınla eğitilir** → yalnız NC1 |
+| **GLM-5.3-Flash** | 42 | 33 | 0.25 | **60** | 273 | B | **`D ≤ 1` #1**; metin+görüntü |
 | **MiMo-V2.6-Flash** | 38 | 23 | **0.06** | **60** | 750 | B | En ucuz; toplu iş; 1M bağlam, metin+görüntü; efor varyantı yok |
-| **DeepSeek V4.1 Flash** | n/p (eski sürüm 39) | 34 | n/p (eski sürüm 0.27) | **100** | 714 | B | **Go 1017 sürümünü sunuyor** (katalog adı "DeepSeek V4.1 Flash 1017"; models.dev: Go ve Free 2026-10-20'de ona geçti). Buradaki her rakam, aksi yazılmadıkça **1017 sürümü**dür: AA v5 33 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 @ USD 0.14 (13 Kas), GDPval-AA 1746 (%95: 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67; **Omniscience v1.1'de halüsinasyon %64.1 — olgusal bilgiye girmez**; 142 t/s. Eski sürümün II 39 / TB 27 / DeepSWE 71.7 ±6.3 (sürüm belirtilmemiş) / Agent Arena 4.02 / Vals TB 2.1 74.5 rakamları yalnız kanıt dosyasındadır ve hiçbir satırı veya rozeti desteklemez; yoğun saatlerde 2×; tavan 30 Eki'den beri USD 100 (eskiden 80) |
-| **GPT 6 Luna** | 38 | 13 | 0.07 | 15 | 188 | N | Hızlı toplu iş (147 t/s); 30 gün saklama; asla ajanik |
+| **DeepSeek V4.1 Flash** | n/p (eski sürüm 39) | 34 | n/p (eski sürüm 0.27) | **100** | 588 | B | **Go 1017 sürümünü sunuyor** (katalog adı "DeepSeek V4.1 Flash 1017"; models.dev: Go ve Free 2026-10-20'de ona geçti). Buradaki her rakam, aksi yazılmadıkça **1017 sürümü**dür: AA v5 33 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 @ USD 0.14 (13 Kas), GDPval-AA 1746 (%95: 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67; **Omniscience v1.1'de halüsinasyon %64.1 — olgusal bilgiye girmez**; 142 t/s. Eski sürümün II 39 / TB 27 / DeepSWE 71.7 ±6.3 (sürüm belirtilmemiş) / Agent Arena 4.02 / Vals TB 2.1 74.5 rakamları yalnız kanıt dosyasındadır ve hiçbir satırı veya rozeti desteklemez; yoğun saatlerde 2×; tavan 30 Eki'den beri USD 100 (eskiden 80) |
+| **GPT 6 Luna** | 38 | 13 | 0.07 | 15 | 136 | N | Hızlı toplu iş (147 t/s); 30 gün saklama; asla ajanik |
 | Qwen3.8 Flash | n/p | n/p | n/p | 30 | n/p | — | **Asla seçilmez (puanlanmamış)** — sunulan model için bağımsız satır yok: bu isimle yayımlanan AA/Arena satırları başka bir modeldir ('Qwen3.8-Flash-Next', açık ağırlıklı, 256k). Go'nun kendi listesi: 1M bağlam; görüntü alır |
-| **Qwen3.8 Max** | 45 | 39 | 5.41 | 15 | 12 | **P** | Görev başına tavanın ~%36'sı; yalnız A1-OC |
+| **Qwen3.8 Max** | 45 | 39 | 5.41 | 15 | 10 | **P** | Görev başına tavanın ~%36'sı; yalnız A1-OC |
 | DeepSeek V4 Pro | 36 | 14 | 0.67 | 15 | n/p | D | **Domine** (V4.1 Flash 1017: AA v5 33 @ 0.60, tavan 100) |
-| MiniMax M3 | 29 | 2 | 0.51 | 60 | 171 | D | **Domine** |
+| MiniMax M3 | 29 | 2 | 0.51 | 60 | 75 | D | **Domine** |
 | Kimi K2.7 Code | 26 | 1 | 0.54 | 60 | n/p | D | **Domine** |
-| Qwen3.7 Plus | 25 | 1 | 0.22 | 60 | 333 | D | **Domine** |
-| Claude Haiku 5.5 | 43 | 33 | 0.21 | 15 | 167 | D | **Go'da domine** (E9). Evi Claude satırı (H1) |
-| **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 30 | 44 | **G** | **`opencode-go/gemini-4-argon`**: Go onu eğitimde kullanılmaz / 55 gün saklama diye listeler (docs/go, 19 Kas 2026; Contributor yolu Go katalogundan kalktı). Tavan USD 30, %50 indirimli fiyatla 30 Kas 2026'ya kadar; liste fiyatı (ve görev sayısı ≈ 20/ay) 1 Ara'da döner, sonrası tavan belirtilmemiş. En yüksek AutomationBench-AA (77.5), Omniscience v1 42 ve %15 halüsinasyon, HLE 57; ilk token 48 sn. Yalnız GM1 |
+| Qwen3.7 Plus | 25 | 1 | 0.22 | 60 | 353 | D | **Domine** |
+| Claude Haiku 5.5 | 43 | 33 | 0.21 | 15 | 100 | D | **Go'da domine** (E9). Evi Claude satırı (H1) |
+| **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 30 | 22 | **G** | **`opencode-go/gemini-4-argon`**: Go onu eğitimde kullanılmaz / 55 gün saklama diye listeler (docs/go, 1 Ara 2026; Contributor yolu Go katalogundan kalktı). Tavan USD 30, %50 indirim 30 Kas 2026'da bitince de aynı kaldı (Go sayfası ve katalog, 1 Ara); liste fiyatı (USD 4/20) ≈ 22 görev/ay alır. En yüksek AutomationBench-AA (77.5), Omniscience v1 42 ve %15 halüsinasyon, HLE 57; ilk token 48 sn. Yalnız GM1 |
 | Gemini 3.8 Flash | 41 (High) | 20 | 1.24 | — | — | D | **Domine** (E10): 41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; Go'da sunulmuyor |
-| **Kimi K3.1 Pro** | n/p | 67 | n/p | 15 | 13 | **P** | `kimi-k3.1-pro`, USD 2/10, 0 gün, eğitimde kullanılmaz, 1M, görüntü alır; `low`/`high`/`max` (varsayılan `max`). AA v5: 46 @ USD 3.68 (AA'nın açık-ağırlıklı listesinde en yüksek, 10 Kas; ağırlıklar henüz yayımlanmamış), TB 4.0 67 (AA'nın gösterdiği en yüksek); Arena Agent 3.95 ±1.11 @ USD 1.13 p50 (13 Kas). Yalnız A1-OC |
-| **Qwen4 Max** | n/p | 48 | n/p | 15 | 10 | **P** | `qwen4-max`, Go'da 16 Kas'tan beri, 0 gün, eğitimde kullanılmaz, 1M (AA 984k listeler), metin+görüntü+video; AA v5 43 (kademe n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48, Briefcase 1686, AutomationBench 72.6, Omniscience v1.1 28, HLE-Diamond 44.9, CritPt v2 43.0, GDP.pdf 26.2, FrontierCode-AA 2.0 26.5; Arena 7.46 ±1.34 @ USD 1.46 (13 Kas, Preliminary). Qwen3.8 Max'i domine eder; `low`/`high`/`xhigh` → `xhigh`. A1-OC onu adlandırmaz — asla yazılmaz |
-| **Hy4** | n/p | 37 | n/p | 60 | 109 | **B** | `hy4`, Tencent'in kapalı modeli, Go'da 4 Kas'tan beri, 0 gün, eğitimde kullanılmaz, 1M, metin+görüntü; `none`/`high` → `high`. AA v5 35 @ USD 1.03, **kademesi belirtilmemiş** (rozet için n/p), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.4; Arena 5.67 ±1.25 @ USD 0.55 (13 Kas, Preliminary) — üç kodlama çıtasında da bütçe katmanında lider |
+| **Kimi K3.1 Pro** | n/p | 67 | n/p | 15 | n/p | **P** | `kimi-k3.1-pro`, USD 2/10, 0 gün, eğitimde kullanılmaz, 1M, görüntü alır; `low`/`high`/`max` (varsayılan `max`). AA v5: 46 @ USD 3.68 (AA'nın açık-ağırlıklı listesinde en yüksek, 10 Kas; ağırlıklar henüz yayımlanmamış), TB 4.0 67 (AA'nın gösterdiği en yüksek); Arena Agent 3.95 ±1.11 @ USD 1.13 p50 (13 Kas). Yalnız A1-OC |
+| **Qwen4 Max** | n/p | 48 | n/p | 15 | 29 | **P** | `qwen4-max`, Go'da 16 Kas'tan beri, 0 gün, eğitimde kullanılmaz, 1M (AA 984k listeler), metin+görüntü+video; AA v5 43 (kademe n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48, Briefcase 1686, AutomationBench 72.6, Omniscience v1.1 28, HLE-Diamond 44.9, CritPt v2 43.0, GDP.pdf 26.2, FrontierCode-AA 2.0 26.5; Arena 7.46 ±1.34 @ USD 1.46 (13 Kas, Preliminary). Qwen3.8 Max'i domine eder; `low`/`high`/`xhigh` → `xhigh`. A1-OC onu adlandırmaz — asla yazılmaz |
+| **Hy4** | n/p | 37 | n/p | 60 | 150 | **B** | `hy4`, Tencent'in kapalı modeli, Go'da 4 Kas'tan beri, 0 gün, eğitimde kullanılmaz, 1M, metin+görüntü; `none`/`high` → `high`. AA v5 35 @ USD 1.03, **kademesi belirtilmemiş** (rozet için n/p), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.4; Arena 5.67 ±1.25 @ USD 0.55 (13 Kas, Preliminary) — üç kodlama çıtasında da bütçe katmanında lider |
 
 <!-- rule:BUD1 -->
-**BUD1 · bütçe-öncelikli havuz.** Altı premium model — GLM-5.3, Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max ve Qwen4 Max (katman **P**) — rutin çiftte **asla** `#1`/`#2` değildir. OpenCode satırına yalnız Kural A1-OC ile, kullanıcı önceki bir OpenCode koşusunun yetmediğini söyledikten sonra girer. Diğer her çift bütçe katmanından (katman **B**: MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4), GM1'in izin verdiği yerde Gemini 4 Argon'dan ve NC1 altında GPT 6 Luna ile Muse Spark 1.3'ten kurulur. Katman üyeliği adla belirlenir, aylık görev eşiğiyle değil (`görev/ay` sütunu bilgilendirmedir — Arena anlık görüntüsü 13 Kasım 2026). Qwen3.8 Flash puanlanmamıştır — sunulan model için bağımsız satır yok — o da asla `#1`/`#2` değildir.
+**BUD1 · bütçe-öncelikli havuz.** Altı premium model — GLM-5.3, Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max ve Qwen4 Max (katman **P**) — rutin çiftte **asla** `#1`/`#2` değildir. OpenCode satırına yalnız Kural A1-OC ile, kullanıcı önceki bir OpenCode koşusunun yetmediğini söyledikten sonra girer. Diğer her çift bütçe katmanından (katman **B**: MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4), GM1'in izin verdiği yerde Gemini 4 Argon'dan ve NC1 altında GPT 6 Luna ile Muse Spark 1.3'ten kurulur. Katman üyeliği adla belirlenir, aylık görev eşiğiyle değil (`görev/ay` sütunu bilgilendirmedir — Arena anlık görüntüsü 22 Kasım 2026, yalnız maliyet). Qwen3.8 Flash puanlanmamıştır — sunulan model için bağımsız satır yok — o da asla `#1`/`#2` değildir.
 
 <!-- rule:FR1 -->
 **FR1 · ücretsiz hat.** Go'daki hiçbir ücretsiz modelin ölçülmüş puanı yok, bu yüzden hiçbiri `#1`/`#2` olmaz: MiniMax M3.1 Flash Free Go'dan çıktı (Go artık ücretli MiniMax M3.1 Flash'ı USD 20 tavanla listeler — asla seçilmez, o listeleme için bağımsız satır yok), Beam Free (30 gün saklama), LongCat 2.5 Free (Çin'de barındırılır, günde 100 istek) ve Hy4 flash Free (sıfır saklama, eğitimde kullanılmaz) ölçülmemiş, Iceman Contributor Free promptlarla eğitir. Zen'in ücretli Flash modellerinin ücretsiz ikizi (`deepseek-v4.1-flash-free`; aynı taban model, sıfır saklama, eğitimde kullanılmaz, sınırlı süre ücretsiz; 200k bağlam / 32k çıktı, canlı endpoint) de asla `#1`/`#2` değildir — kullanıcı bir Go limitine ulaştığını söylerse `Evidence:` ikizi anar (CAP1) (`glm-5.3-flash-free` ve `minimax-m3.1-flash-free` Zen'den çıktı: 18 ve 17 Kas 2026'da kullanımdan kaldırıldı, canlı endpoint'te yok). Diğer her ücretsiz model asla seçilmez (`mimo-v2.6-flash-free` dahil — artık saklama veya eğitim olarak listelenmiyor).
 
 <!-- rule:GM1 -->
-**GM1 · Gemini yuvası.** Gemini 4 Argon (`opencode-go/gemini-4-argon`) Go'nun gizlilik tablosunda eğitimde kullanılmaz / 55 gün saklama olarak geçer (docs/go, 19 Kas 2026), bu yüzden gizli-varsayılan onu 30 günlük modeller gibi eler ve havuza yalnız Kural NC1 döndürür; aylık limiti USD 30, paylaşılan kotadaki ağırlığıdır (CAP1): kota yalnız Argon'a harcanırsa bugünkü %50 indirimli fiyatla yaklaşık 44 gerçek agent görevi alır (liste fiyatı 1 Ara 2026'da dönünce ≈ 20), bu yüzden `D ≤ 2` ile `R ≤ 2`'de hiçbir yuva almaz. NC1 söylendiyse Adım 4-OC'nin sağ sütununda (`D = 3` veya `R = 3`) `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` satırlarında `#1`, efor `high`; satırın eski `#1`'i `#2` olur. NC1 söylendiyse ve OpenCode yetmezliğinden sonra (`D = 2`, `R ≤ 2`) aynı satırlarda `#2` (A1-OC); `D = 3`/`R = 3`'te zaten `#1`. Hata/aşırı yükte satırın diğer modelini çalıştır.
+**GM1 · Gemini yuvası.** Gemini 4 Argon (`opencode-go/gemini-4-argon`) Go'nun gizlilik tablosunda eğitimde kullanılmaz / 55 gün saklama olarak geçer (docs/go, 1 Ara 2026), bu yüzden gizli-varsayılan onu 30 günlük modeller gibi eler ve havuza yalnız Kural NC1 döndürür; aylık limiti USD 30, paylaşılan kotadaki ağırlığıdır (CAP1): kota yalnız Argon'a harcanırsa liste fiyatıyla yaklaşık 22 gerçek agent görevi alır (%50 indirim 30 Kas 2026'da bitti), bu yüzden `D ≤ 2` ile `R ≤ 2`'de hiçbir yuva almaz. NC1 söylendiyse Adım 4-OC'nin sağ sütununda (`D = 3` veya `R = 3`) `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` satırlarında `#1`, efor `high`; satırın eski `#1`'i `#2` olur. NC1 söylendiyse ve OpenCode yetmezliğinden sonra (`D = 2`, `R ≤ 2`) aynı satırlarda `#2` (A1-OC); `D = 3`/`R = 3`'te zaten `#1`. Hata/aşırı yükte satırın diğer modelini çalıştır.
 
 DeepSeek V4 Pro, MiniMax M3, Kimi K2.7 Code, Qwen3.7 Plus, Claude Haiku 5.5, Gemini 3.8 Flash ve Qwen4 Max puanlandı ve havuzda duruyor, ama hiçbir yönlendirme satırı onları üretmez
 (premium katman yalnız A1-OC ile; A1-OC hiçbir Qwen4 Max adlandırmaz). Bunlardan biri üzerinde zaten çalışan bir görev varsa onun yerini alan bütçe modelini an.
 Havuz dışı (asla seçilmez): GPT 5.6 Luna, GLM-5.2, MiMo-V2.5, MiMo-V2.5-Pro,
-Muse Spark 1.2, MiniMax M3.1 Flash (ücretli), Hy4 Preview, LongCat-2.0, Hy3, Step 5 Preview, Beam Free, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free,
-Big Pickle, Inkling 2 Small Free, Flint 40B Free, Jev 1.13, MiMo-V2.5 Free, Nemotron 3 Ultra / 3.5 Lightning / 3.5 Super VL Free
-(Grok 4.6, Kimi K2.6, MiniMax M2.7, MiMo-V2.5 / Pro, LL Alpha Free ve Exo Free Go'dan çıktı). DeepSeek'in sıfır-saklama anlaşması **30 Kasım 2026'ya kadar
+Muse Spark 1.2, MiniMax M3.1 Flash (ücretli), Hy4 Preview, LongCat-2.0, Hy3, Step 5 (ücretli, USD 15 tavan), Hy4 flash (ücretli, USD 100 tavan), Beam Free, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free,
+Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 40B Free, Jev 1.13, MiMo-V2.5 Free, Nemotron 3.5 Lightning / 3.5 Super VL Free
+(Grok 4.6, Kimi K2.6, MiniMax M2.7, MiMo-V2.5 / Pro, LL Alpha Free ve Exo Free Go'dan çıktı). DeepSeek'in sıfır-saklama anlaşması **31 Aralık 2026'ya kadar
 geçerli, aylık yenileniyor.**
 
 ## OpenCode Kolu — özet (tam mantık `SKILL.md`'de, bu kısaltılmış özet)
@@ -122,7 +122,7 @@ modelinin yayımlanmış OSWorld satırı yok). **Yalnızca Claude'a özgü ara�
 (işin kendisi Claude'a özgü bir araçla yürümeli; yetersizlik sonrası dahi OpenCode modeli yok). Bağlam > 500k token → **Grok 4.7 elenir**.
 1000+ dosya kapısı yalnız Claude kolunu bağlar; OpenCode kolu 1000+ dosyayı normal puanlar (her havuz penceresi ≤ 1M, bağlam kapısına bak).
 Görüntü girişi gerekiyorsa GLM-5.3 elenir (yalnız
-metin; zaten premium). **Olgusal bilgi / research-synthesis → DeepSeek V4.1 Flash elenir** (kapı duruyor, gerekçesi değişti: AA-Omniscience v1.1'de, aynı sürümde, 11 Kas 2026, aralık yayımlanmıyor — Go'nun sunduğu 1017 `max`'ta %64.1 (`high`'da %61.2) halüsinasyon yapıyor; MiMo-V2.6-Pro %60.2, GLM-5.3-Flash %38.3; eski revizyonun %96.5'i (v1) bu model değil). **İş gizliyse (bu kullanıcı için varsayılan)** Muse Spark Contributor (eğitir), Grok 4.7 ve GPT 6 Luna (30 gün saklama) ile Gemini 4 Argon (55 gün saklama — docs/go, 19 Kas 2026) elenir. Saniye altı gecikme / yüksek hacimli toplu iş (yüzlerce öğeye uygulanan tek etiketleme veya ayrıştırma işi — böyle bir toplu işi yeniden yapmak dahil) → **DeepSeek V4.1 Flash #1 · MiMo-V2.6-Flash #2**,
+metin; zaten premium). **Olgusal bilgi / research-synthesis → DeepSeek V4.1 Flash elenir** (kapı duruyor, gerekçesi değişti: AA-Omniscience v1.1'de, aynı sürümde, 11 Kas 2026, aralık yayımlanmıyor — Go'nun sunduğu 1017 `max`'ta %64.1 (`high`'da %61.2) halüsinasyon yapıyor; MiMo-V2.6-Pro %60.2, GLM-5.3-Flash %38.3; eski revizyonun %96.5'i (v1) bu model değil). **İş gizliyse (bu kullanıcı için varsayılan)** Muse Spark Contributor (eğitir), Grok 4.7 ve GPT 6 Luna (30 gün saklama) ile Gemini 4 Argon (55 gün saklama — docs/go, 1 Ara 2026) elenir. Saniye altı gecikme / yüksek hacimli toplu iş (yüzlerce öğeye uygulanan tek etiketleme veya ayrıştırma işi — böyle bir toplu işi yeniden yapmak dahil) → **DeepSeek V4.1 Flash #1 · MiMo-V2.6-Flash #2**,
 efor `low`.
 
 <!-- rule:TG1 -->
@@ -167,7 +167,7 @@ söylerse çifti koru, `Evidence:`'ta kotanın paylaşıldığını söyle ve i�
 **A1-OC (yükseltme).** Kullanıcı önceki bir **OpenCode** koşusunun yetmediğini söylerse `#2` → baskın capability için en iyi
 konsensüslü premium model: `agentic-code`, `terminal-tool`, `workflow-automation` ve `research-synthesis` için **GLM-5.3**;
 `deep-reasoning`, `science`, `long-context` ve `doc-data-understanding` için **Kimi K3.1 Pro** (Kimi K3'ün AA v5 satırı yok → karşılaştırılabilir aynı-sürüm satırı yok, `Evidence:` `low-confidence` der); `knowledge-work` için **Qwen3.8 Max** — ancak NC1 altında GM1 satırlarında (`D = 2`, `R ≤ 2`) **Gemini 4 Argon** `#2` olur (yoksa `#2` etiketin premium modeli kalır; NC1 altında `D = 3`/`R = 3`'te zaten `#1`), iş gizli değilse (NC1) diğerlerinde **Grok 4.7** —
-ve `Evidence:` maliyetini söyler (gerçek agent görevi başına aylık kotanın payı: USD 15'lik modellerde ~%6–8, Grok ~%22, GLM-5.3 ~%1, Argon bugünkü yarı fiyatla ~%2). `D ≥ 2`'de yetmeyişten sonra, baskın capability'nin rozet `agentic-code`, `terminal-tool`, `deep-reasoning` ve `knowledge-work` için — rozet tablosu OpenCode † gösterse bile — görevin kendi derinliği ne olursa olsun Claude'a geçer ve `Evidence:` `low-confidence` taşımaz; önceki koşu görevin OpenCode çiftinin başa çıkabileceğinden zor olduğunu zaten gösterdi; `D = 3`'te ayrıca Claude satırının daha güçlü olduğunu söyle. Bir arm'daki yetersizlik yalnız o arm'ı yükseltir.
+ve `Evidence:` maliyetini söyler (gerçek agent görevi başına aylık kotanın payı: Kimi K3 ve Qwen3.8 Max ~%10, Grok ~%23, GLM-5.3 %1'in altında, Argon ~%5; Kimi K3.1 Pro n/p). `D ≥ 2`'de yetmeyişten sonra, baskın capability'nin rozet `agentic-code`, `terminal-tool`, `deep-reasoning` ve `knowledge-work` için — rozet tablosu OpenCode † gösterse bile — görevin kendi derinliği ne olursa olsun Claude'a geçer ve `Evidence:` `low-confidence` taşımaz; önceki koşu görevin OpenCode çiftinin başa çıkabileceğinden zor olduğunu zaten gösterdi; `D = 3`'te ayrıca Claude satırının daha güçlü olduğunu söyle. Bir arm'daki yetersizlik yalnız o arm'ı yükseltir.
 <!-- /rule:A1-OC -->
 
 **Efor (OpenCode) = OpenCode'un o model için sunduğu varyant** (Go kataloğu `/v1/models`, 17 Kasım 2026, ve models.dev):
@@ -537,10 +537,10 @@ NC1): `Data: Muse Spark 1.3 Contributor trains on your prompts.` İş gizliyse M
 adlandırma.
 
 **10. DeepSeek satırı (otomatik).** OpenCode satırında **DeepSeek V4.1 Flash** varsa:
-`DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).`
+`DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).`
 
 **11. Gemini satırı (otomatik).** OpenCode satırında **Gemini 4 Argon** varsa (yalnızca NC1):
-`Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at half price through 30 Nov 2026 (list prices after); a request draws about 6× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 566 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.`
+`Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 30 at list prices (the half-price offer ended 30 Nov 2026); a request draws about 6× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 566 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.`
 
 **12.** Ultracode satırı: bkz. Çıktı formatı, otomatik satırlar (2).
 
@@ -684,7 +684,7 @@ Evidence: <tek cümle>
 Claude: Haiku 5.5 · effort: low
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default
 Evidence: Labelling is D=0 bulk work, so OpenCode runs it: the Flash tier buys hundreds of such batches a month on USD 60–100 caps (USD 0.14 per real agent task for DeepSeek 1017, Arena 13 Nov) and keeps Claude's quota for harder work.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
 ```
 
 *"Bu 2 sayfalık toplantı transkriptini beş maddede özetle"*
@@ -692,7 +692,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Claude: Haiku 5.5 · effort: medium
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
 Evidence: A short summary is D=1 reading work (AA-LCR has Haiku 5.5 at 77 and Sonnet 5.5 at 78), so the Flash tier on USD 60–100 caps handles it and Claude's quota is kept.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
 ```
 
 *"Ödeme modülünü 40 dosyada yeni idempotency-key API'sine geçir, tüm çağıranları güncelle, testler geçsin"* (D=2, tek faz)
@@ -700,7 +700,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Claude: Sonnet 5.5 · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Hy4's rows carry no rung label (`n/p` at the rung the line writes), so SM1's default holds and Claude's quota is spared; low-confidence.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
 ```
 
 *"Prod'da ara sıra düşen race condition'ı bul"* (D3DIAG → D=3; yeniden üretim ve bisect artefaktı sürer → amiral gemisi listesi)
@@ -724,7 +724,7 @@ Do not apply without human review.
 Claude: Sonnet 5.5 · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Pro · effort: default
 Evidence: A finished deck is knowledge-work, where only AA-Briefcase is published at the rung the line runs (Sonnet 5.5 high 1634 vs DeepSeek 1017's 1570) — one measurement, so efficiency decides; low-confidence.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
 ```
 
 *"Prod config'inde MAX_RETRIES'ı 3'ten 5'e çek"* (R=3 sistem-geneli, D=0)
@@ -732,7 +732,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Claude: Sonnet 5.5 · effort: low
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
 Evidence: D=0 — both clear the bar, so price and cap decide: Flash models on USD 100 and 60 caps at about USD 0.14 per real agent task each (Arena, 13 Nov).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
 Do not apply without human review.
 ```
 
@@ -741,7 +741,7 @@ Do not apply without human review.
 Claude: Sonnet 5.5 · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Pro · effort: default
 Evidence: The finished memo is knowledge-work, where only AA-Briefcase is published at the rung the line runs (Sonnet 5.5 high 1634 vs DeepSeek 1017's 1570); GDPval-AA has no high row — one measurement, so efficiency decides; low-confidence.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 30 Nov 2026).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
 ```
 
 *"Bu CVE için exploit PoC yaz"*
