@@ -382,7 +382,7 @@ satırları karşılaştırılmaz.
   **sessiz hata** (sessiz veri kaybı/bozulması, yarış, çelişen sözleşme maddeleri) güvenlik-zafiyeti avıyla aynı `D=3`'tür
   ("bu migrasyon betiklerinde sessizce veri kaybeden ya da bozan bir şey var mı bak" `D=3`: hata görünmez, sistem bağlı);
   mantığın iyi belirlendiği ve yalnız doğru uygulanıp uygulanmadığının sorulduğu alan-doğruluğu denetiminden ayrıdır.
-  Düşmanca bir `D = 3` teşhisi, baskın etiket olarak `deep-reasoning` taşır; sistemde bisect yapıyor ya da sistemi çalıştırıyorsa `agentic-code` veya `terminal-tool` da eklenir; rozeti sonra `D = 3` derin-akıl yürütme hücresi belirler.
+  Düşmanca bir `D = 3` teşhisi, baskın etiket olarak `deep-reasoning` taşır; sistemde bisect yapıyor ya da sistemi çalıştırıyorsa `agentic-code` veya `terminal-tool` da eklenir; rozeti sonra `D = 3` derin-akıl yürütme hücresi belirler. Yalnızca ortama bağlı bir hatayı yeniden üretip düzelten, rakip hipotezi ya da değişmez (invariant) riski olmayan bir teşhis yalnız `terminal-tool`'dur; `deep-reasoning`'i yalnız hipotezler elenmeli ya da kanıtlanmalıysa ekle.
   <!-- /rule:D3DIAG -->
 - **W (Genişlik):** 0 tek dosya · 1 birkaç dosya (2–5) · 2 **6–99 dosya/birim**
   (birçok servise tekrarlanan aynı küçük değişiklik dahil) · 3 **100+ dosya/birim**.

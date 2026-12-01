@@ -13,6 +13,31 @@ again (class A) → 54/55 effective.** `ar1` and `c2`, the two open class-A find
 **New finding: `v1` regressed in both languages.** It passed in iteration-41. It is a consequence of the new `c2` sentence in D3DIAG, which
 the CHANGELOG's "affected evals" list did not name (`v1` is not in it). See below.
 
+## Follow-up: the `v1` sentence applied, 14 evals re-run (`narrowed-run/`)
+
+On the user's instruction the 36-word proposal below ("A diagnosis that only reproduces an environment-dependent failure and fixes it, with no
+competing hypotheses or invariant risk, is `terminal-tool` alone; add `deep-reasoning` only when hypotheses must be ruled out or proved.") was
+added as the last sentence of D3DIAG in `skill/SKILL.md`, `evals/policy/routing_policy.json` and, in Turkish, `claude-ai/instructions.tr.md`
+(nothing else in rules or goldens). SKILL.md: 77,849 → 78,074 bytes (iteration-41: 77,399; +0.87%, ceiling 78,173). All six checks stay green.
+`v1` is now on the affected-evals list (`ar1 c2 d1 dg1 g1 dr1 da1 t1 sc1 fa1 j1 w2 n1 v1`).
+
+Re-run: four fresh Sonnet 5.5 agents (two EN, two TR; first write counts; isolated `%TEMP%` folders with the updated files; goldens never shown),
+14 English ids and the 13 of them that have a Turkish counterpart (`n1` has none), plus one single-eval re-run agent per language for `v1`.
+
+| | first write | after the single re-run |
+|---|---|---|
+| English (14) | 13/14 (`v1`) | **14/14** |
+| Turkish (13) | raw 4/13; **11/13** with the declared `/fast` lines (`v1`, `j1`) | **12/13** (open: the declared `j1`) |
+
+- **`c2` passes on the first write** in both languages (`Opus 5.5 · xhigh · ultracode`, OpenCode `MiMo-V2.6-Pro · Hy4`), together with `d1`, `g1`, `dr1`,
+  `da1`, `dg1`, `t1`, `sc1`, `fa1`, `w2`, `ar1`, `n1` and `j1` (EN). `v1` has the pair the sentence was meant to restore.
+- **`v1` is not clean:** first write (EN and TR) printed the right OpenCode pair `#1 Hy4 · #2 DeepSeek V4.1 Flash` but scored the prompt `D = 2`
+  (`Sonnet 5.5 · high`; the golden is `D = 3`, `Opus 5.5 · xhigh`). The single re-runs scored `D = 3` and pass (the TR re-run lacks only the declared `/fast` line).
+  So the sentence closed the `deep-reasoning` capture, and what is left is a D3DIAG reading that flips between runs: D3DIAG needs two limbs for
+  `D = 3` and the prompt shows one (environment-dependent). Class A/N borderline; not edited. A fix would be either to add a second limb to the `v1` prompt
+  or to say that a reproduce-and-fix of a CI-only build failure is `D = 3` by itself; both are golden/prompt decisions for the maintainer.
+- Files: `narrowed-run/eval-*.txt` (14 EN, first write) · `grading.json` · `rerun/` · `tr-router/` (13 raw) · `tr-router/fast-copies/` · `tr-router/rerun/` and `rerun-fast-copy/`.
+
 ## Method (same as iteration-41)
 
 - **Agents:** 11 first-pass fresh Sonnet 5.5 agents (Agent tool, `model: sonnet`; 7 English, 4 Turkish) and 4 single-eval re-run agents (`v1`, `tg5`, `tg6`
@@ -61,7 +86,7 @@ reproduce-and-fix task. The `deep-reasoning` row's `#1`/`#2` is `MiMo-V2.6-Pro �
 Claude badge follows. Same mechanism that makes `d1` / `c2` pass — the sentence is doing what it says, but it now captures a task the golden
 keeps on the terminal row. Two ways to settle it, neither applied:
 
-- **A (rule narrower), proposed (≤ 40 words):** "A diagnosis that only reproduces an environment-dependent failure and fixes it, with no competing hypotheses or invariant risk, is `terminal-tool` alone; add `deep-reasoning` only when hypotheses must be ruled out or proved." (36 words)
+- **A (rule narrower), proposed (≤ 40 words) and later applied, see the follow-up above:** "A diagnosis that only reproduces an environment-dependent failure and fixes it, with no competing hypotheses or invariant risk, is `terminal-tool` alone; add `deep-reasoning` only when hypotheses must be ruled out or proved." (36 words)
 - **G (golden follows the sentence), alternative:** if the maintainer decides that a `D = 3` environment-dependent fix is a diagnosis in the sentence's sense, `v1`'s golden becomes `#1 MiMo-V2.6-Pro · #2 Hy4` with the Claude badge, like `d1`. Behaviour-bearing, so it needs the user's call.
 
 The CHANGELOG line "the affected evals are `ar1 c2 d1 dg1 g1 dr1 da1 t1 sc1 fa1 j1 w2 n1`" should gain `v1` whichever way it is settled.
