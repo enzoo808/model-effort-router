@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: Opus 5.5 · effort: xhigh · ultracode
+OpenCode: ✅ RECOMMENDED AI · #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Bisecting 180 services is agentic-code, where Hy4's rows carry no rung label (n/p at the rung the line writes) and no row measures Claude ahead, so SM1's default holds and Claude's quota is spared; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.

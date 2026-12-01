@@ -1,4 +1,4 @@
-# OpenCode Go evidence — iteration-23 (updated through iteration-33; §17–§19 are the 17 November 2026 update)
+# OpenCode Go evidence — iteration-23 (updated through iteration-33; §17–§19 are the 17 November 2026 update; §26 is the 1 December 2026 refresh)
 
 > **Cleanup note.** This file still names `skill/benchmarks.json`, `skill/benchmark_frontiers.json` and the compile / validate / test / ablate scripts of the Codex-era benchmark pipeline. They were removed from the tree after iteration-25 (last present at commit `7c24c81`, e.g. `git show 7c24c81:skill/benchmarks.json`). The router never read them.
 
@@ -1398,3 +1398,156 @@ DeepSeek `max` at `D ≥ 2`, Hy4 `high`. Pair `Hy4 · DeepSeek V4.1 Flash`, both
 (“before” is the iteration-39 script; the `[NC1]` models are left out of the lists. Hy4 stays the `agentic-code` leader;
 GLM-5.3-Flash overtakes MiMo-V2.6-Pro and DeepSeek in the mean once single-model anchors and TB 2.1 leave, which is why
 `#2` is decided head-to-head and not by the mean.) Recorded in `skill/opencode-evidence.json` → `iteration_40`.
+
+
+## 26. Iteration-41 — the 1 December 2026 refresh (read 2026-12-01)
+
+Facts only; no rule logic touched. Every item below was read live on 1 Dec 2026 (UTC 05:09 at start). Pages that
+need a login (`opencode.ai/console/go#limits`, `#privacy`) were **not** read — see 26.9.
+
+### 26.1 What changed on Go
+
+| fact | before (read 17–19 Nov) | now (1 Dec) | source |
+|---|---|---|---|
+| DeepSeek zero-retention agreement | valid through 30 Nov 2026 | **valid through 31 Dec 2026** ("renewed monthly") | opencode.ai/docs/go, privacy footnote |
+| DeepSeek region | not recorded | docs/go: "DeepSeek V4.1 Flash and V4 Pro: select Global under Regions"; default allowed regions are Europe & United States (workspaces without saved privacy settings also allow Global for requests from China). LongCat 2.5 is hosted in China and "requires Global". Recorded in the README, **not** added to Step 7 rule 10 (a one-time workspace setting, the line fires on most `D ≤ 1` outputs) | opencode.ai/docs/go |
+| Gemini 4 Argon, 50% discount | "applies through November 30, 2026" | **ended**. Go catalogue (`/inference/go/v1/models`): USD 4 / 20 / 0.20 per 1M, no multiplier, `go.monthly_usage` **30 / 120 / 35**; Zen catalogue (`/inference/v1/models`): same list price with a x0.5 multiplier `when date < 2026-12-01` (expired); models.dev comment: "full list prices … no multiplier on Go, notwithstanding the Go docs' introductory Argon discount through 2026-11-30" | catalogue + models.dev TOML |
+| Gemini 4 Argon, Go limit after the offer | "not stated" | **USD 30 (Go) / 120 (Go Plus)** unchanged; est. 566 / 2,260 requests per 5 h unchanged | opencode.ai/go, catalogue |
+| GLM-5.3 monthly limit | USD 100 (Go) / 200 (Go Plus), then 500 / 1,000 in the 19–22 Nov window | **USD 200 (Go) / 400 (Go Plus), Teams 205**; est. 2,640 / 5,280 per 5 h. No expiry sentence on docs/go | opencode.ai/go + catalogue (console `#limits` not read) |
+| Go Teams | not recorded | USD 20 per member per month, two-member minimum; each member's limit is USD 5 higher than Go on every model | opencode.ai/docs/go |
+| Go catalogue | 29 models | **35 ids** (incl. decision/embedding models); `glm-5.2` is **absent** | `/inference/go/v1/models` |
+
+Zen's pricing table still prints "Gemini 4 Argon (50% off) USD 2 / 10" — a static label. The catalogue's multiplier has
+expired and the Arena model page also still shows "USD 2 / 10 per 1M": three sources say list price (Go catalogue, Zen
+catalogue after 2026-12-01, models.dev), two static labels say half. Resolved: **list price from 1 Dec**.
+
+### 26.2 Catalogue and model list (opencode.ai/go, the 1 Dec limits table)
+
+Est. requests per 5 h (Go / Go Plus) and monthly limit (Go / Go Plus), as printed: Kimi K3 98 / 392, USD 15 / 60 ·
+Kimi K3.1 Pro 147 / 588, 15 / 60 · Qwen3.8 Max 162 / 647, 15 / 60 · Grok 4.7 169 / 676, 15 / 60 · **Step 5 (New)** 426 / 1,700,
+15 / 60 · Qwen4 Max (New) 463 / 1,850, 15 / 60 · Gemini 4 Argon 566 / 2,260, 30 / 120 · GLM-5.2 792 / 2,370, 60 / 180 ·
+DeepSeek V4 Pro 1,040 / 4,180, 15 / 60 · Hy4 preview 1,350 / 5,410, 30 / 120 · GPT-5.6 Luna 2,050 / 8,200, 15 / 60 ·
+**GLM-5.3 2,640 / 5,280, 200 / 400** · Hy4 (New) 2,710 / 10,800, 60 / 240 · MiniMax-M3 3,210 / 9,620, 60 / 180 ·
+MiMo-V2.6-Pro 3,260 / 13,000, 15 / 60 · Claude Haiku 5.5 3,850 / 15,400, 15 / 60 · MiniMax M3.1 Flash 3,880 / 15,500,
+20 / 80 · GPT-6 Luna 4,230 / 16,900, 15 / 60 · Hy3 4,300 / 17,200, 60 / 240 · Qwen3.7 Plus 4,310 / 12,900, 60 / 180 ·
+Qwen3.8 Flash 5,400 / 16,200, 30 / 90 · GLM-5.3-Flash 6,320 / 18,900, 60 / 180 · LongCat 2.5 (New) 11,400 / 45,700, 60 / 240 ·
+MiMo-V2.6-Flash 30,100 / 60,200, 60 / 120 · DeepSeek V4.1 Flash 1017 43,300 / 86,700, 100 / 200 · Muse Spark 1.2 and 1.3
+Contributor 45,300 / 90,600, 60 / 120 · **Hy4 flash (New, paid)** 60,700 / 121,000, 100 / 200 · Beam Free and Iceman
+Contributor Free (limited time, unlimited).
+
+- **GLM-5.2**: the docs page still lists it (USD 60 / 180, 792 est. requests) while the live Go catalogue (35 ids) does not,
+  and models.dev marks `glm-5.2` `status = "deprecated"` on both providers; the Zen deprecation table dates it 19 Nov (summary
+  read, not verbatim). Resolved by the live catalogue: **gone**; it was already "never selected".
+- **Hy4 flash (paid)**: catalogue `hy4-flash`, released 2026-11-30, input 0.07 / output 0.281 per 1M, `go.monthly_usage` 100 / 200 / 105,
+  zero retention. **No AA row and no Arena row** (AA's leaderboard has no such name; Arena lists Hy4, Hy4 preview only). Unrated, never selected.
+- **Step 5 (paid)**: catalogue `step-5`, released 2026-11-30, 1M context, input 1.0 / output 2.7 per 1M, 15 / 60 / 20. AA has a row
+  (changelog 30 Nov: **Intelligence Index 40**, USD 2.53 per task on the leaderboard); Arena lists only **"Step 5 Preview"** (Index 1,043,
+  P50 USD 0.50), a different listing whose prices Go says match. One AA row and a preview-named Arena row are no independent
+  pair of anchors: unrated, never selected (the rule for a new paid model without its own rows).
+- Hy4 preview USD 30, Hy3 USD 60, LongCat 2.5 USD 60, MiniMax M3 USD 60, Muse Spark 1.2 USD 60, GPT-5.6 Luna USD 15,
+  DeepSeek V4 Pro USD 15, Beam Free, Iceman Contributor Free: all already on the never-selected / dominated lists; nothing to change.
+- Privacy table re-read (docs/go): Argon 55 days; Grok 4.7, GPT 6 Luna, GPT 5.6 Luna, Claude Haiku 5.5 30 days; Beam Free 30 days;
+  DeepSeek V4.1 Flash / V4 Pro 0 days*; Hy4, Hy4 preview, Hy3, Hy4 flash, Step 5 0 days; Muse Spark Contributor and Iceman
+  Contributor Free not ZDR — **no row changed**.
+
+### 26.3 Zen (docs/zen and `/inference/v1/models`)
+
+Free list (12, as printed): DeepSeek V4.1 Flash Free · MiMo-V2.6-Flash Free · Nemotron 3.5 Lightning · Nemotron 3.5 Super VL ·
+Big Pickle · **Tidepool Alpha Free** · **Seaglass Alpha Free** · **Iceman Free** · Beam Free · Flint 40B Free · Hy4 flash Free ·
+Jev 1.13 Free. `deepseek-v4.1-flash-free` is live (200k context / 32k output, cost 0) — the FR1 twin stands, FR1's text is unchanged.
+Gemini 3.8 / 3.7 / 3.6 Flash: "50% discount applies through December 31, 2026" (a summary read, not verbatim; no router rule uses it; E10 is
+unaffected). The three new Zen names went into the never-selected lists; "Inkling 2 Small Free" and "Nemotron 3 Ultra" are no longer on the
+free list and left them.
+
+### 26.4 Console changelog
+
+`opencode.ai/console/changelog` newest entries are 14 Nov (WeChat Pay for Go), 12 Nov (signed token to custom gateways), 10 Nov
+(Controls sections; Claude/ChatGPT subscription usage counted at USD 0). **Nothing since 17 Nov**; none touches models, limits,
+prices, privacy or discounts.
+
+### 26.5 Agent Arena — a new snapshot, and a new metric
+
+The page is headed **Nov 22, 2026** (69 models, 3,175,883 sessions) and now ranks by an **Agent Arena Index** (Elo-like; the Argon
+page shows ± 12), not by the "net improvement %" of the 13 Nov snapshot. Consequences:
+- **Cost column refreshed whole** from the 22 Nov "Cost per task (P50)" column (`tasks/mo = cap ÷ p50`, 17 rows): MiMo-V2.6-Pro 0.19 → 79 ·
+  GLM-5.3 1.29 → **155** (cap 200) · Kimi K3 1.60 → 9 · Grok 4.7 3.44 → 4 · Muse Spark 1.3 0.58 → 103 · GLM-5.3-Flash 0.22 → 273 ·
+  MiMo-V2.6-Flash 0.08 → 750 · DeepSeek V4.1 Flash 0.17 → 588 · GPT 6 Luna 0.11 → 136 · Qwen3.8 Max 1.45 → 10 · MiniMax M3 0.80 → 75 ·
+  Qwen3.7 Plus 0.17 → 353 · Claude Haiku 5.5 (High) 0.15 → 100 · Gemini 4 Argon 1.35 → **22** · Qwen4 Max (xHigh, Preliminary) 0.51 → 29 ·
+  Hy4 (Preliminary) 0.40 → 150 · **Kimi K3.1 Pro: cost N/A on the page → n/p** (was 13).
+- Argon: 1.35 is 1.99× the 13 Nov 0.68, which is exactly the router's own "≈ 20 at list prices" derivation (2 × 0.68); read as a list-price
+  cost → 22 tasks/mo. (The Arena model page still prints "USD 2 / 10 per 1M" as its token price, so if 1.35 were still a half-price cost the list-price
+  figure would be about 11; flagged, the router uses 22.)
+- **Scores are not mixed**: the 13 Nov net-improvement scores and ± stay in the anchor dated; Notes keep "at USD x (13 Nov)" dated figures. Index values read on 22 Nov, recorded
+  in `opencode-evidence.json` → `iteration_41.arena_index_2026_11_22`, **not used by any rule**: Hy4 1,176 (Prelim.) · MiMo-V2.6-Pro 1,112 · DeepSeek V4.1 Flash 1,108 ·
+  GLM-5.3 1,098 · GLM-5.3-Flash 1,047 · MiMo-V2.6-Flash 1,090 · Argon 1,229 · Haiku 5.5 High 1,097 · Qwen4 Max 1,190 (Prelim.) · Kimi K3.1 Pro 1,146 · Kimi K3 1,094 ·
+  Grok 4.7 1,112 · GPT 6 Luna Max 1,100 · Muse Spark 1.3 1,113 · Qwen3.8 Max 1,089 · Qwen3.7 Plus 985 · MiniMax M3 966.
+- Re-deriving the `#2` slot with the Index instead of the 13 Nov scores (± read only for Argon, so an interval overlap is assumed for gaps below 25): Hy4 still beats all three,
+  MiMo-V2.6-Pro and DeepSeek V4.1 Flash tie (4 points), GLM-5.3-Flash falls below both — GLM-5.3-Flash vs the other two stays opposed (Vals TB 4.0 for it, AA TB 4.0 and the Index against) so no BD1 direction
+  appears and the cap-efficient DeepSeek keeps `#2` (588 vs 273 vs 79). `derive_opencode_rows.py` on the refreshed cost column prints the same pairs as before.
+  **Open item for the next refresh**: re-base the Arena anchor on the Index (needs ± for each model page) and re-read the `D ≤ 1` Flash-tier sentence
+  ("MiMo-V2.6-Flash trails"), which the Index no longer supports (MiMo-V2.6-Flash 1,090 > GLM-5.3-Flash 1,047). The sentence is dated 13 Nov and stays.
+
+### 26.6 AA Intelligence Index
+
+AA's methodology page now reads **v5.0.2** (24 Nov: Terminal-Bench 4.1 — same 66 tasks, updated verifiers — and a newer FrontierCode 2.0 trajectory scanner);
+9 evaluations in four 25% groups: AA-Briefcase v1.1, AutomationBench-AA, GDP.pdf · FrontierCode-AA 2.0, Terminal-Bench 4.1 · Terminal-Bench-Science 0.1, CritPt v2 Hard Subset ·
+AA-Omniscience v1.1, HLE-Diamond. Leaderboard values read 1 Dec (Index, USD per task): Hy4 35 (1.03) · MiMo-V2.6-Pro 30 (0.26) · MiMo-V2.6-Flash 27 (0.13) ·
+DeepSeek V4.1 Flash 1017 Max **32** (0.60; v5.0.1 table: 33) · GLM-5.3 Max 32 (5.01) · GLM-5.3-Flash Max 28 (0.58) · Argon High **51** (7.06; v5.0.1: 50, 9.95) ·
+Claude Haiku 5.5 Max **37** (0.41; v5.0.1: 36) · Qwen4 Max 43 (3.27) · Kimi K3.1 Pro **47** (3.68; v5.0.1: 46) · Step 5 40 (2.53) · MiniMax M3.1 Flash 29 (0.49) · Claude Fable 5.2 Max 65.
+**The router's `II v5` column stays on v5.0.1** (one version per comparison; Sonnet/Opus/Fable and the badge cells would have to move in the same pass) — the pass is the open item.
+SciCode "under review": **not found** on the pages read (the methodology page's SciCode section was in the unread part); the `science` row stays as iteration-40 left it, dependent on it.
+HLE-Diamond (10%), CritPt v2 Hard Subset (10%) and AA-Omniscience v1.1 (15%) are in v5.0.2 as the router assumes.
+
+### 26.7 Decision item (not applied): GLM-5.3 and BUD1
+
+| model | cap (Go) | Arena p50 | tasks/mo | AA USD/task | cap share per AA task | Arena Index (22 Nov) |
+|---|---|---|---|---|---|---|
+| GLM-5.3 | 200 | 1.29 | 155 | 5.01 | 2.5% | 1,098 |
+| Hy4 | 60 | 0.40 | 150 | 1.03 | 1.7% | 1,176 |
+| MiMo-V2.6-Pro | 15 | 0.19 | 79 | 0.26 | 1.7% | 1,112 |
+| DeepSeek V4.1 Flash | 100 | 0.17 | 588 | 0.60 | 0.6% | 1,108 |
+| GLM-5.3-Flash | 60 | 0.22 | 273 | 0.58 | 1.0% | 1,047 |
+
+BUD1 names GLM-5.3 premium. By its own `tasks/mo` yardstick GLM-5.3 (155) now buys as many tasks as the budget leader Hy4 (150) and more than MiMo-V2.6-Pro (79).
+Recommendation (the rule text is **unchanged**): keep it premium by name — (1) the limit changed three times between 10 Nov and 1 Dec (15 → 100 → a 500 / 1,000 window to 22 Nov → 200) and has no stated end;
+(2) it does not lead on quality either (AA 32 vs Hy4 35; Arena Index 1,098 vs 1,176), its edge is the escalation role (Terminal-Bench / FrontierSWE v2); (3) at USD 5 per AA task a default pair slot costs
+more per answer than the budget tier whatever the cap. Revisit when the limit has held for two reads and the user wants GLM-5.3 as a default `#2`.
+
+### 26.8 Records
+Sources, read 2026-12-01: opencode.ai/docs/go, opencode.ai/go, opencode.ai/docs/zen, opencode.ai/console/changelog, opencode.ai/inference/go/v1/models (complete),
+opencode.ai/inference/v1/models (first 40k of 138k characters read verbatim), models.dev `providers/opencode*/models/*.toml` (raw GitHub), arena.ai/leaderboard/agent (full 69-row table, browser),
+arena.ai/leaderboard/agent/models/gemini-4-argon-high-fpb3, artificialanalysis.ai/leaderboards/models, /changelog, /methodology/intelligence-benchmarking (first 40k of 206k read).
+Recorded in `skill/opencode-evidence.json` → `iteration_41`.
+
+### 26.9 Not read — the user should verify
+`opencode.ai/console/go#limits` (GLM-5.3 USD 200 / 400 and every limit: login), `#privacy` per model (login), the Zen deprecation table and privacy section verbatim (page text was cut at
+40k characters; the summary says GLM 5.2 and 5.1 on 19 Nov, LongCat-2.0 on 22 Nov), AA changelog entries of 14–15 Nov, the AA methodology SciCode / CritPt v2 / Version-history sections, the rest of the Zen `/v1/models` list (about 100k characters).
+
+### 26.10 Claude side (read 2026-12-01)
+
+- **Opus 4.8 fast mode**: deprecated 30 Oct, **removed 30 Nov 2026** (release notes: `speed: "fast"` on `claude-opus-4-8` now errors; the model stays Active, not sooner than 28 May 2027).
+  Fast mode is on **Fable 5.2** (launched 9 Nov), **Opus 5.5** and Mythos 5.2 (Opus 5 research preview): "up to 2.5x higher output tokens per second at premium pricing". The speed line now
+  fires for Opus 5.5 / Fable 5.2 only and, per the iteration-40 principle, carries no price: the Claude Code fast-mode page says subscription plans get it "via usage credits only and not
+  included in the subscription rate limits", so the line says so in quota words (the API prices are exactly 2x standard: Fable 5.2 16/80 vs 8/40, Opus 5.5 8/40 vs 4/20 — recorded, not routed on).
+- **Model table** (platform.claude.com/docs/en/about-claude/models/overview, model-deprecations): Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Haiku 5.5 **Active**;
+  Opus 4.5 **deprecated** 23 Nov (retires 22 Jan 2027); Sonnet 4.5 **retired** 30 Nov; Haiku 4.5 Active with "not sooner than October 15, 2026" (a past floor the page does not reconcile — the router's
+  Haiku 4.5 row says exactly that and stays). The table has no "Legacy" status: the router's "Legacy" is its own role label (never selected / gate only), not a platform status; no row contradicts the platform.
+- **Claude Code 2.1.333** (30 Nov). Aliases (`/model opus|sonnet|haiku|fable`): Opus 5.5 v2.1.280+, Sonnet 5.5 v2.1.284+, Haiku 5.5 v2.1.293+, Fable 5.2 v2.1.321+ — Step 7 rule 8 unchanged.
+  Default effort in Claude Code, verbatim: "Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to medium" — the roster's "medium" holds (the API overview page: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium).
+  `ultrathink` raises that turn to `xhigh` (terminal v2.1.311+, VS Code and the desktop Code tab v2.1.316+); the page states no model restriction and Fable models support `xhigh`, so Step 7 rule 5 stands.
+  Not found on the pages read: the words `ultracode` and "5-hour" (the windows wording stays as is).
+
+### 26.11 End map — what is date-bound, and when to look again
+
+| sentence in the router | ends | next check |
+|---|---|---|
+| DeepSeek zero-retention agreement "valid through 31 Dec 2026" (Step 7 rule 10, README, goldens, TR) | 31 Dec 2026 | 1 Jan 2027: docs/go footnote (renewed monthly; expect 31 Jan) |
+| Zen "Gemini 3.8 / 3.7 / 3.6 Flash 50% off" (not in the router) | 31 Dec 2026 | 1 Jan 2027, only to keep the record |
+| Argon's 50% discount | ended 30 Nov 2026 | done — list prices; recheck Arena p50 (if 1.35 turns out half-price, 22 → about 11) |
+| GLM-5.3 limit USD 200 (no stated end) | none stated | every refresh: it changed three times in three weeks |
+| "limited time" free models (Beam Free, Iceman Contributor Free, Zen free list) | none stated | every refresh |
+| Arena "22 Nov" snapshot (cost p50; score now an index) | the page updates live | next refresh; re-base the score anchor on the Index (± per model page) |
+| AA `II v5` column at v5.0.1 (read 10–17 Nov); AA now v5.0.2 | — | next refresh: re-base the whole v5 column and the badge cells in one pass (needs Claude rows too); SciCode status |
+| Haiku 4.5 "not sooner than 15 Oct 2026" (floor passed) | — | next refresh: any retirement date |
+| Opus 4.5 deprecated, retires 22 Jan 2027; Opus 4.8 not sooner than 28 May 2027 | 22 Jan 2027 | before 22 Jan 2027 (roster does not list Opus 4.5) |
+| Claude roster (1 Dec 2026), Go catalogue (1 Dec 2026) | — | next refresh |

@@ -148,28 +148,27 @@
         "GLM-5.3": 0.03
       },
       "cost_per_task_p50_usd": {
-        "Claude Opus 5.5": 5.89,
-        "Claude Sonnet 5.5": 3.45,
-        "Gemini 4 Argon": 0.68,
-        "MiniMax M3": 0.35,
-        "Qwen4 Max": 1.46,
-        "Hy4": 0.55,
-        "Kimi K3.1 Pro": 1.12,
-        "GLM-5.3-Flash": 0.14,
-        "Grok 4.7": 3.35,
-        "MiMo-V2.6-Pro": 0.16,
-        "Gemini 3.8 Flash": 0.72,
-        "Muse Spark 1.3": 0.46,
-        "DeepSeek V4.1 Flash": 0.14,
-        "Qwen3.8 Max": 1.22,
-        "GPT 6 Luna": 0.08,
+        "Claude Opus 5.5": 7.1,
+        "Claude Sonnet 5.5": 6.2,
+        "Gemini 4 Argon": 1.35,
+        "MiniMax M3": 0.8,
+        "Qwen4 Max": 0.51,
+        "Hy4": 0.4,
+        "GLM-5.3-Flash": 0.22,
+        "Grok 4.7": 3.44,
+        "MiMo-V2.6-Pro": 0.19,
+        "Gemini 3.8 Flash": 0.93,
+        "Muse Spark 1.3": 0.58,
+        "DeepSeek V4.1 Flash": 0.17,
+        "Qwen3.8 Max": 1.45,
+        "GPT 6 Luna": 0.11,
         "MiMo-V2.6-Flash": 0.08,
-        "Claude Haiku 5.5": 0.09,
-        "Kimi K3": 0.91,
-        "GLM-5.3": 0.95,
-        "Qwen3.7 Plus": 0.18
+        "Claude Haiku 5.5": 0.15,
+        "Kimi K3": 1.6,
+        "GLM-5.3": 1.29,
+        "Qwen3.7 Plus": 0.17
       },
-      "note": "ONE single-date snapshot for every row (iteration-32): the Agent Arena page header 'Nov 13, 2026', read 2026-11-17 (arena.ai/leaderboard/agent; the page updates live). Net improvement is relative to the day's average model, so the 6 Oct, 8 Nov and 10 Nov rows are gone from this anchor and are never compared with these. Rows with no page row are absent (n/p): DeepSeek V4 Pro, Kimi K2.7 Code, Qwen3.8 Flash (the only Qwen3.8 Flash-class row is 'Qwen3.8-Flash-Next', a different model). MiniMax M3 reads 11.18 +-1.19 (44,375 sessions). Headline rung per model: Qwen4 Max is the '(xHigh)' row; Hy4 is unlabelled (rung n/p); both rows are marked Preliminary.",
+      "note": "ONE single-date snapshot for every row (iteration-32): the Agent Arena page header 'Nov 13, 2026', read 2026-11-17 (arena.ai/leaderboard/agent; the page updates live). Net improvement is relative to the day's average model, so the 6 Oct, 8 Nov and 10 Nov rows are gone from this anchor and are never compared with these. Rows with no page row are absent (n/p): DeepSeek V4 Pro, Kimi K2.7 Code, Qwen3.8 Flash (the only Qwen3.8 Flash-class row is 'Qwen3.8-Flash-Next', a different model). MiniMax M3 reads 11.18 +-1.19 (44,375 sessions). Headline rung per model: Qwen4 Max is the '(xHigh)' row; Hy4 is unlabelled (rung n/p); both rows are marked Preliminary. ITERATION-41 (2026-12-01): `cost_per_task_p50_usd` is the Agent Arena page headed 'Nov 22, 2026' (cost per task P50, whole column refreshed; rung rows: Opus 5.5 Max, Sonnet 5.5 Max, Haiku 5.5 High, GPT 6 Luna Max, Qwen4 Max xHigh Preliminary, Hy4 Preliminary, Argon High, DeepSeek V4.1 Flash 20261017 Max, GLM-5.3 Max). Kimi K3.1 Pro has no cost on that page (N/A) so it is out of the cost dict. The `values` / `ci_pm` rows stay the 13 Nov NET-IMPROVEMENT scores: from 22 Nov the page publishes an 'Agent Arena Index' (Elo-like, about +-12) instead, so the two are never mixed; the previous cost column is kept under `cost_per_task_p50_usd_13nov_superseded`.",
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
         "DeepSeek V4.1 Flash": 4.02,
@@ -200,6 +199,28 @@
         "DeepSeek V4.1 Flash": "Arena row 'DeepSeek-V4.1-Flash-20261017 (Max)' = the 1017 build, 89,101 sessions",
         "Claude Haiku 5.5": "High rung (the row Arena lists)",
         "GPT 6 Luna": "Max rung ($0.08); Medium / Low are separate rows"
+      },
+      "cost_per_task_p50_usd_13nov_superseded": {
+        "Claude Opus 5.5": 5.89,
+        "Claude Sonnet 5.5": 3.45,
+        "Gemini 4 Argon": 0.68,
+        "MiniMax M3": 0.35,
+        "Qwen4 Max": 1.46,
+        "Hy4": 0.55,
+        "Kimi K3.1 Pro": 1.12,
+        "GLM-5.3-Flash": 0.14,
+        "Grok 4.7": 3.35,
+        "MiMo-V2.6-Pro": 0.16,
+        "Gemini 3.8 Flash": 0.72,
+        "Muse Spark 1.3": 0.46,
+        "DeepSeek V4.1 Flash": 0.14,
+        "Qwen3.8 Max": 1.22,
+        "GPT 6 Luna": 0.08,
+        "MiMo-V2.6-Flash": 0.08,
+        "Claude Haiku 5.5": 0.09,
+        "Kimi K3": 0.91,
+        "GLM-5.3": 0.95,
+        "Qwen3.7 Plus": 0.18
       }
     },
     "Terminal-Bench 2.1 (Vals)": {
@@ -3083,6 +3104,254 @@
       "knowledge-work": "DeepSeek `#1` (two Elo rows with disjoint intervals), MiMo-V2.6-Pro `#2` unchanged (it beats GLM-5.3-Flash and MiMo-V2.6-Flash on both rows).",
       "doc-data-understanding, long-context, research-synthesis, workflow-automation": "Not evaluable: fewer than two candidates besides the leader have two rows. Pairs unchanged.",
       "anything else": "No evidence row: MiMo-V2.6-Pro / GLM-5.3-Flash is a default, not an anchor result. Unchanged."
+    }
+  },
+  "iteration_41": {
+    "scope": "1 Dec 2026 refresh (read 2026-12-01). Facts only. OpenCode half; the Claude half is under `claude`. No rule logic touched.",
+    "deepseek_zdr": {
+      "old": "valid through November 30, 2026",
+      "new": "valid through December 31, 2026 (renewed monthly)",
+      "source": "opencode.ai/docs/go privacy footnote, read 2026-12-01",
+      "region": "docs/go: 'DeepSeek V4.1 Flash and V4 Pro: select Global under Regions'; default allowed regions Europe & United States. Not added to Step 7 rule 10 (README note instead)."
+    },
+    "gemini_4_argon": {
+      "discount": "ended 2026-11-30",
+      "go_catalogue": {
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2,
+        "multiplier": null,
+        "monthly_usage": [
+          30,
+          120,
+          35
+        ]
+      },
+      "zen_catalogue": "x0.5 multiplier when date < 2026-12-01 (expired)",
+      "go_limit_after": "USD 30 (Go) / 120 (Go Plus), est. 566 / 2,260 requests per 5 h",
+      "tasks_per_month": {
+        "old": 44,
+        "new": 22,
+        "basis": "30 / Arena p50 1.35 (22 Nov); 1.35 = 1.99 x the 13 Nov 0.68 (router's own list-price derivation); Arena model page still prints USD 2/10 token price - if 1.35 were still half-price, list price would be about 11"
+      },
+      "zen_docs_table": "still prints '(50% off) USD 2/10' - static label, superseded by the catalogue multiplier and models.dev"
+    },
+    "glm_5_3": {
+      "monthly_usd": {
+        "old": [
+          100,
+          200,
+          105
+        ],
+        "now": [
+          200,
+          400,
+          205
+        ]
+      },
+      "est_requests_5h": [
+        2640,
+        5280
+      ],
+      "sources": "opencode.ai/go table + /inference/go/v1/models go.monthly_usage (2026-12-01); console #limits NOT read (login)",
+      "history": "15 (Oct/Nov) -> 100 (17 Nov) -> 500/1000 window to 22 Nov -> 200",
+      "tasks_per_month": {
+        "old": 105,
+        "new": 155,
+        "basis": "200 / Arena p50 1.29 (22 Nov)"
+      },
+      "bud1": "decision item, rule text unchanged (benchmarks 26.7)"
+    },
+    "go_plans": {
+      "go": 10,
+      "go_plus": 40,
+      "go_teams_per_member": 20,
+      "go_teams_minimum_members": 2,
+      "teams_note": "each member's limits USD 5/month higher than Go on every model",
+      "windows": "5-hour 20% of monthly allowance, weekly 50% (resets Monday 00:00 UTC), monthly; Extra Usage from credit"
+    },
+    "catalogue": {
+      "go_ids": 35,
+      "glm_5_2": "absent from live Go catalogue; docs/go still lists it USD 60/180 (stale); models.dev status=deprecated on both providers; resolved: gone",
+      "new_paid": {
+        "Hy4 flash": {
+          "monthly_usage": [
+            100,
+            200,
+            105
+          ],
+          "price_in_out": [
+            0.07,
+            0.281
+          ],
+          "released": "2026-11-30",
+          "aa_row": null,
+          "arena_row": null
+        },
+        "Step 5": {
+          "monthly_usage": [
+            15,
+            60,
+            20
+          ],
+          "price_in_out": [
+            1.0,
+            2.7
+          ],
+          "released": "2026-11-30",
+          "aa_index": 40,
+          "aa_usd_per_task": 2.53,
+          "arena": "only 'Step 5 Preview': Index 1,043, p50 USD 0.50"
+        }
+      },
+      "rating": "both unrated / never selected"
+    },
+    "zen_free_list": [
+      "DeepSeek V4.1 Flash Free",
+      "MiMo-V2.6-Flash Free",
+      "Nemotron 3.5 Lightning",
+      "Nemotron 3.5 Super VL",
+      "Big Pickle",
+      "Tidepool Alpha Free",
+      "Seaglass Alpha Free",
+      "Iceman Free",
+      "Beam Free",
+      "Flint 40B Free",
+      "Hy4 flash Free",
+      "Jev 1.13 Free"
+    ],
+    "gemini_3_x_flash_zen_discount": "50% through 2026-12-31 (summary read, unverified verbatim)",
+    "console_changelog": "newest entries 2026-11-14 / 11-12 / 11-10; nothing model, limit, price, privacy or discount since 17 Nov",
+    "arena_snapshot": {
+      "header": "Nov 22, 2026",
+      "models": 69,
+      "sessions": 3175883,
+      "metric": "Agent Arena Index (replaces net-improvement %)",
+      "argon_interval": "+-12",
+      "cost_p50_used_for_tasks_per_month": "see anchors['Arena Agent Arena ...'].cost_per_task_p50_usd",
+      "arena_index_2026_11_22": {
+        "Hy4 (Preliminary)": 1176,
+        "MiMo-V2.6-Pro": 1112,
+        "DeepSeek V4.1 Flash 20261017 (Max)": 1108,
+        "GLM-5.3 (Max)": 1098,
+        "GLM-5.3-Flash": 1047,
+        "MiMo-V2.6-Flash": 1090,
+        "Gemini 4 Argon (High)": 1229,
+        "Claude Haiku 5.5 (High)": 1097,
+        "Qwen4-Max (xHigh, Preliminary)": 1190,
+        "Kimi K3.1 Pro (Max)": 1146,
+        "Kimi K3 (Max)": 1094,
+        "Grok 4.7 (xHigh)": 1112,
+        "GPT-6 Luna (Max)": 1100,
+        "Muse Spark 1.3 (Max)": 1113,
+        "Qwen3.8-Max": 1089,
+        "Qwen3.7-Plus": 985,
+        "MiniMax-M3": 966,
+        "Hy4 preview": 1094,
+        "Step 5 Preview": 1043,
+        "Claude Fable 5.2 (Max)": 1449,
+        "Claude Opus 5.5 (Max)": 1342,
+        "Claude Sonnet 5.5 (Max)": 1292
+      },
+      "used_by_rules": false
+    },
+    "aa": {
+      "index_version": "v5.0.2 (24 Nov: Terminal-Bench 4.1, same 66 tasks, new verifiers; FrontierCode 2.0 scanner)",
+      "leaderboard_1_dec": {
+        "Hy4": [
+          35,
+          1.03
+        ],
+        "MiMo-V2.6-Pro": [
+          30,
+          0.26
+        ],
+        "MiMo-V2.6-Flash": [
+          27,
+          0.13
+        ],
+        "DeepSeek V4.1 Flash 1017 Max": [
+          32,
+          0.6
+        ],
+        "GLM-5.3 Max": [
+          32,
+          5.01
+        ],
+        "GLM-5.3-Flash Max": [
+          28,
+          0.58
+        ],
+        "Gemini 4 Argon High": [
+          51,
+          7.06
+        ],
+        "Claude Haiku 5.5 Max": [
+          37,
+          0.41
+        ],
+        "Qwen4 Max": [
+          43,
+          3.27
+        ],
+        "Kimi K3.1 Pro": [
+          47,
+          3.68
+        ],
+        "Step 5": [
+          40,
+          2.53
+        ],
+        "MiniMax M3.1 Flash": [
+          29,
+          0.49
+        ],
+        "Claude Fable 5.2 Max": [
+          65,
+          null
+        ]
+      },
+      "router_column": "II v5 stays v5.0.1 (read 10-17 Nov); re-basing the whole column and the badge cells is the open item",
+      "scicode_under_review": "not found on the pages read; methodology SciCode section unread",
+      "unread": "AA changelog 14-15 Nov; methodology after ~40k of 206k characters"
+    },
+    "not_read_user_verifies": [
+      "opencode.ai/console/go#limits (login)",
+      "opencode.ai/console/go#privacy per model (login)",
+      "Zen deprecation table and privacy section verbatim",
+      "rest of Zen /v1/models (~100k characters)",
+      "AA changelog 14-15 Nov, SciCode / CritPt v2 / version history sections"
+    ],
+    "claude": {
+      "read": "2026-12-01: platform.claude.com models overview, model-deprecations, release notes (Oct 20+ verbatim), fast-mode; code.claude.com model-config (browser, verbatim sections), fast-mode, settings, changelog (top 40k)",
+      "opus_4_8_fast_mode": "deprecated 2026-10-30, REMOVED 2026-11-30 (speed:'fast' errors; model stays Active, not sooner than 2027-05-28); replacement Opus 5.5 speed fast. Fable 5.2 fast launched 2026-11-09.",
+      "fast_mode_models": "Fable 5.2, Mythos 5.2, Opus 5.5 (Opus 5 research preview); up to 2.5x output tokens/s; API fast prices exactly 2x standard (Fable 5.2 16/80 vs 8/40; Opus 5.5 8/40 vs 4/20); Claude Code subscription plans: 'available via usage credits only and not included in the subscription rate limits' -> the router speed line says so in quota words, no price",
+      "model_status": {
+        "Fable 5.2": "Active (not sooner than 2027-11-09)",
+        "Fable 5.1": "Active (2027-09-01)",
+        "Opus 5.5": "Active (2027-09-22)",
+        "Opus 5": "Active (2027-07-24)",
+        "Opus 4.8": "Active (2027-05-28)",
+        "Opus 4.5": "Deprecated 2026-11-23, retires 2027-01-22",
+        "Sonnet 5.5": "Active (2027-09-28)",
+        "Sonnet 4.5": "Retired 2026-11-30 (Claude API)",
+        "Haiku 5.5": "Active (2027-10-07)",
+        "Haiku 4.5": "Active; table says 'not sooner than October 15, 2026' (past, unreconciled; router row unchanged)"
+      },
+      "legacy_label": "the platform table has no 'Legacy' status; the router's 'Legacy' on Opus 4.8 / Haiku 4.5 / Fable 5.1 is its own role label (never selected / gate only), each row already says what the platform still lists",
+      "claude_code": {
+        "latest": "2.1.333 (2026-11-30)",
+        "aliases": "opus -> Opus 5.5 (v2.1.280+), sonnet -> Sonnet 5.5 (v2.1.284+), haiku -> Haiku 5.5 (v2.1.293+), fable -> Fable 5.2 (v2.1.321+) - rule 8 unchanged",
+        "default_effort": "verbatim: 'Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to medium' (router: medium in Claude Code - unchanged)",
+        "ultrathink": "verbatim: raises that turn to xhigh (terminal v2.1.311+, VS Code / desktop Code tab v2.1.316+); no model restriction stated; Fable models support low..max so rule 5 covers Fable 5.2",
+        "windows": "no '5-hour' wording on the pages read; wording kept"
+      },
+      "api_effort_defaults_overview": {
+        "Fable 5.2": "high",
+        "Opus 5.5": "medium",
+        "Sonnet 5.5": "high",
+        "Haiku 5.5": "medium"
+      }
     }
   }
 }

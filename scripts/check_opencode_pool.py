@@ -36,8 +36,8 @@ import derive_opencode_rows as dr  # noqa: E402
 # iteration-33: a premium model (tier P is by name, Rule BUD1) whose Go limit rose above premium-class cap
 # pressure. Listed, not silently allowed: the tier review is a routing-rule change for its own iteration.
 PREMIUM_ABOVE_BOUND = {
-    "GLM-5.3": "Go limit USD 100 (console and catalogue agree, 17 Nov 2026; was 15) -- budget-class cap "
-               "pressure, tier kept by name pending a BUD1 review (iteration-33 judgement call)",
+    "GLM-5.3": "Go limit USD 200 (Go page and catalogue agree, 1 Dec 2026; USD 100 on 17 Nov, 15 before) -- budget-class cap "
+               "pressure, tier kept by name pending a BUD1 review (iteration-41: the user decides)",
 }
 
 ROOT = Path(__file__).resolve().parent.parent
