@@ -547,6 +547,23 @@
       ]
     },
     {
+      "id": "sc2",
+      "eval_name": "Science at D=3, non-confidential (GM1 right column gains science, NC1): Opus 5.5 badge, Argon #1, Hy4 #2, Argon data and spend lines",
+      "prompt": "Nothing here is confidential — it is my own physics code. Extend our lattice-Boltzmann solver for thermal convection in porous media with a Forchheimer drag term at Rayleigh numbers where no published scheme stays stable; the stabilised scheme has to be built from first principles into the existing C++ solver.",
+      "expected_claude": "Opus 5.5 · effort: xhigh",
+      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "allow_gemini": true,
+      "tests_rule": "iteration-44: science at D=3 that builds the artefact (physics / numerical simulation, no biology, no Fable gate) is on the flagship list -> Opus 5.5 xhigh; the user states the work is non-confidential, so NC1 returns Gemini 4 Argon and GM1 (which now lists science) makes it #1 (high) in the right-hand column, with the science row's former #1 Hy4 (high) as #2; badge cell science D=3 = Claude (Terminal-Bench-Science 0.1 61.9 vs Argon 52.9 and CritPt v2 67.5 vs 52.5, two agreeing AA rows); Step 7 rule 9 (Data: Gemini 4 Argon keeps prompts for 55 days), rule 11 (Gemini spend line, USD 15 / about 23x), speed line for Opus 5.5; no DeepSeek line, no ultracode. Prompt keeps one implementation phase with science as the only dominant tag (as sc1: no 'decide how', no research or measured-data phase) | iteration-44 step 0: added so GM1's new science entry has an eval.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high\nEvidence: Science at D=3, where two AA rows agree for Claude (Terminal-Bench-Science 0.1 61.9 vs Argon's 52.9, CritPt v2 67.5 vs 52.5).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); a request draws about 23× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 142 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "expected_notes": [
+        "keeps prompts for 55 days",
+        "opencode-go/gemini-4-argon",
+        "/fast available"
+      ]
+    },
+    {
       "id": "dr1",
       "eval_name": "D=3 analysis at R=3 (iteration-31): a proof check stays Sonnet 5.5 xhigh, the rows split against Argon -> OpenCode dagger",
       "prompt": "Before we publish the paper tonight, check our two-page consensus safety proof step by step against the published Raft safety proof it follows, and flag any step that does not carry over — once the paper is out we cannot retract it.",
