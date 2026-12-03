@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high
+Evidence: D=3 reasoning: Opus 5.5 xhigh leads on two agreeing rows (HLE-Diamond 64.0 vs Argon 56.7, CritPt v2 67.5 vs 52.5).
+Data: Gemini 4 Argon keeps prompts for 55 days.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); a request draws about 23× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 142 vs 3,260 — a proxy). If it errors or is overloaded, run the row's other model.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

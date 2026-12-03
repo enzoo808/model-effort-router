@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: The first OpenCode run fell short, so #2 steps up to GLM-5.3 (about 0.65% of the shared monthly allowance per real agent task) and the badge moves to Claude, whose Sonnet 5.5 high line is stronger on agentic code (Terminal-Bench 4.0 43.9 vs DeepSeek 33.8).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.

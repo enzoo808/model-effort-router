@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: Multi-source synthesis is research-synthesis; on AA-Omniscience v1.1 Sonnet 5.5 high leads on index (18.7 vs 0.7) but not hallucination (63.6% vs 38.3%), so efficiency decides; low-confidence.
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.
