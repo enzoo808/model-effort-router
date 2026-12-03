@@ -1,0 +1,5 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh · ultracode
+OpenCode: #1 Hy4 · effort: high · #2 GLM-5.3-Flash · effort: max
+Evidence: Telling a real regression from a measurement artefact across 180 services is adversarial D=3 diagnosis, and the reasoning half has two agreeing AA rows (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0).
+Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.

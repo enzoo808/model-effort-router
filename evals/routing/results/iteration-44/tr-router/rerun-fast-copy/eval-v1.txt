@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh
+OpenCode: #1 Hy4 · effort: high · #2 GLM-5.3-Flash · effort: max
+Evidence: An order- and timing-dependent, CI-only failure reproduced in a container is D=3 diagnosis, and the reasoning half has two agreeing AA rows (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0).
+
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

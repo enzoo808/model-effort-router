@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+Claude: Opus 5.5 · effort: xhigh
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: Reproducing a CI-only failure in the container is terminal-tool work with a single AA measurement (Terminal-Bench 4.0: Opus 5.5 xhigh 59.6 vs GLM-5.3-Flash 32.8) and no second one for BD1, so efficiency decides; low-confidence.

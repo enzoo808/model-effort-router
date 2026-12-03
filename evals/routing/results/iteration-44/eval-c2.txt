@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh · ultracode
+OpenCode: #1 Hy4 · effort: high · #2 GLM-5.3-Flash · effort: max
+Evidence: D=3 diagnosis: two agreeing AA rows favour Opus 5.5 xhigh (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0); 180 judged services add ultracode.
+Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

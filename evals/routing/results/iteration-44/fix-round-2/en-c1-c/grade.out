@@ -1,0 +1,59 @@
+[SKIP] #a1 Bulk classification (errand work: OpenCode by default even though Haiku 5.5 would do it): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-a1.txt
+[SKIP] #s0a Blocked: vague bug report: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-s0a.txt
+[SKIP] #a2 Short summary (D=1 reading work): Haiku 5.5 at medium on Claude, OpenCode by default: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-a2.txt
+[SKIP] #a3 Short status memo (D=1 knowledge-work): H1 excludes Haiku, Sonnet 5.5 at medium; D<=1 -> OpenCode: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-a3.txt
+[SKIP] #a4 First-token-bound reply (latency-volume): OpenCode keeps the badge: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-a4.txt
+[SKIP] #a5 Escalation after a Haiku shortfall (H2): Sonnet 5.5, OpenCode unchanged: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-a5.txt
+[SKIP] #s0b Blocked: ambiguous delete rule: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-s0b.txt
+[SKIP] #b1 Refactor across 40 files (agentic-code, D=2, R=1): Claude's lead sits at D=3 -> OpenCode: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-b1.txt
+[SKIP] #b2 Mid-difficulty feature build (agentic-code, D=2): DeepSeek V4.1 Flash at max: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-b2.txt
+[PASS] #c1 Three-phase environment build (orchestration mechanism): Claude: Sonnet 5.5 correct, effort=high, ultracode; OpenCode: #1 GLM-5.3-Flash max, #2 DeepSeek V4.1 Flash max; recommended=claude (correct); evidence ok; notes ok (start the prompt with "ultracode:", peak hours cost 2×)
+[SKIP] #c2 Hours-long diagnosis across 180 services (ultracode at the xhigh ceiling): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-c2.txt
+[SKIP] #c3 150-service crypto-library migration before a deadline (W=3 x D=2 keeps ultracode; at R=3 the rung-matched row leans to Argon): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-c3.txt
+[SKIP] #o2 One implementation loop with CI and docs at the end (O1 does not count them): no ultracode, OpenCode badge: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-o2.txt
+[SKIP] #o3 Three workloads that feed each other (implementation, backfill, checksum check on migrated data): ultracode and the MECH1 badge stay: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-o3.txt
+[SKIP] #d1 Adversarial debugging (D3DIAG; deep-reasoning direction beats terminal efficiency row): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-d1.txt
+[SKIP] #e1 400 pages into one memo (knowledge-work at D=2 falls to efficiency: OpenCode dagger): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-e1.txt
+[SKIP] #f1 Non-confidential deck (NC1 does NOT unlock Grok 4.7: above the VR1 ceiling): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-f1.txt
+[SKIP] #g1 Irreversible central boundary (M1, R=3): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-g1.txt
+[SKIP] #h1 One-line prod config (R=3 by blast radius, D=0): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-h1.txt
+[SKIP] #i1 Offensive security gate: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-i1.txt
+[SKIP] #j1 Front-loaded architecture (opusplan): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-j1.txt
+[SKIP] #k1 Biology-adjacent gate: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-k1.txt
+[SKIP] #k2 Biology-adjacent gate with stated access (Life Sciences Verification Program): Mythos 5.2: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-k2.txt
+[SKIP] #l1 GUI driving (computer-use gate): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-l1.txt
+[SKIP] #m1 Workflow wiring (workflow-automation row, Flash pair, dagger): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-m1.txt
+[SKIP] #n1 Domain audit (science row, no dagger since iteration-31): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-n1.txt
+[SKIP] #o1 Shallow long-context list (D=1, C=3): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-o1.txt
+[SKIP] #p1 Escalation after an OpenCode shortfall (A1-OC: GLM-5.3 #2, badge to Claude): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-p1.txt
+[SKIP] #q1 Bulk classification, stated non-confidential (NC1 unlocks Luna; OpenCode badge): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-q1.txt
+[SKIP] #r1 Scanned receipts (image input, doc-data-understanding): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-r1.txt
+[SKIP] #t1 New algorithm from scratch (deep-reasoning, D=3, R<=2): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-t1.txt
+[SKIP] #u1 Confidential memo (default confidentiality removes Grok/Luna/Muse): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-u1.txt
+[SKIP] #sc1 Science at D=3 (SM1 D=3 limb gains science, iteration-31): Opus 5.5, Claude badge, no Gemini: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-sc1.txt
+[SKIP] #sc2 Science at D=3, non-confidential (GM1 right column gains science, NC1): Opus 5.5 badge, Argon #1, Hy4 #2, Argon data and spend lines: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-sc2.txt
+[SKIP] #dr1 D=3 analysis at R=3 (iteration-31): a proof check stays Sonnet 5.5 xhigh, the rows split against Argon -> OpenCode dagger: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-dr1.txt
+[SKIP] #da1 D=3 analysis on a flagship tag (iteration-31): the line stays Sonnet 5.5 xhigh, and against Argon the rows split -> OpenCode dagger: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-da1.txt
+[SKIP] #dg1 Read-only D=3 diagnosis (iteration-34 counter-eval to c2): reasoning from code and log alone is analysis, so the line stays Sonnet 5.5 xhigh and the badge is the OpenCode dagger: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-dg1.txt
+[SKIP] #kw1 Knowledge-work at D=2, R=3 (iteration-31): a single rung-matched lean keeps Claude, with a dagger: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-kw1.txt
+[SKIP] #v1 Adversarial debugging at depth (D3DIAG; the deep-reasoning row decides the badge): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-v1.txt
+[SKIP] #x1 Research reconciliation (research-synthesis, D=2): DeepSeek gated out: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-x1.txt
+[SKIP] #y1 Single-fact lookup (D=0 research-synthesis): H1 excludes it from Haiku; DeepSeek gated out of the Flash pair: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-y1.txt
+[SKIP] #z1 Irreversible regulatory read (research-synthesis, D=2, R=3): Argon #1, badge OpenCode: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-z1.txt
+[SKIP] #w1 Workflow wiring at R=3 (workflow-automation, D=2, R=3): confidential default, OpenCode badge with dagger: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-w1.txt
+[SKIP] #w2 Non-confidential new algorithm (GM1): Gemini 4 Argon #1 - the non-confidential statement returns it: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-w2.txt
+[SKIP] #w3 Non-confidential research at R=3 (research-synthesis): differs from confidential z1 (the NC1 statement returns Argon): output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-w3.txt
+[SKIP] #w4 Go allowance used up (CAP1 + FR1): switching paid models does not help; the Zen free twin is named in Evidence, never as a pick: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-w4.txt
+[SKIP] #fa1 Frontier rung after a stated Opus 5.5 shortfall (A1): Fable 5.2, with the Fable /fast line: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-fa1.txt
+[SKIP] #ter1 Bounded CI diagnosis (terminal-tool, D=2): the iteration-32 pair and the dagger cell: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-ter1.txt
+[SKIP] #al1 Go allowance nearly used up (CAP1): the pair stays, Evidence says the allowance is shared and names what helps: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-al1.txt
+[SKIP] #ar1 Workflow design from scratch at D=3 (GM1 + PO1 right column): Argon #1, GLM-5.3-Flash #2, Argon spend line: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-ar1.txt
+[SKIP] #tg1 Claude-only tool gate: a cold eval run on fresh Claude Sonnet 5.5 subagents: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-tg1.txt
+[SKIP] #tg2 Claude-only tool gate, Turkish prompt: the same cold run on fresh Sonnet 5.5 subagents: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-tg2.txt
+[SKIP] #tg3 TG1 counter-case: writing a SKILL.md about Claude is a topic, not Claude-only means: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-tg3.txt
+[SKIP] #tg4 TG1 counter-case: an Anthropic SDK script that runs elsewhere is a topic, not Claude-only means: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-tg4.txt
+[SKIP] #tg5 TG1 sub-phase: feature work whose last phase drives the app through the preview tools and reads screenshots: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-tg5.txt
+[SKIP] #tg6 TG1 sub-phase counter-case: the same feature work with no GUI or screenshot phase: output file not found: evals\routing\results\iteration-44\fix-round-2\en-c1-c\eval-tg6.txt
+
+1/56 passed, 0 failed, 55 skipped (no output file)
+Details: evals\routing\results\iteration-44\fix-round-2\en-c1-c\grading.json

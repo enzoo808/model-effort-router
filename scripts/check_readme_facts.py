@@ -93,11 +93,11 @@ def main() -> int:
     # tier tables: every pool model sits in the row of its tier
     rows = {
         "README.md": {
-            "B": "**Budget**", "F": "**Free**", "N": "**Non-confidential only**",
+            "B": "**Routable**", "F": "**Free**", "N": "**Non-confidential only**",
             "G": "**Gemini (GM1)**", "P": "**Premium**", "D": "**Dominated**", "—": "**Unrated**",
         },
         "README.tr.md": {
-            "B": "**Bütçe**", "F": "**Ücretsiz**", "N": "**Yalnızca gizli olmayan iş**",
+            "B": "**Yol alınabilir**", "F": "**Ücretsiz**", "N": "**Yalnızca gizli olmayan iş**",
             "G": "**Gemini (GM1)**", "P": "**Premium**", "D": "**Baskın olunan**", "—": "**Puanlanmamış**",
         },
     }

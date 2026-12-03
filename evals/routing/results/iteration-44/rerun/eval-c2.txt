@@ -1,0 +1,6 @@
+MODEL: claude-sonnet-5-5
+Claude: Sonnet 5.5 · effort: high · ultracode
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Bisecting is terminal-tool at D=2: Terminal-Bench 4.0 has Sonnet 5.5 high 43.9 vs GLM-5.3-Flash max 32.8, no second measure, so SM1 keeps it on OpenCode; low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
