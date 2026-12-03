@@ -94,3 +94,38 @@ All six CI commands green: `grade_routing.py --selftest` 56/56 · `check_policy_
 
 `eval-<id>.txt` English first pass (24) · `grading.json` (21/24) · `rerun/` the `c1 c2 tg6` re-runs with `grading.json` · `tr-router/` Turkish raw outputs (9) and `grading.json` (4/9) ·
 `tr-router/fast-copies/` grading copies and `grading.json` (6/9) · `tr-router/rerun/` the `c2 v1 tg6` re-runs with `grading.json` · `tr-router/rerun-fast-copy/` the `v1` re-run with the declared line.
+
+## Fix round (3 Dec 2026, commit `2f0a1ba`)
+
+**What changed** (nothing else): (1) **PO1** gains "Cap-efficient means the higher raw `tasks/mo`, never the floored `share_eff`" (SKILL.md, `routing_policy.json`, the Turkish mirror). (2) **VR1** gains
+"(equal `share_eff`: the higher E stays first)" in the same three places. This is *not* the clause first specified ("lower raw share precedes"): `derive_opencode_rows.py` breaks an equal-`share_eff` tie
+with `min(..., key=share_eff)`, which keeps the first element, the higher E, so the script does **not** already prefer the lower raw share. Applying that key to a scratch copy moved seven left-column pairs in
+each of the three cases (confidential, `--nc1`, `--image`), e.g. `terminal-tool` `GLM-5.3-Flash · DeepSeek` → `DeepSeek · GLM-5.3-Flash`, against the instruction not to move derived pairs; the
+clause therefore states the behaviour the script has. The script and every derived pair are unchanged. (3) **Bytes:** SKILL.md 78,991 → 78,880 (limit 79,000); the two clauses cost 124, the cut freed 235 — the
+"Why: ultracode already splits every task…" sentence after the O1 example blockquote (outside every rule block, no golden quotes it). (4) **`c2` golden** now `#1 Hy4 · high · #2 GLM-5.3-Flash · max`; Evidence figures use Hy4's HLE-Diamond 32.7 /
+CritPt v2 39.0 (the SKILL.md race-condition example already prints them); `tests_rule` rewritten. (5) **`tg6` prompt** gains persistence across reloads, OS-setting default and three styling approaches
+(plain CSS, CSS modules, inline styles) → one set of variables; golden unchanged. The Turkish runs use the same English `evals.json` prompts with `instructions.tr.md` as the router, so there is no separate Turkish prompt to edit.
+Six checks 6/6 before and after.
+
+**Method:** as above — 12 fresh Sonnet 5.5 agents (`model: sonnet`), one scratch folder each under `%TEMP%\it44fix` with the 4-file install set copied from `skill/` (`cmp`-checked; Turkish: only
+`instructions.tr.md`) and `batch.txt`; goldens never shown; no Skill tool; one write per file; every file starts `MODEL: claude-sonnet-5-5`. Per-agent folders with `grading.json` are under `fix-round/` (`en-c1-a/b/c`,
+`en-tg6-a/b/c`, `en-c2-a/b`, `en-d1v1`, `en-b1f1`, `tr-c2` with `fast-copy/`, `tr-tg6`).
+
+| eval | runs (first write) | passes | notes |
+|---|---|---|---|
+| `c1` EN | 3 | **0** | all three: `GLM-5.3-Flash · DeepSeek` (golden `DeepSeek · GLM-5.3-Flash`) |
+| `tg6` EN | 3 | **3** | Sonnet 5.5 `high`, OpenCode `DeepSeek · GLM-5.3-Flash` |
+| `c2` EN | 2 | **0** | Claude line and `#1 Hy4 · high` correct; `#2 DeepSeek V4.1 Flash` (golden `GLM-5.3-Flash`) |
+| `d1`, `v1` EN | 1 | **2** | the PO1/VR1 clauses did not move them |
+| `b1`, `f1` EN | 1 | **2** | agentic-code pairs unchanged |
+| `tg6` TR | 1 | **1** | `high`, as golden |
+| `c2` TR | 1 | **1 with declared `/fast`** (raw: only that line missing) | `Hy4 · GLM-5.3-Flash` |
+
+**Misses.**
+- `c1` ×3 — **A** (tag reading), with no evidence about the new PO1 clause: the agents scored `terminal-tool` alone, so the left-column pair `GLM-5.3-Flash · DeepSeek` is the correct answer *for that reading*. With the
+  first-round runs that is five of five runs reading `terminal-tool` alone; the prompt (Terraform, deploy, seed, run the suite, fix what does not come up) does not force `agentic-code`. The clause is therefore not shown to work or to fail; the
+  maintainer decides between a sharper prompt and a `terminal-tool`-only golden.
+- `c2` EN ×2 — **A, pointing to a rule gap (D3DIAG second slot).** Both agents took `deep-reasoning` + `agentic-code` ("bisect the commits") and printed `Hy4 · DeepSeek V4.1 Flash`, which is what PO1 gives for that tag
+  pair; the Turkish agent took `terminal-tool` and printed the golden. D3DIAG says "`agentic-code` or `terminal-tool` when it bisects or runs the system" without saying which. The first slot is now stable (5 of 5 runs on `Hy4`). Not edited.
+
+**Not run:** `c1` in Turkish (no Turkish counterpart in the nine-id mirror set); the other 50 evals; the trigger eval. Nothing was changed to make a run pass.
