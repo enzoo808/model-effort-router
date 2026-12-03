@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
 """Prove that skill/SKILL.md's OpenCode arm matches the machine-readable policy.
 
-    MIRROR   evals/policy/routing_policy.json   the 19-model pool, Step 4-OC rows, badge table
+    MIRROR   evals/policy/routing_policy.json   the 21-model pool, Step 4-OC rows, badge table
     RUNTIME  skill/SKILL.md                      the only file the router reads
 
 Checks (all mechanical, all fail loudly):
 
-  1. The roster table names exactly the 19 pool models, with the same Go cap, tier
-     (B budget / P premium / G Gemini / N non-confidential / D dominated) and
+  1. The roster table names exactly the 21 pool models, with the same Go cap, tier
+     (B routable / P above the share ceiling / G Gemini / N non-confidential / D dominated) and
      tasks-per-month. (Columns: # | Model | II | TB | USD/task | II v5 | cap | tasks/mo | tier | Notes.)
   2. Every Step 4-OC row (R<=2 pair, R=3 pair, NC1 variants) equals the mirror,
      and no row ever emits a model whose status is `dominated`.
   3. The badge table (side and dagger per cell: D=2 / D=3 at R<=2, D=2 / D=3 at R=3) equals the mirror, and no
-     Step 4-OC row ever emits a premium model (Rule BUD1).
+     Step 4-OC row ever emits a premium model (tier P: above the share ceiling, Rule VR1).
   4. Every OpenCode line in a worked example names only routable pool models, an
      effort that OpenCode actually offers for that model (policy `opencode_variants`), never `GLM-5.3 · low` / `Kimi K3 · low`, and never a
      USD 15-cap model at `low` (only the latency row's GPT 6 Luna is exempt).
-  5. No model outside the 19 appears in a Step 4-OC row or an example.
+  5. No model outside the 21 appears in a Step 4-OC row or an example.
   6. Rule GM1: Gemini 4 Argon is an overlay the confidential default eliminates -- it appears in no Step 4-OC
      table cell, the rule text names every policy `gm1_rows` row and says only Rule NC1 returns it to the pool
      (55-day retention, Go privacy table 19 Nov 2026); an example that names it carries the auto-added Gemini line (Step 7 rule 11).
+  7. Rule VR1 (iteration-44): every Step 4-OC pair equals the pair
+     `derive_opencode_rows.vr1_pair` derives at the shipped parameters (share ceiling 2%, share_eff floor
+     0.40, F = 50 left / 70 right, k = 1.5), and every emitted model has at least one independent value
+     on the row's anchors.
 
     python scripts/check_opencode_pool.py
 """
@@ -33,12 +37,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import derive_opencode_rows as dr  # noqa: E402
 
-# iteration-33: a premium model (tier P is by name, Rule BUD1) whose Go limit rose above premium-class cap
-# pressure. Listed, not silently allowed: the tier review is a routing-rule change for its own iteration.
-PREMIUM_ABOVE_BOUND = {
-    "GLM-5.3": "Go limit USD 200 (Go page and catalogue agree, 1 Dec 2026; USD 100 on 17 Nov, 15 before) -- budget-class cap "
-               "pressure, tier kept by name pending a BUD1 review (iteration-41: the user decides)",
-}
+# iteration-44 (Rule VR1): the pool tier is set by data -- a model is routable (tier B) when its
+# share of the shared monthly allowance (100 / tasks_mo) is at or below 2%; tier P (above the
+# ceiling or n/p share) is escalation-only through A1-OC. GLM-5.3 (share 0.65%) moved to tier B.
+PREMIUM_ABOVE_BOUND: dict[str, str] = {}
 
 ROOT = Path(__file__).resolve().parent.parent
 POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
@@ -117,8 +119,9 @@ def main() -> int:
     if len(roster_caps) != len(names):
         errors.append("roster must hold exactly %d models, found %d" % (len(names), len(roster_caps)))
 
-    # 1b -- tasks/month recomputed from the Arena snapshot; tier membership is BY NAME (Rule
-    # BUD1), with a sanity bound that the named premium models stay at or below 35 tasks/month.
+    # 1b -- tasks/month recomputed from the Arena snapshot; tier membership is BY DATA (Rule
+    # VR1: share = 100/tasks_mo at or below 2%), with a sanity bound that the tier-P models
+    # (above the ceiling) stay at or below 35 tasks/month.
     evidence = json.loads((ROOT / "skill" / "opencode-evidence.json").read_text(encoding="utf-8"))
     arena = evidence["anchors"]["Arena Agent Arena (net outcome vs avg model, %)"]["cost_per_task_p50_usd"]
     alias = {"Muse Spark 1.3 Contributor": "Muse Spark 1.3"}
@@ -135,18 +138,18 @@ def main() -> int:
             else:
                 errors.append("premium model %s buys %s tasks/month (sanity bound is <= 35)" % (m, meta["tasks_per_month"]))
 
-    # 1c -- Rule BUD1 states membership by name: the rule block must name every tier-P and
+    # 1c -- Rule VR1 states membership by data: the rule block must name every tier-P and
     # tier-B model and must not fall back on the retired numeric thresholds (140 / 35).
-    bud1 = re.search(r"<!-- rule:BUD1 -->\n(.*?)\n<!-- /rule:BUD1 -->", skill, re.S)
+    bud1 = re.search(r"<!-- rule:VR1 -->\n(.*?)\n<!-- /rule:VR1 -->", skill, re.S)
     if not bud1:
-        errors.append("BUD1: rule block missing from SKILL.md")
+        errors.append("VR1: rule block missing from SKILL.md")
     else:
         for m, meta in pool.items():
             if meta["tier"] in ("P", "B") and not mentions(m, bud1.group(1)):
-                errors.append("BUD1: the rule text does not name %s (tier %s)" % (m, meta["tier"]))
+                errors.append("VR1: the rule text does not name %s (tier %s)" % (m, meta["tier"]))
         for stale in ("140 or more", "at most 35"):
             if stale in bud1.group(1):
-                errors.append("BUD1: the rule text still carries the numeric threshold %r" % stale)
+                errors.append("VR1: the rule text still carries the numeric threshold %r" % stale)
 
     # 2 -- Step 4-OC rows ---------------------------------------------------------
     rows = table_after(skill, "| Dominant capability | `R ≤ 2` → `#1` · `#2` |", True)
@@ -231,49 +234,23 @@ def main() -> int:
         if meta["status"] == "premium":
             for r in rows:
                 if len(r) >= 3 and re.search(re.escape(m) + r"(?!-)", r[1] + " " + r[2]):
-                    errors.append("Step 4-OC emits premium model %s in row %r (Rule BUD1)" % (m, r[0][:40]))
+                    errors.append("Step 4-OC emits premium model %s in row %r (Rule VR1)" % (m, r[0][:40]))
 
-    # 2b -- every Step 4-OC pair must sit near the top of the independent-evidence consensus
-    free_alias = {"MiniMax M3.1 Flash Free": "MiniMax M3.1 Flash"}
-    for tag in dr.TAGS:
-        w = want.get(tag)
-        if not w:
-            continue
-        rank = [r[0] for r in dr.consensus(evidence, tag, dr.ROUTABLE)]   # routable models, best first
-        for col in ("r_le_2", "r_eq_3"):
-            for m in w[col]:
-                m = free_alias.get(m, m)
-                if m not in rank:
-                    errors.append("consensus: %s has no independent evidence for %r but row %r emits it" % (m, tag, tag))
-                elif rank.index(m) > 3:
-                    errors.append("consensus: %s is #%d of %d for %r (top-4 required) but row %r emits it"
-                                  % (m, rank.index(m) + 1, len(rank), tag, tag))
-
-    # 2c -- iteration-33: Rule PO1's order is derived (derive_opencode_rows.po1_order), not hand-set:
-    # the leader stays first at D <= 2 only on a BD1 direction, otherwise the more cap-efficient model leads.
+    # 2b -- iteration-44: Rule VR1 derives every pair. Each Step 4-OC cell must equal the
+    # vr1_pair output at the shipped parameters, and every emitted model must carry at
+    # least one independent value on the row's anchors (no unrated champion).
     errors.extend(dr.selftest())
-    for tag in list(dr.TAGS) + ["terminal-tool"]:
+    for tag in dr.TAGS:
         w = want.get(tag)
         if not w:
             continue
         for col, key in (("left", "r_le_2"), ("right", "r_eq_3")):
-            order, why = dr.po1_order(evidence, policy, tag, w[key], col)
+            order, why = dr.vr1_pair(evidence, policy, tag, col)
             if order != w[key]:
-                errors.append("PO1: %s %s column is %s, derived %s (%s)" % (tag, col, w[key], order, why))
-
-    # 2d -- iteration-40: the `#2` slot is derived head-to-head (derive_opencode_rows.second_slot): candidates
-    # are compared only on anchors that rate both, BD1 gives a direction, otherwise the cap-efficient one wins.
-    # A row with fewer than two candidates besides its leader is not evaluable and keeps its pair.
-    for tag in dr.TAGS:
-        w = want.get(tag)
-        if not w:
-            continue
-        leader, second, why = dr.second_slot(evidence, policy, tag)
-        if second is None:
-            continue
-        for col in ("r_le_2", "r_eq_3"):
-            if set(w[col]) != {leader, second}:
-                errors.append("#2 slot: %s %s is %s, derived {%s, %s} (%s)" % (tag, col, w[col], leader, second, why))
+                errors.append("VR1: %s %s column is %s, derived %s (%s)" % (tag, col, w[key], order, why))
+        for m in w["r_le_2"] + w["r_eq_3"]:
+            if not any(dr.get_val(evidence, a, m) is not None for a in dr.TAGS[tag]):
+                errors.append("VR1: %s has no independent evidence for %r but row %r emits it" % (m, tag, tag))
 
     # 3 -- badge table ------------------------------------------------------------
     # iteration-31: four cell columns (R = 3 split by depth) and a dagger per cell, e.g. "opencode†".
@@ -332,7 +309,7 @@ def main() -> int:
             if st in ("dominated", "unrated"):
                 errors.append("example emits %s model %s" % (st, model))
             if st == "premium" and "fell short" not in block:
-                errors.append("example emits premium model %s without a stated OpenCode shortfall (Rule BUD1)" % model)
+                errors.append("example emits premium model %s without a stated OpenCode shortfall (Rule VR1)" % model)
             em = re.search(r"effort:\s*(\w+)", p)
             eff = em.group(1) if em else None
             allowed = policy["effort"]["opencode_variants"].get(model)
