@@ -129,3 +129,21 @@ Six checks 6/6 before and after.
   pair; the Turkish agent took `terminal-tool` and printed the golden. D3DIAG says "`agentic-code` or `terminal-tool` when it bisects or runs the system" without saying which. The first slot is now stable (5 of 5 runs on `Hy4`). Not edited.
 
 **Not run:** `c1` in Turkish (no Turkish counterpart in the nine-id mirror set); the other 50 evals; the trigger eval. Nothing was changed to make a run pass.
+
+## Fix round 2 (3 Dec 2026, commit `5093f92`)
+
+**Decisions applied:** VR1 equal-`share_eff` clause accepted as written; **`c1` golden** (class B) is now the terminal-tool left-column pair `#1 GLM-5.3-Flash · max · #2 DeepSeek V4.1 Flash · max` (Claude line, MECH1,
+Ultracode and DeepSeek lines unchanged; Evidence and `tests_rule` now name the terminal-tool row; prompt untouched); **D3DIAG** (class C) now chooses: `terminal-tool` when the diagnosis bisects, reproduces or runs the system without
+changing code, `agentic-code` only when it also edits code across files (SKILL.md, `routing_policy.json`, `instructions.tr.md` together). SKILL.md 78,880 → 78,965 bytes, no cut needed. The `d1`, `v1`, `c2` and `dg1` goldens
+already follow the wording (race condition, reproduce-and-fix, bisect-and-revert are terminal-tool; `dg1` is tool-less analysis). Six checks 6/6, self-test 56/56. Same method as fix round 1 (`fix-round-2/`, scratch `%TEMP%\it44fix2`).
+
+| eval | runs (first write) | passes |
+|---|---|---|
+| `c1` EN | 3 | **3** |
+| `c2` EN | 3 | **3** |
+| `c2` TR | 1 | **1 with the declared `/fast` line** (raw: only that line missing) |
+| `d1`, `v1` EN | 1 | **2** |
+| `dg1` EN | 1 | **1** |
+
+**Misses:** none beyond the declared Turkish `/fast` omission (class: declared). Nothing was changed to make a run pass. **Not run:** the other evals, `tg6`, `b1`, `f1`, the trigger eval.
+
