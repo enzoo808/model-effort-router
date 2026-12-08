@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Prove that skill/SKILL.md's OpenCode arm matches the machine-readable policy.
 
-    MIRROR   evals/policy/routing_policy.json   the 21-model pool, Step 4-OC rows, badge table
+    MIRROR   evals/policy/routing_policy.json   the 23-model pool, Step 4-OC rows, badge table
     RUNTIME  skill/SKILL.md                      the only file the router reads
 
 Checks (all mechanical, all fail loudly):
 
-  1. The roster table names exactly the 21 pool models, with the same Go cap, tier
+  1. The roster table names exactly the 23 pool models, with the same Go cap, tier
      (B routable / P above the share ceiling / G Gemini / N non-confidential / D dominated) and
      tasks-per-month. (Columns: # | Model | II | TB | USD/task | II v5 | cap | tasks/mo | tier | Notes.)
   2. Every Step 4-OC row (R<=2 pair, R=3 pair, NC1 variants) equals the mirror,
@@ -16,7 +16,7 @@ Checks (all mechanical, all fail loudly):
   4. Every OpenCode line in a worked example names only routable pool models, an
      effort that OpenCode actually offers for that model (policy `opencode_variants`), never `GLM-5.3 · low` / `Kimi K3 · low`, and never a
      USD 15-cap model at `low` (only the latency row's GPT 6 Luna is exempt).
-  5. No model outside the 21 appears in a Step 4-OC row or an example.
+  5. No model outside the 23 appears in a Step 4-OC row or an example.
   6. Rule GM1: Gemini 4 Argon is an overlay the confidential default eliminates -- it appears in no Step 4-OC
      table cell, the rule text names every policy `gm1_rows` row and says only Rule NC1 returns it to the pool
      (55-day retention, Go privacy table 19 Nov 2026); an example that names it carries the auto-added Gemini line (Step 7 rule 11).
@@ -94,7 +94,7 @@ def main() -> int:
     errors: list[str] = []
 
     # 1 -- roster -----------------------------------------------------------------
-    roster = table_after(skill, "**OpenCode pool — the 21 rated models**")
+    roster = table_after(skill, "**OpenCode pool — the 23 rated models**")
     roster_caps = {}
     for r in roster:
         if len(r) < 10 or not r[0].isdigit():
