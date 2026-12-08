@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grade model-secici routing outputs against evals.json (iteration-46: Claude + Antigravity + OpenCode, VR1 value-ratio selection, the Gemini slot returns only under NC1, ultracode as a flag, the Antigravity arm closed to confidential work by Rule AG1).
+"""Grade model-secici routing outputs against evals.json (iteration-47: Claude + Antigravity + OpenCode with a capability-first badge (Rule CF1), VR1 value-ratio selection inside OpenCode, the Gemini slot returns only under NC1, ultracode as a flag, FOUR LINES in every non-Clarify answer).
 
 Usage:
     python grade_routing.py --results-dir results/iteration-21
@@ -9,10 +9,12 @@ containing exactly what the skill printed for that eval's prompt (nothing
 else -- don't include your own commentary in the file).
 
 Since iteration-46 a third line sits between them: "Antigravity: <Gemini 4 model> . effort: <rung>"
-or "Antigravity: use <Claude|OpenCode> . <reason>" (the arm is out under Rule AG1 unless the
-eval's prompt states the work is non-confidential or its "ag_opt" is "confirmed"). Evals default
-to "expected_antigravity": "unavailable" (a decline line naming no model); a model line is
-graded on model AND rung. Since iteration-21 the OpenCode line names TWO models in order, each with its own effort:
+or "Antigravity: use <Claude|OpenCode> . <reason>". Since iteration-47 (AG-OPT: confirmed) the arm
+is open to confidential work; it declines only on a gate (offensive security, biology, computer-use,
+TG1, latency-volume, context over 512k). Every non-blocked eval carries "expected_antigravity"
+("unavailable" = a decline line naming no model); a model line is graded on model AND rung.
+**Every non-Clarify output must print all four lines -- Claude:, Antigravity:, OpenCode:, Evidence: --
+in that order, the badge only decides which carries it (CF1)**; a missing or misordered line fails. Since iteration-21 the OpenCode line names TWO models in order, each with its own effort:
 
     OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <e> · #2 <Model> · effort: <e>
 
@@ -257,7 +259,20 @@ def badge_sides(output: str) -> list[str]:
     return found
 
 
-def grade_evidence(output: str, want_low_confidence: bool) -> tuple[bool, str]:
+def four_lines(output: str) -> tuple[bool, str]:
+    """iteration-47: Claude:, Antigravity:, OpenCode:, Evidence: -- all four, in this order."""
+    heads = []
+    for ln in output.splitlines():
+        m = re.match(r"\s*(Claude|Antigravity|OpenCode|Evidence):", ln)
+        if m and m.group(1) not in heads:
+            heads.append(m.group(1))
+    want = ["Claude", "Antigravity", "OpenCode", "Evidence"]
+    if heads[:4] != want or len(heads) != 4:
+        return False, f"the answer must print the four lines {want} in order, found {heads}"
+    return True, ""
+
+
+def grade_evidence(output: str, want_low_confidence: bool, want_tie: bool = False) -> tuple[bool, str]:
     """Evidence line must exist and say something. Its wording is never matched."""
     line = extract_line(output, "Evidence")
     if line is None:
@@ -270,6 +285,11 @@ def grade_evidence(output: str, want_low_confidence: bool) -> tuple[bool, str]:
         return False, f"expected the Evidence line to flag low confidence, got: '{line}'"
     if not want_low_confidence and has_low:
         return False, f"the Evidence line flags low confidence but this row carries no dagger: '{line}'"
+    has_tie = re.search(r"\btie\b", normalised) is not None
+    if want_tie and not has_tie:
+        return False, f"expected the Evidence line to say `tie` (CF1 d), got: '{line}'"
+    if not want_tie and has_tie:
+        return False, f"the Evidence line says `tie` but this cell is a lead: '{line}'"
     return True, "evidence line present"
 
 
@@ -292,10 +312,15 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
     if item.get("blocked"):
         return grade_blocked(output)
 
+    ok4, msg4 = four_lines(output)
+    if not ok4:
+        return False, msg4
+    if "expected_antigravity" not in item:
+        return False, "evals.json: expected_antigravity is required on every non-blocked eval (script bug)"
     ok_c, msg_c = grade_claude(item["expected_claude"], extract_line(output, "Claude"))
     if not ok_c:
         return False, msg_c
-    ok_a, msg_a = grade_antigravity(item.get("expected_antigravity", "unavailable"), extract_line(output, "Antigravity"))
+    ok_a, msg_a = grade_antigravity(item["expected_antigravity"], extract_line(output, "Antigravity"))
     if not ok_a:
         return False, msg_a
     ok_o, msg_o = grade_opencode(item["expected_opencode"], extract_line(output, "OpenCode"))
@@ -326,7 +351,7 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
         if sides[0] != want:
             return False, f"badge is on '{sides[0]}', expected '{want}'"
         badge_msg = f"; recommended={sides[0]} (correct)"
-        ok_e, msg_e = grade_evidence(output, bool(item.get("expected_low_confidence")))
+        ok_e, msg_e = grade_evidence(output, bool(item.get("expected_low_confidence")), bool(item.get("expected_tie")))
         if not ok_e:
             return False, msg_e
         badge_msg += "; evidence ok"
@@ -381,6 +406,24 @@ def main():
         passed, evidence = grade_one(item, output)
         results.append({"id": item["id"], "eval_name": item["eval_name"], "passed": passed, "evidence": evidence})
 
+    mutation_fail = []
+    if args.selftest:
+        # the grader itself must reject an answer that lacks any of the four lines or misorders them
+        gold = next((e for e in evals if not e.get("blocked") and (e.get("golden_output") or "").strip()), None)
+        if gold:
+            lines = gold["golden_output"].strip().splitlines()
+            for label in ("Claude", "Antigravity", "OpenCode", "Evidence"):
+                cut = [ln for ln in lines if not ln.startswith(label + ":")]
+                if grade_one(gold, chr(10).join(cut))[0]:
+                    mutation_fail.append(f"the grader accepted an answer without its {label}: line")
+            swapped = [lines[0], lines[2], lines[1]] + lines[3:]
+            if grade_one(gold, chr(10).join(swapped))[0]:
+                mutation_fail.append("the grader accepted an answer with the Antigravity and OpenCode lines swapped")
+        for m in mutation_fail:
+            print(f"[FAIL] grader self-test: {m}")
+        if not mutation_fail:
+            print("[PASS] grader self-test: an answer missing any of the four lines, or misordered, is rejected")
+
     passed = sum(1 for r in results if r["passed"] is True)
     failed = sum(1 for r in results if r["passed"] is False)
     missing = sum(1 for r in results if r["passed"] is None)
@@ -400,7 +443,7 @@ def main():
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"Details: {summary_path}")
 
-    sys.exit(1 if failed > 0 else 0)
+    sys.exit(1 if (failed > 0 or mutation_fail) else 0)
 
 
 if __name__ == "__main__":

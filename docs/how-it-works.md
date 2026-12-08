@@ -10,11 +10,11 @@ one shared monthly allowance (each model's limit is a weight on it). Those are t
 
 The decision principle, in one sentence:
 
-> **Select the lowest-quota model × effort combination that stays on the
-> task-specific capability frontier.** Prefer the stronger candidate when the
-> task-relevant performance difference is meaningful; prefer the more
-> quota-efficient candidate when capability sits inside a defensible equivalence
-> band.
+> **Inside each arm, select the lowest-quota model × effort combination that stays on the
+> task-specific capability frontier — and give the badge to the arm whose model
+> works best for this prompt (Rule CF1), on the task's own benchmarks, never on quota.**
+> The user steers quotas and says when a limit is reached; that arm then leaves the
+> comparison.
 
 Not "always cheapest". Not "always strongest". Not "highest benchmark score wins".
 
@@ -26,7 +26,7 @@ prompt
   → R/D/W/C + scope                  (Step 3)
   → candidate model × effort         (Step 4: Claude; Step 4-OC: two OpenCode models, then efforts)
   → benchmark evidence · comparability · equivalence · dominance (Step 5)
-  → cross-ecosystem comparison → ✅ RECOMMENDED AI + Evidence line (Step 6)
+  → capability-first comparison of the three lines → ✅ RECOMMENDED AI + Evidence line (Step 6, Rule CF1)
   → quota guards + data-policy lines (Step 7)
 ```
 
@@ -62,7 +62,7 @@ Only `SKILL.md` is read when routing.
 | **3 · Score scope & stakes** | **R**isk, **D**epth, **W**idth, **C**ontext — each 0–3. |
 | **4 · Candidate model × effort** | Claude: Haiku 5.5 by Rule H1, else model ← `max(D,C)` + profile; effort ← D (`low/medium/high/xhigh`), a `· ultracode` flag on 3+ phases (never a level of its own), `opusplan`. **OpenCode (4-OC): a pair derived by Rule VR1 (share ceiling 2%, E = perf ÷ share_eff) — `D ≤ 1` → DeepSeek V4.1 Flash · GLM-5.3-Flash; otherwise the capability's VR1 pair, right-column variant at `D = 3` / `R = 3`; effort = the model's own variant: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash `low` at `D ≤ 1`, `max` at `D ≥ 2`; else `default` (MiMo), `xhigh` (Qwen).** |
 | **5 · Evidence, equivalence, efficiency** | Comparability → published dispersion only → dominance (Go cap pressure first for OpenCode). |
-| **6 · `✅ RECOMMENDED AI`** | Hard gate → MECH1 → applicable capability and its evidence (B1, BD1) read through **SM1: OpenCode unless Claude makes a serious difference**. One badge, one `Evidence:` sentence. |
+| **6 · `✅ RECOMMENDED AI`** | Hard gate → stated limit → MECH1 → applicable capability and its evidence (B1, BD1) read through **CF1: capability first** — the Claude line, the Antigravity line and OpenCode `#1` are compared at the rung each runs; a lead is 1.05×, a lead on one anchor says `low-confidence`, a tie goes OpenCode, Antigravity, Claude. One badge, one `Evidence:` sentence, and all four lines always print. |
 | **7 · Quota guards** | `R=3` → human-review note. Escalation is a model change. Data-policy and DeepSeek lines are auto-added. |
 
 Two design choices carried over: **risk raises human oversight, not model tier**, and

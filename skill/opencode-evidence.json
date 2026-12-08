@@ -3790,17 +3790,6 @@
             "medium": 41.1,
             "low": 26.9
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 51.8,
-            "xhigh": 57.5,
-            "max": 59.1
-          },
-          "Claude Sonnet 5.5": {
-            "high": 41.5,
-            "xhigh": 49.9
-          }
         }
       },
       "AA Terminal-Bench 4.0": {
@@ -3828,17 +3817,6 @@
             "medium": 29.3,
             "low": 6.6
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 56.6,
-            "xhigh": 59.6,
-            "max": 59.6
-          },
-          "Claude Sonnet 5.5": {
-            "high": 43.9,
-            "xhigh": 57.1
-          }
         }
       },
       "AA FrontierCode-AA 2.0": {
@@ -3864,17 +3842,6 @@
             "high": 36.3,
             "medium": 31.5,
             "low": 9.3
-          }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 35.9,
-            "xhigh": 44.2,
-            "max": 46.9
-          },
-          "Claude Sonnet 5.5": {
-            "high": 25.5,
-            "xhigh": 35.6
           }
         }
       },
@@ -3903,17 +3870,6 @@
             "medium": 47.7,
             "low": 32.2
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 55.6,
-            "xhigh": 64.0,
-            "max": 67.9
-          },
-          "Claude Sonnet 5.5": {
-            "high": 33.8,
-            "xhigh": 44.1
-          }
         }
       },
       "AA-CritPt v2 (Hard)": {
@@ -3941,17 +3897,6 @@
             "medium": 61.0,
             "low": 48.0
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 59.5,
-            "xhigh": 67.5,
-            "max": 68.0
-          },
-          "Claude Sonnet 5.5": {
-            "high": 51.5,
-            "xhigh": 57.5
-          }
         }
       },
       "AA-Terminal-Bench-Science 0.1": {
@@ -3977,17 +3922,6 @@
             "high": 41.4,
             "medium": 15.2,
             "low": 2.4
-          }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 49.0,
-            "xhigh": 61.9,
-            "max": 59.0
-          },
-          "Claude Sonnet 5.5": {
-            "high": 34.3,
-            "xhigh": 52.4
           }
         }
       },
@@ -4059,37 +3993,6 @@
               957.9
             ]
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": [
-              1679.7,
-              1671.8,
-              1688.5
-            ],
-            "xhigh": [
-              1755.5,
-              1746.8,
-              1765.4
-            ],
-            "max": [
-              1794.4,
-              1784.5,
-              1804.1
-            ]
-          },
-          "Claude Sonnet 5.5": {
-            "high": [
-              1631.9,
-              1623.5,
-              1641.4
-            ],
-            "xhigh": [
-              1733.6,
-              1724.5,
-              1743.4
-            ]
-          }
         }
       },
       "AA-Omniscience v1.1 index": {
@@ -4115,17 +4018,6 @@
             "high": 43.7,
             "medium": 41.9,
             "low": 36.1
-          }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 42.4,
-            "xhigh": 43.1,
-            "max": 48.1
-          },
-          "Claude Sonnet 5.5": {
-            "high": 18.7,
-            "xhigh": 20.6
           }
         }
       },
@@ -4153,17 +4045,6 @@
             "medium": 48.3,
             "low": 46.2
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 64.8,
-            "xhigh": 65.5,
-            "max": 65.5
-          },
-          "Claude Sonnet 5.5": {
-            "high": 50.3,
-            "xhigh": 50.9
-          }
         }
       },
       "AA-Omniscience v1.1 hallucination rate (lower better)": {
@@ -4189,17 +4070,6 @@
             "high": 8.7,
             "medium": 12.5,
             "low": 18.8
-          }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 63.9,
-            "xhigh": 65.0,
-            "max": 50.3
-          },
-          "Claude Sonnet 5.5": {
-            "high": 63.6,
-            "xhigh": 61.7
           }
         }
       },
@@ -4227,17 +4097,6 @@
             "medium": 72.0,
             "low": 60.5
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 63.2,
-            "xhigh": 65.0,
-            "max": 69.5
-          },
-          "Claude Sonnet 5.5": {
-            "high": 59.4,
-            "xhigh": 65.5
-          }
         }
       },
       "MLCR-AA (read 8 Dec 2026)": {
@@ -4263,17 +4122,6 @@
             "high": 27.2,
             "medium": 20.0,
             "low": 22.2
-          }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 15.0,
-            "xhigh": 25.0,
-            "max": 27.8
-          },
-          "Claude Sonnet 5.5": {
-            "high": 18.9,
-            "xhigh": 20.6
           }
         }
       },
@@ -4301,17 +4149,6 @@
             "medium": 32.8,
             "low": 28.2
           }
-        },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": 28.8,
-            "xhigh": 26.6,
-            "max": 26.2
-          },
-          "Claude Sonnet 5.5": {
-            "high": 25.2,
-            "xhigh": 24.6
-          }
         }
       },
       "GDPval-AA (Elo)": {
@@ -4326,37 +4163,229 @@
               1757.0
             ]
           }
+        }
+      }
+    }
+  },
+  "claude": {
+    "date": "2026-12-08 (date run: 8 Dec 2026)",
+    "scope": "iteration-47: the Claude line's own AA rows at the rungs the router writes, read for the capability-first badge (Rule CF1). Derived by scripts/derive_badges.py; the SKILL.md badge table and every golden come from it.",
+    "source": "artificialanalysis.ai model pages and comparison pages for Claude Opus 5.5 and Claude Sonnet 5.5, read by plain GET on 8 Dec 2026 (iteration-46 worker; moved here from antigravity.anchors.*.claude_reference). Each row is AA's effort record of that name; no row is interpolated, an absent rung is n/p.",
+    "line_rungs": {
+      "Claude Sonnet 5.5": {
+        "D=2": "high",
+        "D=3 off the flagship list": "xhigh",
+        "D=3 analysis on a flagship tag": "xhigh"
+      },
+      "Claude Opus 5.5": {
+        "D=3 on the flagship list": "xhigh",
+        "max": "only under Rule M1 (D=3 and R=3, one indivisible novel decision)"
+      },
+      "Claude Haiku 5.5": {
+        "D<=1 (Rule H1)": "low or medium"
+      },
+      "Claude Fable 5.2": {
+        "biology-adjacent gate": "high"
+      }
+    },
+    "verified_iteration_47": "8 Dec 2026, plain GETs of artificialanalysis.ai/models/<slug> (claude-sonnet-5-5, claude-opus-5-5, gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen; embedded `initialModels` records parsed): all 214 Claude and Gemini figures in this file and in antigravity.anchors equal the live records (tolerance 0.06; Elo intervals 0.16), 0 differences. The OpenCode `#1` rows the table reads (DeepSeek V4.1 Flash 1017 Max, GLM-5.3-Flash Max, GLM-5.3 Max, Tencent Hy4, Gemini 4 Argon High) equal the live records on every non-Elo anchor; the AA-Briefcase and GDPval-AA Elo points of GLM-5.3-Flash, GLM-5.3, Hy4, Argon and MiMo-V2.6-Flash drifted up to 16 points since the 1 Dec read (AA re-estimates the Elo; DeepSeek's two rows, the only ones the knowledge-work cells read, are unchanged).",
+  "n_p_rows": {
+      "Claude Haiku 5.5": "AA lists only the Max record of Claude Haiku 5.5 (re-read 8 Dec 2026 by plain GET): no row at `low` or `medium` for any CF1 anchor. The line runs only at D <= 1, where the badge is OpenCode whatever the Claude pick, so no cell depends on it.",
+      "Claude Fable 5.2": "AA lists only the Max record of Claude Fable 5.2 (re-read 8 Dec 2026 by plain GET): no row at `high` for any CF1 anchor. The biology gate and the 1000+ file gate leave one arm (Claude), so no cell depends on it."
+    },
+    "anchors": {
+      "AA Intelligence Index v5.0.2": {
+        "Claude Opus 5.5": {
+          "high": 51.8,
+          "xhigh": 57.5,
+          "max": 59.1
         },
-        "claude_reference": {
-          "Claude Opus 5.5": {
-            "high": [
-              1710.4,
-              1690.8,
-              1730.0
-            ],
-            "xhigh": [
-              1838.6,
-              1817.2,
-              1860.0
-            ],
-            "max": [
-              1866.3,
-              1840.4,
-              1892.1
-            ]
-          },
-          "Claude Sonnet 5.5": {
-            "high": [
-              1552,
-              1531.9,
-              1572.1
-            ],
-            "xhigh": [
-              1744.8,
-              1723.0,
-              1766.5
-            ]
-          }
+        "Claude Sonnet 5.5": {
+          "high": 41.5,
+          "xhigh": 49.9
+        }
+      },
+      "AA Terminal-Bench 4.0": {
+        "Claude Opus 5.5": {
+          "high": 56.6,
+          "xhigh": 59.6,
+          "max": 59.6
+        },
+        "Claude Sonnet 5.5": {
+          "high": 43.9,
+          "xhigh": 57.1
+        }
+      },
+      "AA FrontierCode-AA 2.0": {
+        "Claude Opus 5.5": {
+          "high": 35.9,
+          "xhigh": 44.2,
+          "max": 46.9
+        },
+        "Claude Sonnet 5.5": {
+          "high": 25.5,
+          "xhigh": 35.6
+        }
+      },
+      "AA-HLE-Diamond": {
+        "Claude Opus 5.5": {
+          "high": 55.6,
+          "xhigh": 64.0,
+          "max": 67.9
+        },
+        "Claude Sonnet 5.5": {
+          "high": 33.8,
+          "xhigh": 44.1
+        }
+      },
+      "AA-CritPt v2 (Hard)": {
+        "Claude Opus 5.5": {
+          "high": 59.5,
+          "xhigh": 67.5,
+          "max": 68.0
+        },
+        "Claude Sonnet 5.5": {
+          "high": 51.5,
+          "xhigh": 57.5
+        }
+      },
+      "AA-Terminal-Bench-Science 0.1": {
+        "Claude Opus 5.5": {
+          "high": 49.0,
+          "xhigh": 61.9,
+          "max": 59.0
+        },
+        "Claude Sonnet 5.5": {
+          "high": 34.3,
+          "xhigh": 52.4
+        }
+      },
+      "AA-Briefcase": {
+        "Claude Opus 5.5": {
+          "high": [
+            1679.7,
+            1671.8,
+            1688.5
+          ],
+          "xhigh": [
+            1755.5,
+            1746.8,
+            1765.4
+          ],
+          "max": [
+            1794.4,
+            1784.5,
+            1804.1
+          ]
+        },
+        "Claude Sonnet 5.5": {
+          "high": [
+            1631.9,
+            1623.5,
+            1641.4
+          ],
+          "xhigh": [
+            1733.6,
+            1724.5,
+            1743.4
+          ]
+        }
+      },
+      "AA-Omniscience v1.1 index": {
+        "Claude Opus 5.5": {
+          "high": 42.4,
+          "xhigh": 43.1,
+          "max": 48.1
+        },
+        "Claude Sonnet 5.5": {
+          "high": 18.7,
+          "xhigh": 20.6
+        }
+      },
+      "AA-Omniscience v1.1 accuracy": {
+        "Claude Opus 5.5": {
+          "high": 64.8,
+          "xhigh": 65.5,
+          "max": 65.5
+        },
+        "Claude Sonnet 5.5": {
+          "high": 50.3,
+          "xhigh": 50.9
+        }
+      },
+      "AA-Omniscience v1.1 hallucination rate (lower better)": {
+        "Claude Opus 5.5": {
+          "high": 63.9,
+          "xhigh": 65.0,
+          "max": 50.3
+        },
+        "Claude Sonnet 5.5": {
+          "high": 63.6,
+          "xhigh": 61.7
+        }
+      },
+      "AA AutomationBench-AA": {
+        "Claude Opus 5.5": {
+          "high": 63.2,
+          "xhigh": 65.0,
+          "max": 69.5
+        },
+        "Claude Sonnet 5.5": {
+          "high": 59.4,
+          "xhigh": 65.5
+        }
+      },
+      "MLCR-AA (read 8 Dec 2026)": {
+        "Claude Opus 5.5": {
+          "high": 15.0,
+          "xhigh": 25.0,
+          "max": 27.8
+        },
+        "Claude Sonnet 5.5": {
+          "high": 18.9,
+          "xhigh": 20.6
+        }
+      },
+      "GDP.pdf": {
+        "Claude Opus 5.5": {
+          "high": 28.8,
+          "xhigh": 26.6,
+          "max": 26.2
+        },
+        "Claude Sonnet 5.5": {
+          "high": 25.2,
+          "xhigh": 24.6
+        }
+      },
+      "GDPval-AA (Elo)": {
+        "Claude Opus 5.5": {
+          "high": [
+            1710.4,
+            1690.8,
+            1730.0
+          ],
+          "xhigh": [
+            1838.6,
+            1817.2,
+            1860.0
+          ],
+          "max": [
+            1866.3,
+            1840.4,
+            1892.1
+          ]
+        },
+        "Claude Sonnet 5.5": {
+          "high": [
+            1552,
+            1531.9,
+            1572.1
+          ],
+          "xhigh": [
+            1744.8,
+            1723.0,
+            1766.5
+          ]
         }
       }
     }

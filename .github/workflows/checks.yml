@@ -23,8 +23,13 @@ jobs:
         run: python scripts/check_policy_sync.py
       - name: OpenCode pool, rows and badge table
         run: python scripts/check_opencode_pool.py
-      - name: Antigravity arm (derived table, AG-OPT, rungs, SKILL.md bytes)
+      - name: Antigravity arm and the CF1 badge table (derived from the evidence, AG-OPT, rungs, SKILL.md bytes)
         run: python scripts/check_antigravity.py
+      - name: CF1 and AG2 derivations (selftests) and goldens derived from the cf1 specs
+        run: |
+          python scripts/derive_antigravity_rows.py --selftest
+          python scripts/derive_badges.py --selftest
+          python scripts/derive_goldens.py --check
       - name: Worked examples agree with goldens
         run: python scripts/check_examples.py
       - name: README facts match the data (counts, pool, iteration, tiers)
