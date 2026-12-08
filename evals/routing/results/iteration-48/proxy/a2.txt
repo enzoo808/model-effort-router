@@ -1,0 +1,10 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: a2
+# first_write: PASS
+# grade_detail: Claude: Haiku 5.5 correct, effort=medium; Antigravity: Gemini 4 Hydrogen low; OpenCode: #1 DeepSeek V4.1 Flash low, #2 GLM-5.3-Flash low; recommended=opencode (correct); evidence ok; notes ok (peak hours cost 2×)
+
+Claude: Haiku 5.5 · effort: medium
+Antigravity: Gemini 4 Hydrogen · effort: low
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
+Evidence: Summarising a transcript is D=1 with no capability row: the three lines tie and the fixed order puts OpenCode first.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.

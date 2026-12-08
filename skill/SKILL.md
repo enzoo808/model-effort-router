@@ -728,7 +728,7 @@ Only when the Claude line is `Opus 5.5` / `Fable 5.2` and **not** `opusplan` (`O
 
 ## Output format
 
-Four lines — or the single `Clarify:` line when Step 0 blocks (Rule S0). **Every other answer prints all four, in this order**; CF1 only decides which arm carries the badge, it never removes a line. OpenCode gated prints `OpenCode: use Claude — <reason>`. The Antigravity line always names a Gemini 4 model and rung (AG1), with ` — not recommended: <reason, ≤ 12 words>` where AG1 says so; only TG1 prints `Antigravity: use Claude — <reason, ≤ 20 words>`. An arm that loses the badge prints its models without it.
+Four lines — or the single `Clarify:` line when Step 0 blocks (Rule S0). **Every other answer prints all four, in this order, and always in English** (never translate the labels, `✅ RECOMMENDED AI`, or ` — not recommended:` even for a non-English prompt); CF1 only decides which arm carries the badge, it never removes a line. OpenCode gated prints `OpenCode: use Claude — <reason>`. The Antigravity line always names a Gemini 4 model and rung (AG1), with ` — not recommended: <reason, ≤ 12 words>` where AG1 says so; only TG1 prints `Antigravity: use Claude — <reason, ≤ 20 words>`. An arm that loses the badge prints its models without it.
 
 ```
 Claude: [✅ RECOMMENDED AI · ]<Model> · effort: <level>[ · ultracode]

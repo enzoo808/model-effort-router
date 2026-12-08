@@ -1,0 +1,20 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: l1
+# first_write: FAIL
+# grade_detail: Claude: effort 'high', expected 'medium'
+# class: R (reading: D=2 instead of D=1 on both Claude and Antigravity)
+
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence
+OpenCode: use Claude — no independent OSWorld row exists for any pool model.
+Evidence: Driving the portal GUI is computer-use: OpenCode declines unverified and Antigravity is not recommended, so Claude takes the badge.
+
+# rerun_1: FAIL
+# rerun_grade_detail: Claude: effort 'high', expected 'medium'
+
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for computer-use
+OpenCode: use Claude — computer-use gate: no independent OSWorld row exists for any pool model.
+Evidence: Browser click-through is computer-use: OpenCode is gated and Antigravity is not recommended, so Claude takes the badge by elimination.
+
+Skipped nothing else; risk: this routes only — it does not run the portal click-through, and your saved session/credentials stay your responsibility.

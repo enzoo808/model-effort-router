@@ -675,7 +675,7 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 
 ## Çıktı formatı
 
-**Dört satır** (Adım 0 bloklarsa yalnız tek `Clarify:` satırı — model, rozet, `Evidence:` yok). **Her diğer cevap dördünü de bu sırayla yazar**; CF1 yalnız rozeti hangi kolun taşıdığını belirler, bir satırı asla kaldırmaz. OpenCode kapılıysa `OpenCode: use Claude — <gerekçe>` yazar. Antigravity satırı her zaman bir Gemini 4 modeli ve kademe adlandırır (AG1); AG1'in söylediği yerde ` — not recommended: <gerekçe, ≤ 12 kelime>` ekler; yalnız TG1 `Antigravity: use Claude — <gerekçe, ≤ 20 kelime>` yazar. Rozeti kaybeden kol modellerini rozetsiz yazar.
+**Dört satır** (Adım 0 bloklarsa yalnız tek `Clarify:` satırı — model, rozet, `Evidence:` yok). **Her diğer cevap dördünü de bu sırayla ve her zaman İngilizce yazar** (prompt başka dilde olsa bile etiketleri, `✅ RECOMMENDED AI` rozetini veya ` — not recommended:` ekini çevirme); CF1 yalnız rozeti hangi kolun taşıdığını belirler, bir satırı asla kaldırmaz. OpenCode kapılıysa `OpenCode: use Claude — <gerekçe>` yazar. Antigravity satırı her zaman bir Gemini 4 modeli ve kademe adlandırır (AG1); AG1'in söylediği yerde ` — not recommended: <gerekçe, ≤ 12 kelime>` ekler; yalnız TG1 `Antigravity: use Claude — <gerekçe, ≤ 20 kelime>` yazar. Rozeti kaybeden kol modellerini rozetsiz yazar.
 
 ```
 Claude: [✅ RECOMMENDED AI · ]<Model> · effort: <seviye>[ · ultracode]

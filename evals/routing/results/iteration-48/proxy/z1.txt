@@ -1,0 +1,10 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: z1
+# first_write: PASS
+# grade_detail: Claude: Sonnet 5.5 correct, effort=high; Antigravity: Gemini 4 Hydrogen high; OpenCode: #1 GLM-5.3-Flash max, #2 GLM-5.3 max; recommended=antigravity (correct); evidence ok; notes ok (review note)
+
+Claude: Sonnet 5.5 · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while Sonnet leads accuracy (50.3% vs 48.2%): low-confidence.
+Do not apply without human review.
