@@ -12,7 +12,7 @@ Facts only; no rule id added, removed or renamed; no derived pair, badge cell or
 - **Step 5** cap USD 15 → USD 60 for a limited time (console banner); still never selected (one AA row, a preview-named Arena row). **SubQ Savant 1.4 Free** is never selected (FR1: no paid twin, no AA or Arena row). Beam Contributor's tag now reads "limited regions".
 - **Bytes.** SKILL.md 78,965 → 78,961 (limit 79,000). The saved iteration-44 cuts patch no longer applies (its hunks went in with iteration-44), so the two new rows were paid for with zero-routing-impact cuts: restated or duplicated figures in rows 2, 4, 8, 11, 17, 19, 20, 21, the row-10 sentence, one E1 aside, the Haiku roster row's token detail and the "If detail is needed" section pointers (all of it stays in `opencode-benchmarks.md` / the evidence file).
 - **Mirrors.** `routing_policy.json` (pool 23, tiers, variants, VR1 / FR1 blocks copied from SKILL.md), both READMEs, hero chip, the Turkish fallback.
-- **Checks.** Six CI commands green on a `git archive` copy (selftest 56/56). Cold run (`results/iteration-45/`, six canaries, fresh Sonnet 5.5 agents): 5/6 first write; `ter1` missed twice (class A, tag reading `agentic-code` vs `terminal-tool`, passed in iteration-44), left open with no edit.
+- **Checks.** Six CI commands green on a `git archive` copy (selftest 56/56). Cold run (`results/iteration-45/`, six canaries, fresh Sonnet 5.5 agents): 5/6 first write; ter1 5/6, A/B shows variance, no routing edit (`ter1` missed twice; fresh runs of the iteration-44 text 1/3, of the iteration-45 text 0/3; class A, tag reading `agentic-code` vs `terminal-tool`).
 
 ## iteration-44 (3 Dec 2026): VR1 value-ratio selection replaces the by-name premium tier
 

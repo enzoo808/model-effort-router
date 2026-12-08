@@ -24,11 +24,11 @@ dominant capability the task named. Graded by `evals/routing/grade_routing.py` (
 | `kw1` | knowledge-work | PASS | — | — |
 | `a4` | latency-volume | PASS | — | — |
 
-**5/6 on the first write; `ter1` missed twice → 5/6 effective.**
+**5/6 on the first write; `ter1` missed twice → 5/6 effective: ter1 5/6, A/B shows variance, no routing edit** (`ab-ter1.md`: main's iteration-44 text 1/3, iteration-45 text 0/3).
 
-## The miss: `ter1` — class A, open, no edit
+## The miss: `ter1` — class A, agent variance, no edit
 
 Both agents printed the `agentic-code` left-column pair and cited FrontierCode-AA 2.0 in `Evidence:` (an `agentic-code` anchor): the prompt (a hermetic test harness wired into
-`make test`, six packages' suites passing) fits `agentic-code` as well as `terminal-tool`. The golden pair and the rule rows are untouched by iteration-45; `ter1` passed on the first write in
-the iteration-44 run, so this is the same intermittent tag-reading seen on `c1`/`tg6` there, not a rule change. The Claude line and effort were correct both times. No clarity edit was made: the
-tag table's generic wording is not changed by this iteration and SKILL.md has 39 bytes of headroom; the maintainer decides whether to add a tie-break sentence for build-and-test-loop prompts.
+`make test`, six packages' suites passing) fits `agentic-code` as well as `terminal-tool`. **A/B (`ab-ter1.md`, 3 fresh runs per arm):** the iteration-44 text from `main` passes 1/3, the iteration-45 text 0/3, so the
+miss is not a regression from this iteration's cuts; the golden pair and the rule rows are untouched by it. The Claude line and effort were correct in every run. SKILL.md is unchanged; whether to add a
+tie-break sentence for build-and-test-loop prompts is left to the maintainer.
