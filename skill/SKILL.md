@@ -282,6 +282,7 @@ decision (Rule B1).
 > `terminal-tool` the scale demands. A workflow design whose decisions are
 > conflict resolution and rollback is `workflow-automation` alone; add
 > `deep-reasoning` only for a proof, a new algorithm or a derivation.
+> Building software that reconciles conflicting requirements across modules is `agentic-code` alone.
 >
 > `parallel-independent` is **inert** (neither arm has a mechanism for it): route by the underlying tag.
 >
@@ -641,7 +642,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 <!-- /rule:BD1 -->
 
 <!-- rule:MECH1 -->
-**MECH1 · mechanism rows.** `ultracode` driven by `O = high`, or a task routed to `opusplan`, names something OpenCode does not have, so it decides the badge for Claude unless the other capability row carries a benchmark direction under BD1, which wins.
+**MECH1 · mechanism rows.** `ultracode` driven by `O = high`, or a task routed to `opusplan`, names something OpenCode does not have, so it decides the badge for Claude unless the other capability row carries a benchmark direction under BD1, which wins. When MECH1 decides, `Evidence:` names the mechanism and says neither `tie` nor `low-confidence`: the table's marks describe a CF1 result, which MECH1 replaced.
 <!-- /rule:MECH1 -->
 
 <!-- rule:CF1 -->

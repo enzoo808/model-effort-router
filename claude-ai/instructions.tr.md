@@ -321,7 +321,7 @@ rozet kararına kanıt getirebilir (Kural B1).
 | **instruction-following** | katı biçim/şema uyumu | kendi başına asla baskın değil |
 
 Siber güvenlik ayrışır: **saldırı amaçlı** Adım 1 kapısıdır; **savunma** avı
-`deep-reasoning` + ölçeğe göre `agentic-code`/`terminal-tool`'dur. Kararları çatışma çözümü ve geri alma olan bir iş akışı tasarımı tek başına `workflow-automation`'dır; `deep-reasoning`'i yalnızca bir kanıt, yeni bir algoritma veya bir türetme için ekle.
+`deep-reasoning` + ölçeğe göre `agentic-code`/`terminal-tool`'dur. Kararları çatışma çözümü ve geri alma olan bir iş akışı tasarımı tek başına `workflow-automation`'dır; `deep-reasoning`'i yalnızca bir kanıt, yeni bir algoritma veya bir türetme için ekle. Modüller arasında çelişen gereksinimleri uzlaştıran yazılım geliştirmek tek başına `agentic-code`'dur.
 
 `orchestration` yalnız **O1** tetiklenince etikettir — UC1'in *genişlik* kolu (`W=3 ∧ D≥2`) faz sıralaması değil
 yürütme genişliğidir ve etiketi baskın yapmaz. `parallel-independent` **etkisizdir** (hiçbir arm'da mekanizması yok):
@@ -632,7 +632,7 @@ Model adlandıran üç satırı — **Claude satırı**, **Antigravity satırı*
 <!-- rule:MECH1 -->
 **MECH1.** `O=high` ile sürülen `ultracode` veya `opusplan`a giden görev, OpenCode'un sahip olmadığı bir şeyi
 adlandırır → rozeti Claude'a verir, **tek istisna:** diğer capability satırı BD1 altında benchmark yönü
-taşıyorsa o kazanır.
+taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adlandırır ve ne `tie` ne `low-confidence` der: tablonun işaretleri MECH1'in yerini aldığı bir CF1 sonucunu anlatır.
 <!-- /rule:MECH1 -->
 
 <!-- rule:CF1 -->
