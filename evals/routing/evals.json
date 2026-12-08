@@ -1125,7 +1125,7 @@
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | A1: deep-reasoning is on the flagship list and the user states an earlier flagship-tier run at xhigh fell short, so the Claude line becomes Fable 5.2 at its D=3 rung (xhigh, R<=2 so no max); the 1000+ files gate is a separate scale gate that also leaves effort to D (xhigh at D=3), not the biology gate's fixed high; a shortfall on the Claude arm does not escalate OpenCode (the pair is the reasoning row's right column; iteration-37: Argon is out on confidential work, NC1); DeepSeek line, then the speed line (Fable 5.2 has /fast: 2.5x, USD 16/80 against 8/40). New in iteration-27; expectation reviewed against the rules, not an independent golden.",
-      "golden_output": "Claude: Fable 5.2 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Opus 5.5 xhigh fell short, so the Claude line escalates to Fable 5.2 (AA publishes no row at that rung); with Claude out, Antigravity leads OpenCode on HLE-Diamond and CritPt v2.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Fable 5.2 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Opus 5.5 xhigh fell short, so the Claude line escalates to Fable 5.2 (AA publishes no row at that rung); the table's first other arm is Antigravity, a tie on HLE-Diamond and CritPt v2.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -1137,9 +1137,9 @@
         ],
         "d": 3,
         "shortfall": "Claude",
-        "evidence": "Opus 5.5 xhigh fell short, so the Claude line escalates to Fable 5.2 (AA publishes no row at that rung); with Claude out, Antigravity leads OpenCode on HLE-Diamond and CritPt v2."
+        "evidence": "Opus 5.5 xhigh fell short, so the Claude line escalates to Fable 5.2 (AA publishes no row at that rung); the table's first other arm is Antigravity, a tie on HLE-Diamond and CritPt v2."
       },
-      "expected_tie": false,
+      "expected_tie": true,
       "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
     },
     {
@@ -1735,7 +1735,7 @@
     {
       "id": "ctx1",
       "eval_name": "Context over 512k (AG1 declines, CF1 a): the whole-monorepo read leaves Claude and OpenCode, which tie because OpenCode has no new-scale MLCR-AA row",
-      "prompt": "Read the whole export of our monorepo — about 700k tokens, every service and shared library — and map which service depends on which shared library, so we can see what a change to each library would touch.",
+      "prompt": "Read the whole export of our monorepo — about 700k tokens, every service and shared library — and explain how the services' use of the shared libraries overlaps and where the coupling is riskiest, so we can decide which libraries to split out first.",
       "expected_claude": "Sonnet 5.5 · effort: high",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",

@@ -87,7 +87,7 @@ def decide(spec: dict, bundle) -> dict:
     if sf == "Antigravity" and order[0][0] == "Antigravity":
         order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
     if sf == "Claude":
-        order = remove(c, order, "Claude") + [("Claude", "")]
+        order = [x for x in order if x[0] != "Claude"] + [("Claude", "")]   # the table's own marks stay
     agm = ag_res[(row, str(d))]
     ag = ("model", (dag.SHORT[agm["model"]], agm["rung"]))
     if spec.get("ag_decline"):                     # AG1 declines on the context window (> 512k): the line names no model
