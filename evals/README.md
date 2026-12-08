@@ -1,10 +1,10 @@
 # model-secici eval set
 
-> **iteration-47 (8 Dec 2026): the capability-first badge (Rule CF1), 72 evals.**
+> **iteration-47 (8 Dec 2026): the capability-first badge (Rule CF1), 73 evals.**
 >
 > - **Goldens are derived.** Every non-blocked eval carries a `cf1` spec (row(s), depth, NC1, analysis, a stated limit or shortfall, a gate); `scripts/derive_goldens.py` derives `expected_recommended` (may now be `antigravity`), `expected_antigravity` (on every eval), `expected_low_confidence`, `expected_tie` and the badge, Antigravity and Evidence lines of the golden from `scripts/derive_badges.py`. `--check` runs in CI.
 > - **Grader.** Four lines are mandatory (`Claude:`, `Antigravity:`, `OpenCode:`, `Evidence:`, in order); the self-test mutates a golden (drops each line, swaps two) and fails if the grader accepts it. `tie` and `low-confidence` in the Evidence line are graded both ways.
-> - **New evals.** `lc1` (long-context: an unrated OpenCode line makes the cell a tie, OpenCode first), `lim1` (a stated Antigravity limit removes the arm), `kw2` (knowledge-work at `D = 3`: the one cell where Claude leads), each with a Turkish mirror (`lc1tr`, `lim1tr`, `kw2tr`). Evals 66 -> 72.
+> - **New evals.** `ctx1` (context over 512k: Antigravity declines), `lc1` (long-context: an unrated OpenCode line makes the cell a tie, OpenCode first), `lim1` (a stated Antigravity limit removes the arm), `kw2` (knowledge-work at `D = 3`: the one cell where Claude leads), each with a Turkish mirror (`lc1tr`, `lim1tr`, `kw2tr`). Evals 66 -> 73.
 > - **Moved goldens.** The badge moved in most evals (Antigravity leads most cells); `c2`, `d1`, `v1` put GLM-5.3-Flash first (two dominant tags: the stronger first stage decides); `o3` yields to a clean Antigravity lead (MECH1's exception). The cold run is in `results/iteration-47/`.
 
 > **iteration-36 (18 Nov 2026): the Turkish mirror, a rule ledger, `dg1`.**

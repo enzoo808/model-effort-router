@@ -89,7 +89,10 @@ def decide(spec: dict, bundle) -> dict:
     if sf == "Claude":
         order = remove(c, order, "Claude") + [("Claude", "")]
     agm = ag_res[(row, str(d))]
-    return {"order": order, "ag": ("model", (dag.SHORT[agm["model"]], agm["rung"])), "row": row,
+    ag = ("model", (dag.SHORT[agm["model"]], agm["rung"]))
+    if spec.get("ag_decline"):                     # AG1 declines on the context window (> 512k): the line names no model
+        ag = ("use", spec["ag_decline"].split(" — ")[0])
+    return {"order": order, "ag": ag, "row": row,
             "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated"}
 
 
@@ -113,7 +116,7 @@ def evidence(spec: dict, dec: dict) -> str | None:
             return pre + "D≤1 has no capability row, so the fixed order OpenCode, Antigravity, Claude gives %s." % arm
         return "D≤1: no capability row decides, so the three lines tie and the fixed order OpenCode, Antigravity, Claude puts OpenCode first."
     an = " and ".join(B.SHORT_ANCHOR[a] for a in B.anchors_of(dec["row"]))
-    who = {"OpenCode": "OpenCode `#1`", "Antigravity": "Gemini 4 %s %s" % dec["ag"][1], "Claude": "the Claude line"}[arm]
+    who = "OpenCode `#1`" if arm == "OpenCode" else "the Claude line" if arm == "Claude" else "Gemini 4 %s %s" % dec["ag"][1]
     if mark == "=":
         if dec.get("unrated"):
             return pre + "No anchor is published for two lines at the rungs they run (%s), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives %s." % (an, arm)
@@ -133,7 +136,7 @@ def rewrite_golden(item: dict, spec: dict, dec: dict) -> str:
     if kind == "model":
         lines[idx["Antigravity:"]] = "Antigravity: Gemini 4 %s · effort: %s" % val
     else:
-        lines[idx["Antigravity:"]] = "Antigravity: " + (spec.get("ag_text") or GATE_AG[spec["gate"]])
+        lines[idx["Antigravity:"]] = "Antigravity: " + (spec.get("ag_decline") or spec.get("ag_text") or GATE_AG[spec["gate"]])
     first = dec["order"][0][0]
     i = idx[first + ":"]
     label = first + ":"
