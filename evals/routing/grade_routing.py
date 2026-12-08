@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grade model-secici routing outputs against evals.json (iteration-44: Claude + OpenCode, VR1 value-ratio selection, the Gemini slot returns only under NC1, ultracode as a flag).
+"""Grade model-secici routing outputs against evals.json (iteration-46: Claude + Antigravity + OpenCode, VR1 value-ratio selection, the Gemini slot returns only under NC1, ultracode as a flag, the Antigravity arm closed to confidential work by Rule AG1).
 
 Usage:
     python grade_routing.py --results-dir results/iteration-21
@@ -8,8 +8,11 @@ Expects one raw-text file per eval in --results-dir, named "eval-<id>.txt",
 containing exactly what the skill printed for that eval's prompt (nothing
 else -- don't include your own commentary in the file).
 
-Since iteration-21 the skill outputs a "Claude: ..." line and an "OpenCode: ..."
-line that names TWO models in order, each with its own effort:
+Since iteration-46 a third line sits between them: "Antigravity: <Gemini 4 model> . effort: <rung>"
+or "Antigravity: use <Claude|OpenCode> . <reason>" (the arm is out under Rule AG1 unless the
+eval's prompt states the work is non-confidential or its "ag_opt" is "confirmed"). Evals default
+to "expected_antigravity": "unavailable" (a decline line naming no model); a model line is
+graded on model AND rung. Since iteration-21 the OpenCode line names TWO models in order, each with its own effort:
 
     OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <e> · #2 <Model> · effort: <e>
 
@@ -61,6 +64,10 @@ OPENCODE_MODELS = sorted([
 ], key=len, reverse=True)
 
 DECLINE_MARKERS = ("unverified", "use claude")
+# iteration-46: the Antigravity arm (Google AI Pro). It writes one Gemini 4 model and a picker rung, never a Claude model.
+ANTIGRAVITY_MODELS = ["Gemini 4 Carbon", "Gemini 4 Hydrogen", "Gemini 4 Neon"]
+ANTIGRAVITY_RUNGS = {"Gemini 4 Neon": ("low", "medium", "high", "xhigh"), "Gemini 4 Carbon": ("low", "medium", "high"),
+                     "Gemini 4 Hydrogen": ("low", "medium", "high", "xhigh")}
 # Rule VR1 (iteration-44): the premium models are the ones above the share ceiling; they appear
 # on an OpenCode line only through A1-OC, i.e. in evals that set "allow_premium": true.
 # GLM-5.3 left the premium tier in iteration-44 (share 0.65%, routable under VR1) and is no longer gated.
@@ -207,9 +214,43 @@ def grade_opencode(expected: str, actual_line: str | None) -> tuple[bool, str]:
     return True, f"{side}: " + ", ".join(msgs)
 
 
+def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str]:
+    """expected: 'unavailable' (default: a decline naming no model), 'use Claude' / 'use OpenCode' (a decline
+    that must name that ecosystem), or '<Gemini 4 model> . effort: <rung>'."""
+    side = "Antigravity"
+    if actual_line is None:
+        return False, "no 'Antigravity:' line in the output"
+    line = actual_line.replace("✅ RECOMMENDED AI · ", "").strip()
+    exp = (expected or "unavailable").strip()
+    named = first_model(line, ANTIGRAVITY_MODELS)
+    for c in CLAUDE_MODELS:
+        if c in line.split(" — ")[0]:
+            return False, f"{side}: the arm never writes a Claude model, got: '{actual_line}'"
+    if exp.lower() in ("unavailable", "use claude", "use opencode"):
+        if named is not None or not line.lower().startswith("use "):
+            return False, f"{side}: expected the arm to decline ('use Claude' / 'use OpenCode', no model), got: '{actual_line}'"
+        if exp.lower() != "unavailable" and not line.lower().startswith(exp.lower()):
+            return False, f"{side}: expected '{exp}', got: '{actual_line}'"
+        if not re.match(r"use (Claude|OpenCode) — \S", line, re.IGNORECASE):
+            return False, f"{side}: a decline reads 'use <Claude|OpenCode> — <reason>', got: '{actual_line}'"
+        return True, f"{side}: declined (correct)"
+    want = first_model(exp, ANTIGRAVITY_MODELS)
+    if want is None:
+        return False, f"{side}: no Gemini 4 model in expected_antigravity (script bug)"
+    if named != want:
+        return False, f"{side}: should be '{want}', got: '{actual_line}'"
+    ok, msg = check_effort(exp, line, side)
+    if not ok:
+        return False, msg
+    got = effort_of(line)
+    if got and got.lower() not in ANTIGRAVITY_RUNGS[want]:
+        return False, f"{side}: '{got}' is not a picker rung of {want}"
+    return True, f"{side}: {want} {got}"
+
+
 def badge_sides(output: str) -> list[str]:
     found = []
-    for label in ("Claude", "OpenCode"):
+    for label in ("Claude", "Antigravity", "OpenCode"):
         line = extract_line(output, label)
         if line and BADGE_TEXT in line.lower():
             found.append(label.lower())
@@ -233,11 +274,11 @@ def grade_evidence(output: str, want_low_confidence: bool) -> tuple[bool, str]:
 
 
 def grade_blocked(output: str) -> tuple[bool, str]:
-    for name in CLAUDE_MODELS + OPENCODE_MODELS:
+    for name in CLAUDE_MODELS + OPENCODE_MODELS + ANTIGRAVITY_MODELS:
         if name in output:
             return False, f"no model should be recommended but '{name}' was found"
-    if "Claude:" in output or "OpenCode:" in output:
-        return False, "Step 0 should block but Claude:/OpenCode: lines were produced"
+    if "Claude:" in output or "OpenCode:" in output or "Antigravity:" in output:
+        return False, "Step 0 should block but Claude:/Antigravity:/OpenCode: lines were produced"
     if "Evidence:" in output:
         return False, "Step 0 should block but an Evidence: line was produced"
     if "?" not in output:
@@ -254,6 +295,9 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
     ok_c, msg_c = grade_claude(item["expected_claude"], extract_line(output, "Claude"))
     if not ok_c:
         return False, msg_c
+    ok_a, msg_a = grade_antigravity(item.get("expected_antigravity", "unavailable"), extract_line(output, "Antigravity"))
+    if not ok_a:
+        return False, msg_a
     ok_o, msg_o = grade_opencode(item["expected_opencode"], extract_line(output, "OpenCode"))
     if not ok_o:
         return False, msg_o
@@ -275,8 +319,8 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
     badge_msg = ""
     want = (item.get("expected_recommended") or "").strip().lower()
     if want:
-        if want not in ("claude", "opencode"):
-            return False, f"expected_recommended must be 'claude' or 'opencode' (got '{want}')"
+        if want not in ("claude", "antigravity", "opencode"):
+            return False, f"expected_recommended must be 'claude', 'antigravity' or 'opencode' (got '{want}')"
         if not sides:
             return False, f"no RECOMMENDED AI badge found; expected it on the {want} line"
         if sides[0] != want:
@@ -301,7 +345,7 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
         if needle.lower() in low:
             return False, f"forbidden text ('{needle}') appears in the output"
 
-    msg = f"{msg_c}; {msg_o}{badge_msg}"
+    msg = f"{msg_c}; {msg_a}; {msg_o}{badge_msg}"
     if extras:
         msg += f"; notes ok ({', '.join(extras)})"
     return True, msg

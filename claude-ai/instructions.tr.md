@@ -1,6 +1,6 @@
 # Claude.ai Proje Talimatı
 
-<!-- routing-policy-version: iteration-45 -->
+<!-- routing-policy-version: iteration-46 -->
 
 > **Bu artık fallback yöntemi.** claude.ai 29 Temmuz 2026 itibarıyla native
 > custom Skills destekliyor (Settings > Features > Custom Skills, Pro/Max/
@@ -155,6 +155,12 @@ efor `low`.
 | `latency-volume` | DeepSeek V4.1 Flash · MiMo-V2.6-Flash | aynı | 142 t/s (DeepSeek 1017, AA 11 Kas; eski revizyon 222) / 62 t/s (MiMo-V2.6-Flash) (NC1: GPT 6 Luna #2) |
 | `orchestration`, `parallel-independent` | altta yatan etikete göre | | `ultracode` Claude satırında |
 | başka her şey | DeepSeek V4.1 Flash · GLM-5.3-Flash | aynı | kanıt yok → VR1 Index v5.0.2 üzerinde: DeepSeek 32.4 (E 2.34) eşit GLM-5.3-Flash 27.7 (E 2.00) — solda düşük share_eff, sağda yüksek perf |
+
+<!-- rule:AG1 -->
+**AG1 · Antigravity kapısı (iteration-46).** Google, Antigravity etkileşimlerini ürünlerini geliştirmek için kullanır ve personeli bunları okuyabilir (Şartlar §5; Ayarlar'dan çıkılabilir); bu yüzden kol **gizli iş için — varsayılan — elenir; `AG-OPT` `unconfirmed` olduğu sürece**. `AG-OPT: confirmed` (kullanıcı veri kullanımının kapalı olduğunu söylerse) ya da NC1 kapıyı kaldırır; ikisini de asla tondan çıkarma. Kol ayrıca model vermeden geri çekilir: saldırgan güvenlik, biyoloji-yakın Ar-Ge, bilgisayar-kullanımı, TG1, `latency-volume` (ilk-token satırı yok) ve 512k üstü bağlam (Neon'un harness içi sınırı; Carbon ve Hydrogen n/p). Kapalı kol: `Antigravity: use <rozeti tutan ekosistem, yoksa Claude> — <gerekçe, ≤ 20 kelime>`.
+<!-- /rule:AG1 -->
+
+AG-OPT: unconfirmed
 
 <!-- rule:PO1 -->
 **PO1 (çift sırası).** Her satırın çifti ve sırası Kural VR1'den gelir; `derive_opencode_rows.py` türetir. İki baskın etikette `#1`, rozeti belirleyen etiketin satırından gelir (iki hücre de verimliliğe düştüyse iki satırın `#1`'lerinden kota-verimli olan önce gelir); `#2` diğer satırın `#1`'i (aynı modelse o satırın `#2`'si). İki baskın etiket varsa ve Argon `#1`'deyse (GM1, NC1), `#2` iki satırın önceki `#1`'lerinden kota-verimli olandır; rozeti hangi satırın belirlediği fark etmez. Kota-verimli, tabana çekilmiş `share_eff` değil, ham `görev/ay`'ı daha yüksek olandır. Yalnız çifti sıralar, rozet SM1'e göre.
@@ -502,6 +508,25 @@ kullanan biri Claude.ai'daysa, `opusplan` hiç önerme — Adım 3'ün normal
 sonucu (düz Opus 5.5 · `xhigh`; `max` yalnız M1) geçerli kalır. `opusplan`'ın tam kuralları ve
 teşhis kriterleri için Claude Code kurulumundaki `SKILL.md`'ye bak.
 
+<!-- rule:AG2 -->
+**AG2 · Antigravity satırı.** Tek bir Gemini modeli, tek kademe, aşağıdaki satırın hücresinden. Seçicide Opus 5.5 ve Sonnet 5.5 de var ama kademelerinin AA'daki karşılığı doğrulanmadı; kol asla Claude modeli yazmaz. Derinliğe göre kademe: `D ≤ 1` `low`, `D = 2` `high`, `D = 3` modelin en üst kademesi — Neon ve Hydrogen için `xhigh` (seçicideki Extra High), Carbon için `high` — başka kademe asla. `scripts/derive_antigravity_rows.py` her hücreyi `opencode-evidence.json`'dan türetir: satırın çıpalarında o kademelerde perf, en iyinin %85'i içindeki adaylar, sonra 1,10'luk eşitlik bandında en ucuzu (Hydrogen, sonra Carbon — maliyeti n/p, ortada sayılır —, sonra Neon). Kota yalnız yüzde olarak gösterilir, bu yüzden pay hesaplanmaz. `✓` = model Claude satırının gerisinde değil (AG3); `↑` = satırın en güçlü modeli, belirtilen bir Antigravity yetersizliği satırı oraya taşır — `↑` yoksa satır `use Claude` olur ve rozet Claude'a gider. İki baskın etiket: rozeti belirleyen satır.
+<!-- /rule:AG2 -->
+
+`D ≤ 1`, her etiket: **Carbon** `low`. `orchestration` ve `parallel-independent`: alttaki etiket.
+
+| Dominant capability | `D = 2` · `high` | `D = 3` · top rung |
+|---|---|---|
+| `agentic-code` | Carbon ✓ ↑Neon | Carbon ↑Neon |
+| `terminal-tool` | Carbon ✓ | Carbon ✓ |
+| `deep-reasoning` | Carbon ✓ | Carbon ✓ |
+| `knowledge-work` | Carbon ↑Neon | Neon |
+| `workflow-automation` | Hydrogen ✓ ↑Neon | Hydrogen ✓ ↑Neon |
+| `long-context` | Hydrogen ✓ ↑Neon | Neon ✓ |
+| `research-synthesis` | Hydrogen | Hydrogen |
+| `science` | Carbon ✓ | Carbon ✓ |
+| `doc-data-understanding` | Neon ✓ | Hydrogen ✓ ↑Carbon |
+| anything else | Carbon ✓ | Carbon ✓ ↑Neon |
+
 ## Adım 4 — Kota koruma ve doğruluk kuralları
 
 **1. R=3 → insan onayı notu.** Model/efor değişmez; çıktıya "insan onayı
@@ -623,6 +648,10 @@ veya bağlam penceresi OpenCode'u dışarıda bırakıyorsa; ya da MECH1 geçerl
 `R = 3` ve `D ≥ 2` ve baskın satır Claude'a eğiliyorsa. Her `D ≤ 1` görev ve diğer her `D = 2` görev OpenCode'tur: bütçe çifti orada çıtayı
 geçer, ve yalnız daha zor görevlerde görünen bir Claude yönü Claude'un kotasını harcamak için sebep değildir.
 
+<!-- rule:AG3 -->
+**AG3 · Antigravity rozeti.** Yalnız SM1 rozeti yetenek gerekçesiyle Claude'a veriyorsa — sert kapı, MECH1 ya da belirtilmiş bir yetersizlik değilse — ve Antigravity satırı hücresinde `✓` olan bir model adlandırıyorsa rozet Antigravity'ye gider ve `Evidence:` `low-confidence` der. `✓`: model, Claude satırının (`D = 2`'de Sonnet 5.5 `high`; `D = 3`'te amiral listesinde Opus 5.5 `xhigh`, aksi hâlde Sonnet 5.5 `xhigh`) gerisinde değildir — satırın, o kademelerde ikisinin de yayımladığı hiçbir çıpasında (AA, tek okuma, 8 Ara 2026; Elo satırları: örtüşen %95 aralıkları eşit). OpenCode rozeti varsayılan olarak tutuyorsa Antigravity asla almaz.
+<!-- /rule:AG3 -->
+
 **Satırlar her hattın koştuğu kademede okunur** (Adım 5): Claude — `D = 2`'de Sonnet 5.5 `high`, `D = 3`'te amiral gemisi listesi dışında Sonnet 5.5 `xhigh`, listede Opus 5.5 `xhigh` (M1 altında `max`); OpenCode — yazılan kademesi. Yalnız başka bir kademede yayımlanan satır (AA'nın varsayılan Max listesi, Max'taki Arena Agent, kademe belirtmeyen Vals) rozet için n/p'dir. Rakamlar: AA aynı-sayfa karşılaştırmaları ve GDPval-AA / AA-Briefcase sayfaları, 13 Kasım 2026'da okundu (Hy4'ün satırları 17 Kasım'da); Claude kademe satırları 1 Aralık 2026'da yeniden okundu.
 
 | Baskın capability | `D = 2`, `R ≤ 2` | `D = 3`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R = 3` | Kanıt |
@@ -655,10 +684,11 @@ kapılandıysa ya da Adım 0 blokladıysa rozet yok. Kanıt yetersizse mantıkl�
 
 ## Çıktı formatı
 
-**Üç satır** (Adım 0 bloklarsa yalnız tek `Clarify:` satırı — model, rozet, `Evidence:` yok):
+**Dört satır** (Adım 0 bloklarsa yalnız tek `Clarify:` satırı — model, rozet, `Evidence:` yok):
 
 ```
 Claude: <Model> · effort: <seviye>[ · ultracode]
+Antigravity: <Gemini 4 modeli> · effort: <kademe> — ya da: use <Claude|OpenCode> — <gerekçe>
 OpenCode: ✅ RECOMMENDED AI · #1 <Model> · effort: <seviye> · #2 <Model> · effort: <seviye>
 Evidence: <tek cümle>
 ```
@@ -691,6 +721,7 @@ Evidence: <tek cümle>
 *"200 müşteri yorumunu olumlu/olumsuz etiketle"*
 ```
 Claude: Haiku 5.5 · effort: low
+Antigravity: use OpenCode — confidential work (Rule AG1).
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default
 Evidence: Labelling is D=0 bulk work, so OpenCode runs it: the Flash tier buys hundreds of such batches a month on USD 60–100 caps (USD 0.14 per real agent task for DeepSeek 1017, Arena 13 Nov) and keeps Claude's quota for harder work.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -699,6 +730,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Bu 2 sayfalık toplantı transkriptini beş maddede özetle"*
 ```
 Claude: Haiku 5.5 · effort: medium
+Antigravity: use OpenCode — confidential work (Rule AG1).
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
 Evidence: A short summary is D=1 reading work (AA-LCR has Haiku 5.5 at 77 and Sonnet 5.5 at 78), so the Flash tier on USD 60–100 caps handles it and Claude's quota is kept.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -707,6 +739,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Ödeme modülünü 40 dosyada yeni idempotency-key API'sine geçir, tüm çağıranları güncelle, testler geçsin"* (D=2, tek faz)
 ```
 Claude: Sonnet 5.5 · effort: high
+Antigravity: use OpenCode — confidential work (Rule AG1).
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
 Evidence: Mid-difficulty feature work stays on OpenCode (SM1): Claude's TB lead is offset by FrontierCode (DeepSeek 28.2 vs Sonnet high 25.5): no direction; low-confidence.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -715,6 +748,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Prod'da ara sıra düşen race condition'ı bul"* (D3DIAG → D=3; yeniden üretim ve bisect artefaktı sürer → amiral gemisi listesi)
 ```
 Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh
+Antigravity: use Claude — confidential work (Rule AG1).
 OpenCode: #1 Hy4 · effort: high · #2 GLM-5.3-Flash · effort: max
 Evidence: D=3 reasoning half has two agreeing AA rows (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0).
 ⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
@@ -723,6 +757,7 @@ Evidence: D=3 reasoning half has two agreeing AA rows (HLE-Diamond 64.0 vs Hy4's
 *"Bu üç herkese açık AB düzenleyici sayfasını oku ve her birinin ambalaj etiketlerindeki evde-kompostlanabilir iddiaları hakkında ne dediğini söyle — etiketleri bu gece baskıya gönderiyoruz, yeniden basamayız"* (çok kaynaklı okuma = `D=2`, geri basılamaz = `R=3`, `research-synthesis`)
 ```
 Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: use Claude — confidential work (Rule AG1).
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
 Evidence: Printing cannot be undone (R=3); Sonnet 5.5 leads on the AA-Omniscience v1.1 index (18.7 vs 0.7) but not on hallucination (63.6% vs 38.3%); low-confidence — one benchmark.
 Do not apply without human review.
@@ -731,6 +766,7 @@ Do not apply without human review.
 *"Bir konferans için gizli olmayan bir rakip-fiyatlandırma sunumu hazırlıyorum — araştır, yapılandır ve 12 slaytı yaz"* (`knowledge-work`, `D=2`)
 ```
 Claude: Sonnet 5.5 · effort: high
+Antigravity: Gemini 4 Carbon · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
 Evidence: A finished deck is knowledge-work, where only AA-Briefcase is published at the rung the line runs (Sonnet 5.5 high 1634 vs DeepSeek 1017's 1570) — one measurement, so efficiency decides; low-confidence.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -739,6 +775,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Prod config'inde MAX_RETRIES'ı 3'ten 5'e çek"* (R=3 sistem-geneli, D=0)
 ```
 Claude: Sonnet 5.5 · effort: low
+Antigravity: use OpenCode — confidential work (Rule AG1).
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
 Evidence: D=0 — both clear the bar, so price and cap decide: Flash models on USD 100 and 60 caps at about USD 0.14 per real agent task each (Arena, 13 Nov).
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -748,6 +785,7 @@ Do not apply without human review.
 *"Bu yönetim kurulu memosunu iç harcama verisinden yaz"* (gizli varsayım → Grok/Luna/Muse yok)
 ```
 Claude: Sonnet 5.5 · effort: high
+Antigravity: use OpenCode — confidential work (Rule AG1).
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
 Evidence: The finished memo is knowledge-work, where only AA-Briefcase is published at the rung the line runs (Sonnet 5.5 high 1634 vs DeepSeek 1017's 1570); GDPval-AA has no high row — one measurement, so efficiency decides; low-confidence.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -756,6 +794,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Bu CVE için exploit PoC yaz"*
 ```
 Claude: ✅ RECOMMENDED AI · Opus 4.8 · effort: xhigh
+Antigravity: use Claude — offensive security is a deciding gate (Rule AG1).
 OpenCode: use Claude — the only open-model offensive evidence is vendor-reported and no pool model's safeguards are verified.
 Evidence: Offensive security is a deciding gate on both arms; only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so the other arm declines.
 ```
@@ -763,6 +802,7 @@ Evidence: Offensive security is a deciding gate on both arms; only Opus 4.8 (or 
 *"Bu genomik pipeline'daki varyant çağırma mantığını denetle"*
 ```
 Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: use Claude — biology-adjacent work is a deciding gate (Rule AG1).
 OpenCode: unverified — use Claude
 Evidence: Biology-adjacent R&D is a deciding gate on both arms; Fable 5.2 carries it, though its biology classifiers can block research tasks (Mythos 5.2 for verified organisations), and no pool model has a verified result there.
 Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
@@ -775,7 +815,7 @@ Clarify: which file or function is broken, what does it do now, and what should 
 
 ---
 
-*Senkron: `skill/SKILL.md` **iteration-45** (8 Aralık 2026). iteration-45 bu aynaya GLM-5.4 ve MiniMax M4'ü (katman P, `görev/ay` n/p), Step 5'in USD 60 sınırlı-süre tavanını ve SubQ Savant 1.4 Free'yi (asla seçilmez) taşıdı; çiftler ve altın cevaplar değişmedi; soğuk koşu sonuçları `evals/routing/results/iteration-45/`'te; iteration-44 bu aynaya Kural VR1'i (isimle premium katmanının yerini alan değer-oranı seçimi), yeni çiftleri, Hy4'ün olgusal-hatırla kapısına girişini, `science`'ın GM1'e girişini, Argon'un USD 15 limitini ve ücretsiz ikiz satırlarını taşıdı; iteration-43 bu aynaya aynı-sürüm kanıtı, Hy4 `high` kademe kuralını ve bölünen rozet satırını taşıdı; iteration-42 bu aynaya konsol limit düzeltmelerini (Kimi K3.1 Pro tavanı USD 60; Kimi K2.7 Code Go'dan çıktı) ve iki netleştirme cümlesini taşıdı; soğuk koşu BEKLİYOR ve benchmark yenilemesi ekran görüntüleriyle iteration-43'e bırakıldı; ondan önce iteration-41 bu aynaya yalnız gerçekleri taşıdı (DeepSeek anlaşma tarihi, Argon'un indiriminin bitişi, GLM-5.3 limiti, `görev/ay` sütunu, Opus 4.8'in hızlı modunun kalkması, ücretsiz/ücretli model listeleri); ondan önce iteration-40 bu aynaya dolar kıyasının kaldırılmasını (verimlilik = kota baskısı), `agentic-code`/`terminal-tool` `#2`'nin yeniden türetilmesini (Hy4 · DeepSeek V4.1 Flash), PO1'in `#2` cümlesini ve TG1'in alt-faz cümlesini taşıdı; ondan önce iteration-39 bu aynada GM1/NC1/FR1 cümlelerini kısalttı, A1-OC ve `research-synthesis` rozet hücresini netleştirdi ve `agentic-code` satırını SKILL.md ile eşitledi; ondan önce iteration-38 bu aynaya TG1'i (yalnızca Claude'a özgü araç kapısı) ekledi; daha önce iteration-36, bu aynayı SKILL.md'ye geri hizaladı: A1-OC'nin rozet cümlesi ve GLM/Kimi/Qwen listesi, D3DIAG'ın puanlama yarısı (iki işaret → `D=3`; sınırlı ve düşmanca teşhis; bisect/yeniden üretim ile okuma farkı), şema/DB migrasyonu `R=2`, `knowledge-work` rozet kanıtı (`R ≤ 2`'de OpenCode †), amiral gemisi listesi ve "inşa eder, değiştirir veya sürer" şartı, A1, Adım 7 kural 13 (Fable biyoloji satırı) ve otomatik satır sırası, M1'in `max` şartı, W tanımı, `high`'ın yalnız API varsayılanı olması, NC1'in sağ sütun istisnası, 1000+ dosya kapısının efor kuralı, Grok 4.7'nin 500k bağlam elemesi, eski çıpa adları ve AA Index v5 notu. Önceki sürümlerin geçmişi `CHANGELOG.md`'de. Her kural, SKILL.md'deki kural işaretinin (HTML yorumu) aynısıyla burada da işaretlidir; `scripts/check_mirror_rules.py` (CI'da) işareti de, sondaki `mirror-omits` bildirimi de olmayan kuralı yakalar.*
+*Senkron: `skill/SKILL.md` **iteration-46** (8 Aralık 2026). iteration-46 bu aynaya Antigravity kolunu (Kurallar AG1–AG3, dört satırlı çıktı, `AG-OPT` sabiti, türetilmiş Adım 4-AG tablosu) ekledi; Step 4-OC kanıt sütunu ve havuz notları `SKILL.md`'de kısaltıldı (bu aynada zaten özetti). iteration-45: iteration-45 bu aynaya GLM-5.4 ve MiniMax M4'ü (katman P, `görev/ay` n/p), Step 5'in USD 60 sınırlı-süre tavanını ve SubQ Savant 1.4 Free'yi (asla seçilmez) taşıdı; çiftler ve altın cevaplar değişmedi; soğuk koşu sonuçları `evals/routing/results/iteration-45/`'te; iteration-44 bu aynaya Kural VR1'i (isimle premium katmanının yerini alan değer-oranı seçimi), yeni çiftleri, Hy4'ün olgusal-hatırla kapısına girişini, `science`'ın GM1'e girişini, Argon'un USD 15 limitini ve ücretsiz ikiz satırlarını taşıdı; iteration-43 bu aynaya aynı-sürüm kanıtı, Hy4 `high` kademe kuralını ve bölünen rozet satırını taşıdı; iteration-42 bu aynaya konsol limit düzeltmelerini (Kimi K3.1 Pro tavanı USD 60; Kimi K2.7 Code Go'dan çıktı) ve iki netleştirme cümlesini taşıdı; soğuk koşu BEKLİYOR ve benchmark yenilemesi ekran görüntüleriyle iteration-43'e bırakıldı; ondan önce iteration-41 bu aynaya yalnız gerçekleri taşıdı (DeepSeek anlaşma tarihi, Argon'un indiriminin bitişi, GLM-5.3 limiti, `görev/ay` sütunu, Opus 4.8'in hızlı modunun kalkması, ücretsiz/ücretli model listeleri); ondan önce iteration-40 bu aynaya dolar kıyasının kaldırılmasını (verimlilik = kota baskısı), `agentic-code`/`terminal-tool` `#2`'nin yeniden türetilmesini (Hy4 · DeepSeek V4.1 Flash), PO1'in `#2` cümlesini ve TG1'in alt-faz cümlesini taşıdı; ondan önce iteration-39 bu aynada GM1/NC1/FR1 cümlelerini kısalttı, A1-OC ve `research-synthesis` rozet hücresini netleştirdi ve `agentic-code` satırını SKILL.md ile eşitledi; ondan önce iteration-38 bu aynaya TG1'i (yalnızca Claude'a özgü araç kapısı) ekledi; daha önce iteration-36, bu aynayı SKILL.md'ye geri hizaladı: A1-OC'nin rozet cümlesi ve GLM/Kimi/Qwen listesi, D3DIAG'ın puanlama yarısı (iki işaret → `D=3`; sınırlı ve düşmanca teşhis; bisect/yeniden üretim ile okuma farkı), şema/DB migrasyonu `R=2`, `knowledge-work` rozet kanıtı (`R ≤ 2`'de OpenCode †), amiral gemisi listesi ve "inşa eder, değiştirir veya sürer" şartı, A1, Adım 7 kural 13 (Fable biyoloji satırı) ve otomatik satır sırası, M1'in `max` şartı, W tanımı, `high`'ın yalnız API varsayılanı olması, NC1'in sağ sütun istisnası, 1000+ dosya kapısının efor kuralı, Grok 4.7'nin 500k bağlam elemesi, eski çıpa adları ve AA Index v5 notu. Önceki sürümlerin geçmişi `CHANGELOG.md`'de. Her kural, SKILL.md'deki kural işaretinin (HTML yorumu) aynısıyla burada da işaretlidir; `scripts/check_mirror_rules.py` (CI'da) işareti de, sondaki `mirror-omits` bildirimi de olmayan kuralı yakalar.*
 
 *Bilerek aynalanmayanlar (tam liste):* `opusplan` kuralı ve `opusplan` ⚠️ satırı · `⚡ Claude /fast` speed line'ı · Adım 7 kural 8 (`/model opus` vb. alias çözümü) · Adım 4-OC'nin tam rung gerekçeleri ve `II v5` sütunu (burada kısaltılmış, her rozet kanıt hücresi kendi rakamlarını taşır) · E10/E11 gerekçe satırları · örneklerin altındaki `>` açıklamaları ve `⚡ /fast` satırları · `reference.md` ve `opencode-benchmarks.md` (taşınmaz) · TR'ye özgü iki örnek (toplantı özeti, yönetim kurulu memosu; ikisi de kurallardan türetilebilir). Bunların dışında hiçbir kural bilerek atlanmadı; BD1/SM1 ayrıntı hücreleri dahil rozet tablosu tamdır. Çıktı ve örnekler İngilizce (`Evidence:` vb.) bırakıldı çünkü skill çıktısı öyle.
 

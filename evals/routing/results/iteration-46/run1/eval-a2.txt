@@ -1,0 +1,5 @@
+Claude: Haiku 5.5 · effort: medium
+Antigravity: use OpenCode — confidential work (Rule AG1).
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
+Evidence: D=1 summary of text you supply: Go cap and quota pressure decide, so OpenCode runs it and spares Claude's quota; Haiku 5.5 medium is the Claude pick.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.

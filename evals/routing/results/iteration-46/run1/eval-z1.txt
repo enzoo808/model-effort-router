@@ -1,0 +1,5 @@
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: use Claude — confidential work (Rule AG1).
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: Printing cannot be undone (R=3); Sonnet 5.5 leads on the AA-Omniscience v1.1 index (18.7 vs 0.7) but not on hallucination (63.6% vs 38.3%); low-confidence — one benchmark.
+Do not apply without human review.

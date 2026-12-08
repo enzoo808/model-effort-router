@@ -1,0 +1,5 @@
+Claude: Sonnet 5.5 · effort: high
+Antigravity: use OpenCode — confidential work (Rule AG1).
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: AA-Omniscience v1.1: GLM-5.3-Flash at max (0.7 / 38.3% hallucination) against Sonnet high (18.7 / 63.6%) disagree, so efficiency decides; low-confidence.
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.

@@ -1,0 +1,7 @@
+Claude: Opus 5.5 · effort: xhigh
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high
+Evidence: D=3 science: Opus 5.5 xhigh leads Hy4 on Terminal-Bench-Science and CritPt v2, and Carbon is not behind it on the row's anchors (AG3); low-confidence.
+Data: Gemini 4 Argon keeps prompts for 55 days.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); If it errors or is overloaded, run the row's other model.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

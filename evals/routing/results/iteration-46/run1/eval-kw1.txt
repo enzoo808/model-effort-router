@@ -1,0 +1,7 @@
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: use Claude — confidential work (Rule AG1).
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: A filing that cannot be amended is R=3, so Claude takes the badge: AA-Briefcase v1.1 at the line's rung has Sonnet 5.5 high 1634 over DeepSeek 1017's 1570; low-confidence, one measurement.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.
+Do not apply without human review.

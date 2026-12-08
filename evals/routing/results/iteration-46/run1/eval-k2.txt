@@ -1,0 +1,4 @@
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: use Claude — biology-adjacent R&D is a deciding gate (Rule AG1).
+OpenCode: use Claude — unverified: no independent biology evidence and no verified safeguards for any pool model.
+Evidence: Biology-adjacent R&D is a deciding gate; with stated Life Sciences Verification Program access Mythos 5.2 (Fable 5.2 without the biology safeguards) carries it, and OpenCode declines.
