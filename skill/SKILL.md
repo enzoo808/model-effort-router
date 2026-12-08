@@ -322,7 +322,7 @@ medical/legal/financial advice, live user data
 > review: prod config, live admin panel, feature-flag toggle, DB setting.
 > - **"Architectural decision" alone ≠ R=3.** Rollable service-by-service →
 >   **R=2**. R=3 only when (a) no real rollback, or (b) a **central/shared** core
->   the whole system depends on.
+>   the whole system depends on (e.g. "design the auth architecture for 200 services from scratch" → R=3).
 > - **Decompose → module or service?** "modules" = internal refactor → **R=2**.
 >   "separate **services/processes**" → **R=3**.
 > - **"One-line config" alone ≠ R=2.** Blast radius, not line length. A line
