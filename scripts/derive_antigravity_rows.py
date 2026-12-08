@@ -26,7 +26,9 @@ value ratio is computed. Selection per cell (iteration-48: depth-class tier matc
      the anchor (Elo rows: 2 / (1 + 10 ** ((best - m) / 400)); lower-better
      rows: best / score; the Omniscience INDEX never feeds perf).
   3. Highest perf wins. Candidates inside the BAND (best / perf < 1.05) are tied:
-     take the higher AA Intelligence Index v5.0.2 at that rung (Neon over Carbon if equal).
+     the cheaper model by Google's list price wins — Hydrogen ($1.50 / $7.50 per 1M
+     tokens), then Neon ($3 / $15), then Carbon ($4 / $20); list prices are only the
+     cost-order signal, Antigravity meters work done, not tokens.
 
 `scripts/check_antigravity.py` fails unless the SKILL.md table and the policy
 mirror equal what this script derives.
@@ -42,7 +44,7 @@ DATA = ROOT / "skill" / "opencode-evidence.json"
 
 BAND = 1.05
 INDEX = "AA Intelligence Index v5.0.2"
-NAME_ORDER = {"Gemini 4 Neon": 0, "Gemini 4 Carbon": 1, "Gemini 4 Hydrogen": 2}
+NAME_ORDER = {"Gemini 4 Hydrogen": 0, "Gemini 4 Neon": 1, "Gemini 4 Carbon": 2}
 D3_CANDS = ("Gemini 4 Neon", "Gemini 4 Carbon")
 SHORT = {"Gemini 4 Neon": "Neon", "Gemini 4 Carbon": "Carbon", "Gemini 4 Hydrogen": "Hydrogen"}
 ROWS = {
@@ -108,7 +110,7 @@ def pick(ag: dict, row: str, col: str, cands: tuple[str, ...] | list[str] | None
     perf = perf_of(ag, row, col, cands=cands)
     best = max(perf.values())
     tied = [m for m in perf if best / perf[m] < BAND]
-    chosen = max(tied, key=lambda m: (value(ag, INDEX, m, rung_for(ag, m, col)) or 0.0, -NAME_ORDER[m]))
+    chosen = min(tied, key=lambda m: (ag["models"][m].get("cost_rank", 99), NAME_ORDER[m]))
     return chosen, perf
 
 
@@ -153,39 +155,37 @@ def le1_text(res: dict) -> str:
 
 def selftest() -> list[str]:
     fails = []
-    ag = {"models": {"Gemini 4 Neon": {"top_rung": "high"}, "Gemini 4 Carbon": {"top_rung": "high"},
-                     "Gemini 4 Hydrogen": {"top_rung": "high"}},
+    ag = {"models": {"Gemini 4 Neon": {"top_rung": "high", "cost_rank": 2},
+                     "Gemini 4 Carbon": {"top_rung": "high", "cost_rank": 3},
+                     "Gemini 4 Hydrogen": {"top_rung": "high", "cost_rank": 1}},
           "anchors": {"x": {"higher_better": True, "values": {"Gemini 4 Neon": {"high": 80}, "Gemini 4 Carbon": {"high": 90},
                                                               "Gemini 4 Hydrogen": {"high": 100}}},
-                      INDEX: {"higher_better": True, "values": {"Gemini 4 Neon": {"high": 50}, "Gemini 4 Carbon": {"high": 40},
-                                                                "Gemini 4 Hydrogen": {"high": 30}}}}}
+                      INDEX: {"higher_better": True, "values": {"Gemini 4 Neon": {"high": 30}, "Gemini 4 Carbon": {"high": 50},
+                                                                "Gemini 4 Hydrogen": {"high": 20}}}}}
     ROWS["_t"] = ["x"]
     try:
         m, _ = pick(ag, "_t", "2")            # perf .8 / .9 / 1.0: 1.11x and 1.25x are outside the 1.05 band -> Hydrogen
         if m != "Gemini 4 Hydrogen":
             fails.append(f"unit1: {m}, want Hydrogen (only it is inside the band)")
         ag["anchors"]["x"]["values"]["Gemini 4 Carbon"]["high"] = 96
-        m, _ = pick(ag, "_t", "2")            # Carbon .96 is 1.04x below Hydrogen -> tied; higher Index (Carbon 40 > Hydrogen 30)
-        if m != "Gemini 4 Carbon":
-            fails.append(f"unit2: {m}, want Carbon (inside the band, higher Index)")
-        ag["anchors"]["x"]["values"]["Gemini 4 Neon"]["high"] = 98
-        m, _ = pick(ag, "_t", "2")            # all three inside the band: Neon has the highest Index
+        m, _ = pick(ag, "_t", "2")            # Carbon .96 is 1.04x below Hydrogen -> tied; cheaper list price (Hydrogen 1 < Carbon 3)
+        if m != "Gemini 4 Hydrogen":
+            fails.append(f"unit2: {m}, want Hydrogen (inside the band, cheaper list price)")
+        ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 1
+        ag["anchors"]["x"]["values"]["Gemini 4 Neon"]["high"] = 94
+        m, _ = pick(ag, "_t", "2")            # Neon .94 vs Carbon .96 (1.021x < 1.05): cheaper list price (Neon 2 < Carbon 3), even though Carbon Index 50 > 30
         if m != "Gemini 4 Neon":
-            fails.append(f"unit3: {m}, want Neon (highest Index inside the band)")
-        for mm in ag["anchors"][INDEX]["values"]:
-            ag["anchors"][INDEX]["values"][mm]["high"] = 40
-        m, _ = pick(ag, "_t", "2")            # equal Index: Neon over Carbon over Hydrogen
-        if m != "Gemini 4 Neon":
-            fails.append(f"unit4: {m}, want Neon (equal Index)")
+            fails.append(f"unit3: {m}, want Neon (cheaper list price inside the band beats higher Index)")
+        ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 100
         ag["anchors"]["y"] = {"higher_better": True, "values": {"Gemini 4 Hydrogen": {"high": 1}}}
         ROWS["_t"] = ["x", "y"]
         p = perf_of(ag, "_t", "2")            # an anchor only one candidate publishes is skipped
         if abs(p["Gemini 4 Hydrogen"] - 1.0) > 1e-9:
-            fails.append("unit5: an anchor published for one candidate must not feed perf")
+            fails.append("unit4: an anchor published for one candidate must not feed perf")
         ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 999
         m, _ = pick(ag, "_t", "3", cands=D3_CANDS)   # D=3 considers Neon and Carbon only
         if m != "Gemini 4 Neon":
-            fails.append(f"unit6: {m}, want Neon (D=3 ignores Hydrogen)")
+            fails.append(f"unit5: {m}, want Neon (D=3 ignores Hydrogen)")
     finally:
         ROWS.pop("_t", None)
     return fails

@@ -1708,9 +1708,9 @@ rows for the coverage test). Docs and terms came from the research report of the
 
 | Model | Picker rungs | Top rung | In-harness context | Cost position |
 |---|---|---|---|---|
-| Gemini 4 Neon | Low · Medium · High · Extra High | `xhigh` | 512K (docs/models); AA API record 1,000,000 | most expensive (planner side of the Orchestrator text) |
-| Gemini 4 Carbon | Low · Medium · High | `high` (no Extra High) | n/p; AA 1,000,000 | n/p — treated as between Hydrogen and Neon (manager decision) |
-| Gemini 4 Hydrogen | Low · Medium · High · Extra High | `xhigh` | n/p; AA 1,000,000 | vendor-stated cheaper executor (Orchestrator Settings text; default executor Hydrogen High) |
+| Gemini 4 Neon | Low · Medium · High · Extra High | `xhigh` | 512K (docs/models); AA API record 1,000,000 | $3.00 / $15.00 per 1M tokens (Google Agent Platform list pricing, 8 Dec 2026) |
+| Gemini 4 Carbon | Low · Medium · High | `high` (no Extra High) | n/p; AA 1,000,000 | $4.00 / $20.00 per 1M tokens from 1 Dec 2026 (most expensive of the three by list price) |
+| Gemini 4 Hydrogen | Low · Medium · High · Extra High | `xhigh` | n/p; AA 1,000,000 | $1.50 / $7.50 per 1M tokens (cheapest; also vendor-stated executor in Orchestrator Settings) |
 
 `Extra High` is `xhigh`: the docs list the selector Low/Medium/High/Extra with CLI `low`/`medium`/`high`/`xhigh`, and AA labels the same Neon and
 Hydrogen rung `xhigh`. Opus 5.5 and Sonnet 5.5 offer Low/Medium/High only; no statement maps them to AA's `low`…`max` records, so the arm never writes them and
@@ -1728,16 +1728,16 @@ if the account region differs. Retention length: n/p.
 
 ### 30.3 Derived picks (`scripts/derive_antigravity_rows.py`, updated iteration-48)
 
-Depth-class tier matching (iteration-48, matching the Claude line; AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59): `D ≤ 1` → **Hydrogen** `low` (fixed by depth rule; Haiku-class has no AA `low` row and CF1 does not compare capabilities at `D ≤ 1`, with Hydrogen `low` Index 26.9 unused); `D = 2` → **Hydrogen** `high` (fixed by depth rule); `D = 3` → best of **Carbon** `high` and **Neon** `xhigh` by `perf` over the row's anchors at those rungs (within 1.05 of the best, higher AA Index v5.0.2 wins, then Neon over Carbon). `↑` and `✓` below are historical iteration-46 markers; CF1 (iteration-47) replaced `✓` and the `D = 2` / `D ≤ 1` rows now emit Hydrogen.
+Depth-class tier matching (iteration-48, matching the Claude line; AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59): `D ≤ 1` → **Hydrogen** `low` (fixed by depth rule; Haiku-class has no AA `low` row and CF1 does not compare capabilities at `D ≤ 1`, with Hydrogen `low` Index 26.9 unused); `D = 2` → **Hydrogen** `high` (fixed by depth rule); `D = 3` → best of **Carbon** `high` and **Neon** `xhigh` by `perf` over the row's anchors at those rungs (within 1.05 of the best, the cheaper model by Google's list price wins: Hydrogen $1.50/$7.50, then Neon $3/$15, then Carbon $4/$20; list prices are only the cost-order signal, Antigravity meters work done, not tokens). `↑` and `✓` below are historical iteration-46 markers; CF1 (iteration-47) replaced `✓` and the `D = 2` / `D ≤ 1` rows now emit Hydrogen.
 
 | Row | Depth | Pick | `D=3` perf (Carbon `high` / Neon `xhigh`) |
 |---|---|---|---|
 | `agentic-code` | D=2 | Hydrogen `high` | — |
 | `agentic-code` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.969 |
 | `terminal-tool` | D=2 | Hydrogen `high` | — |
-| `terminal-tool` | D=3 | Neon `xhigh` | Neon 0.975, Carbon 1.000 (1.026× band → Index 61.5 vs 60.1 → Neon) |
+| `terminal-tool` | D=3 | Neon `xhigh` | Neon 0.975, Carbon 1.000 (1.026× band → list price $3/$15 vs $4/$20 → Neon) |
 | `deep-reasoning` | D=2 | Hydrogen `high` | — |
-| `deep-reasoning` | D=3 | Neon `xhigh` | Neon 0.938, Carbon 0.985 (1.050× band → Index 61.5 vs 60.1 → Neon) |
+| `deep-reasoning` | D=3 | Neon `xhigh` | Neon 0.938, Carbon 0.985 (1.050× band → list price $3/$15 vs $4/$20 → Neon) |
 | `knowledge-work` | D=2 | Hydrogen `high` | — |
 | `knowledge-work` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.757 |
 | `workflow-automation` | D=2 | Hydrogen `high` | — |
@@ -1747,9 +1747,9 @@ Depth-class tier matching (iteration-48, matching the Claude line; AA Index v5.0
 | `research-synthesis` | D=2 | Hydrogen `high` | — |
 | `research-synthesis` | D=3 | Carbon `high` | Carbon 0.982, Neon 0.896 |
 | `science` | D=2 | Hydrogen `high` | — |
-| `science` | D=3 | Neon `xhigh` | Neon 0.959, Carbon 0.965 (1.006× band → Index 61.5 vs 60.1 → Neon) |
+| `science` | D=3 | Neon `xhigh` | Neon 0.959, Carbon 0.965 (1.006× band → list price $3/$15 vs $4/$20 → Neon) |
 | `doc-data-understanding` | D=2 | Hydrogen `high` | — |
-| `doc-data-understanding` | D=3 | Neon `xhigh` | Neon 0.986, Carbon 1.000 (1.014× band → Index 61.5 vs 60.1 → Neon) |
+| `doc-data-understanding` | D=3 | Neon `xhigh` | Neon 0.986, Carbon 1.000 (1.014× band → list price $3/$15 vs $4/$20 → Neon) |
 | `other` | D≤1 | Hydrogen `low` | — |
 | `other` | D=2 | Hydrogen `high` | — |
 | `other` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.977 |
