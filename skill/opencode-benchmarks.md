@@ -1651,3 +1651,122 @@ lists: an unmeasured alpha free model, covered by FR1's "every other free model"
 
 Privacy, retention and training of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (treated as non-confidential-unknown); the Kimi K3.1 Pro Go Plus cell;
 the end of Step 5's limited-time limits; Arena Agent rows (cost p50 → `tasks_mo`) for GLM-5.4 and MiniMax M4 need the browser.
+
+
+## 29. Iteration-46 — the Step 4-OC evidence column, moved out of SKILL.md (8 December 2026)
+
+The Step 4-OC table in `SKILL.md` keeps the pairs and a one-line pointer per row (the pairs are derived by Rule VR1,
+`scripts/derive_opencode_rows.py`); the long evidence sentences each row used to carry are kept here verbatim, unchanged.
+
+### 29.1 Evidence sentences, one per row
+
+- **any tag, `D ≤ 1`** — Price and cap decide: on the 13 Nov Arena snapshot GLM-5.3-Flash (3.70 ±0.73 at USD 0.14, cap USD 60) and DeepSeek 1017 (1.13 ±0.51 at USD 0.14, cap USD 100) lead the Flash tier, MiMo-V2.6-Flash trails (0.64 ±1.01 at USD 0.08); research-synthesis drops DeepSeek and Hy4 (gate) → GLM-5.3-Flash · MiMo-V2.6-Flash
+- **`agentic-code`** — VR1 on TB 4.0 / Vals TB 4.0 / DeepSWE / FrontierSWE / FrontierCode 2.0: DeepSeek E 2.10 (TB 33.8, Vals 31.8, FC 28.2) ties GLM-5.3-Flash 1.89 — left takes the lower share_eff; right breaks the GLM-5.3-Flash / GLM-5.3 tie (E 1.89 / 1.45) on higher perf → GLM-5.3 `#2`. Argon is `#1` at `D = 3` / `R = 3` (GM1, NC1 only): AA TB 4.0 57.1, Vals 57.6, FrontierSWE v2 55 (vs 37.4 / 18.1), still behind Claude (60–64)
+- **`terminal-tool`** — The row's own Step 2 anchors only — TB 4.0 as two measurements of the same 4.0 version (AA 32.8 / Vals 37.4 for GLM-5.3-Flash `max`, 33.8 / 31.8 for DeepSeek): GLM-5.3-Flash perf 86.6 (E 2.16) ties DeepSeek 80.7 (E 2.02) — left takes the lower share_eff; right: GLM-5.3-Flash, then GLM-5.3 on the higher-perf tie-break (99.4). Argon `#1` at `D = 3` / `R = 3` (GM1, NC1 only): TB 4.0 57.1 (Sonnet 63.6, Opus 59.6)
+- **`deep-reasoning`** — HLE-D 32.7 / 25.3 / 18.2, CritPt v2 39.0 / 25.0 / 24.5 (Hy4 / DeepSeek / GLM-Flash): VR1 left: DeepSeek E 1.77 over GLM-5.3-Flash 1.48, tied → lower share_eff; right: Hy4 (perf 100) on the tie with DeepSeek, DeepSeek `#2` clear (E 1.62 over GLM-5.3). Argon `#1` at `D = 3` / `R = 3` (GM1, NC1): HLE-Diamond 56.7, CritPt v2 52.5 (vs Hy4 32.7 / 39.0); ARC-AGI-2 91.3 (next best 61.3, the dominated V4 Pro); Opus 5.5 leads HLE/CritPt
+- **`knowledge-work`** — DeepSeek 1017 leads both Elo rows with disjoint 95% intervals: GDPval-AA 1746 (1725–1767) vs MiMo-V2.6-Pro 1692 (1672–1712), Briefcase 1570 (1560–1580) vs 1512 (1503–1521); AnalystAgent has no 1017 row. VR1 ties DeepSeek (E 2.50) with MiMo-V2.6-Flash (E 1.77) and both tie-breaks agree, so the pair is the same both ways. These are `max`-rung figures and `max` is the rung written from `D ≥ 2` (E7); the badge is OpenCode † at `R ≤ 2` (Step 6)
+- **`workflow-automation`** — GLM-5.3-Flash leads the multi-anchor band (ITBench 51.2, EnterpriseOps-Gym, AutomationBench 60.4); VR1: only GLM-5.3-Flash and GLM-5.3 clear the coverage rule (4 of 4 anchors each), E 2.35 vs 1.47 clear → GLM-5.3-Flash `#1`; `#2` DeepSeek (AutomationBench-AA 66.6, E 2.50) over MiMo-V2.6-Flash (64.0, E 2.40) on the tie. At `D = 3` / `R = 3` Argon is `#1` (GM1, NC1 only) — 77.5 (Sonnet 5.5 71.8)
+- **`long-context`** — AA-LCR 86 (MiMo-V2.6-Pro) vs 80; MLCR-AA (previous version) 51 (GLM-5.3-Flash) vs 18: VR1 takes GLM-5.3-Flash `#1` (perf 96.3, E 2.41, clear over GLM-5.3 1.44); `#2` DeepSeek (LCR 82.7, E 2.40) over MiMo-V2.6-Flash (74.3, E 2.15) on the tie. DeepSeek 1017 has no same-version MLCR-AA row. Kimi K3 sits above the share ceiling (VR1)
+- **`research-synthesis`** — Omniscience v1.1 only (versions never mix): GLM-5.3-Flash 0.7 index / 28.2% accuracy / 38.3% hallucination, MiMo-V2.6-Flash −10.8 / 27.2 / 52.2, GLM-5.3 6.0 / 32.3 / 38.9, MiMo-V2.6-Pro −4.5 / 34.8 / 60.2; VR1 ties GLM-5.3-Flash (E 2.26) with MiMo-V2.6-Flash (1.89) — lower share_eff left; right: GLM-5.3-Flash, then GLM-5.3 (higher perf). **DeepSeek and Hy4 are gated out** (factual recall). At `D = 3` / `R = 3` Argon is `#1` (GM1, NC1 only): v1.1 index 46.1, hallucination 4.3% (Sonnet 5.5 `high` 18.7 / 63.6%, `xhigh` 20.6 / 61.7%)
+- **`science`** — HLE-D 32.7 / 25.3 / 18.2 / 15.2, CritPt v2 39.0 / 25.0 / 24.5 / 34.0, TB-Science 12.9 / 12.9 / 4.8 / 5.7 (Hy4 / DeepSeek / GLM-Flash / MiMo-Pro): VR1 left: DeepSeek E 2.01 over GLM-5.3-Flash 1.30, tied → lower share_eff; right: Hy4 (perf 100) on the tie, DeepSeek `#2` clear (E 1.82). Argon leads every v5.0.2 science anchor — HLE-Diamond 56.7, CritPt v2 52.5, TB-Science 52.9 vs Hy4 32.7 / 39.0 / 12.9 — so under NC1 GM1 makes it `#1` in the right column (Hy4 → `#2`)
+- **`doc-data-understanding`** — DeepSeek 1017 leads the consensus (MMMU-Pro 80.6, GDP.pdf 17.2); only DeepSeek is rated on both anchors, so the coverage rule makes it the only leader; `#2` MiMo-V2.6-Flash (MMMU-Pro 73.1, E 2.27) over GLM-5.3-Flash (GDP.pdf 15.4, E 1.78) on the tie. Both take images (Qwen3.8 Flash's MMMU-Pro row is n/p — a different model). Kimi K3.1 Pro sits above the share ceiling (VR1, n/p cost)
+
+### 29.2 The two cuts that are not in this table
+
+- Step 7 rule 11 (the Gemini line) used to add: "a request draws about 23× the shared allowance a MiMo-V2.6-Pro one does (Go's 5-hour estimates, 142 vs 3,260 — a proxy)." Rule GM1 still states it.
+- Step 7 rule 8 used to add "(older builds: use `/model claude-haiku-5-5`)" after the Haiku alias.
+
+### 29.3 Pool-table notes and the never-selected list, as they stood before iteration-46
+
+- | 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | 32 (0.60) | 100 | 588 | B | **Go serves the 1017 build** (catalogue name "DeepSeek V4.1 Flash 1017"; models.dev: Go and Free moved to it on 2026-10-20). Every figure here is the **1017 revision** unless it says otherwise: AA v5 32 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 at USD 0.14 (13 Nov), GDPval-AA 1746 (95% 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67; **hallucination 64.1% on Omniscience v1.1 — kept out of factual recall**; 142 tok/s. No v4.3.2 row exists for 1017 (`n/p`). Peak hours 2×; cap USD 100 |
+- | 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 51 (7.06) | 15 | 11 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 1 Dec 2026). Cap USD 15 (Go Plus USD 60 / 566 per 5 h; console, 3 Dec 2026); Highest AutomationBench-AA (77.5); Omniscience v1.1 46.1, hallucination 4.3% (lowest rated); HLE-Diamond 56.7; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
+- | 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 29 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M, text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary). Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh` |
+- | 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 150 | **B** | `hy4`, on Go 4 Nov, 0-day, not trained on, 1M, text+image; `none`/`high` → `high`. AA v5 35 @ USD 1.03 at its only reasoning rung `high` (Step 5), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.2; Arena 5.67 ±1.25 at USD 0.55 (13 Nov, Preliminary) — leads the routable tier on all three coding anchors |
+- | 22 | **GLM-5.4** | n/p | n/p | n/p | 42 (5.08) | 15 | n/p | **P** | `glm-5.4`, on Go 3 Dec, 1M, text+image; `low`/`high`/`max` → `max`. AA v5 42 at `max` (`high` 36 @ 3.30), TB 4.1 46.5; no Arena row, privacy n/p; 198 per 5 h ≈ 5–12 tasks/mo (share 8–20%). Never emitted |
+- | 23 | **MiniMax M4** | n/p | n/p | n/p | 47 (1.74) | 15 | n/p | **P** | `minimax-m4`, on Go 3 Dec, 1M, text+image; `low` … `max`. AA v5 47 (`max` only), TB 4.1 56.1; no Arena row, privacy n/p; 790 per 5 h ≈ 19–49 tasks/mo (share 2.0–5.3%; the Arena row decides). Never emitted |
+- Never selected: GPT 5.6 Luna, GLM-5.2, MiMo-V2.5 (+ Pro, Free), Muse Spark 1.2, MiniMax M3.1 Flash (paid, USD 20 cap), Hy4 Preview, LongCat-2.0, LongCat-2.5 (paid, USD 60 cap), Hy3, Step 5 (paid, USD 60 cap, limited time), Hy4 flash (paid, USD 100 cap), Beam Free, Beam Contributor (free, limited regions, trains on prompts), Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free, SubQ Savant 1.4 Free, Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 40B Free, Jev 1.13, Nemotron 3.5 Lightning / 3.5 Super VL Free (Grok 4.6, Kimi K2.6, MiniMax M2.7, MiMo-V2.5 / Pro, LL Alpha Free and Exo Free left Go).
+
+### 29.4 Legend and row notes, as they stood before iteration-46 (second pass)
+
+- `tasks/mo` = `cap ÷ Arena p50 cost per real agent task` (order of
+magnitude: how many real tasks the month's allowance buys if spent on that model alone; ONE Arena snapshot for every row — the Agent Arena page headed 22 Nov 2026 (read 1 Dec), cost p50 only, the whole column refreshed together (Arena now scores on an index; the Notes' Arena scores stay the dated 13 Nov rows) — informational only; Rule VR1
+sets the tier by that data: routable when the share is at or below 2%).
+- Best index per dollar; leads SciCode in the routable tier (60.9) — Hy4 leads HLE-D / CritPt v2 / AA TB 4.0 (since 4 Nov); no independent coding row beyond AA / Arena; takes images; **no effort variant**
+- Contested coder; best AA-LCR (88.7); MMMU-Pro 80.5 sits just under DeepSeek 1017's 80.6; weak prompt-injection resistance; `max` only; no AA v5 row — A1-OC uses Kimi K3.1 Pro instead
+- Step 1 factual-recall row, longer form: a conservative gate that stays. Same-version evidence (AA-Omniscience v1.1, 11 Nov 2026, no interval published): the served 1017 revision hallucinates 64.1% at `max` (61.2% at `high`) against MiMo-V2.6-Pro 60.2% and GLM-5.3-Flash 38.3%, and Hy4 hallucinates 89.1% at `high` — the pool's worst (accuracy 50.0%, index 5.4) — high in absolute terms, a few points from the `#1`, far above the `#2` (the earlier revision's 96.5%, v1, is not this model) |
+
+
+## 30. Iteration-46 — the Antigravity arm (Google AI Pro, read 2026-12-08)
+
+Method: plain `Invoke-WebRequest` GETs of `artificialanalysis.ai/models/gemini-4-neon`, `-gemini-4-carbon`, `-gemini-4-hydrogen`,
+`-claude-opus-5-5` and `-claude-sonnet-5-5` on 8 Dec 2026; every effort record embedded in the page (`slug`, `effort.slug`) parsed, so each
+picker rung has its own row. Stored in `opencode-evidence.json` → `antigravity` (values, 95% intervals for the Elo rows, the Claude line's own rung
+rows for the coverage test). Docs and terms came from the research report of the same day (`antigravity.google/docs/models`, `/docs/plans`,
+`/docs/faq`, `/terms`, the three launch blogs). The AA pages carry no index version label; the same-day iteration-45 rows were taken as v5.0.2, and so are these.
+
+### 30.1 What the arm can write
+
+| Model | Picker rungs | Top rung | In-harness context | Cost position |
+|---|---|---|---|---|
+| Gemini 4 Neon | Low · Medium · High · Extra High | `xhigh` | 512K (docs/models); AA API record 1,000,000 | most expensive (planner side of the Orchestrator text) |
+| Gemini 4 Carbon | Low · Medium · High | `high` (no Extra High) | n/p; AA 1,000,000 | n/p — treated as between Hydrogen and Neon (manager decision) |
+| Gemini 4 Hydrogen | Low · Medium · High · Extra High | `xhigh` | n/p; AA 1,000,000 | vendor-stated cheaper executor (Orchestrator Settings text; default executor Hydrogen High) |
+
+`Extra High` is `xhigh`: the docs list the selector Low/Medium/High/Extra with CLI `low`/`medium`/`high`/`xhigh`, and AA labels the same Neon and
+Hydrogen rung `xhigh`. Opus 5.5 and Sonnet 5.5 offer Low/Medium/High only; no statement maps them to AA's `low`…`max` records, so the arm never writes them and
+their AA rows are used only as the Claude line's own figures in the coverage test. **Orchestrator** (planner Neon High, executor Hydrogen High by default,
+both configurable) is not a row: no independent measure of the pair exists.
+
+### 30.2 Quota, privacy, region (not numbers the router uses)
+
+Two quota groups, each with a Five Hour and a Weekly "Limit Remaining" shown as a percentage: Gemini Models (Neon, Carbon, Hydrogen, the Orchestrator's Gemini members)
+and Claude and GPT models (Opus 5.5, Sonnet 5.5). Both are independent of Go's allowance and of Anthropic's windows. No numeric share exists, so no value ratio is
+computed and none is invented. Terms §5: interactions are used to evaluate, develop and improve Google's products and ML technologies by default, staff may read
+them, opt-out in Settings (the user has not confirmed which toggle; Settings › Account shows an "Enable telemetry" toggle, currently off, not proven to be the data-use control);
+Claude models in Antigravity also fall under Anthropic's commercial terms (§8). The FAQ's ineligibility list for Google One AI plans includes Türkiye — flag before relying on the arm
+if the account region differs. Retention length: n/p.
+
+### 30.3 Derived picks (`scripts/derive_antigravity_rows.py`)
+
+Rung by depth (`D ≤ 1` `low`, `D = 2` `high`, `D = 3` the model's top rung); perf = mean over the row's anchors of score ÷ best candidate's score at those rungs
+(Elo rows `2 ÷ (1 + 10^((best − m) ÷ 400))`, lower-better rows best ÷ score; the Omniscience index never feeds perf); candidates within 85% of the best; inside a 1.10 tie band the
+cheapest by Hydrogen < Carbon < Neon. `↑` = the highest-perf candidate (the shortfall target); `✓` = not behind the Claude line (Sonnet 5.5 `high` at `D = 2`; Opus 5.5 `xhigh` at `D = 3` on the
+flagship list, else Sonnet 5.5 `xhigh`) on any shared anchor, Elo intervals overlapping = tie.
+
+| Row | Depth | Pick | ↑ | ✓ | perf |
+|---|---|---|---|---|---|
+| `agentic-code` | D=2 | Carbon `high` | Neon | ✓ | Neon 0.972, Carbon 0.969, Hydrogen 0.833 |
+| `agentic-code` | D=3 | Carbon `high` | Neon | — | Neon 0.988, Carbon 0.957, Hydrogen 0.849 |
+| `terminal-tool` | D=2 | Carbon `high` | — | ✓ | Neon 0.945, Carbon 1.000, Hydrogen 0.828 |
+| `terminal-tool` | D=3 | Carbon `high` | — | ✓ | Neon 0.975, Carbon 1.000, Hydrogen 0.821 |
+| `deep-reasoning` | D=2 | Carbon `high` | — | ✓ | Neon 0.922, Carbon 1.000, Hydrogen 0.843 |
+| `deep-reasoning` | D=3 | Carbon `high` | — | ✓ | Neon 0.938, Carbon 0.985, Hydrogen 0.891 |
+| `knowledge-work` | D=2 | Carbon `high` | Neon | — | Neon 1.000, Carbon 0.940, Hydrogen 0.624 |
+| `knowledge-work` | D=3 | Neon `xhigh` | — | — | Neon 1.000, Carbon 0.757, Hydrogen 0.641 |
+| `workflow-automation` | D=2 | Hydrogen `high` | Neon | ✓ | Neon 1.000, Carbon 0.982, Hydrogen 0.939 |
+| `workflow-automation` | D=3 | Hydrogen `xhigh` | Neon | ✓ | Neon 1.000, Carbon 0.981, Hydrogen 0.960 |
+| `long-context` | D=2 | Hydrogen `high` | Neon | ✓ | Neon 1.000, Carbon 0.671, Hydrogen 0.941 |
+| `long-context` | D=3 | Neon `xhigh` | — | ✓ | Neon 1.000, Carbon 0.612, Hydrogen 0.666 |
+| `research-synthesis` | D=2 | Hydrogen `high` | — | — | Neon 0.813, Carbon 0.872, Hydrogen 0.906 |
+| `research-synthesis` | D=3 | Hydrogen `xhigh` | — | — | Neon 0.795, Carbon 0.855, Hydrogen 0.917 |
+| `science` | D=2 | Carbon `high` | — | ✓ | Neon 0.948, Carbon 0.995, Hydrogen 0.772 |
+| `science` | D=3 | Carbon `high` | — | ✓ | Neon 0.959, Carbon 0.965, Hydrogen 0.829 |
+| `doc-data-understanding` | D=2 | Neon `high` | — | ✓ | Neon 1.000, Carbon 0.850, Hydrogen 0.898 |
+| `doc-data-understanding` | D=3 | Hydrogen `xhigh` | Carbon | ✓ | Neon 0.986, Carbon 1.000, Hydrogen 0.972 |
+| `other` | D≤1 | Carbon `low` | — | — | Neon 0.814, Carbon 1.000, Hydrogen 0.496 |
+| `other` | D=2 | Carbon `high` | — | ✓ | Neon 0.995, Carbon 1.000, Hydrogen 0.849 |
+| `other` | D=3 | Carbon `high` | Neon | ✓ | Neon 1.000, Carbon 0.977, Hydrogen 0.880 |
+
+Anchors per row: agentic-code TB 4.0 + FrontierCode-AA 2.0; terminal-tool TB 4.0; deep-reasoning HLE-Diamond + CritPt v2; knowledge-work AA-Briefcase (GDPval-AA exists for Carbon `high` only, 1732.7
+[1708.4, 1757.0]; AnalystAgent null); workflow-automation AutomationBench-AA; long-context MLCR-AA (AA-LCR null for all three); research-synthesis Omniscience v1.1 accuracy and hallucination
+rate; science HLE-Diamond + CritPt v2 + TB-Science; doc-data GDP.pdf; anything else the Index. Findings worth knowing:
+
+- **The AutomationBench "different metric" warning in the research report does not hold.** AA's `automationBenchPartialScore` for Opus 5.5 `xhigh` is 65.0 and for Sonnet 5.5 `high` 59.4 — the figures SKILL.md already carries — so it is the same metric (Neon 79.3, Carbon 77.8, Hydrogen 76.1 at their top rungs).
+- Carbon is the efficient Gemini model per rung: at `low` its Index is 54.2 and TB 4.0 62.6, against Hydrogen `xhigh` 54.1 / 53.5, which is why the `D ≤ 1` pick is Carbon `low`.
+- `agentic-code` at `D = 3` picks Carbon `high`, not Neon `xhigh`: Neon leads on perf (0.988 vs 0.957), inside the 1.10 band, and Carbon is the cheaper; but Carbon's FrontierCode-AA 2.0 (40.6) trails Opus 5.5 `xhigh` (44.2), so it has no ✓ and Claude keeps the badge. Neon `xhigh` would cover Opus on TB 4.0 (63.6 vs 59.6) and FrontierCode (44.4 vs 44.2); that is the `↑` target.
+- The Claude AA rows on the same pages equal the figures the badge table already uses (Opus `xhigh` TB 59.6 / FC 44.2 / HLE-D 64.0 / CritPt 67.5 / TB-Science 61.9; Sonnet `high` 43.9 / 25.5 / 33.8 / 51.5 / 34.3); AA-Briefcase Elo drifts by up to 8 points since the 13 Nov / 1 Dec reads (Sonnet `high` 1631.9 vs 1634, `xhigh` 1733.6 vs 1742).
+
+### 30.4 Not verified
+
+The data-use opt-out's exact toggle; the Claude picker rungs against AA's; Carbon's and Hydrogen's in-harness context caps; per-model numeric quota; Google AI Pro availability in the user's region;
+whether the Antigravity CLI quota and Gemini CLI quota are one pool; retention length.

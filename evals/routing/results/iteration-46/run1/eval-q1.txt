@@ -1,0 +1,6 @@
+Claude: Haiku 5.5 · effort: low
+Antigravity: Gemini 4 Carbon · effort: low
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
+Evidence: Topic labelling of 5,000 tickets is D=0 bulk work, so OpenCode runs it: the Flash tier on a USD 100 cap covers it, and GPT 6 Luna joins as #2 under NC1.
+Data: GPT 6 Luna keeps prompts for 30 days.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.

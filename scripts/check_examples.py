@@ -113,12 +113,16 @@ def main() -> int:
                 errors.append("blocked example has no clarifying question: %r" % block[:60])
             continue
         cl, oc, ev = line(block, "Claude"), line(block, "OpenCode"), line(block, "Evidence")
+        ag = line(block, "Antigravity")
         if cl is None or oc is None:
             errors.append("example missing a Claude:/OpenCode: line: %r" % block[:60])
             continue
+        if ag is None:
+            errors.append("example missing an Antigravity: line (iteration-46): %r" % block[:60])
+            ag = ""
         if ev is None:
             errors.append("example missing an Evidence: line: %r" % block[:60])
-        badges = sum(1 for t in (cl, oc) if BADGE in t.lower())
+        badges = sum(1 for t in (cl, ag, oc) if BADGE in t.lower())
         if badges != 1:
             errors.append("example must carry exactly one RECOMMENDED AI badge, found %d: %r"
                           % (badges, (label or block[:50])))
@@ -173,9 +177,16 @@ def main() -> int:
                 if ee != ae:
                     errors.append("%s opencode #%d: example effort %r, golden %r" % (eid, rank, ae, ee))
 
+        exp_a = golden.get("expected_antigravity", "unavailable")
+        if exp_a.lower() in ("unavailable", "use claude", "use opencode"):
+            if not ag.lower().replace("recommended ai", "").strip().startswith("use "):
+                errors.append("%s antigravity: golden declines but the example says %r" % (eid, ag))
+        elif exp_a.split(" · ")[0] not in ag or effort_in(exp_a) != effort_in(ag):
+            errors.append("%s antigravity: example says %r, golden %r" % (eid, ag, exp_a))
         want = golden.get("expected_recommended")
         if want:
-            got = "claude" if BADGE in cl.lower() else "opencode" if BADGE in oc.lower() else None
+            got = ("claude" if BADGE in cl.lower() else "antigravity" if BADGE in ag.lower()
+                   else "opencode" if BADGE in oc.lower() else None)
             if got != want:
                 errors.append("%s: example badge on %r, golden expects %r" % (eid, got, want))
         low = ev is not None and "low-confidence" in ev.lower().replace(" ", "-")

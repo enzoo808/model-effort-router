@@ -3075,3 +3075,13 @@ Go serves the **1017** build of DeepSeek V4.1 Flash (catalogue name, models.dev 
 ## 25. Iteration-29 update (12 Nov 2026)
 
 DeepSeek V4.1 Flash writes `low` at `D ≤ 1` and `max` at `D ≥ 2` (Rule E7, two rungs; `high` is offered by Go's catalogue and never emitted), which reverts the iteration-26 three-rung rule. The measured reason: the two per-rung anchors that resolve it — AA-Briefcase v1.1 (disjoint 95% intervals) and the Vals Terminal-Bench 4.0 effort chart (~4 SE, revision unconfirmed) — separate `high` from `max`, every DeepSeek row placement already rested on `max`-rung figures, and `max` costs about 0.6% of the USD 100 cap per task. GLM-5.3-Flash has no per-rung data (its `max` is a convention). The Vals TB 4.0 anchor is now read by `derive_opencode_rows.py` for `agentic-code` (no band moved). Nine goldens moved in effort only. Tables, sources and open items: `opencode-benchmarks.md` §16.
+
+## 26. The Antigravity arm and the Orchestrator — iteration-46 (8 December 2026)
+
+Antigravity (Google AI Pro) is a third arm: one Gemini 4 model (Neon, Carbon or Hydrogen) at a picker rung, derived in `scripts/derive_antigravity_rows.py` from AA rows read at every rung
+(`opencode-benchmarks.md` §30). It is closed to confidential work by Rule AG1 until the one constant line `AG-OPT: unconfirmed` in `SKILL.md` is changed to `confirmed` (the user has switched
+Antigravity data use off) or the user says the work is non-confidential (NC1). **The Orchestrator** — planner Gemini 4 Neon High and executor Gemini 4 Hydrogen High by default, both configurable in
+Orchestrator Settings, whose text says a larger orchestrator with a faster, cheaper executor gives high quality for fewer tokens (planner options on AI Pro: Neon, Carbon, Claude Opus 5.5; executor: Hydrogen, Neon, Claude
+Sonnet 5.5) — is not a router row: no independent benchmark measures the pair, so it is never emitted. It is the only vendor statement that Hydrogen is the cheaper model, which is why Hydrogen sits first in AG2's tie-break
+order. Claude models inside Antigravity draw on the separate Claude-and-GPT quota group and fall under Anthropic's commercial terms as well (Terms §8); their Low/Medium/High rungs are not mapped to AA's, so the arm never writes them.
+

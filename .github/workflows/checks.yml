@@ -23,6 +23,8 @@ jobs:
         run: python scripts/check_policy_sync.py
       - name: OpenCode pool, rows and badge table
         run: python scripts/check_opencode_pool.py
+      - name: Antigravity arm (derived table, AG-OPT, rungs, SKILL.md bytes)
+        run: python scripts/check_antigravity.py
       - name: Worked examples agree with goldens
         run: python scripts/check_examples.py
       - name: README facts match the data (counts, pool, iteration, tiers)

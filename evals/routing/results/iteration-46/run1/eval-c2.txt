@@ -1,0 +1,6 @@
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh · ultracode
+Antigravity: use Claude — confidential work (Rule AG1).
+OpenCode: #1 Hy4 · effort: high · #2 GLM-5.3-Flash · effort: max
+Evidence: D=3 adversarial diagnosis across 180 units: two agreeing AA rows favour Opus 5.5 xhigh over Hy4 (HLE-Diamond 64.0 vs 32.7, CritPt v2 67.5 vs 39.0).
+Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

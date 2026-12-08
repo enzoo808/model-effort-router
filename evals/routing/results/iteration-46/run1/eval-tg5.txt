@@ -1,0 +1,4 @@
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: use Claude — the work needs Claude-only means (TG1).
+OpenCode: use Claude — the preview-tool screenshot phase needs Claude Code-only means (TG1), so OpenCode takes no models.
+Evidence: The work needs Claude-only means (TG1): preview-tool screenshots at three widths; OpenCode declines, Claude takes the badge.

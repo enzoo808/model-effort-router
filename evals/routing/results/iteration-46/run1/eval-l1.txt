@@ -1,0 +1,4 @@
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+Antigravity: use Claude — computer-use is a deciding gate (Rule AG1).
+OpenCode: use Claude — unverified: no independent OSWorld row exists for any pool model.
+Evidence: Driving a browser GUI is computer-use, a deciding gate on the OpenCode arm; no pool model has an independent OSWorld measurement, so Claude takes the badge.
