@@ -1,4 +1,4 @@
-# OpenCode Go evidence — iteration-23 (updated through iteration-33; §17–§19 are the 17 November 2026 update; §26 is the 1 December 2026 refresh)
+# OpenCode Go evidence — iteration-23 (updated through iteration-33; §17–§19 are the 17 November 2026 update; §26 is the 1 December 2026 refresh; §28 is the 8 December 2026 console update)
 
 > **Cleanup note.** This file still names `skill/benchmarks.json`, `skill/benchmark_frontiers.json` and the compile / validate / test / ablate scripts of the Codex-era benchmark pipeline. They were removed from the tree after iteration-25 (last present at commit `7c24c81`, e.g. `git show 7c24c81:skill/benchmarks.json`). The router never read them.
 
@@ -1602,3 +1602,52 @@ GLM-5.3-Flash GDP.pdf 15.4. DeepSWE v1.1 official page 403; mirror "27 Nov captu
 v1.1 accuracy / hallucination: Sonnet high 50.3% / 63.6%, Sonnet xhigh 50.9% / 61.7%,
 Opus xhigh 65.5% / 65.0%, Argon high 48.3% / 4.3%, MiMo-Pro 34.8% / 60.2%,
 GLM-5.3-Flash max 28.2% / 38.3%, DeepSeek max 39.6% / 64.1%, Hy4 50.0% / 89.1%.
+
+## 28. Iteration-45 — the 8 December 2026 Go console (read 2026-12-08)
+
+Source of the Go facts: the user's PDF of `opencode.ai/console/go` (captured 8 Dec 2026 08:24, 30 models, LIMITS tab only; the
+Kimi K3.1 Pro Go Plus cell was read from text extraction). No Go console, Arena or Zen page was read from the web. AA, models.dev
+and Zen's `/v1/models` were read by plain GET on 8 Dec 2026 (details in `opencode-evidence.json` → `iteration_45`).
+
+### 28.1 What changed on the page (Go / Go Plus: est. requests per 5 h, monthly limit)
+
+- **New:** GLM-5.4 198 / USD 15 (Go Plus 792 / USD 60) · MiniMax M4 790 / USD 15 (3,160 / USD 60) · SubQ Savant 1.4 Free (limits not seen).
+- **Step 5 (paid):** USD 15 → **USD 60** (1,700 per 5 h; Go Plus 5,110 / USD 180), the banner says higher limits for a limited time.
+  Still never selected (one AA row, a preview-named Arena row: unrated).
+- **Not on the page any more:** GLM-5.2 and Kimi K2.7 Code (already gone), Hy3, Hy4 Preview, LongCat-2.0, Beam Free (already never selected).
+  Beam Contributor is tagged New / Limited regions / Limited time (unlimited, trains on prompts: still never selected).
+- Every other cap equals the pool table; Kimi K3.1 Pro (588 per 5 h at USD 60) equals the router's cap 60.
+
+### 28.2 GLM-5.4 and MiniMax M4 (AA v5.0.2, Max, read 8 Dec 2026)
+
+| | GLM-5.4 | MiniMax M4 |
+|---|---|---|
+| Go id / released / context | `glm-5.4` / 2026-12-03 / 1M, output 131k | `minimax-m4` / 2026-12-03 / 1M, output 262k |
+| Go variants (models.dev) | `low` · `high` · `max` (AA default `max`) | `low` … `max` (AA lists Max only; default n/p) |
+| Inputs | text, image, pdf | text, image |
+| II v5 (USD/task) | 41.7 (5.08); High 35.9 (3.30); Low 31.0 (2.71) | 46.7 (1.74) |
+| TB 4.1 (not 4.0) | 46.5 | 56.1 |
+| FrontierCode-AA 2.0 | 28.2 | 32.9 |
+| HLE-Diamond / CritPt v2 / TB-Science | 36.9 / 52.0 / 24.8 | 43.7 / 49.0 / 43.3 |
+| Omniscience v1.1 index / accuracy / hallucination | 17.2 / 26.0 / 11.9 | 16.4 / 41.0 / 41.6 |
+| AutomationBench / GDP.pdf / MMMU-Pro | 69.4 / 21.6 / 79.4 | 70.6 / 27.4 / 81.4 |
+| AA-Briefcase Elo (95%) | 1653 (1641–1666) | 1629 (1618–1641) |
+| Not published | TB 4.0, GDPval-AA, AA-LCR, Arena, Vals, DeepSWE, FrontierSWE; privacy / retention n/p (models.dev has no field) | same |
+
+Both are **rated** (the AA rows are for the served model and rung) and, with no Arena `tasks_mo`, tier **P** under Rule VR1: never `#1` or `#2`;
+A1-OC does not name them. The derive script's pairs are unchanged (byte-identical `--json` output before and after the evidence rows).
+Share proxy from the console (second proxy, not used by VR1; requests per task over the rated models run 54–368, mostly 80–210):
+GLM-5.4 ≈ 5–12 tasks a month (share 8–20%); MiniMax M4 ≈ 19–49 (share 2.0–5.3%) — M4 is at or above the 2% ceiling at every proxy,
+the Arena row decides it. Cap per AA index task: GLM-5.4 34%, M4 12% (MiMo-V2.6-Pro 1.7%).
+
+### 28.3 Free models (Zen live list, models.dev)
+
+`mimo-v2.6-flash-free` and `deepseek-v4.1-flash-free` are still the two proven twins. `subq-savant-1.4-free` (canonical
+`subquadratic/subq-savant-1.4`, 4M context, status beta, released 2026-12-04 on Zen) has **no paid twin** on Go or Zen and no AA row (AA lists
+only the decision model SubQ Snap 1.3): unmeasured, never selected (Rule FR1). `tinsel-alpha-free` is on Zen's list and in none of the router's
+lists: an unmeasured alpha free model, covered by FR1's "every other free model". No `glm-5.4-free` or `minimax-m4-free` exists.
+
+### 28.4 Not verified
+
+Privacy, retention and training of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (treated as non-confidential-unknown); the Kimi K3.1 Pro Go Plus cell;
+the end of Step 5's limited-time limits; Arena Agent rows (cost p50 → `tasks_mo`) for GLM-5.4 and MiniMax M4 need the browser.

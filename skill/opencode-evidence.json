@@ -1,4 +1,154 @@
 {
+  "iteration_45": {
+    "date": "2026-12-08 (date run: 8 Dec 2026 08:28; Go console PDF captured 8 Dec 2026 08:24; AA, models.dev and Zen read by plain GET on 8 Dec 2026)",
+    "scope": "iteration-45: the OpenCode Go console of 8 Dec 2026 (30 models) absorbed; GLM-5.4 and MiniMax M4 added as rated tier-P rows (AA rows only, no Arena share yet); SubQ Savant 1.4 Free never selected; Step 5 cap moved (limited time), still never selected. Method: Invoke-WebRequest GETs of artificialanalysis.ai/models/<slug> (shortName blocks parsed), models.dev/api.json and opencode.ai/zen/v1/models; no Go console, Arena or Zen page read from the web (the console table is the user's PDF).",
+    "go_console_2026_12_08": {
+      "source": "user PDF of opencode.ai/console/go, 8 Dec 2026 08:24 (Go / Go Plus: est. requests per 5 h, monthly limit); the Kimi K3.1 Pro Go Plus cell was read from text extraction only",
+      "new": {
+        "GLM-5.4": "198 / USD 15 (Go Plus 792 / USD 60)",
+        "MiniMax M4": "790 / USD 15 (Go Plus 3,160 / USD 60)",
+        "SubQ Savant 1.4 Free": "Free, limits not seen [New, Limited time]"
+      },
+      "changed": {
+        "Step 5": "USD 15 -> USD 60 (1,700 per 5 h; Go Plus 5,110 / USD 180); page banner: higher limits for a limited time; the router's cap stays the console figure but the model stays never selected (unrated)",
+        "Beam Contributor": "tagged New, Limited regions, Limited time; unlimited; already never selected (trains on prompts)"
+      },
+      "unchanged": "every other cap equals the pool table (Kimi K3.1 Pro 588 per 5 h at USD 60 = the router's cap 60); GLM-5.2 and Kimi K2.7 Code are not on the page (already gone); Hy3, Hy4 Preview, LongCat-2.0 and Beam Free are not on the page either (already never selected)",
+      "count": "30 models on the page"
+    },
+    "go_catalogue_models_dev_2026_12_08": {
+      "glm-5.4": {
+        "id": "opencode-go/glm-5.4",
+        "canonical": "zhipuai/glm-5.4",
+        "released": "2026-12-03",
+        "context": 1000000,
+        "output": 131072,
+        "input_modalities": "text, image, pdf",
+        "variants": "low / high / max",
+        "price_in_out_per_1m": [
+          1.4,
+          4.4
+        ],
+        "open_weights": false,
+        "privacy": "n/p - models.dev carries no privacy, retention or training field; the Go privacy table was not read (user rule: no Go web reads); treated as non-confidential-unknown, never #1 or #2"
+      },
+      "minimax-m4": {
+        "id": "opencode-go/minimax-m4",
+        "canonical": "minimax/MiniMax-M4",
+        "released": "2026-12-03",
+        "context": 1000000,
+        "output": 262144,
+        "input_modalities": "text, image",
+        "variants": "low / medium / high / xhigh / max",
+        "price_in_out_per_1m": [
+          0.8,
+          3.1
+        ],
+        "open_weights": false,
+        "privacy": "n/p - same as GLM-5.4"
+      },
+      "subq-savant-1.4-free": {
+        "id": "opencode-go/subq-savant-1.4-free and opencode/subq-savant-1.4-free",
+        "canonical": "subquadratic/subq-savant-1.4",
+        "released": "2026-12-04 (Zen) / 2026-12-06 (Go)",
+        "context": 4194304,
+        "status": "beta",
+        "variants": "low / high / max",
+        "paid_twin": "none on Go or Zen (no paid subq-savant id); no AA row (AA lists only the decision model SubQ Snap 1.3); no Arena row read",
+        "verdict": "unmeasured free model: never selected (Rule FR1); privacy n/p"
+      },
+      "step-5": "opencode-go/step-5, 1M context, USD 1.0 / 2.7, released 2026-11-30; models.dev lists no reasoning options; unchanged apart from the console cap",
+      "other_new_zen_free_id": "tinsel-alpha-free is on Zen's live list and not in the router's lists; an unmeasured alpha free model, covered by FR1's 'every other free model'"
+    },
+    "zen_free_twins_2026_12_08": "live /v1/models: mimo-v2.6-flash-free and deepseek-v4.1-flash-free present (the two proven twins); no glm-5.4-free or minimax-m4-free; subq-savant-1.4-free has no paid twin, so it is no FR1 twin",
+    "aa_2026_12_08": {
+      "index_version": "v5.0.2 (existing GLM-5.3, DeepSeek, Kimi K3.1 Pro, Qwen4 Max rows on the same pages equal the evidence file, so the versions match; GLM-5.3 Briefcase moved 1510 -> 1497 and GDPval-AA 1653 -> 1657.5, existing rows not overwritten)",
+      "GLM-5.4": {
+        "Max": {
+          "index_v5": 41.7,
+          "usd_per_task": 5.08,
+          "TB_4_1": 46.5,
+          "FrontierCode_AA_2_0": 28.2,
+          "HLE_Diamond": 36.9,
+          "CritPt_v2_hard": 52.0,
+          "TB_Science": 24.8,
+          "Omniscience_v1_1": {
+            "index": 17.2,
+            "accuracy": 26.0,
+            "hallucination": 11.9
+          },
+          "AutomationBench": 69.4,
+          "GDP_pdf": 21.6,
+          "MMMU_Pro": 79.4,
+          "Briefcase_Elo": 1652.85,
+          "Briefcase_95ci": [
+            1641.3,
+            1665.55
+          ],
+          "MLCR_AA_new_version": 20.6,
+          "time_per_task_s": 827
+        },
+        "High": {
+          "index_v5": 35.9,
+          "usd_per_task": 3.3,
+          "HLE_Diamond": 25.0,
+          "CritPt_v2_hard": 45.5,
+          "TB_4_1": 37.4,
+          "Omniscience_v1_1": {
+            "index": 1.3,
+            "accuracy": 35.1,
+            "hallucination": 52.0
+          },
+          "Briefcase_Elo": 1621.77
+        },
+        "Low": {
+          "index_v5": 31.0,
+          "usd_per_task": 2.71
+        },
+        "default_rung": "max (AA release defaultEffort); Go offers low / high / max",
+        "not_published": "Terminal-Bench 4.0 (AA publishes 4.1 only for it), GDPval-AA Elo, AA-LCR (MLCR-AA is a new version, not mixed with the 48.3 / 17.2 rows), Arena Agent, Vals Terminal-Bench 4.0, DeepSWE, FrontierSWE"
+      },
+      "MiniMax M4": {
+        "Max": {
+          "index_v5": 46.7,
+          "usd_per_task": 1.74,
+          "TB_4_1": 56.1,
+          "FrontierCode_AA_2_0": 32.9,
+          "HLE_Diamond": 43.7,
+          "CritPt_v2_hard": 49.0,
+          "TB_Science": 43.3,
+          "Omniscience_v1_1": {
+            "index": 16.4,
+            "accuracy": 41.0,
+            "hallucination": 41.6
+          },
+          "AutomationBench": 70.6,
+          "GDP_pdf": 27.4,
+          "MMMU_Pro": 81.4,
+          "Briefcase_Elo": 1629.06,
+          "Briefcase_95ci": [
+            1618.3,
+            1641.1
+          ],
+          "MLCR_AA_new_version": 33.9,
+          "time_per_task_s": 1127
+        },
+        "other_rungs": "AA lists only Max; Go offers low / medium / high / xhigh / max; default rung n/p (AA chart default Max)",
+        "not_published": "same list as GLM-5.4"
+      },
+      "step_5": "AA now shows Intelligence Index 40.4 at USD 1.48 per task (it was USD 2.53 on 1 Dec); still one AA row and a preview-named Arena row: unrated, never selected"
+    },
+    "share_proxy_console_requests": {
+      "method": "requests per task = 5 x (est. requests per 5 h) / tasks_mo, over the rated Go models (54 Kimi K3 ... 368 DeepSeek V4.1 Flash; most between 80 and 210); a new model's tasks_mo = 5 x its requests per 5 h / that range. Order of magnitude only; NOT used by VR1",
+      "GLM-5.4": "198 per 5 h -> about 5-12 tasks a month, share 8-20% (above the 2% ceiling) -> P",
+      "MiniMax M4": "790 per 5 h -> about 19-49 tasks a month, share 2.0-5.3% (at or above the ceiling at every proxy) -> P; the optimistic end touches the ceiling, so the Arena row decides it",
+      "cap_per_AA_task": "GLM-5.4 5.08 / 15 = 34% of its cap per AA index task; MiniMax M4 1.74 / 15 = 12% (MiMo-V2.6-Pro 0.26 / 15 = 1.7%)",
+      "rank_by_console_requests": "GLM-5.4 (198) sits between Grok 4.7 (169) and Qwen4 Max (463); MiniMax M4 (790) sits between Kimi K3.1 Pro (588) and DeepSeek V4 Pro (1,040), still below MiMo-V2.6-Pro (3,260)"
+    },
+    "rating": "both rated (the AA rows are for the served model and rung, nine AA evaluations each) but tasks_mo n/p -> tier P: never #1 or #2, A1-OC does not name them; the derive script's pairs are unchanged",
+    "arena_rows_needed": "Agent Arena page (cost p50 per task and score) rows for GLM-5.4 and MiniMax M4; a Vals Terminal-Bench 4.0 row if listed",
+    "not_verified": "privacy / retention / training of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (models.dev has no field and the Go privacy table was not read); Kimi K3.1 Pro Go Plus cell (text extraction only); Step 5 'limited time' end date"
+  },
   "iteration_44": {
     "date": "2026-12-03 (date run: 3 Dec 2026 09:10)",
     "scope": "iteration-44 (Rule VR1 value-ratio selection): the anchors value-ratio-v3.md wired, read from the saved AA pages in ~/model-secici-iter44-data/pages/ (single-line minified HTML = line 1, field shown; aa-extract.txt line cited). GLM-5.3 joins the AA v5.0.2 max rows; the Omniscience v1.1 accuracy anchor is new (ratio scale, higher better); MiMo-V2.6-Flash gains its v1.1 triple so every research-synthesis candidate is rated on one version.",
@@ -58,7 +208,9 @@
     "Gemini 3.8 Flash",
     "Kimi K3.1 Pro",
     "Qwen4 Max",
-    "Hy4"
+    "Hy4",
+    "GLM-5.4",
+    "MiniMax M4"
   ],
   "anchors": {
     "AA-HLE-Diamond": {
@@ -68,7 +220,10 @@
       "indep": true,
       "ci": null,
       "version": "HLE-Diamond; AA Intelligence Index v5.0.2 (24 Nov 2026), read 1 Dec 2026; no interval published",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 36.9,
+        "MiniMax M4": 43.7,
         "Hy4": 32.7, "MiMo-V2.6-Pro": 15.2, "DeepSeek V4.1 Flash": 25.3,
         "GLM-5.3-Flash": 18.2, "Gemini 4 Argon": 56.7, "GLM-5.3": 17.9,
         "Claude Opus 5.5": 64.0, "Claude Sonnet 5.5": 33.8
@@ -81,7 +236,10 @@
       "indep": true,
       "ci": null,
       "version": "CritPt v2 (Hard Subset); AA v5.0.2, read 1 Dec 2026; no interval published",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 52.0,
+        "MiniMax M4": 49.0,
         "Hy4": 39.0, "MiMo-V2.6-Pro": 34.0, "DeepSeek V4.1 Flash": 25.0,
         "GLM-5.3-Flash": 24.5, "Gemini 4 Argon": 52.5, "GLM-5.3": 33.5,
         "Claude Opus 5.5": 67.5, "Claude Sonnet 5.5": 51.5
@@ -94,7 +252,10 @@
       "indep": true,
       "ci": null,
       "version": "Terminal-Bench-Science 0.1; AA v5.0.2, read 1 Dec 2026; no interval published",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 24.8,
+        "MiniMax M4": 43.3,
         "Hy4": 12.9, "MiMo-V2.6-Pro": 5.7, "DeepSeek V4.1 Flash": 12.9,
         "GLM-5.3-Flash": 4.8, "MiMo-V2.6-Flash": 4.3, "Gemini 4 Argon": 52.9, "GLM-5.3": 9.5,
         "Claude Opus 5.5": 61.9, "Claude Sonnet 5.5": 34.3
@@ -107,7 +268,10 @@
       "indep": true,
       "ci": null,
       "version": "v5.0.2 (24 Nov 2026), read 1 Dec 2026; USD/task in parentheses re-read 1 Dec (only Gemini 4 Argon moved)",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 41.7,
+        "MiniMax M4": 46.7,
         "Hy4": 34.6, "MiMo-V2.6-Pro": 29.9, "DeepSeek V4.1 Flash": 32.4,
         "GLM-5.3-Flash": 27.7, "MiMo-V2.6-Flash": 26.8, "Gemini 4 Argon": 50.5, "GLM-5.3": 31.6,
         "Claude Sonnet 5.5 high": 41.5, "Claude Sonnet 5.5 xhigh": 49.9,
@@ -121,7 +285,10 @@
       "indep": true,
       "ci": null,
       "version": "Terminal-Bench 4.1 (same 66 tasks, updated verifiers); NOT a second measurement of a 4.0 row; the TB column stays 4.0, the version Vals rows share; not wired into any consensus",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 46.5,
+        "MiniMax M4": 56.1,
         "Hy4": 37.9, "MiMo-V2.6-Pro": 35.4, "DeepSeek V4.1 Flash": 32.3,
         "GLM-5.3-Flash": 32.8, "Gemini 4 Argon": 58.1,
         "Claude Sonnet 5.5 xhigh": 56.6, "Claude Opus 5.5 xhigh": 59.6
@@ -134,7 +301,10 @@
       "indep": true,
       "ci": null,
       "version": "FrontierCode-AA 2.0; AA v5.0.2, read 1 Dec 2026; no interval published",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 28.2,
+        "MiniMax M4": 32.9,
         "Hy4": 31.2, "MiMo-V2.6-Pro": 24.0, "DeepSeek V4.1 Flash": 28.2,
         "GLM-5.3-Flash": 17.2, "Gemini 4 Argon": 25.7, "GLM-5.3": 21.6,
         "Claude Sonnet 5.5 high": 25.5, "Claude Sonnet 5.5 xhigh": 35.6,
@@ -148,7 +318,10 @@
       "indep": true,
       "ci": null,
       "version": "AA-Omniscience v1.1; read 1 Dec 2026; v1 rows stay separate; no interval published",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 17.2,
+        "MiniMax M4": 16.4,
         "Hy4": 5.4, "MiMo-V2.6-Pro": -4.5, "DeepSeek V4.1 Flash": 0.9,
         "GLM-5.3-Flash": 0.7, "Gemini 4 Argon": 46.1, "GLM-5.3": 6.0, "MiMo-V2.6-Flash": -10.8,
         "Claude Sonnet 5.5 high": 18.7, "Claude Sonnet 5.5 xhigh": 20.6,
@@ -162,7 +335,10 @@
       "indep": true,
       "ci": null,
       "version": "AA-Omniscience v1.1 accuracy; read 3 Dec 2026 from the saved AA pages (iteration_44); v1 rows stay separate",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 26.0,
+        "MiniMax M4": 41.0,
         "MiMo-V2.6-Pro": 34.8, "GLM-5.3": 32.3, "GLM-5.3-Flash": 28.2,
         "MiMo-V2.6-Flash": 27.2, "DeepSeek V4.1 Flash": 39.6, "Gemini 4 Argon": 48.3,
         "Hy4": 50.0
@@ -175,7 +351,10 @@
       "indep": true,
       "ci": null,
       "version": "AA-Omniscience v1.1 hallucination rate; read 1 Dec 2026; v1 rows stay separate",
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 11.9,
+        "MiniMax M4": 41.6,
         "Hy4": 89.1, "MiMo-V2.6-Pro": 60.2, "DeepSeek V4.1 Flash": 64.1,
         "GLM-5.3-Flash": 38.3, "Gemini 4 Argon": 4.3, "GLM-5.3": 38.9, "MiMo-V2.6-Flash": 52.2,
         "Claude Sonnet 5.5 high": 63.6, "Claude Sonnet 5.5 xhigh": 61.7,
@@ -631,7 +810,10 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 1653,
+        "MiniMax M4": 1629,
         "Gemini 4 Argon": 1486,
         "Gemini 3.8 Flash": 1203,
         "MiniMax M3.1 Flash": 1474,
@@ -730,7 +912,10 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 69.4,
+        "MiniMax M4": 70.6,
         "Gemini 4 Argon": 77.5,
         "Gemini 3.8 Flash": 60.0,
         "MiniMax M3.1 Flash": 72.5,
@@ -993,7 +1178,10 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 21.6,
+        "MiniMax M4": 27.4,
         "Gemini 4 Argon": 21.8,
         "Gemini 3.8 Flash": 21.0,
         "MiniMax M3.1 Flash": 20.8,
@@ -1034,7 +1222,10 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
+      "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
+        "GLM-5.4": 79.4,
+        "MiniMax M4": 81.4,
         "MiniMax M3.1 Flash": 79.1,
         "Kimi K3": 80.5,
         "GPT 6 Luna": 79.7,
