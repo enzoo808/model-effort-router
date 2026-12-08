@@ -4,6 +4,19 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-48 (8 Dec 2026): the arm lines are recommendations (Rule AG1 rewritten)
+
+User decision (8 Dec 2026): the router only RECOMMENDS. The user will use Antigravity if his limit there is wider, so its line must never read as if the prompt cannot be run there (a real run printed `Antigravity: use OpenCode` for company code). iteration-47 fixed the confidentiality part (`AG-OPT: confirmed`); this iteration finishes the rest.
+
+- **AG1.** The Antigravity line always names the arm's best model and rung (the AG2 pick for the prompt's row, depth and rung rules; no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline (offensive security, biology-adjacent R&D, computer-use, `latency-volume`, a context over 512k, and `AG-OPT: unconfirmed`) prints the pick plus ` — not recommended: <true reason, ≤ 12 words>` ("no verified evidence" for an evidence gap, the real limit otherwise, e.g. Neon's 512k in-harness cap). A line marked not recommended cannot take the badge and drops out of the CF1 comparison like a declining arm (CF1 a).
+- **Output format.** `Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>[ — not recommended: <reason>]` plus the single TG1 form; the four-line contract is unchanged. Examples rewritten in `SKILL.md`, both READMEs and `claude-ai/instructions.tr.md` (the offensive-security and biology examples); the TG1 example keeps `use Claude`.
+- **Checks.** `evals/routing/grade_routing.py` accepts the suffix and checks it appears exactly where the gates fire (with a self-test of 13 right/wrong lines); `scripts/check_examples.py` and `scripts/check_antigravity.py` enforce that only TG1 prints `use ...` and every other line names a Gemini 4 model (SKILL.md examples, goldens, the Turkish mirror's examples); `scripts/derive_goldens.py` derives the new lines from the `cf1` spec (`d`, `rows`, `np`); the policy mirror carries `antigravity.line_forms`.
+- **Evals.** 73 -> 80. New: `np1` offensive security, `np2` biology-adjacent, `np3` computer-use, `np4` latency-volume, `np5` context over 512k, `np6` AG-OPT `unconfirmed` (run on a scratch copy of the install set with the constant flipped; the repo ships `confirmed`), `np7` TG1. Changed goldens: `a4`, `i1`, `k1`, `k2`, `l1`, `ag6`, `ag6tr`, `ctx1` (the Antigravity line and Evidence).
+- **Bytes.** SKILL.md 76,753 -> 77,557 B (+804: the AG1 rewrite, the Output-format paragraph and the new example line); ceiling 79,000 unchanged.
+- **Cold run** (fresh Claude Sonnet 5.5 subagents, `evals/routing/results/iteration-48/`): see the folder's README. The Turkish mirror was checked by scripts only.
+
+---
+
 ## iteration-47 (8 Dec 2026): the badge goes to the model that works best for the prompt (Rule CF1)
 
 User decision (8 Dec 2026): they pay about USD 20 each for Claude, Google AI Pro and OpenCode, steer quotas themselves, and want `✅ RECOMMENDED AI` to mean "the model that works best for THIS prompt". Quota-first rules (SM1 "OpenCode unless Claude clears a serious margin", AG3 "Antigravity only replaces a Claude badge") hid the strongest model.

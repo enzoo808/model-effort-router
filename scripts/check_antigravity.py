@@ -16,7 +16,7 @@ Checks (all mechanical):
   3. Every rung the arm can write is a rung the picker lists for that model (Carbon has no `xhigh`), every anchor
      value the derivation reads exists, and the arm never writes a Claude model.
   4. Rule AG1 names every gate the mirror lists; every worked example prints all four lines in order and every
-     `Antigravity:` line is `use Claude|OpenCode - ...` or a Gemini 4 model at a listed rung.
+     `Antigravity:` line is a Gemini 4 model at a listed rung (optionally ` - not recommended: ...`), or TG1's `use Claude - ...`.
   5. SKILL.md is at most 79,000 bytes (the ceiling is not raised; room is made by moving text into
      opencode-benchmarks.md).
   6. Rule CF1: the badge table and the NC1 table in SKILL.md, the mirror's `badge_cells` and the derived block of
@@ -39,6 +39,30 @@ import derive_badges as dbg  # noqa: E402
 
 CEILING = 79000
 GATE_WORDS = ["offensive security", "biology-adjacent", "computer-use", "TG1", "`latency-volume`", "512k"]
+
+
+NP_MARK = " — not recommended"
+MODEL_LINE = re.compile(r"(Gemini 4 (?:Neon|Carbon|Hydrogen)) · effort: (\w+)(?:" + NP_MARK + r": (.+))?$")
+
+
+def ag_line_errors(raw: str, ag: dict) -> list[str]:
+    """Rule AG1 (iteration-48): only TG1 prints `use ...` (as `use Claude — <reason, <= 20 words>`); every other
+    Antigravity line names a Gemini 4 model at a picker rung, optionally ` — not recommended: <reason, <= 12 words>`;
+    a line marked not recommended carries no badge."""
+    body = raw.replace("✅ RECOMMENDED AI · ", "")
+    if body.startswith("use "):
+        if not re.match(r"use Claude — \S", body) or len(body.split(" — ", 1)[1].split()) > 20 or "TG1" not in body:
+            return ["only TG1 may print `use ...`, as `use Claude — <reason naming TG1, <= 20 words>`: %r" % body]
+        return []
+    mm = MODEL_LINE.match(body)
+    if not mm or mm.group(2) not in ag["models"][mm.group(1)]["picker_rungs"]:
+        return ["Antigravity line is not a Gemini 4 model at a picker rung (only TG1 may print `use ...`): %r" % body]
+    errs = []
+    if mm.group(3) is not None and len(mm.group(3).split()) > 12:
+        errs.append("not-recommended reason is over 12 words: %r" % body)
+    if mm.group(3) is not None and "RECOMMENDED AI" in raw:
+        errs.append("a line marked not recommended cannot carry the badge: %r" % raw)
+    return errs
 
 
 def main() -> int:
@@ -112,6 +136,9 @@ def main() -> int:
                         continue
                     if dag.value(ag, a, m, dag.rung_for(ag, m, col)) is None:
                         errors.append("no %s value for %s at %s (row %s)" % (a, m, dag.rung_for(ag, m, col), row))
+    lf = mirror.get("line_forms") or {}
+    if not all(k in lf for k in ("model", "not_recommended", "tg1_only")):
+        errors.append("the mirror must carry antigravity.line_forms (model / not_recommended / tg1_only), Rule AG1")
     if mirror.get("claude_models_emitted") is not False:
         errors.append("the mirror must declare claude_models_emitted: false")
     tbl = "\n".join(want_table)
@@ -141,16 +168,39 @@ def main() -> int:
         if agl is None:
             errors.append("example without an Antigravity: line: %r" % block[0][:50])
             continue
-        body = agl[len("Antigravity:"):].strip().replace("✅ RECOMMENDED AI · ", "")
-        if body.startswith("use "):
-            if not re.match(r"use (Claude|OpenCode) — ", body) or len(body.split(" — ", 1)[1].split()) > 20:
-                errors.append("declined Antigravity line malformed: %r" % body)
-            continue
-        mm = re.match(r"(Gemini 4 (?:Neon|Carbon|Hydrogen)) · effort: (\w+)$", body)
-        if not mm or mm.group(2) not in ag["models"][mm.group(1)]["picker_rungs"]:
-            errors.append("example Antigravity line is not a Gemini 4 model at a picker rung: %r" % body)
+        for e in ag_line_errors(agl[len("Antigravity:"):].strip(), ag):
+            errors.append(e)
     if n_ex == 0:
         errors.append("no worked examples found")
+
+    # 5 -- AG1 grammar in the goldens and the Turkish mirror's examples (iteration-48) -----------------
+    evals_doc = json.loads((root / "evals" / "routing" / "evals.json").read_text(encoding="utf-8"))["evals"]
+    np_gates = {"offensive", "bio", "computer-use", "latency"}
+    for it in evals_doc:
+        if it.get("blocked"):
+            continue
+        spec, exp = it.get("cf1") or {}, it.get("expected_antigravity", "")
+        gline = next((ln for ln in it["golden_output"].splitlines() if ln.startswith("Antigravity:")), "")
+        for e in ag_line_errors(gline[len("Antigravity:"):].strip(), ag):
+            errors.append("eval %s golden: %s" % (it["id"], e))
+        if spec.get("gate") == "tg1":
+            want = exp == "use Claude"
+        else:
+            np_here = spec.get("gate") in np_gates or bool(spec.get("np"))
+            want = exp.endswith(NP_MARK) == np_here and exp.startswith("Gemini 4 ")
+        if not want:
+            errors.append("eval %s: expected_antigravity %r does not match its gates (suffix exactly where they fire; only TG1 `use Claude`)" % (it["id"], exp))
+    tr = (root / "claude-ai" / "instructions.tr.md").read_text(encoding="utf-8").split("\n")
+    tf = [k for k, ln in enumerate(tr) if ln.strip() == "```"]
+    for a, b in zip(tf[0::2], tf[1::2]):
+        blk = tr[a + 1:b]
+        if blk and blk[0].startswith("Claude:") and not any("<" in ln for ln in blk):
+            tl = next((ln for ln in blk if ln.startswith("Antigravity:")), None)
+            if tl is None:
+                errors.append("Turkish mirror example without an Antigravity: line: %r" % blk[0][:50])
+            else:
+                for e in ag_line_errors(tl[len("Antigravity:"):].strip(), ag):
+                    errors.append("instructions.tr.md: " + e)
 
     # 6 -- Rule CF1 -----------------------------------------------------------------------------
     errors.extend(dbg.selftest())

@@ -50,13 +50,26 @@ def remove(c: dict, order: list, gone: str) -> list:
     return [(a, "") for a in left]
 
 
+def ag_pick(ag_res, spec: dict, row: str | None = None):
+    """Rule AG2's pick for the prompt's row, depth and rung rules; no capability row -> the `anything else` cell."""
+    d = spec["d"]
+    if d <= 1:
+        a = ag_res[("other", "le1")]
+    else:
+        a = ag_res.get((row or (spec.get("rows") or ["other"])[0], str(d))) or ag_res[("other", str(d))]
+    return ("model", (dag.SHORT[a["model"]], a["rung"]))
+
+
 def decide(spec: dict, bundle) -> dict:
     out, ag_res, nc, ana = bundle
     gate = spec.get("gate")
-    if gate in ("offensive", "bio", "computer-use", "tg1"):
+    if gate == "tg1":                                  # the only decline: the work needs Claude-only means
         return {"order": [("Claude", "")], "ag": ("use", "use Claude"), "first_stage": "gate"}
+    if gate in ("offensive", "bio", "computer-use"):   # iteration-48: pick + not recommended, never `use ...`
+        return {"order": [("Claude", "")], "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate], "first_stage": "gate"}
     if gate == "latency":
-        return {"order": [("OpenCode", ""), ("Claude", "")], "ag": ("use", "use OpenCode"), "first_stage": "latency"}
+        return {"order": [("OpenCode", ""), ("Claude", "")], "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate],
+                "first_stage": "latency"}
     d = spec["d"]
     rows = spec.get("rows") or ["other"]
     if d <= 1:
@@ -65,7 +78,7 @@ def decide(spec: dict, bundle) -> dict:
         gone = spec.get("drop", [])
         if gone:
             order = [(a, "") for a, _ in order if a not in gone]
-        return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "first_stage": "d<=1", "rows": ["other"]}
+        return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "np": spec.get("np"), "first_stage": "d<=1", "rows": ["other"]}
     cells = [(row, cell(out, nc, ana, row, d, spec.get("r3", False), spec.get("nc1", False), spec.get("analysis", False)))
              for row in rows]
     # two dominant tags: the stronger first stage decides; equal strength -> the first row named
@@ -88,19 +101,21 @@ def decide(spec: dict, bundle) -> dict:
         order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
     if sf == "Claude":
         order = [x for x in order if x[0] != "Claude"] + [("Claude", "")]   # the table's own marks stay
-    agm = ag_res[(row, str(d))]
-    ag = ("model", (dag.SHORT[agm["model"]], agm["rung"]))
-    if spec.get("ag_decline"):                     # AG1 declines on the context window (> 512k): the line names no model
-        ag = ("use", spec["ag_decline"].split(" — ")[0])
-    return {"order": order, "ag": ag, "row": row,
+    ag = ag_pick(ag_res, spec, row)
+    return {"order": order, "ag": ag, "row": row, "np": spec.get("np"),
             "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated"}
 
 
-GATE_AG = {"offensive": "use Claude — offensive security is a deciding gate (Rule AG1).",
-           "bio": "use Claude — biology-adjacent R&D is a deciding gate (Rule AG1).",
-           "computer-use": "use Claude — computer-use is a deciding gate (Rule AG1).",
-           "tg1": "use Claude — the work needs Claude-only means (TG1).",
-           "latency": "use OpenCode — latency-volume has no first-token row (Rule AG1)."}
+NP = " — not recommended"
+# Rule AG1: the true reason, <= 12 words; "no verified evidence" for an evidence gap, the real limit otherwise
+NP_REASON = {"offensive": "no verified evidence for offensive security on this arm",
+             "bio": "no verified evidence for biology-adjacent R&D on this arm",
+             "computer-use": "no verified evidence for computer-use on this arm",
+             "latency": "no verified first-token evidence for latency-bound work",
+             "ctx": "context over 512k exceeds Neon's 512k in-harness cap",
+             "unconfirmed": "no verified evidence that Antigravity data use is switched off"}
+GATE_NP = {g: g for g in ("offensive", "bio", "computer-use", "latency")}
+TG1_AG = "use Claude — the work needs Claude-only means (TG1)."
 
 
 def evidence(spec: dict, dec: dict) -> str | None:
@@ -134,9 +149,10 @@ def rewrite_golden(item: dict, spec: dict, dec: dict) -> str:
         lines[idx[h]] = lines[idx[h]].replace(BADGE, "")
     kind, val = dec["ag"]
     if kind == "model":
-        lines[idx["Antigravity:"]] = "Antigravity: Gemini 4 %s · effort: %s" % val
+        lines[idx["Antigravity:"]] = "Antigravity: Gemini 4 %s · effort: %s" % val + (
+            NP + ": " + NP_REASON[dec["np"]] if dec.get("np") else "")
     else:
-        lines[idx["Antigravity:"]] = "Antigravity: " + (spec.get("ag_decline") or spec.get("ag_text") or GATE_AG[spec["gate"]])
+        lines[idx["Antigravity:"]] = "Antigravity: " + TG1_AG
     first = dec["order"][0][0]
     i = idx[first + ":"]
     label = first + ":"
@@ -158,7 +174,7 @@ def expectations(spec: dict, dec: dict) -> dict:
     if spec.get("expected_low") is not None:
         low = spec["expected_low"]
     return {"expected_recommended": arm.lower(), "expected_low_confidence": low, "expected_tie": tie,
-            "expected_antigravity": ("Gemini 4 %s · effort: %s" % val) if kind == "model" else val[: val.index(" —")] if " —" in val else val}
+            "expected_antigravity": ("Gemini 4 %s · effort: %s" % val + (NP if dec.get("np") else "")) if kind == "model" else val}
 
 
 def build() -> tuple[dict, list[str]]:

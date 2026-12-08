@@ -1,5 +1,11 @@
 # model-secici eval set
 
+> **iteration-48 (8 Dec 2026): the arm lines are recommendations (Rule AG1), 80 evals.**
+>
+> - **Antigravity grammar.** The line always names a Gemini 4 model and rung; where a gate fires (offensive security, biology, computer-use, latency-volume, context over 512k, AG-OPT `unconfirmed`) it ends ` — not recommended: <reason, ≤ 12 words>` and cannot carry the badge; only TG1 prints `use Claude`. `expected_antigravity` carries ` — not recommended` where the gates fire; the grader, `check_examples.py` and `check_antigravity.py` enforce it; `derive_goldens.py` derives it from the `cf1` spec (`d`, `rows`, `np`).
+> - **New evals.** `np1` offensive, `np2` biology-adjacent, `np3` computer-use, `np4` latency-volume, `np5` context over 512k, `np6` AG-OPT `unconfirmed` (run on a scratch copy of the install set with the constant flipped; `install_variant` marks it; the repo stays `confirmed`), `np7` TG1 (the only `use Claude`). Evals 73 -> 80.
+> - **Changed goldens.** `a4`, `i1`, `k1`, `k2`, `l1`, `ag6`, `ag6tr`, `ctx1` (the Antigravity line and Evidence). The cold run is in `results/iteration-48/`.
+
 > **iteration-47 (8 Dec 2026): the capability-first badge (Rule CF1), 73 evals.**
 >
 > - **Goldens are derived.** Every non-blocked eval carries a `cf1` spec (row(s), depth, NC1, analysis, a stated limit or shortfall, a gate); `scripts/derive_goldens.py` derives `expected_recommended` (may now be `antigravity`), `expected_antigravity` (on every eval), `expected_low_confidence`, `expected_tie` and the badge, Antigravity and Evidence lines of the golden from `scripts/derive_badges.py`. `--check` runs in CI.
