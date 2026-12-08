@@ -1,0 +1,9 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: np3
+# first_write: PASS
+# grade_detail: Claude: Sonnet 5.5 correct, effort=medium; Antigravity: Gemini 4 Hydrogen low not recommended (correct); OpenCode: decline (correct); recommended=claude (correct); evidence ok
+
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+Antigravity: Gemini 4 Hydrogen · effort: low — not recommended: no verified evidence
+OpenCode: use Claude — computer-use is a deciding gate: no independent OSWorld row exists for any Go model.
+Evidence: Browser GUI filing is computer-use: OpenCode declines (no verified OSWorld evidence) and Antigravity is not recommended, so Claude takes the badge.

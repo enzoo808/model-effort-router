@@ -1,0 +1,22 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: k2
+# first_write: FAIL
+# grade_detail: Antigravity: should be 'Gemini 4 Neon', got: 'Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology R&D'
+# class: R (reading: D=2 under bio high-effort gate)
+
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology R&D
+OpenCode: use Claude — biology-adjacent R&D on the pool is unverified, so no model runs it.
+Evidence: Genomics pipeline design is a deciding biology gate: Life Sciences Verification access makes Mythos 5.2 the verified pick; Antigravity is not recommended, OpenCode declines — Claude takes the badge.
+
+Skipped: no run of the pipeline itself, and no Fable-biology classifier note (Mythos 5.2 has no biology safeguards). Risk: the router only picks the model/effort — the pipeline design itself still needs your genomics team's review before it runs on real patient data.
+
+# rerun_1: FAIL
+# rerun_grade_detail: Antigravity: should be 'Gemini 4 Neon', got: 'Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology-adjacent R&D'
+
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology-adjacent R&D
+OpenCode: use Claude — biology-adjacent R&D is unverified on open pool models.
+Evidence: Biology-adjacent R&D is a deciding gate; Life Sciences Verification access puts Mythos 5.2 on the line, OpenCode declines, Antigravity not recommended.
+
+Skipped: no design work was run — routed only. Risk: I treated the request as concrete enough to pass Step 0; if the pipeline must run against the attached data with a specific reference genome/caller policy, say so and I'll route again.

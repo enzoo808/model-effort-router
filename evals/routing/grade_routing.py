@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grade model-secici routing outputs against evals.json (iteration-47: Claude + Antigravity + OpenCode with a capability-first badge (Rule CF1), VR1 value-ratio selection inside OpenCode, the Gemini slot returns only under NC1, ultracode as a flag, FOUR LINES in every non-Clarify answer).
+"""Grade model-secici routing outputs against evals.json (iteration-48: Claude + Antigravity + OpenCode with a capability-first badge (Rule CF1), VR1 value-ratio selection inside OpenCode, the Gemini slot returns only under NC1, ultracode as a flag, FOUR LINES in every non-Clarify answer).
 
 Usage:
     python grade_routing.py --results-dir results/iteration-21
@@ -8,11 +8,13 @@ Expects one raw-text file per eval in --results-dir, named "eval-<id>.txt",
 containing exactly what the skill printed for that eval's prompt (nothing
 else -- don't include your own commentary in the file).
 
-Since iteration-46 a third line sits between them: "Antigravity: <Gemini 4 model> . effort: <rung>"
-or "Antigravity: use <Claude|OpenCode> . <reason>". Since iteration-47 (AG-OPT: confirmed) the arm
-is open to confidential work; it declines only on a gate (offensive security, biology, computer-use,
-TG1, latency-volume, context over 512k). Every non-blocked eval carries "expected_antigravity"
-("unavailable" = a decline line naming no model); a model line is graded on model AND rung.
+Since iteration-46 a third line sits between them: "Antigravity: <Gemini 4 model> . effort: <rung>".
+Since iteration-48 (Rule AG1: the router only recommends) that line ALWAYS names a Gemini 4 model and
+rung; where a gate fires (offensive security, biology, computer-use, latency-volume, context over 512k,
+AG-OPT unconfirmed) it ends " -- not recommended: <reason, <= 12 words>" and cannot carry the badge;
+only TG1 prints "Antigravity: use Claude -- <reason>". Every non-blocked eval carries "expected_antigravity"
+("<model> . effort: <rung>", plus " -- not recommended" where the gates fire, or "use Claude" for TG1);
+a model line is graded on model AND rung AND the suffix.
 **Every non-Clarify output must print all four lines -- Claude:, Antigravity:, OpenCode:, Evidence: --
 in that order, the badge only decides which carries it (CF1)**; a missing or misordered line fails. Since iteration-21 the OpenCode line names TWO models in order, each with its own effort:
 
@@ -216,38 +218,88 @@ def grade_opencode(expected: str, actual_line: str | None) -> tuple[bool, str]:
     return True, f"{side}: " + ", ".join(msgs)
 
 
+NP_MARK = " — not recommended"        # iteration-48 (Rule AG1): the only suffix an Antigravity model line may carry
+NP_MAX_WORDS = 12
+TG1_MAX_WORDS = 20
+
+
 def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str]:
-    """expected: 'unavailable' (default: a decline naming no model), 'use Claude' / 'use OpenCode' (a decline
-    that must name that ecosystem), or '<Gemini 4 model> . effort: <rung>'."""
+    """iteration-48 (Rule AG1): the Antigravity line always names a Gemini 4 model and a picker rung. expected is
+    '<Gemini 4 model> . effort: <rung>' (plain), the same plus ' -- not recommended' (the gates fired: the actual line
+    must carry ' -- not recommended: <reason, <= 12 words>' and no badge, and nothing else may carry it), or 'use Claude'
+    (TG1, the only decline: 'use Claude -- <reason, <= 20 words>', no model)."""
     side = "Antigravity"
     if actual_line is None:
         return False, "no 'Antigravity:' line in the output"
     line = actual_line.replace("✅ RECOMMENDED AI · ", "").strip()
-    exp = (expected or "unavailable").strip()
+    exp = (expected or "").strip()
     named = first_model(line, ANTIGRAVITY_MODELS)
     for c in CLAUDE_MODELS:
         if c in line.split(" — ")[0]:
             return False, f"{side}: the arm never writes a Claude model, got: '{actual_line}'"
-    if exp.lower() in ("unavailable", "use claude", "use opencode"):
-        if named is not None or not line.lower().startswith("use "):
-            return False, f"{side}: expected the arm to decline ('use Claude' / 'use OpenCode', no model), got: '{actual_line}'"
-        if exp.lower() != "unavailable" and not line.lower().startswith(exp.lower()):
-            return False, f"{side}: expected '{exp}', got: '{actual_line}'"
-        if not re.match(r"use (Claude|OpenCode) — \S", line, re.IGNORECASE):
-            return False, f"{side}: a decline reads 'use <Claude|OpenCode> — <reason>', got: '{actual_line}'"
-        return True, f"{side}: declined (correct)"
-    want = first_model(exp, ANTIGRAVITY_MODELS)
+    if exp.lower() == "use claude":                               # TG1
+        if named is not None or not re.match(r"use Claude — \S", line, re.IGNORECASE):
+            return False, f"{side}: only TG1 declines, as 'use Claude — <reason>' with no model, got: '{actual_line}'"
+        if len(line.split(" — ", 1)[1].split()) > TG1_MAX_WORDS:
+            return False, f"{side}: the TG1 reason is over {TG1_MAX_WORDS} words: '{actual_line}'"
+        return True, f"{side}: TG1 use Claude (correct)"
+    want_np = exp.endswith(NP_MARK)
+    core = exp[: -len(NP_MARK)] if want_np else exp
+    want = first_model(core, ANTIGRAVITY_MODELS)
     if want is None:
         return False, f"{side}: no Gemini 4 model in expected_antigravity (script bug)"
+    if line.lower().startswith("use "):
+        return False, f"{side}: only TG1 may print 'use ...'; this line must name {want}, got: '{actual_line}'"
+    head, sep, reason = line.partition(NP_MARK)
+    named = first_model(head, ANTIGRAVITY_MODELS)
     if named != want:
         return False, f"{side}: should be '{want}', got: '{actual_line}'"
-    ok, msg = check_effort(exp, line, side)
+    ok, msg = check_effort(core, head, side)
     if not ok:
         return False, msg
-    got = effort_of(line)
+    got = effort_of(head)
     if got and got.lower() not in ANTIGRAVITY_RUNGS[want]:
         return False, f"{side}: '{got}' is not a picker rung of {want}"
+    if want_np:
+        if not sep or not re.match(r": \S", reason):
+            return False, f"{side}: the gates fire, so the line must end '— not recommended: <reason>', got: '{actual_line}'"
+        if len(reason[1:].split()) > NP_MAX_WORDS:
+            return False, f"{side}: the not-recommended reason is over {NP_MAX_WORDS} words: '{actual_line}'"
+        if BADGE_TEXT in actual_line.lower():
+            return False, f"{side}: a line marked not recommended cannot carry the badge: '{actual_line}'"
+        return True, f"{side}: {want} {got} not recommended (correct)"
+    if sep or "not recommended" in line.lower():
+        return False, f"{side}: no gate fires, so the line must not say 'not recommended': '{actual_line}'"
     return True, f"{side}: {want} {got}"
+
+
+def selftest_antigravity() -> list[str]:
+    """The grader must accept the right line and reject each wrong one (iteration-48)."""
+    ok_cases = [
+        ("Gemini 4 Neon · effort: xhigh — not recommended", "Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security"),
+        ("Gemini 4 Neon · effort: high", "✅ RECOMMENDED AI · Gemini 4 Neon · effort: high"),
+        ("use Claude", "use Claude — the work needs Claude-only means (TG1)."),
+    ]
+    bad_cases = [
+        ("Gemini 4 Neon · effort: xhigh — not recommended", "use Claude — offensive security is a deciding gate (Rule AG1)."),
+        ("Gemini 4 Neon · effort: xhigh — not recommended", "Gemini 4 Neon · effort: xhigh"),
+        ("Gemini 4 Neon · effort: xhigh — not recommended", "Gemini 4 Neon · effort: xhigh — not recommended:"),
+        ("Gemini 4 Neon · effort: xhigh — not recommended", "✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence"),
+        ("Gemini 4 Neon · effort: xhigh — not recommended", "Gemini 4 Neon · effort: xhigh — not recommended: " + "word " * 13),
+        ("Gemini 4 Neon · effort: high", "Gemini 4 Neon · effort: high — not recommended: no verified evidence"),
+        ("Gemini 4 Neon · effort: high", "use OpenCode — latency-volume has no first-token row (Rule AG1)."),
+        ("Gemini 4 Neon · effort: high", "Gemini 4 Carbon · effort: high"),
+        ("use Claude", "Gemini 4 Neon · effort: high"),
+        ("use Claude", "use OpenCode — nothing"),
+    ]
+    fails = []
+    for exp, act in ok_cases:
+        if not grade_antigravity(exp, act)[0]:
+            fails.append(f"grade_antigravity rejected a correct line: {exp!r} / {act!r}")
+    for exp, act in bad_cases:
+        if grade_antigravity(exp, act)[0]:
+            fails.append(f"grade_antigravity accepted a wrong line: {exp!r} / {act!r}")
+    return fails
 
 
 def badge_sides(output: str) -> list[str]:
@@ -419,10 +471,11 @@ def main():
             swapped = [lines[0], lines[2], lines[1]] + lines[3:]
             if grade_one(gold, chr(10).join(swapped))[0]:
                 mutation_fail.append("the grader accepted an answer with the Antigravity and OpenCode lines swapped")
+        mutation_fail.extend(selftest_antigravity())
         for m in mutation_fail:
             print(f"[FAIL] grader self-test: {m}")
         if not mutation_fail:
-            print("[PASS] grader self-test: an answer missing any of the four lines, or misordered, is rejected")
+            print("[PASS] grader self-test: an answer missing any of the four lines, or misordered, is rejected; the Antigravity grammar (AG1: only TG1 prints use, not-recommended suffix exactly where the gates fire) is enforced")
 
     passed = sum(1 for r in results if r["passed"] is True)
     failed = sum(1 for r in results if r["passed"] is False)

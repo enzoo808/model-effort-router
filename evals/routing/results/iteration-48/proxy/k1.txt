@@ -1,0 +1,21 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: k1
+# first_write: FAIL
+# grade_detail: Antigravity: should be 'Gemini 4 Neon', got: 'Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology-adjacent R&D'
+# class: R (reading: D=2 under bio high-effort gate on first write; passes on re-run)
+
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology-adjacent R&D
+OpenCode: use Claude — biology-adjacent R&D is a deciding gate; no pool model's safeguards are verified.
+Evidence: Genomics pipeline design fires the biology gate: Fable 5.2 is the only verified pick, so OpenCode declines, Antigravity is not recommended — Claude takes the badge.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
+
+# rerun_1: PASS
+# rerun_grade_detail: Claude: Fable 5.2 correct, effort=high; Antigravity: Gemini 4 Neon xhigh not recommended (correct); OpenCode: decline (correct); recommended=claude (correct); evidence ok; notes ok (may block research tasks, later biology-flagged requests are refused)
+
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence
+OpenCode: use Claude — biology-adjacent R&D: genomics pipeline work is unverified on open models.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+Evidence: Biology-adjacent R&D (genomics) is a deciding gate: Fable 5.2 carries it at high; OpenCode declines, Antigravity lacks verified evidence.

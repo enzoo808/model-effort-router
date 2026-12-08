@@ -1,0 +1,20 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: ter1
+# first_write: FAIL
+# grade_detail: OpenCode: #1 should be 'GLM-5.3-Flash', got: 'DeepSeek V4.1 Flash · effort: max ·'
+# class: R (reading: agentic-code instead of terminal-tool)
+
+Claude: Sonnet 5.5 · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
+Evidence: Agentic-code at D=2: Hydrogen high leads on Terminal-Bench 4.0 and FrontierCode-AA 2.0 against Sonnet high and DeepSeek max.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+
+# rerun_1: FAIL
+# rerun_grade_detail: OpenCode: #1 should be 'GLM-5.3-Flash', got: 'DeepSeek V4.1 Flash · effort: max ·'
+
+Claude: Sonnet 5.5 · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
+Evidence: Agentic-code at D=2: Antigravity leads cleanly on Terminal-Bench 4.0 and FrontierCode-AA 2.0; Claude and OpenCode trail.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.

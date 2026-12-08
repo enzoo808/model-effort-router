@@ -1,6 +1,6 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-47",
+  "policy_version": "iteration-48",
   "compiled": "2026-12-08",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
@@ -560,9 +560,9 @@
       "FR1": "**FR1 · free lane.** A free twin never gets its own pair slot: where its paid twin is already in the pair, one auto line (Step 7 rules 10 and 14) says to use the free twin while the offer lasts — zero allowance, zero retention, free for a limited time with no end date published, context 200k / output 32k — and the paid model when the task exceeds those limits or the offer ends. Zen's proven twins: `opencode/deepseek-v4.1-flash-free` is the paid DeepSeek V4.1 Flash 1017 (same canonical id) and `opencode/mimo-v2.6-flash-free` is MiMo-V2.6-Flash (the user states free models do not draw from the monthly limit). Every other free model is never selected: unmeasured (Hy4 flash Free, its only paid twin unrated; Flint 40B Free; SubQ Savant 1.4 Free, no paid twin), trains on prompts or retains (Beam Contributor, Iceman Contributor Free, Big Pickle, Iceman Free, Seaglass, Tidepool), or NVIDIA trial terms (Nemotron 3.5 free endpoints); Jev 1.13 Free is a decision endpoint. `glm-5.3-flash-free`, `minimax-m3.1-flash-free` and `qwen4-max-free` left Zen (17–18 Nov), and MiniMax M3.1 Flash Free left Go (Go now lists the paid MiniMax M3.1 Flash, USD 20 cap — never selected, no independent row).",
       "GM1": "**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`) is on Go's privacy table as not trained on, with 55-day retention (docs/go, 1 Dec 2026), so the confidential default eliminates it like the 30-day models and only Rule NC1 returns it to the pool; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1): a request draws about 23× a MiMo-V2.6-Pro one and the whole allowance spent on Argon buys about 11 real agent tasks, so it never takes a slot at `D ≤ 2` with `R ≤ 2`. With NC1 stated, in the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. With NC1 stated and an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.",
       "VR1": "**VR1 · value-ratio selection.** Candidates are the rated Go models that pass the Step 1 gates and whose share of the shared monthly allowance — `100 ÷ tasks_mo` — is at or below the 2% ceiling; a model above the ceiling or with no `tasks_mo` is never `#1` or `#2` and keeps only its A1-OC escalation role (Argon keeps GM1). `share_eff = max(share, 0.40)` (a model buying 250+ tasks a month is not allowance-bound). `perf` = the mean, over the row's anchors that rate the model, of its score ÷ the best candidate's on that anchor (Elo rows GDPval-AA / AA-Briefcase: `2 ÷ (1 + 10^((best−m)/400))`; lower-better rows best ÷ score; Arena Agent and the Omniscience INDEX, v1 and v1.1, never feed perf; versions never mix). `E = perf ÷ share_eff`; a candidate is eligible only at `F`% of the best candidate's perf — `F = 50` in the left column (`D ≤ 2 ∧ R ≤ 2`), `70` in the right (`D = 3` or `R = 3`) — and takes `#1` only if rated on at least `min(N_row, 2)` of the row's anchors (it may still take `#2`). Sorted by E, the top two are tied when `E1 ÷ E2 < 1.5`: the right column takes the higher perf, the left the lower `share_eff` (equal `share_eff`: the higher E stays first); otherwise the higher E wins; `#2` = the same test among the rest. Today that makes tier **B** (routable): MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4 and GLM-5.3 (share 0.65%); tier **P** (above the ceiling or n/p — A1-OC only): Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max, Qwen4 Max, GLM-5.4, MiniMax M4; Gemini 4 Argon where Rule GM1 allows it, and, under NC1, GPT 6 Luna and Muse Spark 1.3 Contributor. Qwen3.8 Flash is unrated — no independent row for the served model — so it is never `#1` or `#2` either.",
-      "AG1": "**AG1 · Antigravity gate.** Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so the arm is **eliminated for confidential work — the default — while `AG-OPT` is `unconfirmed`**. `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. The arm also declines, with no model, on offensive security, biology-adjacent R&D, computer-use, TG1, `latency-volume` (no first-token row) and a context over 512k (Neon's in-harness cap; Carbon's and Hydrogen's are n/p). A declined arm reads `Antigravity: use <the ecosystem holding the badge, else Claude> — <reason, ≤ 20 words>`.",
-      "AG2": "**AG2 · Antigravity line.** One Gemini model, one rung. Rung by depth: `D ≤ 1` `low`, `D = 2` `high`, `D = 3` the model's top rung — `xhigh` for Neon and Hydrogen (the picker's Extra High), `high` for Carbon — never another. The model is the one with the highest perf (as in CF1, among the three Gemini models) over the row's anchors at those rungs; models within 1.05 of the best are tied and the higher AA Intelligence Index v5.0.2 at the rung it would run wins, Neon over Carbon over Hydrogen if equal. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.",
-      "CF1": "**CF1 · capability-first badge.** Candidates are the lines that name a model — Claude, Antigravity, OpenCode `#1` — each at the rung it runs. **(a)** An arm that declines (Step 1) or lacks the context window drops out; one arm left takes the badge; MECH1 and the `D ≤ 1` line below still apply. **(b)** When the user states that an arm's limit is reached or near, that arm drops out of the comparison (its line still prints, without the badge) and `Evidence:` names it. **(c)** Take the row's own Step 2 anchors (B1) that at least two candidates publish at those rungs, same version only; score each candidate against the best (Elo rows `2 ÷ (1 + 10^((best − m)/400))`, lower-better rows best ÷ score; an index that is not a ratio scale never counts); perf = the mean over the candidate's anchors. A candidate leads when its perf is at least 1.05 × every other's; a lead on two agreeing anchors is clean (BD1), a lead on one anchor, one evaluator or disagreeing anchors still decides and `Evidence:` says `low-confidence`. **(d)** Within 1.05, or when a candidate publishes no anchor, it is a tie: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names that order. **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates the Claude line (Step 7 rule 2), whose row is n/p at the escalated rung, so the badge goes to the first other arm of the cell's order, with the mark the table shows."
+      "AG1": "**AG1 · Antigravity line.** The router only recommends, so the Antigravity line never reads as if the prompt cannot run there: it always names the arm's best model and rung — the AG2 pick for the prompt's row, depth and rung rules (no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline prints the pick plus ` — not recommended: <true reason, ≤ 12 words>`: offensive security, biology-adjacent R&D, computer-use and `AG-OPT` `unconfirmed` say `no verified evidence`; `latency-volume` (no first-token row) and a context over 512k name the limit (Neon's 512k in-harness cap; Carbon's and Hydrogen's are n/p). Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so confidential work — the default — is not recommended **while `AG-OPT` is `unconfirmed`**; `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. A line marked not recommended cannot take the badge and leaves the CF1 comparison like a declining arm.",
+      "AG2": "**AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes (AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59). `D ≤ 1`: **Hydrogen** `low` (Haiku-class has no AA `low` row; `D ≤ 1` follows the depth rule without a capability comparison, with Hydrogen `low` AA Index 26.9 unused by CF1). `D = 2`: **Hydrogen** `high`. `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; models within 1.05 of the best are tied and the higher AA Intelligence Index v5.0.2 at that rung wins, Neon over Carbon if equal. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.",
+      "CF1": "**CF1 · capability-first badge.** Candidates are the lines that name a model — Claude, Antigravity, OpenCode `#1` — each at the rung it runs. **(a)** An arm that declines (Step 1), is marked not recommended (AG1) or lacks the context window drops out; one arm left takes the badge; MECH1 and the `D ≤ 1` line below still apply. **(b)** When the user states that an arm's limit is reached or near, that arm drops out of the comparison (its line still prints, without the badge) and `Evidence:` names it. **(c)** Take the row's own Step 2 anchors (B1) that at least two candidates publish at those rungs, same version only; score each candidate against the best (Elo rows `2 ÷ (1 + 10^((best − m)/400))`, lower-better rows best ÷ score; an index that is not a ratio scale never counts); perf = the mean over the candidate's anchors. A candidate leads when its perf is at least 1.05 × every other's; a lead on two agreeing anchors is clean (BD1), a lead on one anchor, one evaluator or disagreeing anchors still decides and `Evidence:` says `low-confidence`. **(d)** Within 1.05, or when a candidate publishes no anchor, it is a tie: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names that order. **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates the Claude line (Step 7 rule 2), whose row is n/p at the escalated rung, so the badge goes to the first other arm of the cell's order, with the mark the table shows."
     }
   },
   "skill_md_must_not_appear": [
@@ -671,7 +671,9 @@
     "cheapest inside a 1.10 tie band",
     "within 85% of the best",
     "OpenCode is the default",
-    "Antigravity (one model, when Rule AG1 opens the arm)"
+    "Antigravity (one model, when Rule AG1 opens the arm)",
+    "`D ≤ 1`, any tag: **Carbon** `low`",
+    "among the three Gemini models) over the row's anchors"
   ],
   "haiku_5_5": {
     "claude_pick_rule": "H1",
@@ -776,7 +778,7 @@
     }
   },
   "antigravity": {
-    "note": "iteration-47: the Antigravity arm (Google AI Pro). Mirror of SKILL.md rules AG1-AG2 and Step 4-AG (AG3 is gone: the badge is Rule CF1). `rows` is DERIVED by scripts/derive_antigravity_rows.py from the `antigravity` section of skill/opencode-evidence.json; scripts/check_antigravity.py fails unless SKILL.md, this mirror and the derivation agree.",
+    "note": "iteration-48 (AG1 rewritten + AG2 tier-matching): the Antigravity arm (Google AI Pro). Mirror of SKILL.md rules AG1-AG2 and Step 4-AG (AG3 is gone: the badge is Rule CF1). `rows` is DERIVED by scripts/derive_antigravity_rows.py from the `antigravity` section of skill/opencode-evidence.json; scripts/check_antigravity.py fails unless SKILL.md, this mirror and the derivation agree.",
     "ag_opt": "confirmed",
     "ag_opt_note": "The one editable constant: SKILL.md carries the line `AG-OPT: confirmed` (the user states Antigravity data use is switched off; shipped value, iteration-47). The user sets it back to `unconfirmed` to close the arm to confidential work again. Rule NC1 (non-confidential or personal work) also lifts AG1. Never inferred from tone.",
     "models": {
@@ -813,13 +815,13 @@
     "claude_models_emitted": false,
     "claude_models_reason": "Opus 5.5 / Sonnet 5.5 offer Low/Medium/High in the picker; no documented mapping to AA's rungs, so no AA row is reused and the arm never writes a Claude model.",
     "rung_by_D": {
-      "D<=1": "low",
-      "D=2": "high",
-      "D=3": "model top rung"
+      "D<=1": "Hydrogen low",
+      "D=2": "Hydrogen high",
+      "D=3": "best of Carbon high and Neon xhigh"
     },
     "selection": {
       "band": 1.05,
-      "tie_break": "higher AA Intelligence Index v5.0.2 at the rung each would run, then Neon over Carbon over Hydrogen",
+      "tie_break": "higher AA Intelligence Index v5.0.2 at the rung each would run, then Neon over Carbon (D=3 only)",
       "no_shares": "Antigravity shows quota as percentages only; no share, no value ratio."
     },
     "gates": [
@@ -834,7 +836,7 @@
     "rows": {
       "agentic-code": {
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -844,7 +846,7 @@
       },
       "terminal-tool": {
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -854,7 +856,7 @@
       },
       "deep-reasoning": {
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -864,7 +866,7 @@
       },
       "knowledge-work": {
         "D=2": {
-          "model": "Neon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -874,7 +876,7 @@
       },
       "workflow-automation": {
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -884,7 +886,7 @@
       },
       "long-context": {
         "D=2": {
-          "model": "Neon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -894,17 +896,17 @@
       },
       "research-synthesis": {
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
-          "model": "Hydrogen",
-          "rung": "xhigh"
+          "model": "Carbon",
+          "rung": "high"
         }
       },
       "science": {
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -914,7 +916,7 @@
       },
       "doc-data-understanding": {
         "D=2": {
-          "model": "Neon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -924,11 +926,11 @@
       },
       "other": {
         "D<=1": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "low"
         },
         "D=2": {
-          "model": "Carbon",
+          "model": "Hydrogen",
           "rung": "high"
         },
         "D=3": {
@@ -946,6 +948,11 @@
     "badge": {
       "rule": "CF1",
       "note": "the Antigravity line is a CF1 candidate like the other two; it takes the badge when the cell's first arm is AG."
+    },
+    "line_forms": {
+      "model": "Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>",
+      "not_recommended": "Antigravity: <Gemini 4 model> · effort: <rung> — not recommended: <true reason, <= 12 words>  (where a gate in `gates` fires; no badge; the arm leaves the CF1 comparison; AG2 pick for the prompt's row, depth and rung, the `anything else` cell when no row)",
+      "tg1_only": "Antigravity: use Claude — <reason naming TG1, <= 20 words>  (the only line that may start with `use`)"
     }
   },
   "badge_cells": {
@@ -1114,29 +1121,29 @@
       "knowledge-work": {
         "d2_r_le_2": [
           [
-            "Antigravity",
-            "†"
-          ],
-          [
             "OpenCode",
             "†"
           ],
           [
             "Claude",
+            "†"
+          ],
+          [
+            "Antigravity",
             ""
           ]
         ],
         "d2_r3": [
           [
-            "Antigravity",
-            "†"
-          ],
-          [
             "OpenCode",
             "†"
           ],
           [
             "Claude",
+            "†"
+          ],
+          [
+            "Antigravity",
             ""
           ]
         ],
@@ -1247,7 +1254,7 @@
         "d2_r_le_2": [
           [
             "Antigravity",
-            ""
+            "†"
           ],
           [
             "OpenCode",
@@ -1261,7 +1268,7 @@
         "d2_r3": [
           [
             "Antigravity",
-            ""
+            "†"
           ],
           [
             "OpenCode",
@@ -1275,7 +1282,7 @@
         "d3": [
           [
             "Antigravity",
-            "†"
+            ""
           ],
           [
             "OpenCode",
@@ -1425,7 +1432,7 @@
         "d2_r3": [
           [
             "Antigravity",
-            ""
+            "†"
           ],
           [
             "OpenCode",
@@ -1454,11 +1461,11 @@
       "terminal-tool": {
         "d2_r3": [
           [
-            "Antigravity",
+            "OpenCode",
             "†"
           ],
           [
-            "OpenCode",
+            "Antigravity",
             "†"
           ],
           [
@@ -1485,7 +1492,7 @@
         "d2_r3": [
           [
             "Antigravity",
-            ""
+            "†"
           ],
           [
             "OpenCode",
@@ -1519,7 +1526,7 @@
           ],
           [
             "Antigravity",
-            ""
+            "†"
           ],
           [
             "Claude",
@@ -1533,7 +1540,7 @@
           ],
           [
             "Antigravity",
-            "†"
+            ""
           ],
           [
             "Claude",
@@ -1574,11 +1581,11 @@
       "science": {
         "d2_r3": [
           [
-            "Antigravity",
-            ""
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
+            "Antigravity",
             ""
           ],
           [

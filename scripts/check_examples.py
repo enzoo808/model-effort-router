@@ -33,6 +33,7 @@ EVALS = ROOT / "evals" / "routing" / "evals.json"
 CLAUDE_MODELS = ["Haiku 5.5", "Haiku 4.5", "Sonnet 5.5", "Opus 4.8", "Opus 5.5", "Fable 5.2", "Fable 5.1", "Mythos 5.2", "Mythos 5.1", "opusplan"]
 BADGE = "recommended ai"
 DECLINE = ("unverified", "use claude")
+NP_MARK = " — not recommended"
 
 
 def norm(s: str) -> str:
@@ -182,12 +183,22 @@ def main() -> int:
                 if ee != ae:
                     errors.append("%s opencode #%d: example effort %r, golden %r" % (eid, rank, ae, ee))
 
-        exp_a = golden.get("expected_antigravity", "unavailable")
-        if exp_a.lower() in ("unavailable", "use claude", "use opencode"):
-            if not ag.lower().replace("recommended ai", "").strip().startswith("use "):
-                errors.append("%s antigravity: golden declines but the example says %r" % (eid, ag))
-        elif exp_a.split(" · ")[0] not in ag or effort_in(exp_a) != effort_in(ag):
-            errors.append("%s antigravity: example says %r, golden %r" % (eid, ag, exp_a))
+        exp_a = golden.get("expected_antigravity", "")
+        agb = ag.replace("✅ RECOMMENDED AI · ", "")
+        if exp_a.lower() == "use claude":                       # TG1: the only `use ...` line
+            if not re.match(r"use Claude — \S", agb) or len(agb.split(" — ", 1)[1].split()) > 20 or "TG1" not in agb:
+                errors.append("%s antigravity: golden is TG1 but the example says %r" % (eid, ag))
+        else:
+            core = exp_a[: -len(NP_MARK)] if exp_a.endswith(NP_MARK) else exp_a
+            head, sep, reason = agb.partition(NP_MARK)
+            if agb.lower().startswith("use "):
+                errors.append("%s antigravity: only TG1 may print `use ...`, example says %r" % (eid, ag))
+            elif core.split(" · ")[0] not in head or effort_in(core) != effort_in(head):
+                errors.append("%s antigravity: example says %r, golden %r" % (eid, ag, exp_a))
+            if exp_a.endswith(NP_MARK) != bool(sep and re.match(r": \S", reason) and len(reason[1:].split()) <= 12):
+                errors.append("%s antigravity: `not recommended: <reason, <= 12 words>` must appear exactly where the golden has it: %r" % (eid, ag))
+            if sep and BADGE in ag.lower():
+                errors.append("%s antigravity: a line marked not recommended cannot carry the badge: %r" % (eid, ag))
         want = golden.get("expected_recommended")
         if want:
             got = ("claude" if BADGE in cl.lower() else "antigravity" if BADGE in ag.lower()

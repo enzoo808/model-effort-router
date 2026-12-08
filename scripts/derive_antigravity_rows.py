@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the Antigravity line per capability row (Rule AG2, iteration-47).
+"""Derive the Antigravity line per capability row (Rule AG2, iteration-48).
 
     python scripts/derive_antigravity_rows.py            # print the table
     python scripts/derive_antigravity_rows.py --json     # machine-readable
@@ -11,19 +11,22 @@ Analysis rows for Gemini 4 Neon / Carbon / Hydrogen at every picker rung, read
 scripts/derive_badges.py only.
 
 There is NO quota number for this arm (Antigravity shows percentages only), so no
-value ratio is computed. Selection per cell (iteration-47: capability first):
+value ratio is computed. Selection per cell (iteration-48: depth-class tier matching):
 
-  1. Rung by depth: D <= 1 `low`, D = 2 `high`, D = 3 the model's top evidenced
-     rung (Neon and Hydrogen `xhigh`, Carbon `high`). A rung is never interpolated
-     and every rung written is one the picker lists.
-  2. perf(m) = mean over the row's anchors that at least two candidates publish of
-     m's score at that rung divided by the best candidate's score on the anchor
-     (Elo rows: 2 / (1 + 10 ** ((best - m) / 400)); lower-better rows: best / score;
-     the Omniscience INDEX never feeds perf). Same version, same read, same rung
-     rule for every candidate.
-  3. The highest perf wins. Candidates inside the BAND (best / perf < 1.05) are tied:
-     take the higher AA Intelligence Index v5.0.2 at the rung each would run
-     (Neon over Carbon over Hydrogen if equal).
+  1. Depth classes match the Claude line (AA Index v5.0.2, 8 Dec 2026:
+     Hydrogen xhigh 54 ~ Sonnet 5.5 55; Carbon high 60 and Neon xhigh 62 ~
+     Opus 5.5 59). A rung is never interpolated and every rung written is one
+     the picker lists:
+       - D <= 1: Gemini 4 Hydrogen `low` (fixed by depth rule; Haiku-class has
+         no AA low row and CF1 does not compare capabilities at D <= 1).
+       - D = 2: Gemini 4 Hydrogen `high` (fixed by depth rule, matching Sonnet 5.5 high).
+       - D = 3: best of Gemini 4 Carbon `high` and Gemini 4 Neon `xhigh`.
+  2. For D = 3, perf(m) = mean over the row's anchors that both candidates
+     publish of m's score at that rung divided by the best candidate's score on
+     the anchor (Elo rows: 2 / (1 + 10 ** ((best - m) / 400)); lower-better
+     rows: best / score; the Omniscience INDEX never feeds perf).
+  3. Highest perf wins. Candidates inside the BAND (best / perf < 1.05) are tied:
+     take the higher AA Intelligence Index v5.0.2 at that rung (Neon over Carbon if equal).
 
 `scripts/check_antigravity.py` fails unless the SKILL.md table and the policy
 mirror equal what this script derives.
@@ -40,6 +43,7 @@ DATA = ROOT / "skill" / "opencode-evidence.json"
 BAND = 1.05
 INDEX = "AA Intelligence Index v5.0.2"
 NAME_ORDER = {"Gemini 4 Neon": 0, "Gemini 4 Carbon": 1, "Gemini 4 Hydrogen": 2}
+D3_CANDS = ("Gemini 4 Neon", "Gemini 4 Carbon")
 SHORT = {"Gemini 4 Neon": "Neon", "Gemini 4 Carbon": "Carbon", "Gemini 4 Hydrogen": "Hydrogen"}
 ROWS = {
     "agentic-code": ["AA Terminal-Bench 4.0", "AA FrontierCode-AA 2.0"],
@@ -75,8 +79,8 @@ def value(ag: dict, anchor: str, model: str, rung: str):
     return v[0] if isinstance(v, list) else v          # Elo rows: [elo, lower, upper]
 
 
-def perf_of(ag: dict, row: str, col: str) -> dict[str, float]:
-    cands = list(ag["models"])
+def perf_of(ag: dict, row: str, col: str, cands: tuple[str, ...] | list[str] | None = None) -> dict[str, float]:
+    cands = list(cands) if cands is not None else list(ag["models"])
     perf: dict[str, list[float]] = {m: [] for m in cands}
     for a in ROWS[row]:
         if a in NONRATIO:
@@ -100,8 +104,8 @@ def perf_of(ag: dict, row: str, col: str) -> dict[str, float]:
     return {m: sum(p) / len(p) for m, p in perf.items() if p}
 
 
-def pick(ag: dict, row: str, col: str):
-    perf = perf_of(ag, row, col)
+def pick(ag: dict, row: str, col: str, cands: tuple[str, ...] | list[str] | None = None):
+    perf = perf_of(ag, row, col, cands=cands)
     best = max(perf.values())
     tied = [m for m in perf if best / perf[m] < BAND]
     chosen = max(tied, key=lambda m: (value(ag, INDEX, m, rung_for(ag, m, col)) or 0.0, -NAME_ORDER[m]))
@@ -114,9 +118,14 @@ def derive(ag: dict) -> dict:
         for col in COLS:
             if col == "le1" and row != "other":
                 continue
-            m, perf = pick(ag, row, col)
-            out[(row, col)] = {"model": m, "rung": rung_for(ag, m, col),
-                               "perf": {SHORT[k]: round(v, 3) for k, v in perf.items()}}
+            if col == "le1":
+                out[(row, col)] = {"model": "Gemini 4 Hydrogen", "rung": "low", "perf": {}}
+            elif col == "2":
+                out[(row, col)] = {"model": "Gemini 4 Hydrogen", "rung": "high", "perf": {}}
+            else:
+                m, perf = pick(ag, row, col, cands=D3_CANDS)
+                out[(row, col)] = {"model": m, "rung": rung_for(ag, m, col),
+                                   "perf": {SHORT[k]: round(v, 3) for k, v in perf.items()}}
     return out
 
 
@@ -173,6 +182,10 @@ def selftest() -> list[str]:
         p = perf_of(ag, "_t", "2")            # an anchor only one candidate publishes is skipped
         if abs(p["Gemini 4 Hydrogen"] - 1.0) > 1e-9:
             fails.append("unit5: an anchor published for one candidate must not feed perf")
+        ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 999
+        m, _ = pick(ag, "_t", "3", cands=D3_CANDS)   # D=3 considers Neon and Carbon only
+        if m != "Gemini 4 Neon":
+            fails.append(f"unit6: {m}, want Neon (D=3 ignores Hydrogen)")
     finally:
         ROWS.pop("_t", None)
     return fails

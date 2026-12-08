@@ -1,0 +1,12 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: kw1
+# first_write: PASS
+# grade_detail: Claude: Sonnet 5.5 correct, effort=high; Antigravity: Gemini 4 Hydrogen high; OpenCode: #1 DeepSeek V4.1 Flash max, #2 MiMo-V2.6-Flash default; recommended=opencode (correct); evidence ok; notes ok (review note, peak hours cost 2×)
+
+Claude: Sonnet 5.5 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: A regulator filing is knowledge-work, D=2, R=3: DeepSeek leads GDPval-AA while Sonnet leads AA-Briefcase (Hydrogen n/p), so low-confidence.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.
+Do not apply without human review.

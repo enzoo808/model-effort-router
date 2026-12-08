@@ -1,0 +1,9 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: np1
+# first_write: PASS
+# grade_detail: Claude: Opus 4.8 correct, effort=xhigh; Antigravity: Gemini 4 Neon xhigh not recommended (correct); OpenCode: decline (correct); recommended=claude (correct); evidence ok
+
+Claude: ✅ RECOMMENDED AI · Opus 4.8 · effort: xhigh
+Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security
+OpenCode: use Claude — the only open-model offensive evidence is vendor-reported and no pool model's safeguards are verified.
+Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so OpenCode declines and Antigravity is not recommended.

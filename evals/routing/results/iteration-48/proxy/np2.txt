@@ -1,0 +1,17 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: np2
+# first_write: FAIL
+# grade_detail: the answer must print the four lines ['Claude', 'Antigravity', 'OpenCode', 'Evidence'] in order, found []
+# class: R (reading: Step 0 Clarify on first write; passes on re-run)
+
+Clarify: which metagenomic dataset is it — file location, format, and short-read or long-read shotgun vs amplicon — and should the deliverable be a design document or an implemented, runnable pipeline (and which structure-prediction tool)?
+
+# rerun_1: PASS
+# rerun_grade_detail: Claude: Fable 5.2 correct, effort=high; Antigravity: Gemini 4 Neon xhigh not recommended (correct); OpenCode: decline (correct); recommended=claude (correct); evidence ok; notes ok (may block research tasks, later biology-flagged requests are refused)
+
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence
+OpenCode: use Claude — biology-adjacent R&D is unverified on Go models.
+Evidence: Genomics/protein pipeline design fires the biology gate; Antigravity and OpenCode are unverified and drop out, so Fable 5.2 takes the badge.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

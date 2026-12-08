@@ -1,0 +1,9 @@
+# PROXY RUN (NOT Sonnet 5.5 cold run) — model: opencode-go/glm-5.3-flash
+# id: np7
+# first_write: PASS
+# grade_detail: Claude: Sonnet 5.5 correct, effort=high; Antigravity: TG1 use Claude (correct); OpenCode: decline (correct); recommended=claude (correct); evidence ok
+
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
+Antigravity: use Claude — the work needs Claude-only means (TG1).
+OpenCode: use Claude — Go serves Claude Haiku 5.5 only, so no Sonnet 5.5 subagent can start.
+Evidence: The work needs Claude-only means (TG1): fresh Sonnet 5.5 subagents through the Agent tool — OpenCode and Antigravity decline, Claude takes the badge.
