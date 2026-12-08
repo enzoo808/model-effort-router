@@ -19,7 +19,7 @@ User decision (8 Dec 2026): they pay about USD 20 each for Claude, Google AI Pro
 - **Evals 66 → 73.** Every non-blocked golden carries a `cf1` spec; new `ctx1` (context over 512k: Antigravity declines), `lc1` (long-context, unrated OpenCode: tie, OpenCode first), `lim1` (a stated Antigravity limit), `kw2` (knowledge-work at `D = 3`, Claude first), each with a Turkish mirror. Grader: `expected_recommended` may be `antigravity`, `expected_antigravity` on every eval, `expected_tie`, four-line check.
 - **Mirrors.** Policy mirror (`badge_cells`, CF1 block, SM1 and AG3 removed), Turkish instructions (rules, tables, format, examples), both READMEs, demo SVG, hero chip, social preview, docs, CI (`derive_*` selftests and `derive_goldens.py --check`).
 - **Not verified:** the Claude picker rungs inside Antigravity against AA's (the arm never writes a Claude model), Claude rows at rungs AA does not publish, Antigravity and Claude quota sizes, MLCR-AA for the pool at the new scale, Turkish mirrors beyond the scripts.
-- **Cold run** (`evals/routing/results/iteration-47/`): see its README.
+- **Cold run** (`evals/routing/results/iteration-47/`, 38 English evals, fresh Sonnet 5.5 agents): 35/38 first write against the final goldens, every output with the four lines. `j1` and `ag1` were class A (R=3 example, cross-module reconciliation tag, MECH1 Evidence wording), `fa1` and `ctx1` class B; all pass after the fixes (`j1`, `ag1` 3/3). Turkish mirrors checked by scripts only.
 
 ---
 

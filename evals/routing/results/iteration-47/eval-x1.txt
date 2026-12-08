@@ -1,0 +1,5 @@
+Claude: Sonnet 5.5 · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: Multi-source research is research-synthesis at D=2; Carbon high leads on both Omniscience v1.1 anchors (accuracy 58.3% against Sonnet 50.3%, hallucination 11.4% against 63.6%).
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.

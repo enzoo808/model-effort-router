@@ -1,0 +1,7 @@
+Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium
+⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
+Antigravity: Gemini 4 Neon · effort: xhigh
+OpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Front-loaded from-scratch design (deep-reasoning) routes to opusplan, so MECH1 gives Claude the badge; Antigravity's HLE-Diamond / CritPt v2 edge is only a tie (=).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+Do not apply without human review.
