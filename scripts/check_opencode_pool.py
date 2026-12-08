@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prove that skill/SKILL.md's OpenCode arm matches the machine-readable policy.
 
-    MIRROR   evals/policy/routing_policy.json   the 23-model pool, Step 4-OC rows, badge table
+    MIRROR   evals/policy/routing_policy.json   the 23-model pool, Step 4-OC rows, badge cells
     RUNTIME  skill/SKILL.md                      the only file the router reads
 
 Checks (all mechanical, all fail loudly):
@@ -11,7 +11,7 @@ Checks (all mechanical, all fail loudly):
      tasks-per-month. (Columns: # | Model | II | TB | USD/task | II v5 | cap | tasks/mo | tier | Notes.)
   2. Every Step 4-OC row (R<=2 pair, R=3 pair, NC1 variants) equals the mirror,
      and no row ever emits a model whose status is `dominated`.
-  3. The badge table (side and dagger per cell: D=2 / D=3 at R<=2, D=2 / D=3 at R=3) equals the mirror, and no
+  3. The mirror carries the derived badge cells (Rule CF1; the table itself is proven by check_antigravity.py), and no
      Step 4-OC row ever emits a premium model (tier P: above the share ceiling, Rule VR1).
   4. Every OpenCode line in a worked example names only routable pool models, an
      effort that OpenCode actually offers for that model (policy `opencode_variants`), never `GLM-5.3 · low` / `Kimi K3 · low`, and never a
@@ -252,33 +252,11 @@ def main() -> int:
             if not any(dr.get_val(evidence, a, m) is not None for a in dr.TAGS[tag]):
                 errors.append("VR1: %s has no independent evidence for %r but row %r emits it" % (m, tag, tag))
 
-    # 3 -- badge table ------------------------------------------------------------
-    # iteration-31: four cell columns (R = 3 split by depth) and a dagger per cell, e.g. "opencode†".
-    brow = table_after(skill, "| Dominant capability | `D = 2`, `R ≤ 2` | `D = 3`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R = 3` | Evidence to name |", True)
-    wantb = policy["badge_table"]
-    seenb = set()
-    cols = ("d2_r_le_2", "d3_r_le_2", "d2_r3", "d3_r3")
-
-    def side(cell):
-        s = "opencode" if "OpenCode" in cell else "claude" if "Claude" in cell else None
-        return s + "†" if s and "†" in cell else s
-
-    for r in brow:
-        if len(r) < 6:
-            continue
-        tags = [t for t in re.findall(r"`([a-z-]+)`", r[0]) if t in wantb]
-        if "anything else" in r[0]:
-            tags = ["other"]
-        for t in tags:
-            seenb.add(t)
-            w = wantb[t]
-            got = tuple(side(r[i]) for i in range(1, 5))
-            want_ = tuple(w[c] for c in cols)
-            if got != want_:
-                errors.append("badge row %r: SKILL.md %s, policy %s" % (t, got, want_))
-    for t in wantb:
-        if t not in seenb:
-            errors.append("policy badge row %r is missing from SKILL.md" % t)
+    # 3 -- the badge table is checked by scripts/check_antigravity.py (iteration-47: Rule CF1 derives it
+    # from the three arms' evidence); here only the policy mirror must still carry the derived cells.
+    seenb = set(policy.get("badge_cells", {}).get("rows", {}))
+    if not seenb:
+        errors.append("the policy mirror carries no badge_cells (Rule CF1)")
 
     # 4/5 -- worked examples ---------------------------------------------------------
     lines = skill.split("\n")

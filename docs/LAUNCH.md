@@ -70,7 +70,7 @@ buried.
 Then a first comment from you with the concrete "here's what it does" example and
 the honest limitations (Turkish skill body, model-name/price data has a shelf
 life, no open model has verified biology / offensive-security / computer-use evidence so the OpenCode arm punts to Claude there;
-AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-23 the router sends errands and mid-difficulty (D≤2) coding to OpenCode's budget tier and keeps the Claude badge for D=3 coding/reasoning, finished deliverables, gates, mechanisms and R=3 — that threshold is a policy choice, documented in SKILL.md Rule SM1, not hidden).
+AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a lead of 1.05× on the task's own anchors decides, a lead on one anchor says `low-confidence`, and a tie goes OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
 
 ## r/ClaudeAI (and cross-post to r/LocalLLaMA, r/OpenAI)
 
@@ -78,8 +78,8 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 `I built a skill that tells you which model + effort to use for a task (Claude + OpenCode Go + Gemini)`
 
 **Body:**
-> Short version: paste a task, it replies with two lines —
-> `Claude: Sonnet 5.5 · effort: high` / `OpenCode: ✅ RECOMMENDED AI · #1 MiMo-V2.6-Pro · effort: default · #2 DeepSeek V4.1 Flash · effort: max` — and doesn't
+> Short version: paste a task, it replies with four lines —
+> `Claude: Sonnet 5.5 · effort: high` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high` / `OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max` / `Evidence: …` — and doesn't
 > run anything.
 >
 > It's built around one idea: the thing you're actually running out of is your

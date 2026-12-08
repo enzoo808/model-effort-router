@@ -1,0 +1,443 @@
+#!/usr/bin/env python3
+"""Derive the `✅ RECOMMENDED AI` badge table by Rule CF1 (capability first, iteration-47).
+
+    python scripts/derive_badges.py             # print the table and the variants
+    python scripts/derive_badges.py --table     # the SKILL.md badge table, exactly as shipped
+    python scripts/derive_badges.py --json      # machine-readable (the policy mirror's `badge_cells`)
+    python scripts/derive_badges.py --markdown  # the long Evidence text (opencode-benchmarks.md §31)
+    python scripts/derive_badges.py --selftest  # CF1 unit cases
+
+Inputs (all in skill/opencode-evidence.json, nothing is typed by hand):
+  claude        the Claude line's AA rows at the rungs the router writes (read 8 Dec 2026)
+  antigravity   Gemini 4 Neon / Carbon / Hydrogen at every picker rung (read 8 Dec 2026); the line itself is
+                derive_antigravity_rows.py (Rule AG2)
+  anchors       the OpenCode pool's rows (`#1` of the VR1 pair from derive_opencode_rows.py, at its written rung)
+
+Rule CF1, step by step (the three lines that name a model: Claude, Antigravity, OpenCode `#1`):
+  1. Anchors = the row's own Step 2 anchors (B1) that at least two candidates publish at the rung each line
+     runs (same version only). perf(c) = mean over c's anchors of c's score ÷ the best candidate's (Elo rows:
+     2 ÷ (1 + 10^((best − m)/400)); lower-better rows best ÷ score; the Omniscience INDEX never feeds perf).
+  2. A candidate leads when its perf is at least 1.05 × every other's. Candidates within 1.05 of the best are tied;
+     a candidate with no anchor at all makes the whole cell a tie. Tie → fixed order OpenCode, Antigravity, Claude.
+  3. A lead is confident (no `low-confidence`) only when the winner leads by 1.05 on at least two anchors and no
+     anchor is led by another candidate by 1.05; otherwise the Evidence line says `low-confidence`.
+
+`scripts/check_opencode_pool.py` and `scripts/check_antigravity.py` fail unless SKILL.md, the policy mirror
+and opencode-benchmarks.md equal what this script derives.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import derive_antigravity_rows as dag  # noqa: E402
+import derive_opencode_rows as doc  # noqa: E402
+
+ROOT = HERE.parent
+DATA = ROOT / "skill" / "opencode-evidence.json"
+POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
+
+LEAD = 1.05
+ORDER = ["OpenCode", "Antigravity", "Claude"]          # the tie order
+EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"]}        # Step 2 anchors beyond the Antigravity set
+OC_ALIAS = {"AA AutomationBench-AA": "AA AutomationBench", "MLCR-AA (read 8 Dec 2026)": None}
+ELO = {"AA-Briefcase", "GDPval-AA (Elo)"}
+NONRATIO = {"AA-Omniscience v1.1 index"}
+GM1_ROWS = ["agentic-code", "terminal-tool", "deep-reasoning", "research-synthesis", "workflow-automation", "science"]
+ROW_ORDER = ["agentic-code", "terminal-tool", "deep-reasoning", "knowledge-work", "workflow-automation",
+             "long-context", "research-synthesis", "science", "doc-data-understanding", "other"]
+COLS = [("2", "le2"), ("3", "le2"), ("2", "3"), ("3", "3")]     # (D, R)
+SHORT_ANCHOR = {"AA Terminal-Bench 4.0": "TB 4.0", "AA FrontierCode-AA 2.0": "FrontierCode-AA 2.0",
+                "AA-HLE-Diamond": "HLE-Diamond", "AA-CritPt v2 (Hard)": "CritPt v2",
+                "AA-Terminal-Bench-Science 0.1": "TB-Science", "AA-Briefcase": "AA-Briefcase",
+                "GDPval-AA (Elo)": "GDPval-AA", "AA AutomationBench-AA": "AutomationBench-AA",
+                "MLCR-AA (read 8 Dec 2026)": "MLCR-AA", "GDP.pdf": "GDP.pdf",
+                "AA-Omniscience v1.1 accuracy": "Omniscience accuracy",
+                "AA-Omniscience v1.1 hallucination rate (lower better)": "Omniscience hallucination",
+                "AA Intelligence Index v5.0.2": "Index v5.0.2"}
+
+
+def load():
+    return (json.loads(DATA.read_text(encoding="utf-8")), json.loads(POLICY.read_text(encoding="utf-8")))
+
+
+def anchors_of(row: str) -> list[str]:
+    return [a for a in dag.ROWS[row] + EXTRA.get(row, []) if a not in NONRATIO]
+
+
+# ------------------------------------------------------------------ candidate values
+def as_tuple(v):
+    if v is None:
+        return None
+    return tuple(v) if isinstance(v, list) else (float(v), None, None)
+
+
+def claude_value(data: dict, anchor: str, model: str, rung: str):
+    return as_tuple(data["claude"]["anchors"].get(anchor, {}).get(model, {}).get(rung))
+
+
+def ag_value(data: dict, anchor: str, model: str, rung: str):
+    return as_tuple(data["antigravity"]["anchors"].get(anchor, {}).get("values", {}).get(model, {}).get(rung))
+
+
+def oc_value(data: dict, anchor: str, model: str):
+    name = OC_ALIAS.get(anchor, anchor)
+    if name is None or name not in data["anchors"]:
+        return None
+    anc = data["anchors"][name]
+    v = anc["values"].get(model)
+    if not isinstance(v, (int, float)):
+        return None
+    ci = (anc.get("ci_95") or {}).get(model)
+    return (float(v), ci[0], ci[1]) if ci else (float(v), None, None)
+
+
+def claude_line(row: str, d: str, variant: str = "line"):
+    """(model, rung) the Claude line runs. variant: line | analysis (D=3 read-only on a flagship tag) | max (Rule M1)."""
+    if d == "2":
+        return "Claude Sonnet 5.5", "high"
+    if row in dag.FLAGSHIP and variant != "analysis":
+        return "Claude Opus 5.5", "max" if variant == "max" else "xhigh"
+    return "Claude Sonnet 5.5", "xhigh"
+
+
+# ------------------------------------------------------------------ CF1
+def ratio(anchor: str, hb: bool, vals: dict[str, tuple]) -> dict[str, float]:
+    best = max(v[0] for v in vals.values()) if (hb or anchor in ELO) else min(v[0] for v in vals.values())
+    out = {}
+    for c, v in vals.items():
+        if anchor in ELO:
+            out[c] = 2.0 / (1.0 + 10.0 ** ((best - v[0]) / 400.0))
+        elif hb:
+            out[c] = v[0] / best
+        else:
+            out[c] = best / v[0]
+    return out
+
+
+def anchor_direction(anchor: str, vals: dict[str, tuple], rat: dict[str, float]):
+    """The candidate that leads this anchor by LEAD (intervals must not overlap where both are published), else None."""
+    order = sorted(rat, key=lambda c: -rat[c])
+    a, b = order[0], order[1]
+    if rat[a] < LEAD * rat[b]:
+        return None
+    va, vb = vals[a], vals[b]
+    if anchor in ELO and va[1] is not None and vb[2] is not None and va[1] <= vb[2]:
+        return None
+    return a
+
+
+def cf1(cands: dict[str, dict], row: str, anchors: list[str]) -> dict:
+    """cands: arm -> {"label": str, "get": fn(anchor)->tuple|None}. Returns the verdict."""
+    used, perfs = [], {c: [] for c in cands}
+    detail = {}
+    dirs = {}
+    for a in anchors:
+        vals = {c: cands[c]["get"](a) for c in cands}
+        vals = {c: v for c, v in vals.items() if v is not None}
+        if len(vals) < 2:
+            continue
+        hb = a not in ("AA-Omniscience v1.1 hallucination rate (lower better)",)
+        rat = ratio(a, hb, vals)
+        used.append(a)
+        detail[a] = {c: (vals[c][0], round(rat[c], 3)) for c in vals}
+        dirs[a] = anchor_direction(a, vals, rat)
+        for c, r in rat.items():
+            perfs[c].append(r)
+    perf = {c: sum(p) / len(p) for c, p in perfs.items() if p}
+    res = {"anchors": used, "detail": detail, "perf": {c: round(v, 3) for c, v in perf.items()}, "dirs": dirs}
+    if len(perf) < len(cands) or not perf:
+        res.update(kind="tie", arm="OpenCode" if "OpenCode" in cands else min(cands, key=ORDER.index),
+                   why="unrated", low=False)
+        res["arm"] = [c for c in ORDER if c in cands][0]
+        return res
+    best = max(perf.values())
+    band = [c for c in cands if best / perf[c] < LEAD]
+    if len(band) == 1:
+        w = band[0]
+        agree = sum(1 for a in used if dirs[a] == w)
+        against = sum(1 for a in used if dirs[a] not in (None, w))
+        res.update(kind="lead", arm=w, low=not (agree >= 2 and against == 0), why="lead")
+    else:
+        res.update(kind="tie", arm=[c for c in ORDER if c in band][0], why="band", low=False, band=band)
+    return res
+
+
+# ------------------------------------------------------------------ the table
+def cell_for(data, policy, ag_res, row, d, r, nc1=False, variant="line"):
+    col = "right" if (d == "3" or r == "3") else "left"
+    pair, _ = doc.vr1_pair(data, policy, row, col, "confidential")
+    oc = pair[0]
+    oc_rung = {"Hy4": "high", "MiMo-V2.6-Flash": "default"}.get(oc, "max")
+    if nc1 and row in GM1_ROWS and col == "right":
+        oc, oc_rung = "Gemini 4 Argon", "high"
+    agv = ag_res[(row, d)]
+    cm, cr = claude_line(row, d, variant)
+    cands = {
+        "Claude": {"label": f"{cm} {cr}", "get": lambda a, cm=cm, cr=cr: claude_value(data, a, cm, cr)},
+        "Antigravity": {"label": f"{dag.SHORT[agv['model']]} {agv['rung']}",
+                        "get": lambda a, m=agv["model"], g=agv["rung"]: ag_value(data, a, m, g)},
+        "OpenCode": {"label": f"{oc} {oc_rung}", "get": lambda a, oc=oc: oc_value(data, a, oc)},
+    }
+    res = cf1(cands, row, anchors_of(row))
+    res["labels"] = {c: cands[c]["label"] for c in cands}
+    res["rank"] = ranking(cands, row)
+    res["without"] = {g: ranking({c: v for c, v in cands.items() if c != g}, row) for g in cands}
+    res["drop_bad"] = drop_consistency(cands, row)
+    return res
+
+
+def ranking(cands: dict, row: str) -> list[tuple[str, str]]:
+    """The full order [(arm, mark)]: the CF1 winner of all three, then the CF1 winner of the two left, then the last
+    arm (no mark). An arm that drops out (limit reached, gate) is skipped; the first arm left takes the badge."""
+    left, out = dict(cands), []
+    while len(left) > 1:
+        r = cf1(left, row, anchors_of(row))
+        out.append((r["arm"], "†" if r["low"] else "=" if r["kind"] == "tie" else ""))
+        del left[r["arm"]]
+    out.extend((c, "") for c in left)
+    return out
+
+
+def drop_consistency(cands: dict, row: str) -> list[str]:
+    """Dropping any one arm must give the same winner as the ranking says (first arm left)."""
+    bad = []
+    full = ranking(cands, row)
+    for gone in cands:
+        sub = {c: v for c, v in cands.items() if c != gone}
+        want = next(a for a, _ in full if a != gone)
+        got = cf1(sub, row, anchors_of(row))["arm"]
+        if got != want:
+            bad.append("%s without %s: CF1 on the rest gives %s, the ranking says %s" % (row, gone, got, want))
+    return bad
+
+
+def derive(data=None, policy=None):
+    if data is None:
+        data, policy = load()
+    ag_res = dag.derive(data["antigravity"])
+    out = {}
+    for row in ROW_ORDER:
+        for d, r in COLS:
+            out[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r)
+    return out, ag_res, data, policy
+
+
+CODE = {"OpenCode": "OC", "Antigravity": "AG", "Claude": "CL"}
+TABLE_COLS = [("2", "le2", "`D = 2`, `R ≤ 2`"), ("2", "3", "`D = 2`, `R = 3`"), ("3", "le2", "`D = 3`")]
+NC1_COLS = [("2", "3", "`D = 2`, `R = 3`"), ("3", "le2", "`D = 3`")]
+
+
+def rk(v: dict) -> str:
+    """`AG † › CL › OC`: the order of the three lines; the mark follows the arm that wins that stage."""
+    return " › ".join(CODE[a] + (" " + m if m else "") for a, m in v["rank"])
+
+
+def mark(res: dict) -> str:
+    return res["arm"] + (" †" if res["low"] else " =" if res["kind"] == "tie" else "")
+
+
+def anchors_text(row: str) -> str:
+    names = [SHORT_ANCHOR[a] for a in anchors_of(row)]
+    return " · ".join(names)
+
+
+def variants(data, policy, ag_res):
+    """Cells under a variant: the D=3 read-only analysis line (Sonnet 5.5 `xhigh` on a flagship tag), Rule M1's `max`
+    on the flagship line (D = 3 and R = 3), and NC1 (Argon `#1` in a GM1 row's right-hand column)."""
+    base = derive(data, policy)[0]
+    ana, m1, nc = {}, {}, {}
+    for row in ROW_ORDER:
+        for d, r in COLS:
+            if d == "3" and row in dag.FLAGSHIP:
+                ana[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r, variant="analysis")
+                if r == "3":
+                    m1[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r, variant="max")
+            if row in GM1_ROWS and (d == "3" or r == "3"):
+                nc[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r, nc1=True)
+    return base, ana, m1, nc
+
+
+def check_derived(out, ana, m1) -> list[str]:
+    """Structural facts the SKILL.md prose states about the table; each is asserted here, never typed."""
+    bad = []
+    for row in ROW_ORDER:
+        if rk(out[(row, "3", "le2")]) != rk(out[(row, "3", "3")]):
+            bad.append("%s: the D=3 cells differ between R<=2 and R=3, the table's single D=3 column is wrong" % row)
+    for k, v in ana.items():
+        b = out[k]
+        if [a for a, _ in v["rank"]] != [a for a, _ in b["rank"]] or v["rank"][1:] != b["rank"][1:]:
+            bad.append("analysis variant changes the order or a later mark in %s" % (k,))
+        if v["rank"][0][1] not in ("", b["rank"][0][1]) or (b["rank"][0][1] not in ("=", v["rank"][0][1])):
+            bad.append("analysis variant changes the leading mark of %s other than `=` -> none" % (k,))
+    for k, v in m1.items():
+        if rk(v) != rk(out[k]):
+            bad.append("Rule M1 `max` changes the cell %s: %s -> %s" % (k, rk(out[k]), rk(v)))
+    for v in list(out.values()) + list(ana.values()) + list(m1.values()):
+        bad.extend(v["drop_bad"])
+    for k, v in out.items():
+        if not 1 <= len(v["rank"]) <= 3:
+            bad.append("empty ranking %s" % (k,))
+    return bad
+
+
+def render_table(out: dict) -> list[str]:
+    lines = ["| Dominant capability | %s | Anchors (B1) |" % " | ".join(c[2] for c in TABLE_COLS),
+             "|---|" + "---|" * len(TABLE_COLS) + "---|"]
+    names = {"other": "anything else"}
+    for row in ROW_ORDER:
+        cells = " | ".join(rk(out[(row, d, r)]) for d, r, _ in TABLE_COLS)
+        lines.append("| %s | %s | %s |" % (names.get(row, "`%s`" % row), cells, anchors_text(row)))
+    return lines
+
+
+def render_nc1(nc: dict) -> list[str]:
+    lines = ["| NC1, Argon `#1` | %s |" % " | ".join(c[2] for c in NC1_COLS), "|---|" + "---|" * len(NC1_COLS)]
+    for row in GM1_ROWS:
+        lines.append("| `%s` | %s |" % (row, " | ".join(rk(nc[(row, d, r)]) for d, r, _ in NC1_COLS)))
+    return lines
+
+
+def diff_lines(base, other, label):
+    ch = []
+    for k, v in other.items():
+        if rk(v) != rk(base[k]):
+            ch.append("%s D=%s R=%s: %s -> %s" % (k[0], k[1], "≤2" if k[2] == "le2" else "3", rk(base[k]), rk(v)))
+    return ch
+
+
+def markdown(out, ag_res, data, policy) -> list[str]:
+    base, ana, m1, nc = variants(data, policy, ag_res)
+    L = ["## 31. The badge table, derived (Rule CF1, iteration-47)", "",
+         "Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of "
+         "`opencode-evidence.json` (AA rows read 8 Dec 2026; the OpenCode rows were read 1 Dec 2026 and re-checked against the "
+         "live AA pages on 8 Dec; each model at the rung it writes). No figure is typed by hand and "
+         "`scripts/check_antigravity.py` fails if this section drifts. Each cell lists the three lines (the Claude line, the "
+         "Antigravity line, OpenCode `#1`, each at the rung it runs), every Step 2 anchor that at least two of them publish "
+         "with the score and its ratio to the best, the mean ratio (perf) and the order. `lead` = perf at least 1.05 × the "
+         "next; `tie` = within 1.05 (fixed order OpenCode, Antigravity, Claude); `†` = a lead on one anchor, or on two that do "
+         "not agree (`low-confidence`). The order is CF1 run on all three lines, then on the two left, so an arm that drops out "
+         "(a stated limit, a gate) simply skips ahead.", "",
+         "Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-confidence` as the table says; a figure is "
+         "quoted only from the table below.", ""]
+    for row in ROW_ORDER:
+        L.append("### `%s`" % ("anything else" if row == "other" else row))
+        L.append("")
+        L.append("| D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |")
+        L.append("|---|---|---|---|---|---|---|")
+        for d, r in COLS:
+            v = out[(row, d, r)]
+            lab = v["labels"]
+            an = "; ".join("%s %s" % (SHORT_ANCHOR[a], " / ".join(
+                "%s %s→%s" % (c[0], v["detail"][a][c][0], v["detail"][a][c][1]) if c in v["detail"][a] else "%s n/p" % c[0]
+                for c in ORDER[::-1])) for a in v["anchors"]) or "none published for two lines"
+            pf = " / ".join(str(v["perf"].get(c, "n/p")) for c in ("Claude", "Antigravity", "OpenCode"))
+            L.append("| D=%s · R%s | %s | %s | %s | %s | %s | **%s**%s |" % (
+                d, "≤2" if r == "le2" else "=3", lab["Claude"], lab["Antigravity"], lab["OpenCode"], an, pf, rk(v),
+                " (first stage: %s)" % v["kind"] if v["kind"] == "tie" else ""))
+        L.append("")
+    L.append("### Variants")
+    L.append("")
+    for name, o in (("D = 3 read-only analysis on a flagship tag (Claude line Sonnet 5.5 `xhigh`)", ana),
+                    ("Rule M1 (`max` on the flagship line, D = 3 and R = 3)", m1),
+                    ("NC1 (Gemini 4 Argon `#1` in the GM1 rows' right-hand column)", nc)):
+        ch = diff_lines(base, o, name)
+        L.append("- **%s**: %s" % (name, "; ".join(ch) if ch else "no cell changes"))
+    L.append("")
+    return L
+
+
+def selftest() -> list[str]:
+    fails = []
+    mk = lambda d: {c: {"label": c, "get": (lambda a, c=c: d[c].get(a))} for c in ORDER if c in d}   # noqa: E731
+    t = lambda *x: (float(x[0]), None, None)                                                    # noqa: E731
+    r = cf1(mk({"Claude": {"x": t(60)}, "Antigravity": {"x": t(59)}, "OpenCode": {"x": t(40)}}), "r", ["x"])
+    if r["arm"] != "Antigravity":
+        fails.append("unit1: Claude 60 / Antigravity 59 / OpenCode 40 -> the first two tie, fixed order gives Antigravity, got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {"x": t(40)}}), "r", ["x"])
+    if (r["arm"], r["kind"], r["low"]) != ("Claude", "lead", True):
+        fails.append("unit2: one anchor leads -> Claude, lead, low-confidence; got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(80), "y": t(80)}, "Antigravity": {"x": t(60), "y": t(60)}, "OpenCode": {"x": t(40), "y": t(40)}}), "r", ["x", "y"])
+    if (r["arm"], r["kind"], r["low"]) != ("Claude", "lead", False):
+        fails.append("unit3: two agreeing anchors -> Claude without low-confidence; got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(80), "y": t(40)}, "Antigravity": {"x": t(40), "y": t(80)}}), "r", ["x", "y"])
+    if (r["kind"], r["arm"]) != ("tie", "Antigravity"):
+        fails.append("unit4: split anchors tie; order puts Antigravity before Claude; got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {}}), "r", ["x"])
+    if (r["kind"], r["arm"]) != ("tie", "OpenCode"):
+        fails.append("unit5: an unrated line makes the cell a tie, OpenCode first; got %s" % r)
+    r = cf1(mk({"Claude": {"h": t(50)}, "Antigravity": {"h": t(10)}, "OpenCode": {"h": t(25)}}), "r", ["h"])
+    if r["arm"] != "Claude":
+        fails.append("unit6: Claude 50 vs 10 / 25 leads; got %s" % r)
+    return fails
+
+
+BENCH = ROOT / "skill" / "opencode-benchmarks.md"
+OPEN, CLOSE = "<!-- derived:badges -->", "<!-- /derived:badges -->"
+
+
+def derived_block() -> str:
+    out, ag_res, data, policy = derive()
+    return OPEN + chr(10) + chr(10).join(markdown(out, ag_res, data, policy)).rstrip(chr(10)) + chr(10) + CLOSE
+
+
+def sync_markdown() -> int:
+    """Rewrite the derived block of opencode-benchmarks.md section 31 (the hand-written notes after it stay)."""
+    t = BENCH.read_text(encoding="utf-8")
+    block = derived_block()
+    if OPEN in t:
+        i, j = t.index(OPEN), t.index(CLOSE) + len(CLOSE)
+        t = t[:i] + block + t[j:]
+    else:
+        t = t.rstrip(chr(10)) + chr(10) * 2 + block + chr(10)
+    BENCH.write_text(t, encoding="utf-8", newline=chr(10))
+    print("synced %s (%d bytes of derived text)" % (BENCH.name, len(block.encode("utf-8"))))
+    return 0
+
+
+def main() -> int:
+    if "--sync" in sys.argv:
+        return sync_markdown()
+    if "--selftest" in sys.argv:
+        f = selftest()
+        print("\n".join(f) if f else "CF1 derive selftest: all cases pass")
+        return 1 if f else 0
+    out, ag_res, data, policy = derive()
+    base, ana, m1, nc = variants(data, policy, ag_res)
+    if "--table" in sys.argv:
+        print("\n".join(render_table(out)))
+        print()
+        print("\n".join(render_nc1(nc)))
+        return 0
+    if "--markdown" in sys.argv:
+        print("\n".join(markdown(out, ag_res, data, policy)))
+        return 0
+    if "--json" in sys.argv:
+        print(json.dumps(mirror(out, nc), indent=2, ensure_ascii=False))
+        return 0
+    print("\n".join(render_table(out)))
+    print()
+    print("\n".join(render_nc1(nc)))
+    for e in check_derived(out, ana, m1):
+        print("CHECK", e)
+    for k, v in out.items():
+        print(k, rk(v), v["kind"], v["perf"], v["labels"])
+    return 0
+
+
+def mirror(out: dict, nc: dict) -> dict:
+    """The policy mirror's `badge_cells`: arm order per cell as full names plus the leading mark."""
+    cols = {("2", "le2"): "d2_r_le_2", ("2", "3"): "d2_r3", ("3", "le2"): "d3"}
+    m = {"rows": {}, "nc1": {}}
+    for row in ROW_ORDER:
+        m["rows"][row] = {cols[(d, r)]: [[a, k] for a, k in out[(row, d, r)]["rank"]] for d, r, _ in TABLE_COLS}
+    for row in GM1_ROWS:
+        m["nc1"][row] = {cols[(d, r)]: [[a, k] for a, k in nc[(row, d, r)]["rank"]] for d, r, _ in NC1_COLS}
+    return m
+
+
+if __name__ == "__main__":
+    sys.exit(main())

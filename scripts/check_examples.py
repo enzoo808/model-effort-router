@@ -9,12 +9,13 @@ with the rules is worse than no example, because readers calibrate off examples.
 Two checks, both mechanical:
 
   1. **Well-formed.** Every fenced example block is either a `Clarify:` block
-     (no model/badge/Evidence lines) or a full recommendation (a `Claude:` line,
-     an `OpenCode:` line, an `Evidence:` line, exactly one `RECOMMENDED AI` badge,
-     and — unless the OpenCode arm declined — exactly a `#1` and a `#2` pick).
+     (no model/badge/Evidence lines) or a full recommendation that prints ALL FOUR
+     lines in order (`Claude:`, `Antigravity:`, `OpenCode:`, `Evidence:` -- iteration-47:
+     a declining arm still prints its line), exactly one `RECOMMENDED AI` badge
+     and — unless the OpenCode arm declined — exactly a `#1` and a `#2` pick.
   2. **Consistent with the goldens.** When an example's prompt matches an eval in
      evals/routing/evals.json, the example's models, efforts, badge side,
-     `low-confidence` presence and human-review note must match that golden.
+     `low-confidence` / `tie` presence and human-review note must match that golden.
 
     python scripts/check_examples.py
 """
@@ -112,6 +113,10 @@ def main() -> int:
             if "?" not in block:
                 errors.append("blocked example has no clarifying question: %r" % block[:60])
             continue
+        heads = [ln.split(":", 1)[0] for ln in block.splitlines() if re.match(r"(Claude|Antigravity|OpenCode|Evidence):", ln)]
+        if heads[:4] != ["Claude", "Antigravity", "OpenCode", "Evidence"]:
+            errors.append("example must print Claude / Antigravity / OpenCode / Evidence, in that order (found %s): %r"
+                          % (heads, block[:50]))
         cl, oc, ev = line(block, "Claude"), line(block, "OpenCode"), line(block, "Evidence")
         ag = line(block, "Antigravity")
         if cl is None or oc is None:
@@ -195,6 +200,11 @@ def main() -> int:
         if not golden.get("expected_low_confidence") and low:
             errors.append("%s: example Evidence says low-confidence but the golden's row carries no dagger: %r"
                           % (eid, ev))
+        tie = ev is not None and re.search(r"\btie\b", ev.lower()) is not None
+        if golden.get("expected_tie") and not tie:
+            errors.append("%s: golden is a tie but the example Evidence does not say `tie`: %r" % (eid, ev))
+        if not golden.get("expected_tie") and tie:
+            errors.append("%s: example Evidence says `tie` but the golden's cell is a lead: %r" % (eid, ev))
         if "human review" in (golden.get("expected_shared_note") or "").lower():
             if "do not apply without human review" not in block.lower():
                 errors.append("%s: golden requires the human-review note but the example omits it" % eid)

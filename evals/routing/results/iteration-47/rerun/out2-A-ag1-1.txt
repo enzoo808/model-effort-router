@@ -1,0 +1,6 @@
+Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh
+Antigravity: use Claude — confidential work (Rule AG1).
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: D=3 agentic-code build: two agreeing AA rows favour Opus 5.5 xhigh (Terminal-Bench 4.0 59.6, FrontierCode 44.2) over DeepSeek max (33.8, 28.2), so Claude clears the SM1 bar.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

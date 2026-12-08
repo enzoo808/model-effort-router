@@ -1,0 +1,4 @@
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+Antigravity: use Claude — computer-use (driving a browser) is a declining gate (Rule AG1).
+OpenCode: use Claude — computer-use is unverified: no independent OSWorld row exists for any pool model.
+Evidence: Driving a browser GUI is computer-use, gated on both other arms, so Claude is the only arm left and takes the badge.

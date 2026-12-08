@@ -1,0 +1,6 @@
+Claude: Haiku 5.5 · effort: low
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: low
+OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default
+Evidence: D=0 bulk labelling ties the lines; OpenCode drops out because its shared Go allowance is used up (Zen free twin, Extra Usage or the Claude line help), so Antigravity leads.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.

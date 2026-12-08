@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""Derive the CF1 half of every golden in evals/routing/evals.json (iteration-47).
+
+    python scripts/derive_goldens.py            # rewrite evals.json in place from each eval's `cf1` spec
+    python scripts/derive_goldens.py --check    # exit 1 if evals.json differs from what the specs derive (CI)
+
+Each non-blocked eval carries a small `cf1` spec: the dominant row(s), the depth, the flags that change the
+cell (NC1, the D=3 read-only analysis line, R=3), a gate, a mechanism row, a stated limit (`drop`) or a stated
+shortfall. From it this script derives, through scripts/derive_badges.py and scripts/derive_antigravity_rows.py,
+exactly what the router must print: which arm takes the badge, the Antigravity line, whether the Evidence says
+`low-confidence` or `tie`, and a one-sentence Evidence for derived cells. Gates, mechanism and shortfall cases keep
+a hand-written Evidence sentence (field `evidence`). Nothing about the badge or the Antigravity line is typed
+into a golden by hand.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import derive_antigravity_rows as dag  # noqa: E402
+import derive_badges as B  # noqa: E402
+
+ROOT = HERE.parent
+EVALS = ROOT / "evals" / "routing" / "evals.json"
+BADGE = "✅ RECOMMENDED AI · "
+LISTED = {"agentic-code", "terminal-tool", "deep-reasoning", "knowledge-work"}     # A1-OC's badge tags
+STRENGTH = {"": 0, "†": 1, "=": 2}                                                 # clean lead < † lead < tie
+ARM_LINE = {"Claude": "Claude", "Antigravity": "Antigravity", "OpenCode": "OpenCode"}
+
+
+def cell(out, nc, ana, row, d, r3, nc1, analysis):
+    col = ("2", "3") if (d == 2 and r3) else ("2", "le2") if d == 2 else ("3", "le2")
+    key = (row,) + col
+    if nc1 and key in nc:
+        return nc[key]
+    if analysis and key in ana:
+        return ana[key]
+    return out[key]
+
+
+def remove(c: dict, order: list, gone: str) -> list:
+    """The order after one arm leaves: CF1 re-run on the two left (stored per cell), then the last arm alone."""
+    if len(order) == 3:
+        return [tuple(x) for x in c["without"][gone]]
+    left = [a for a, _ in order if a != gone]
+    return [(a, "") for a in left]
+
+
+def decide(spec: dict, bundle) -> dict:
+    out, ag_res, nc, ana = bundle
+    gate = spec.get("gate")
+    if gate in ("offensive", "bio", "computer-use", "tg1"):
+        return {"order": [("Claude", "")], "ag": ("use", "use Claude"), "first_stage": "gate"}
+    if gate == "latency":
+        return {"order": [("OpenCode", ""), ("Claude", "")], "ag": ("use", "use OpenCode"), "first_stage": "latency"}
+    d = spec["d"]
+    rows = spec.get("rows") or ["other"]
+    if d <= 1:
+        ag = ag_res[("other", "le1")]
+        order = [("OpenCode", "="), ("Antigravity", ""), ("Claude", "")]
+        gone = spec.get("drop", [])
+        if gone:
+            order = [(a, "") for a, _ in order if a not in gone]
+        return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "first_stage": "d<=1", "rows": ["other"]}
+    cells = [(row, cell(out, nc, ana, row, d, spec.get("r3", False), spec.get("nc1", False), spec.get("analysis", False)))
+             for row in rows]
+    # two dominant tags: the stronger first stage decides; equal strength -> the first row named
+    row, c = sorted(cells, key=lambda rc: STRENGTH[rc[1]["rank"][0][1]])[0]
+    order = [tuple(x) for x in c["rank"]]
+    if spec.get("mech"):
+        # MECH1: the mechanism row decides for Claude unless another row carries a clean (unmarked) direction
+        clean = [rc for rc in cells if rc[1]["rank"][0][1] == "" and rc[1]["rank"][0][0] != "Claude"]
+        if not clean:
+            order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
+        else:
+            row, c = clean[0]
+            order = [tuple(x) for x in c["rank"]]
+    for gone in spec.get("drop", []):
+        order = remove(c, order, gone)
+    sf = spec.get("shortfall")
+    if sf == "OpenCode" and order[0][0] == "OpenCode" and d >= 2 and row in LISTED:
+        order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
+    if sf == "Antigravity" and order[0][0] == "Antigravity":
+        order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
+    if sf == "Claude":
+        order = [x for x in order if x[0] != "Claude"] + [("Claude", "")]   # the table's own marks stay
+    agm = ag_res[(row, str(d))]
+    ag = ("model", (dag.SHORT[agm["model"]], agm["rung"]))
+    if spec.get("ag_decline"):                     # AG1 declines on the context window (> 512k): the line names no model
+        ag = ("use", spec["ag_decline"].split(" — ")[0])
+    return {"order": order, "ag": ag, "row": row,
+            "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated"}
+
+
+GATE_AG = {"offensive": "use Claude — offensive security is a deciding gate (Rule AG1).",
+           "bio": "use Claude — biology-adjacent R&D is a deciding gate (Rule AG1).",
+           "computer-use": "use Claude — computer-use is a deciding gate (Rule AG1).",
+           "tg1": "use Claude — the work needs Claude-only means (TG1).",
+           "latency": "use OpenCode — latency-volume has no first-token row (Rule AG1)."}
+
+
+def evidence(spec: dict, dec: dict) -> str | None:
+    """The one-sentence Evidence for a derived cell. Hand-written for gates, mechanism and shortfall cases (spec['evidence'])."""
+    if spec.get("evidence"):
+        return spec["evidence"]
+    if spec.get("gate"):
+        return None
+    arm, mark = dec["order"][0]
+    pre = "".join("%s's limit is reached, so it leaves the comparison; " % g for g in spec.get("drop", []))
+    if dec["first_stage"] == "d<=1":
+        if pre:
+            return pre + "D≤1 has no capability row, so the fixed order OpenCode, Antigravity, Claude gives %s." % arm
+        return "D≤1: no capability row decides, so the three lines tie and the fixed order OpenCode, Antigravity, Claude puts OpenCode first."
+    an = " and ".join(B.SHORT_ANCHOR[a] for a in B.anchors_of(dec["row"]))
+    who = "OpenCode `#1`" if arm == "OpenCode" else "the Claude line" if arm == "Claude" else "Gemini 4 %s %s" % dec["ag"][1]
+    if mark == "=":
+        if dec.get("unrated"):
+            return pre + "No anchor is published for two lines at the rungs they run (%s), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives %s." % (an, arm)
+        return pre + "Tie within 1.05 on %s: the fixed order OpenCode, Antigravity, Claude gives %s (%s)." % (an, arm, who)
+    if mark == "†":
+        return pre + "%s leads on %s (%s), but on one anchor or with the anchors disagreeing: low-confidence." % (arm, an, who)
+    return pre + "%s leads on %s (%s), on agreeing anchors." % (arm, an, who)
+
+
+def rewrite_golden(item: dict, spec: dict, dec: dict) -> str:
+    lines = item["golden_output"].strip().splitlines()
+    heads = ("Claude:", "Antigravity:", "OpenCode:", "Evidence:")
+    idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
+    for h in heads[:3]:
+        lines[idx[h]] = lines[idx[h]].replace(BADGE, "")
+    kind, val = dec["ag"]
+    if kind == "model":
+        lines[idx["Antigravity:"]] = "Antigravity: Gemini 4 %s · effort: %s" % val
+    else:
+        lines[idx["Antigravity:"]] = "Antigravity: " + (spec.get("ag_decline") or spec.get("ag_text") or GATE_AG[spec["gate"]])
+    first = dec["order"][0][0]
+    i = idx[first + ":"]
+    label = first + ":"
+    lines[i] = label + " " + BADGE + lines[i][len(label):].lstrip()
+    ev = evidence(spec, dec)
+    if ev:
+        lines[idx["Evidence:"]] = "Evidence: " + ev
+    return chr(10).join(lines)
+
+
+def expectations(spec: dict, dec: dict) -> dict:
+    arm, mark = dec["order"][0]
+    kind, val = dec["ag"]
+    low, tie = mark == "†", mark == "="
+    if spec.get("gate") or (spec.get("mech") and arm == "Claude"):
+        low = tie = False
+    if spec.get("expected_tie") is not None:
+        tie = spec["expected_tie"]
+    if spec.get("expected_low") is not None:
+        low = spec["expected_low"]
+    return {"expected_recommended": arm.lower(), "expected_low_confidence": low, "expected_tie": tie,
+            "expected_antigravity": ("Gemini 4 %s · effort: %s" % val) if kind == "model" else val[: val.index(" —")] if " —" in val else val}
+
+
+def build() -> tuple[dict, list[str]]:
+    data, policy = B.load()
+    out, ag_res, data, policy = B.derive(data, policy)
+    base, ana_all, m1, nc_all = B.variants(data, policy, ag_res)
+    bundle = (out, ag_res, nc_all, ana_all)
+    doc = json.loads(EVALS.read_text(encoding="utf-8"))
+    problems = []
+    for item in doc["evals"]:
+        spec = item.get("cf1")
+        if item.get("blocked") or spec is None:
+            continue
+        dec = decide(spec, bundle)
+        exp = expectations(spec, dec)
+        for k, v in exp.items():
+            item[k] = v
+        item["golden_output"] = rewrite_golden(item, spec, dec)
+        item.pop("ag_opt", None)
+    return doc, problems
+
+
+def main() -> int:
+    doc, problems = build()
+    text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+    cur = EVALS.read_text(encoding="utf-8")
+    if "--check" in sys.argv:
+        if text != cur:
+            print("ERROR [goldens] evals/routing/evals.json differs from what scripts/derive_goldens.py derives from the cf1 specs; run it")
+            return 1
+        print("goldens OK: every cf1 spec derives exactly the expectations and goldens in evals.json")
+        return 0
+    EVALS.write_text(text, encoding="utf-8", newline="\n")
+    print("evals.json rewritten from the cf1 specs (%d evals)" % len(doc["evals"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

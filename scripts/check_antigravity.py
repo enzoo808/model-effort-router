@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Prove that the Antigravity arm in skill/SKILL.md is the arm the data derives.
+"""Prove that the Antigravity arm and the badge table in skill/SKILL.md are what the data derives.
 
-    DATA     skill/opencode-evidence.json  (`antigravity`: AA rows per picker rung, read 8 Dec 2026)
-    DERIVE   scripts/derive_antigravity_rows.py
-    MIRROR   evals/policy/routing_policy.json  (`antigravity`)
+    DATA     skill/opencode-evidence.json  (`antigravity` + `claude` + `anchors`: AA rows, read 8 Dec 2026)
+    DERIVE   scripts/derive_antigravity_rows.py (Rule AG2), scripts/derive_badges.py (Rule CF1)
+    MIRROR   evals/policy/routing_policy.json  (`antigravity`, `badge_cells`)
     RUNTIME  skill/SKILL.md                    the only file the router reads
+    AUDIT    skill/opencode-benchmarks.md      section 31 (the derived block holds every figure)
 
 Checks (all mechanical):
 
-  1. The Step 4-AG table in SKILL.md and the mirror's `rows` equal what the derive
-     script computes from the evidence, cell by cell (model, ✓ covers, ↑ escalation),
-     and so does the one-line `D ≤ 1` pick.
-  2. `AG-OPT` is ONE constant line in SKILL.md, `AG-OPT: unconfirmed` (the shipped
-     default), and the mirror says the same. The user edits that line to `confirmed`
-     in the installed copy after switching Antigravity data use off.
-  3. Every rung the arm can write is a rung the picker lists for that model (Carbon has
-     no `xhigh`), every anchor value the derivation reads exists, and the arm never
-     writes a Claude model (their picker rungs have no verified mapping to AA's).
-  4. Rule AG1 names every gate the mirror lists; every `Antigravity:` line in a worked
-     example is `use Claude|OpenCode — ...` or a Gemini 4 model at a listed rung.
-  5. SKILL.md is at most 79,000 bytes (the ceiling is not raised; room is made by moving
-     text into opencode-benchmarks.md).
+  1. The Step 4-AG table in SKILL.md and the mirror's `rows` equal what the derive script computes from the
+     evidence, cell by cell, and so does the one-line `D <= 1` pick.
+  2. `AG-OPT` is ONE constant line in SKILL.md, `AG-OPT: confirmed` (the shipped value, iteration-47), and the
+     mirror says the same. The user sets it back to `unconfirmed` to close the arm to confidential work.
+  3. Every rung the arm can write is a rung the picker lists for that model (Carbon has no `xhigh`), every anchor
+     value the derivation reads exists, and the arm never writes a Claude model.
+  4. Rule AG1 names every gate the mirror lists; every worked example prints all four lines in order and every
+     `Antigravity:` line is `use Claude|OpenCode - ...` or a Gemini 4 model at a listed rung.
+  5. SKILL.md is at most 79,000 bytes (the ceiling is not raised; room is made by moving text into
+     opencode-benchmarks.md).
+  6. Rule CF1: the badge table and the NC1 table in SKILL.md, the mirror's `badge_cells` and the derived block of
+     opencode-benchmarks.md section 31 equal what derive_badges.py computes; its selftest and its structural
+     assertions (D=3 column, analysis variant, Rule M1, dropping an arm) pass; SM1 and AG3 are gone.
 
     python scripts/check_antigravity.py [--root PATH]
 """
@@ -34,6 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import derive_antigravity_rows as dag  # noqa: E402
+import derive_badges as dbg  # noqa: E402
 
 CEILING = 79000
 GATE_WORDS = ["offensive security", "biology-adjacent", "computer-use", "TG1", "`latency-volume`", "512k"]
@@ -76,17 +78,16 @@ def main() -> int:
     for (row, col), v in res.items():
         key = "D<=1" if col == "le1" else "D=" + col
         m = mirror["rows"].get(row, {}).get(key)
-        want = {"model": dag.SHORT[v["model"]], "rung": v["rung"], "covers": v["covers"],
-                "up": dag.SHORT[v["up"]] if v["up"] else None}
+        want = {"model": dag.SHORT[v["model"]], "rung": v["rung"]}
         if m != want:
             errors.append("mirror row %s %s is %s, derived %s" % (row, key, m, want))
 
     # 2 -- AG-OPT --------------------------------------------------------------------
     consts = re.findall(r"^AG-OPT: (\S+)$", skill, re.M)
-    if consts != ["unconfirmed"]:
-        errors.append("SKILL.md must carry exactly one line `AG-OPT: unconfirmed`, found %s" % consts)
-    if mirror.get("ag_opt") != "unconfirmed":
-        errors.append("the mirror's ag_opt is %r, expected 'unconfirmed'" % mirror.get("ag_opt"))
+    if consts != ["confirmed"]:
+        errors.append("SKILL.md must carry exactly one line `AG-OPT: confirmed`, found %s" % consts)
+    if mirror.get("ag_opt") != "confirmed":
+        errors.append("the mirror's ag_opt is %r, expected 'confirmed'" % mirror.get("ag_opt"))
 
     # 3 -- rungs and data ---------------------------------------------------------------
     for name, meta in ag["models"].items():
@@ -133,6 +134,9 @@ def main() -> int:
         if not block or not block[0].startswith("Claude:") or any("<" in ln for ln in block):
             continue
         n_ex += 1
+        heads = [ln.split(":", 1)[0] for ln in block if re.match(r"(Claude|Antigravity|OpenCode|Evidence):", ln)]
+        if heads[:4] != ["Claude", "Antigravity", "OpenCode", "Evidence"]:
+            errors.append("example does not print Claude / Antigravity / OpenCode / Evidence in order: %r" % block[0][:50])
         agl = next((ln for ln in block if ln.startswith("Antigravity:")), None)
         if agl is None:
             errors.append("example without an Antigravity: line: %r" % block[0][:50])
@@ -148,6 +152,44 @@ def main() -> int:
     if n_ex == 0:
         errors.append("no worked examples found")
 
+    # 6 -- Rule CF1 -----------------------------------------------------------------------------
+    errors.extend(dbg.selftest())
+    out, ag_res, data, policy_d = dbg.derive(evidence, policy)
+    base, ana, m1, nc = dbg.variants(data, policy_d, ag_res)
+    errors.extend(dbg.check_derived(out, ana, m1))
+    for what, want_lines in (("badge table", dbg.render_table(out)), ("NC1 table", dbg.render_nc1(nc))):
+        i = skill.find(want_lines[0])
+        if i < 0:
+            errors.append("the %s header is missing from SKILL.md" % what)
+            continue
+        got = []
+        for ln in skill[i:].split("\n"):
+            if ln.startswith("|"):
+                got.append(ln.rstrip())
+            else:
+                break
+        if got != want_lines:
+            for a_, b_ in zip(got, want_lines):
+                if a_ != b_:
+                    errors.append("%s row differs: SKILL.md %r, derived %r" % (what, a_, b_))
+            if len(got) != len(want_lines):
+                errors.append("%s has %d lines, derived %d" % (what, len(got), len(want_lines)))
+    if policy.get("badge_cells", {}).get("rows") != dbg.mirror(out, nc)["rows"] or \
+            policy.get("badge_cells", {}).get("nc1_argon_rows") != dbg.mirror(out, nc)["nc1"]:
+        errors.append("the mirror's badge_cells differ from what derive_badges.py computes")
+    bench = (root / "skill" / "opencode-benchmarks.md").read_text(encoding="utf-8")
+    if dbg.OPEN not in bench or dbg.CLOSE not in bench:
+        errors.append("opencode-benchmarks.md section 31 has no derived block")
+    else:
+        got_block = bench[bench.index(dbg.OPEN):bench.index(dbg.CLOSE) + len(dbg.CLOSE)]
+        if got_block != dbg.derived_block():
+            errors.append("opencode-benchmarks.md section 31 differs from `python scripts/derive_badges.py --sync`")
+    for gone in ("SM1", "AG3"):
+        if re.search(r"rule:%s\b" % gone, skill) or ("**%s ·" % gone) in skill:
+            errors.append("Rule %s is still in SKILL.md; Rule CF1 replaced it" % gone)
+    if "<!-- rule:CF1 -->" not in skill:
+        errors.append("Rule CF1 is missing from SKILL.md")
+
     # 5 -- bytes ------------------------------------------------------------------------------
     size = len(skill_path.read_bytes())
     if size > CEILING:
@@ -158,8 +200,8 @@ def main() -> int:
     if errors:
         print("\n%d error(s). The shipped Antigravity arm must be the arm the evidence derives." % len(errors))
         return 1
-    print("antigravity OK: %d cells derived and equal in SKILL.md and the mirror, AG-OPT unconfirmed, "
-          "%d examples, SKILL.md %d bytes (ceiling %d)" % (len(res), n_ex, size, CEILING))
+    print("antigravity OK: %d AG cells and %d badge cells derived and equal in SKILL.md, the mirror and section 31, "
+          "AG-OPT confirmed, %d examples, SKILL.md %d bytes (ceiling %d)" % (len(res), len(out), n_ex, size, CEILING))
     return 0
 
 

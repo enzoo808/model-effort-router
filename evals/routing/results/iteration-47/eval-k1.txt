@@ -1,0 +1,6 @@
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: use Claude — biology-adjacent R&D (genomics) is a deciding gate (Rule AG1).
+OpenCode: use Claude — biology-adjacent R&D is unverified on the OpenCode arm.
+Evidence: Somatic variant calling is biology-adjacent genomics, a deciding gate on both other arms, so Claude takes the badge on Fable 5.2 at its fixed high rung.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).

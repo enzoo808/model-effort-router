@@ -54,7 +54,7 @@ procedure.
 4. `python evals/routing/grade_routing.py --results-dir evals/routing/results/iteration-<N>`
    must be green (`--selftest` first, to prove the grader and goldens agree).
 5. **Mirror the rule into `evals/policy/routing_policy.json` in the same commit** —
-   the rule block text (verbatim), the pool, the Step 4-OC rows, the badge table —
+   the rule block text (verbatim), the pool, the Step 4-OC rows, the badge cells (derived from the evidence by `scripts/derive_badges.py`: run `python scripts/derive_badges.py --sync` to refresh `opencode-benchmarks.md` §31, paste `--table` into SKILL.md, and run `python scripts/derive_goldens.py` to rewrite the goldens from the evals' `cf1` specs) —
    and bump `policy_version` + the `<!-- routing-policy-version: ... -->` marker in
    `skill/SKILL.md` if the rule set is a new iteration. Then run:
    ```
