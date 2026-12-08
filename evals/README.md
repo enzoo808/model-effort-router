@@ -1,10 +1,11 @@
 # model-secici eval set
 
-> **iteration-48 (8 Dec 2026): the arm lines are recommendations (Rule AG1), 80 evals.**
+> **iteration-48 (8 Dec 2026): the arm lines are recommendations (Rule AG1) and AG2 tier-matching, 80 evals.**
 >
-> - **Antigravity grammar.** The line always names a Gemini 4 model and rung; where a gate fires (offensive security, biology, computer-use, latency-volume, context over 512k, AG-OPT `unconfirmed`) it ends ` — not recommended: <reason, ≤ 12 words>` and cannot carry the badge; only TG1 prints `use Claude`. `expected_antigravity` carries ` — not recommended` where the gates fire; the grader, `check_examples.py` and `check_antigravity.py` enforce it; `derive_goldens.py` derives it from the `cf1` spec (`d`, `rows`, `np`).
+> - **Antigravity grammar (AG1).** The line always names a Gemini 4 model and rung; where a gate fires (offensive security, biology, computer-use, latency-volume, context over 512k, AG-OPT `unconfirmed`) it ends ` — not recommended: <reason, ≤ 12 words>` and cannot carry the badge; only TG1 prints `use Claude`. `expected_antigravity` carries ` — not recommended` where the gates fire; the grader, `check_examples.py` and `check_antigravity.py` enforce it; `derive_goldens.py` derives it from the `cf1` spec (`d`, `rows`, `np`).
+> - **Tier-matching (AG2).** The Antigravity model matches the Claude line's depth classes: `D ≤ 1` Hydrogen `low`, `D = 2` Hydrogen `high`, `D = 3` best of Carbon `high` and Neon `xhigh` (`research-synthesis` `D = 3` moves to Carbon `high`; `knowledge-work` `D = 2` moves to OpenCode `†`; `research-synthesis` `D = 2` gains `†`).
 > - **New evals.** `np1` offensive, `np2` biology-adjacent, `np3` computer-use, `np4` latency-volume, `np5` context over 512k, `np6` AG-OPT `unconfirmed` (run on a scratch copy of the install set with the constant flipped; `install_variant` marks it; the repo stays `confirmed`), `np7` TG1 (the only `use Claude`). Evals 73 -> 80.
-> - **Changed goldens.** `a4`, `i1`, `k1`, `k2`, `l1`, `ag6`, `ag6tr`, `ctx1` (the Antigravity line and Evidence). The cold run is in `results/iteration-48/`.
+> - **Changed goldens.** Re-derived from `cf1` specs across `D ≤ 2`, `research-synthesis` `D = 3`, and AG1 gate cases; the proxy run and Sonnet 5.5 coldrun list are in `results/iteration-48/`.
 
 > **iteration-47 (8 Dec 2026): the capability-first badge (Rule CF1), 73 evals.**
 >

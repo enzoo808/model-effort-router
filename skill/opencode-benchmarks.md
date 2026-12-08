@@ -1726,44 +1726,41 @@ them, opt-out in Settings (the user has not confirmed which toggle; Settings ›
 Claude models in Antigravity also fall under Anthropic's commercial terms (§8). The FAQ's ineligibility list for Google One AI plans includes Türkiye — flag before relying on the arm
 if the account region differs. Retention length: n/p.
 
-### 30.3 Derived picks (`scripts/derive_antigravity_rows.py`)
+### 30.3 Derived picks (`scripts/derive_antigravity_rows.py`, updated iteration-48)
 
-Rung by depth (`D ≤ 1` `low`, `D = 2` `high`, `D = 3` the model's top rung); perf = mean over the row's anchors of score ÷ best candidate's score at those rungs
-(Elo rows `2 ÷ (1 + 10^((best − m) ÷ 400))`, lower-better rows best ÷ score; the Omniscience index never feeds perf); candidates within 85% of the best; inside a 1.10 tie band the
-cheapest by Hydrogen < Carbon < Neon. `↑` = the highest-perf candidate (the shortfall target); `✓` = not behind the Claude line (Sonnet 5.5 `high` at `D = 2`; Opus 5.5 `xhigh` at `D = 3` on the
-flagship list, else Sonnet 5.5 `xhigh`) on any shared anchor, Elo intervals overlapping = tie.
+Depth-class tier matching (iteration-48, matching the Claude line; AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59): `D ≤ 1` → **Hydrogen** `low` (fixed by depth rule; Haiku-class has no AA `low` row and CF1 does not compare capabilities at `D ≤ 1`, with Hydrogen `low` Index 26.9 unused); `D = 2` → **Hydrogen** `high` (fixed by depth rule); `D = 3` → best of **Carbon** `high` and **Neon** `xhigh` by `perf` over the row's anchors at those rungs (within 1.05 of the best, higher AA Index v5.0.2 wins, then Neon over Carbon). `↑` and `✓` below are historical iteration-46 markers; CF1 (iteration-47) replaced `✓` and the `D = 2` / `D ≤ 1` rows now emit Hydrogen.
 
-| Row | Depth | Pick | ↑ | ✓ | perf |
-|---|---|---|---|---|---|
-| `agentic-code` | D=2 | Carbon `high` | Neon | ✓ | Neon 0.972, Carbon 0.969, Hydrogen 0.833 |
-| `agentic-code` | D=3 | Carbon `high` | Neon | — | Neon 0.988, Carbon 0.957, Hydrogen 0.849 |
-| `terminal-tool` | D=2 | Carbon `high` | — | ✓ | Neon 0.945, Carbon 1.000, Hydrogen 0.828 |
-| `terminal-tool` | D=3 | Carbon `high` | — | ✓ | Neon 0.975, Carbon 1.000, Hydrogen 0.821 |
-| `deep-reasoning` | D=2 | Carbon `high` | — | ✓ | Neon 0.922, Carbon 1.000, Hydrogen 0.843 |
-| `deep-reasoning` | D=3 | Carbon `high` | — | ✓ | Neon 0.938, Carbon 0.985, Hydrogen 0.891 |
-| `knowledge-work` | D=2 | Carbon `high` | Neon | — | Neon 1.000, Carbon 0.940, Hydrogen 0.624 |
-| `knowledge-work` | D=3 | Neon `xhigh` | — | — | Neon 1.000, Carbon 0.757, Hydrogen 0.641 |
-| `workflow-automation` | D=2 | Hydrogen `high` | Neon | ✓ | Neon 1.000, Carbon 0.982, Hydrogen 0.939 |
-| `workflow-automation` | D=3 | Hydrogen `xhigh` | Neon | ✓ | Neon 1.000, Carbon 0.981, Hydrogen 0.960 |
-| `long-context` | D=2 | Hydrogen `high` | Neon | ✓ | Neon 1.000, Carbon 0.671, Hydrogen 0.941 |
-| `long-context` | D=3 | Neon `xhigh` | — | ✓ | Neon 1.000, Carbon 0.612, Hydrogen 0.666 |
-| `research-synthesis` | D=2 | Hydrogen `high` | — | — | Neon 0.813, Carbon 0.872, Hydrogen 0.906 |
-| `research-synthesis` | D=3 | Hydrogen `xhigh` | — | — | Neon 0.795, Carbon 0.855, Hydrogen 0.917 |
-| `science` | D=2 | Carbon `high` | — | ✓ | Neon 0.948, Carbon 0.995, Hydrogen 0.772 |
-| `science` | D=3 | Carbon `high` | — | ✓ | Neon 0.959, Carbon 0.965, Hydrogen 0.829 |
-| `doc-data-understanding` | D=2 | Neon `high` | — | ✓ | Neon 1.000, Carbon 0.850, Hydrogen 0.898 |
-| `doc-data-understanding` | D=3 | Hydrogen `xhigh` | Carbon | ✓ | Neon 0.986, Carbon 1.000, Hydrogen 0.972 |
-| `other` | D≤1 | Carbon `low` | — | — | Neon 0.814, Carbon 1.000, Hydrogen 0.496 |
-| `other` | D=2 | Carbon `high` | — | ✓ | Neon 0.995, Carbon 1.000, Hydrogen 0.849 |
-| `other` | D=3 | Carbon `high` | Neon | ✓ | Neon 1.000, Carbon 0.977, Hydrogen 0.880 |
+| Row | Depth | Pick | `D=3` perf (Carbon `high` / Neon `xhigh`) |
+|---|---|---|---|
+| `agentic-code` | D=2 | Hydrogen `high` | — |
+| `agentic-code` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.969 |
+| `terminal-tool` | D=2 | Hydrogen `high` | — |
+| `terminal-tool` | D=3 | Neon `xhigh` | Neon 0.975, Carbon 1.000 (1.026× band → Index 61.5 vs 60.1 → Neon) |
+| `deep-reasoning` | D=2 | Hydrogen `high` | — |
+| `deep-reasoning` | D=3 | Neon `xhigh` | Neon 0.938, Carbon 0.985 (1.050× band → Index 61.5 vs 60.1 → Neon) |
+| `knowledge-work` | D=2 | Hydrogen `high` | — |
+| `knowledge-work` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.757 |
+| `workflow-automation` | D=2 | Hydrogen `high` | — |
+| `workflow-automation` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.981 |
+| `long-context` | D=2 | Hydrogen `high` | — |
+| `long-context` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.612 |
+| `research-synthesis` | D=2 | Hydrogen `high` | — |
+| `research-synthesis` | D=3 | Carbon `high` | Carbon 0.982, Neon 0.896 |
+| `science` | D=2 | Hydrogen `high` | — |
+| `science` | D=3 | Neon `xhigh` | Neon 0.959, Carbon 0.965 (1.006× band → Index 61.5 vs 60.1 → Neon) |
+| `doc-data-understanding` | D=2 | Hydrogen `high` | — |
+| `doc-data-understanding` | D=3 | Neon `xhigh` | Neon 0.986, Carbon 1.000 (1.014× band → Index 61.5 vs 60.1 → Neon) |
+| `other` | D≤1 | Hydrogen `low` | — |
+| `other` | D=2 | Hydrogen `high` | — |
+| `other` | D=3 | Neon `xhigh` | Neon 1.000, Carbon 0.977 |
 
 Anchors per row: agentic-code TB 4.0 + FrontierCode-AA 2.0; terminal-tool TB 4.0; deep-reasoning HLE-Diamond + CritPt v2; knowledge-work AA-Briefcase (GDPval-AA exists for Carbon `high` only, 1732.7
-[1708.4, 1757.0]; AnalystAgent null); workflow-automation AutomationBench-AA; long-context MLCR-AA (AA-LCR null for all three); research-synthesis Omniscience v1.1 accuracy and hallucination
+[1708.4, 1757.0]; null for Neon and Hydrogen); workflow-automation AutomationBench-AA; long-context MLCR-AA (AA-LCR null for all three); research-synthesis Omniscience v1.1 accuracy and hallucination
 rate; science HLE-Diamond + CritPt v2 + TB-Science; doc-data GDP.pdf; anything else the Index. Findings worth knowing:
 
 - **The AutomationBench "different metric" warning in the research report does not hold.** AA's `automationBenchPartialScore` for Opus 5.5 `xhigh` is 65.0 and for Sonnet 5.5 `high` 59.4 — the figures SKILL.md already carries — so it is the same metric (Neon 79.3, Carbon 77.8, Hydrogen 76.1 at their top rungs).
-- Carbon is the efficient Gemini model per rung: at `low` its Index is 54.2 and TB 4.0 62.6, against Hydrogen `xhigh` 54.1 / 53.5, which is why the `D ≤ 1` pick is Carbon `low`.
-- `agentic-code` at `D = 3` picks Carbon `high`, not Neon `xhigh`: Neon leads on perf (0.988 vs 0.957), inside the 1.10 band, and Carbon is the cheaper; but Carbon's FrontierCode-AA 2.0 (40.6) trails Opus 5.5 `xhigh` (44.2), so it has no ✓ and Claude keeps the badge. Neon `xhigh` would cover Opus on TB 4.0 (63.6 vs 59.6) and FrontierCode (44.4 vs 44.2); that is the `↑` target.
+- Hydrogen `low` is measured on AA (Index 26.9, TB 4.0 6.6), while Haiku 5.5 `low`/`medium` is unpublished (AA lists `max` 43 only); at `D ≤ 1`, CF1 does not compare capability rows (`OC › AG › CL` tie).
+- At `D = 2`, Hydrogen `high` replaces Carbon `high` and Neon `high` so the Antigravity line matches `Sonnet 5.5 high`. `knowledge-work` `D = 2` moves from `AG † › OC † › CL` to `OC † › CL † › AG` (`GDPval-AA` is `n/p` for Hydrogen, and Sonnet 1631.9 / DeepSeek 1570.42 lead Hydrogen 1494.0 on `AA-Briefcase`); `research-synthesis` `D = 2` gains `†` (`AG † › OC = › CL`, since Sonnet leads accuracy 50.3 vs 48.2 while Hydrogen leads hallucination 8.7 vs 63.6); at `D = 3`, `research-synthesis` moves from Hydrogen `xhigh` to Carbon `high` (`AG › OC = › CL`, clean lead).
 - The Claude AA rows on the same pages equal the figures the badge table already uses (Opus `xhigh` TB 59.6 / FC 44.2 / HLE-D 64.0 / CritPt 67.5 / TB-Science 61.9; Sonnet `high` 43.9 / 25.5 / 33.8 / 51.5 / 34.3); AA-Briefcase Elo drifts by up to 8 points since the 13 Nov / 1 Dec reads (Sonnet `high` 1631.9 vs 1634, `xhigh` 1733.6 vs 1742).
 
 ### 30.4 Not verified
@@ -1772,7 +1769,7 @@ The data-use opt-out's exact toggle; the Claude picker rungs against AA's; Carbo
 whether the Antigravity CLI quota and Gemini CLI quota are one pool; retention length.
 
 <!-- derived:badges -->
-## 31. The badge table, derived (Rule CF1, iteration-47)
+## 31. The badge table, derived (Rule CF1, iteration-48)
 
 Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of `opencode-evidence.json` (AA rows read 8 Dec 2026; the OpenCode rows were read 1 Dec 2026 and re-checked against the live AA pages on 8 Dec; each model at the rung it writes). No figure is typed by hand and `scripts/check_antigravity.py` fails if this section drifts. Each cell lists the three lines (the Claude line, the Antigravity line, OpenCode `#1`, each at the rung it runs), every Step 2 anchor that at least two of them publish with the score and its ratio to the best, the mean ratio (perf) and the order. `lead` = perf at least 1.05 × the next; `tie` = within 1.05 (fixed order OpenCode, Antigravity, Claude); `†` = a lead on one anchor, or on two that do not agree (`low-confidence`). The order is CF1 run on all three lines, then on the two left, so an arm that drops out (a stated limit, a gate) simply skips ahead.
 
@@ -1782,97 +1779,97 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | DeepSeek V4.1 Flash max | TB 4.0 C 43.9→0.673 / A 65.2→1.0 / O 33.8→0.518; FrontierCode-AA 2.0 C 25.5→0.628 / A 40.6→1.0 / O 28.2→0.695 | 0.651 / 1.0 / 0.606 | **AG › CL † › OC** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | TB 4.0 C 43.9→0.813 / A 54.0→1.0 / O 33.8→0.626; FrontierCode-AA 2.0 C 25.5→0.702 / A 36.3→1.0 / O 28.2→0.777 | 0.758 / 1.0 / 0.701 | **AG › CL † › OC** |
 | D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 33.8→0.531; FrontierCode-AA 2.0 C 44.2→0.995 / A 44.4→1.0 / O 28.2→0.635 | 0.966 / 1.0 / 0.583 | **AG = › CL › OC** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | DeepSeek V4.1 Flash max | TB 4.0 C 43.9→0.673 / A 65.2→1.0 / O 33.8→0.518; FrontierCode-AA 2.0 C 25.5→0.628 / A 40.6→1.0 / O 28.2→0.695 | 0.651 / 1.0 / 0.606 | **AG › CL † › OC** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | TB 4.0 C 43.9→0.813 / A 54.0→1.0 / O 33.8→0.626; FrontierCode-AA 2.0 C 25.5→0.702 / A 36.3→1.0 / O 28.2→0.777 | 0.758 / 1.0 / 0.701 | **AG › CL † › OC** |
 | D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 33.8→0.531; FrontierCode-AA 2.0 C 44.2→0.995 / A 44.4→1.0 / O 28.2→0.635 | 0.966 / 1.0 / 0.583 | **AG = › CL › OC** (first stage: tie) |
 
 ### `terminal-tool`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | GLM-5.3-Flash max | TB 4.0 C 43.9→0.673 / A 65.2→1.0 / O 32.8→0.503 | 0.673 / 1.0 / 0.503 | **AG † › CL † › OC** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | TB 4.0 C 43.9→0.813 / A 54.0→1.0 / O 32.8→0.607 | 0.813 / 1.0 / 0.607 | **AG † › CL † › OC** |
 | D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 32.8→0.516 | 0.937 / 1.0 / 0.516 | **AG † › CL † › OC** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | GLM-5.3-Flash max | TB 4.0 C 43.9→0.673 / A 65.2→1.0 / O 32.8→0.503 | 0.673 / 1.0 / 0.503 | **AG † › CL † › OC** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | TB 4.0 C 43.9→0.813 / A 54.0→1.0 / O 32.8→0.607 | 0.813 / 1.0 / 0.607 | **AG † › CL † › OC** |
 | D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 32.8→0.516 | 0.937 / 1.0 / 0.516 | **AG † › CL † › OC** |
 
 ### `deep-reasoning`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.489 / A 69.1→1.0 / O 25.3→0.366; CritPt v2 C 51.5→0.746 / A 69.0→1.0 / O 25.0→0.362 | 0.618 / 1.0 / 0.364 | **AG › CL › OC** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 25.3→0.461; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 25.0→0.407 | 0.727 / 1.0 / 0.434 | **AG › CL › OC** |
 | D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Hy4 high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 32.7→0.459; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 39.0→0.578 | 0.949 / 0.948 / 0.518 | **AG = › CL › OC** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | Hy4 high | HLE-Diamond C 33.8→0.489 / A 69.1→1.0 / O 32.7→0.473; CritPt v2 C 51.5→0.746 / A 69.0→1.0 / O 39.0→0.565 | 0.618 / 1.0 / 0.519 | **AG › CL † › OC** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Hy4 high | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 32.7→0.596; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 39.0→0.634 | 0.727 / 1.0 / 0.615 | **AG › CL † › OC** |
 | D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Hy4 high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 32.7→0.459; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 39.0→0.578 | 0.949 / 0.948 / 0.518 | **AG = › CL › OC** (first stage: tie) |
 
 ### `knowledge-work`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Neon high | DeepSeek V4.1 Flash max | AA-Briefcase C 1631.9→1.0 / A 1631.4→0.999 / O 1570.42→0.825; GDPval-AA C 1552→0.494 / A n/p / O 1745.77→1.0 | 0.747 / 0.999 / 0.912 | **AG † › OC † › CL** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | AA-Briefcase C 1631.9→1.0 / A 1494.0→0.623 / O 1570.42→0.825; GDPval-AA C 1552→0.494 / A n/p / O 1745.77→1.0 | 0.747 / 0.623 / 0.912 | **OC † › CL † › AG** |
 | D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | AA-Briefcase C 1733.6→1.0 / A 1696.6→0.894 / O 1570.42→0.562; GDPval-AA C 1744.8→0.997 / A n/p / O 1745.77→1.0 | 0.999 / 0.894 / 0.781 | **CL † › AG † › OC** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Neon high | DeepSeek V4.1 Flash max | AA-Briefcase C 1631.9→1.0 / A 1631.4→0.999 / O 1570.42→0.825; GDPval-AA C 1552→0.494 / A n/p / O 1745.77→1.0 | 0.747 / 0.999 / 0.912 | **AG † › OC † › CL** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | AA-Briefcase C 1631.9→1.0 / A 1494.0→0.623 / O 1570.42→0.825; GDPval-AA C 1552→0.494 / A n/p / O 1745.77→1.0 | 0.747 / 0.623 / 0.912 | **OC † › CL † › AG** |
 | D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | AA-Briefcase C 1733.6→1.0 / A 1696.6→0.894 / O 1570.42→0.562; GDPval-AA C 1744.8→0.997 / A n/p / O 1745.77→1.0 | 0.999 / 0.894 / 0.781 | **CL † › AG † › OC** |
 
 ### `workflow-automation`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | GLM-5.3-Flash max | AutomationBench-AA C 59.4→0.763 / A 77.8→1.0 / O 60.4→0.776 | 0.763 / 1.0 / 0.776 | **AG † › OC = › CL** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | AutomationBench-AA C 59.4→0.798 / A 74.4→1.0 / O 60.4→0.812 | 0.798 / 1.0 / 0.812 | **AG † › OC = › CL** |
 | D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | AutomationBench-AA C 65.0→0.82 / A 79.3→1.0 / O 60.4→0.762 | 0.82 / 1.0 / 0.762 | **AG † › CL † › OC** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | GLM-5.3-Flash max | AutomationBench-AA C 59.4→0.763 / A 77.8→1.0 / O 60.4→0.776 | 0.763 / 1.0 / 0.776 | **AG † › OC = › CL** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | AutomationBench-AA C 59.4→0.798 / A 74.4→1.0 / O 60.4→0.812 | 0.798 / 1.0 / 0.812 | **AG † › OC = › CL** |
 | D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | AutomationBench-AA C 65.0→0.82 / A 79.3→1.0 / O 60.4→0.762 | 0.82 / 1.0 / 0.762 | **AG † › CL † › OC** |
 
 ### `long-context`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Neon high | GLM-5.3-Flash max | MLCR-AA C 18.9→0.654 / A 28.9→1.0 / O n/p | 0.654 / 1.0 / n/p | **OC = › AG † › CL** (first stage: tie) |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | MLCR-AA C 18.9→0.695 / A 27.2→1.0 / O n/p | 0.695 / 1.0 / n/p | **OC = › AG † › CL** (first stage: tie) |
 | D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | MLCR-AA C 20.6→0.65 / A 31.7→1.0 / O n/p | 0.65 / 1.0 / n/p | **OC = › AG † › CL** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Neon high | GLM-5.3-Flash max | MLCR-AA C 18.9→0.654 / A 28.9→1.0 / O n/p | 0.654 / 1.0 / n/p | **OC = › AG † › CL** (first stage: tie) |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | MLCR-AA C 18.9→0.695 / A 27.2→1.0 / O n/p | 0.695 / 1.0 / n/p | **OC = › AG † › CL** (first stage: tie) |
 | D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | MLCR-AA C 20.6→0.65 / A 31.7→1.0 / O n/p | 0.65 / 1.0 / n/p | **OC = › AG † › CL** (first stage: tie) |
 
 ### `research-synthesis`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | GLM-5.3-Flash max | Omniscience accuracy C 50.3→0.863 / A 58.3→1.0 / O 28.2→0.484; Omniscience hallucination C 63.6→0.179 / A 11.4→1.0 / O 38.3→0.298 | 0.521 / 1.0 / 0.391 | **AG › OC = › CL** |
-| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Hydrogen xhigh | GLM-5.3-Flash max | Omniscience accuracy C 50.9→1.0 / A 50.5→0.992 / O 28.2→0.554; Omniscience hallucination C 61.7→0.138 / A 8.5→1.0 / O 38.3→0.222 | 0.569 / 0.996 / 0.388 | **AG † › OC = › CL** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | GLM-5.3-Flash max | Omniscience accuracy C 50.3→0.863 / A 58.3→1.0 / O 28.2→0.484; Omniscience hallucination C 63.6→0.179 / A 11.4→1.0 / O 38.3→0.298 | 0.521 / 1.0 / 0.391 | **AG › OC = › CL** |
-| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen xhigh | GLM-5.3-Flash max | Omniscience accuracy C 50.9→1.0 / A 50.5→0.992 / O 28.2→0.554; Omniscience hallucination C 61.7→0.138 / A 8.5→1.0 / O 38.3→0.222 | 0.569 / 0.996 / 0.388 | **AG † › OC = › CL** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | Omniscience accuracy C 50.3→1.0 / A 48.2→0.958 / O 28.2→0.561; Omniscience hallucination C 63.6→0.137 / A 8.7→1.0 / O 38.3→0.227 | 0.568 / 0.979 / 0.394 | **AG † › OC = › CL** |
+| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Carbon high | GLM-5.3-Flash max | Omniscience accuracy C 50.9→0.873 / A 58.3→1.0 / O 28.2→0.484; Omniscience hallucination C 61.7→0.185 / A 11.4→1.0 / O 38.3→0.298 | 0.529 / 1.0 / 0.391 | **AG › OC = › CL** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | Omniscience accuracy C 50.3→1.0 / A 48.2→0.958 / O 28.2→0.561; Omniscience hallucination C 63.6→0.137 / A 8.7→1.0 / O 38.3→0.227 | 0.568 / 0.979 / 0.394 | **AG † › OC = › CL** |
+| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Carbon high | GLM-5.3-Flash max | Omniscience accuracy C 50.9→0.873 / A 58.3→1.0 / O 28.2→0.484; Omniscience hallucination C 61.7→0.185 / A 11.4→1.0 / O 38.3→0.298 | 0.529 / 1.0 / 0.391 | **AG › OC = › CL** |
 
 ### `science`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.489 / A 69.1→1.0 / O 25.3→0.366; CritPt v2 C 51.5→0.746 / A 69.0→1.0 / O 25.0→0.362; TB-Science C 34.3→0.529 / A 64.8→1.0 / O 12.9→0.199 | 0.588 / 1.0 / 0.309 | **AG › CL › OC** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 25.3→0.461; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 25.0→0.407; TB-Science C 34.3→0.829 / A 41.4→1.0 / O 12.9→0.312 | 0.761 / 1.0 / 0.393 | **AG › CL › OC** |
 | D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Hy4 high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 32.7→0.459; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 39.0→0.578; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 12.9→0.184 | 0.927 / 0.965 / 0.407 | **AG = › CL › OC** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | Hy4 high | HLE-Diamond C 33.8→0.489 / A 69.1→1.0 / O 32.7→0.473; CritPt v2 C 51.5→0.746 / A 69.0→1.0 / O 39.0→0.565; TB-Science C 34.3→0.529 / A 64.8→1.0 / O 12.9→0.199 | 0.588 / 1.0 / 0.413 | **AG › CL › OC** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Hy4 high | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 32.7→0.596; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 39.0→0.634; TB-Science C 34.3→0.829 / A 41.4→1.0 / O 12.9→0.312 | 0.761 / 1.0 / 0.514 | **AG › CL › OC** |
 | D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Hy4 high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 32.7→0.459; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 39.0→0.578; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 12.9→0.184 | 0.927 / 0.965 / 0.407 | **AG = › CL › OC** (first stage: tie) |
 
 ### `doc-data-understanding`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Neon high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.754 / A 33.4→1.0 / O 17.2→0.515 | 0.754 / 1.0 / 0.515 | **AG † › CL † › OC** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 17.2→0.573 | 0.84 / 1.0 / 0.573 | **AG † › CL † › OC** |
 | D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 17.2→0.614 | 0.879 / 1.0 / 0.614 | **AG † › CL † › OC** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Neon high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.754 / A 33.4→1.0 / O 17.2→0.515 | 0.754 / 1.0 / 0.515 | **AG † › CL † › OC** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 17.2→0.573 | 0.84 / 1.0 / 0.573 | **AG † › CL † › OC** |
 | D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 17.2→0.614 | 0.879 / 1.0 / 0.614 | **AG † › CL † › OC** |
 
 ### `anything else`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Carbon high | DeepSeek V4.1 Flash max | Index v5.0.2 C 41.5→0.691 / A 60.1→1.0 / O 32.4→0.539 | 0.691 / 1.0 / 0.539 | **AG † › CL † › OC** |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | Index v5.0.2 C 41.5→0.814 / A 51.0→1.0 / O 32.4→0.635 | 0.814 / 1.0 / 0.635 | **AG † › CL † › OC** |
 | D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | Index v5.0.2 C 49.9→0.811 / A 61.5→1.0 / O 32.4→0.527 | 0.811 / 1.0 / 0.527 | **AG † › CL † › OC** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Carbon high | DeepSeek V4.1 Flash max | Index v5.0.2 C 41.5→0.691 / A 60.1→1.0 / O 32.4→0.539 | 0.691 / 1.0 / 0.539 | **AG † › CL † › OC** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | Index v5.0.2 C 41.5→0.814 / A 51.0→1.0 / O 32.4→0.635 | 0.814 / 1.0 / 0.635 | **AG † › CL † › OC** |
 | D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | Index v5.0.2 C 49.9→0.811 / A 61.5→1.0 / O 32.4→0.527 | 0.811 / 1.0 / 0.527 | **AG † › CL † › OC** |
 
 ### Variants
 
 - **D = 3 read-only analysis on a flagship tag (Claude line Sonnet 5.5 `xhigh`)**: agentic-code D=3 R=≤2: AG = › CL › OC -> AG › CL › OC; agentic-code D=3 R=3: AG = › CL › OC -> AG › CL › OC; deep-reasoning D=3 R=≤2: AG = › CL › OC -> AG › CL › OC; deep-reasoning D=3 R=3: AG = › CL › OC -> AG › CL › OC; science D=3 R=≤2: AG = › CL › OC -> AG › CL › OC; science D=3 R=3: AG = › CL › OC -> AG › CL › OC
 - **Rule M1 (`max` on the flagship line, D = 3 and R = 3)**: no cell changes
-- **NC1 (Gemini 4 Argon `#1` in the GM1 rows' right-hand column)**: agentic-code D=3 R=≤2: AG = › CL › OC -> AG = › CL † › OC; agentic-code D=2 R=3: AG › CL † › OC -> AG › OC † › CL; agentic-code D=3 R=3: AG = › CL › OC -> AG = › CL † › OC; terminal-tool D=3 R=≤2: AG † › CL † › OC -> AG † › OC = › CL; terminal-tool D=2 R=3: AG † › CL † › OC -> AG † › OC † › CL; terminal-tool D=3 R=3: AG † › CL † › OC -> AG † › OC = › CL; deep-reasoning D=2 R=3: AG › CL † › OC -> AG › OC † › CL; workflow-automation D=3 R=≤2: AG † › CL † › OC -> OC = › AG † › CL; workflow-automation D=2 R=3: AG † › OC = › CL -> OC = › AG † › CL; workflow-automation D=3 R=3: AG † › CL † › OC -> OC = › AG † › CL; research-synthesis D=3 R=≤2: AG † › OC = › CL -> OC † › AG † › CL; research-synthesis D=2 R=3: AG › OC = › CL -> OC † › AG › CL; research-synthesis D=3 R=3: AG † › OC = › CL -> OC † › AG † › CL; science D=2 R=3: AG › CL › OC -> AG › OC › CL
+- **NC1 (Gemini 4 Argon `#1` in the GM1 rows' right-hand column)**: agentic-code D=3 R=≤2: AG = › CL › OC -> AG = › CL † › OC; agentic-code D=2 R=3: AG › CL † › OC -> AG † › OC † › CL; agentic-code D=3 R=3: AG = › CL › OC -> AG = › CL † › OC; terminal-tool D=3 R=≤2: AG † › CL † › OC -> AG † › OC = › CL; terminal-tool D=2 R=3: AG † › CL † › OC -> OC † › AG † › CL; terminal-tool D=3 R=3: AG † › CL † › OC -> AG † › OC = › CL; deep-reasoning D=2 R=3: AG › CL † › OC -> AG † › OC † › CL; workflow-automation D=3 R=≤2: AG † › CL † › OC -> OC = › AG † › CL; workflow-automation D=2 R=3: AG † › OC = › CL -> OC = › AG † › CL; workflow-automation D=3 R=3: AG † › CL † › OC -> OC = › AG † › CL; research-synthesis D=3 R=≤2: AG › OC = › CL -> OC † › AG › CL; research-synthesis D=2 R=3: AG † › OC = › CL -> OC † › AG † › CL; research-synthesis D=3 R=3: AG › OC = › CL -> OC † › AG › CL; science D=2 R=3: AG › CL › OC -> OC = › AG › CL
 <!-- /derived:badges -->
 
 ### 31.1 What moved against iteration-46 (old arm → new order's first arm)

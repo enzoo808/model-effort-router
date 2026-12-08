@@ -576,23 +576,23 @@ has one rung to write (Gemini 4 Argon: `high`).
 ### Antigravity — Step 4-AG
 
 <!-- rule:AG2 -->
-**AG2 · Antigravity line.** One Gemini model, one rung. Rung by depth: `D ≤ 1` `low`, `D = 2` `high`, `D = 3` the model's top rung — `xhigh` for Neon and Hydrogen (the picker's Extra High), `high` for Carbon — never another. The model is the one with the highest perf (as in CF1, among the three Gemini models) over the row's anchors at those rungs; models within 1.05 of the best are tied and the higher AA Intelligence Index v5.0.2 at the rung it would run wins, Neon over Carbon over Hydrogen if equal. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.
+**AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes (AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59). `D ≤ 1`: **Hydrogen** `low` (Haiku-class has no AA `low` row; `D ≤ 1` follows the depth rule without a capability comparison, with Hydrogen `low` AA Index 26.9 unused by CF1). `D = 2`: **Hydrogen** `high`. `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; models within 1.05 of the best are tied and the higher AA Intelligence Index v5.0.2 at that rung wins, Neon over Carbon if equal. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.
 <!-- /rule:AG2 -->
 
-`D ≤ 1`, any tag: **Carbon** `low`. `orchestration` and `parallel-independent`: the underlying tag.
+`D ≤ 1`, any tag: **Hydrogen** `low`. `orchestration` and `parallel-independent`: the underlying tag.
 
 | Dominant capability | `D = 2` · `high` | `D = 3` · top rung |
 |---|---|---|
-| `agentic-code` | Carbon | Neon |
-| `terminal-tool` | Carbon | Neon |
-| `deep-reasoning` | Carbon | Neon |
-| `knowledge-work` | Neon | Neon |
-| `workflow-automation` | Carbon | Neon |
-| `long-context` | Neon | Neon |
-| `research-synthesis` | Carbon | Hydrogen |
-| `science` | Carbon | Neon |
-| `doc-data-understanding` | Neon | Neon |
-| anything else | Carbon | Neon |
+| `agentic-code` | Hydrogen | Neon |
+| `terminal-tool` | Hydrogen | Neon |
+| `deep-reasoning` | Hydrogen | Neon |
+| `knowledge-work` | Hydrogen | Neon |
+| `workflow-automation` | Hydrogen | Neon |
+| `long-context` | Hydrogen | Neon |
+| `research-synthesis` | Hydrogen | Carbon |
+| `science` | Hydrogen | Neon |
+| `doc-data-understanding` | Hydrogen | Neon |
+| anything else | Hydrogen | Neon |
 
 ---
 
@@ -660,10 +660,10 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 | `agentic-code` | AG › CL † › OC | AG › CL † › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
 | `terminal-tool` | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | TB 4.0 |
 | `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
-| `knowledge-work` | AG † › OC † › CL | AG † › OC † › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
+| `knowledge-work` | OC † › CL † › AG | OC † › CL † › AG | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
 | `workflow-automation` | AG † › OC = › CL | AG † › OC = › CL | AG † › CL † › OC | AutomationBench-AA |
 | `long-context` | OC = › AG † › CL | OC = › AG † › CL | OC = › AG † › CL | MLCR-AA |
-| `research-synthesis` | AG › OC = › CL | AG › OC = › CL | AG † › OC = › CL | Omniscience accuracy · Omniscience hallucination |
+| `research-synthesis` | AG † › OC = › CL | AG † › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
 | `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
 | `doc-data-understanding` | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | GDP.pdf |
 | anything else | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | Index v5.0.2 |
@@ -672,12 +672,12 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 
 | NC1, Argon `#1` | `D = 2`, `R = 3` | `D = 3` |
 |---|---|---|
-| `agentic-code` | AG › OC † › CL | AG = › CL † › OC |
-| `terminal-tool` | AG † › OC † › CL | AG † › OC = › CL |
-| `deep-reasoning` | AG › OC † › CL | AG = › CL › OC |
-| `research-synthesis` | OC † › AG › CL | OC † › AG † › CL |
+| `agentic-code` | AG † › OC † › CL | AG = › CL † › OC |
+| `terminal-tool` | OC † › AG † › CL | AG † › OC = › CL |
+| `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC |
+| `research-synthesis` | OC † › AG † › CL | OC † › AG › CL |
 | `workflow-automation` | OC = › AG † › CL | OC = › AG † › CL |
-| `science` | AG › OC › CL | AG = › CL › OC |
+| `science` | OC = › AG › CL | AG = › CL › OC |
 
 **`D ≤ 1`:** no capability row decides, so the three lines tie and the order is `OC › AG › CL` — whatever the Claude pick (Haiku 5.5 included); the Claude line still names what to run. **`latency-volume`** (first-token bound): `OC › CL` — Antigravity is not recommended (AG1); DeepSeek V4.1 Flash 142 tok/s on the served 1017 revision (222 tok/s, TTFT 1.1 s on the earlier one; AA's 49.4 s to the first answer token counts reasoning, a different measure); Haiku 5.5 has no measured first-token figure. **`orchestration`, or a task routed to `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
 
@@ -750,7 +750,7 @@ Evidence: <one sentence, ≤ 30 words>
 *"Label these 200 customer reviews as positive/negative"*
 ```
 Claude: Haiku 5.5 · effort: low
-Antigravity: Gemini 4 Carbon · effort: low
+Antigravity: Gemini 4 Hydrogen · effort: low
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default
 Evidence: Labelling is D=0 bulk work: no capability row decides, so the three lines tie and the fixed order puts OpenCode first.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -772,9 +772,9 @@ Clarify: which file or function is broken, what does it do now, and what should 
 *"Refactor the payment module across these 40 files to use the new idempotency-key API, update every caller, and make the test suite pass."*
 ```
 Claude: Sonnet 5.5 · effort: high
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
-Evidence: Agentic-code at D=2: Carbon high leads on Terminal-Bench 4.0 and FrontierCode-AA 2.0 (65.2 / 40.6 against Sonnet high 43.9 / 25.5 and DeepSeek 33.8 / 28.2).
+Evidence: Agentic-code at D=2: Hydrogen high leads on Terminal-Bench 4.0 and FrontierCode-AA 2.0 (54.0 / 36.3 against Sonnet high 43.9 / 25.5 and DeepSeek 33.8 / 28.2).
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
 ```
 
@@ -790,25 +790,25 @@ Evidence: Reproducing the race reads terminal-tool with deep-reasoning; Neon xhi
 *"Read these three public EU regulator pages and tell me what each one says about home-compostable claims on packaging labels — we send the labels to print tonight and cannot reprint them"*
 ```
 Claude: Sonnet 5.5 · effort: high
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
-Evidence: Printing cannot be undone (R=3); Carbon high leads on both Omniscience v1.1 anchors (accuracy 58.3% against Sonnet 50.3%, hallucination 11.4% against 63.6%).
+Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while Sonnet leads accuracy (50.3% vs 48.2%): low-confidence.
 Do not apply without human review.
 ```
 
 *"I'm preparing a non-confidential competitor-pricing deck for a conference — research, structure and write the 12 slides"*
 ```
 Claude: Sonnet 5.5 · effort: high
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
-Evidence: A finished deck is knowledge-work; Neon high leads on AA-Briefcase alone (1631 against DeepSeek's 1570, Sonnet high level), so low-confidence.
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: A finished deck is knowledge-work; OpenCode leads on GDPval-AA (DeepSeek 1745.77 vs Sonnet high 1552, Hydrogen n/p) while Sonnet leads AA-Briefcase (1631.9): low-confidence.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
 ```
 
 *"Bump `MAX_RETRIES` from 3 to 5 in the prod config"*
 ```
 Claude: Sonnet 5.5 · effort: low
-Antigravity: Gemini 4 Carbon · effort: low
+Antigravity: Gemini 4 Hydrogen · effort: low
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
 Evidence: D=0: no capability row decides, so the three lines tie and the fixed order puts OpenCode first.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
