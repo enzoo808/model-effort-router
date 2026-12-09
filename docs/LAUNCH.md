@@ -21,8 +21,8 @@ bilingual", which is a small credibility signal, not a barrier.
 - [ ] `git config user.name` / `user.email` are the identity you want on commits
 - [ ] README renders correctly on GitHub (tables, the code blocks)
 - [ ] Social preview image set (Settings → General → Social preview) — even a
-      plain card with the two-line output example converts well
-- [ ] A 10-second asciinema/GIF of `/model-secici <task>` → two-line output,
+      plain card with the four-line output example converts well
+- [ ] A 10-second asciinema/GIF of `/model-secici <task>` → four-line output,
       embedded near the top of the README
 - [ ] `evals` run is green and the iteration folder is committed
 - [ ] One "good first issue" open (e.g. "English port of SKILL.md §X")
@@ -31,10 +31,10 @@ bilingual", which is a small credibility signal, not a barrier.
 ## GitHub repo settings
 
 **Description:**
-> Routes a task to the cheapest Claude *and* OpenCode Go model + effort level that clears the bar — protects your 5-hour window and your shared Go allowance, not your wallet.
+> Routes a prompt to the best-fit model and effort on Claude, Antigravity (Google AI Pro) and OpenCode Go: three lines plus a capability-first RECOMMENDED badge checked against independent benchmarks. It only routes; it never runs your task.
 
 **Topics:** `claude` `claude-code` `anthropic` `opencode` `open-weight` `llm` `ai-agents`
-`prompt-engineering` `developer-tools` `model-routing` `skill`
+`prompt-engineering` `developer-tools` `model-routing` `skill` `antigravity` `gemini` `benchmarks`
 
 ## Timing
 
@@ -47,14 +47,14 @@ buried.
 ## Show HN
 
 **Title:**
-`Show HN: A router that picks the cheapest Claude/GPT model + effort for a task`
+`Show HN: A skill that routes a task to the best-fit Claude, Antigravity or OpenCode model + effort`
 
 **Body:**
-> I kept reflexively running everything on the most expensive model and burning
-> my Claude 5-hour window (and my OpenCode Go allowance), so I wrote a decision procedure
-> that scores a task on four axes — risk, depth, breadth, context — and outputs
-> which model and effort level to use, for both ecosystems, in two lines. It
-> doesn't run the task, it just routes it.
+> I kept reflexively running everything on the most expensive model, so I wrote
+> a decision procedure that scores a task on four axes — risk, depth, breadth,
+> context — and outputs which model and effort level to use on Claude,
+> Antigravity and OpenCode Go, plus a capability-first ✅ RECOMMENDED AI badge
+> decided on the task's own benchmarks. It doesn't run the task, it just routes it.
 >
 > The interesting design choice: risk *doesn't* raise the model tier, only the
 > human-oversight note. Forcing risky work onto the flagship model, then walking
@@ -82,10 +82,11 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 > `Claude: Sonnet 5.5 · effort: high` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high` / `OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max` / `Evidence: …` — and doesn't
 > run anything.
 >
-> It's built around one idea: the thing you're actually running out of is your
-> rate-limit window, not money, and the common mistake is reaching for Opus/the
-> biggest model by reflex. So it scores risk/depth/breadth/context and maps to
-> the cheapest model that clears the bar, rounding down on ties.
+> It's built around one idea: the common mistake is reaching for the biggest
+> model by reflex. It scores risk/depth/breadth/context, picks the lowest-quota
+> model × effort that stays on the task's capability frontier in each arm, and
+> gives the ✅ RECOMMENDED AI badge to the line whose model works best for the
+> prompt on the task's own benchmarks — never on price.
 >
 > Install is one PowerShell line for Claude Code, or a zip upload for claude.ai.
 > MIT, sourced from the official docs, has a regression eval suite.
@@ -96,19 +97,18 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 
 ## X / Bluesky thread
 
-1. You don't run out of money on Claude/OpenCode Go. You run out of your 5-hour
-   window. And you burn it by reaching for the biggest model by reflex.
-   I built a router for that. 🧵
-2. Paste a task → it tells you the cheapest model + effort that clears the bar,
-   for Claude *and* OpenCode Go (two models, each with an effort), in a few lines. It doesn't run the task.
-   [GIF of the two-line output]
+1. The common mistake is reaching for the biggest model by reflex.
+   I built a router that picks the best-fit model + effort for the prompt instead. 🧵
+2. Paste a task → it tells you the fit model + effort for Claude, Antigravity
+   and OpenCode Go, plus the ✅ RECOMMENDED AI badge on the task's own benchmarks. It doesn't run the task.
+   [GIF of the four-line output]
 3. Design choice I'm happiest with: risk raises the *human-review note*, not the
    model tier. Forcing risky work onto the flagship and walking it back is what
    made v1 collapse every prompt onto the same 2 models.
 4. Everything's sourced from the official docs, uncertain claims are labelled,
    and there's a deterministic eval suite — cold agents route a fixed prompt set,
-   a regex grader checks it. 32/32 right now, and the benchmark evidence behind the
-   rules has its own deterministic validator and compiler.
+   a regex grader checks it. 80 prompts in the set, and the benchmark evidence
+   behind the rules has its own deterministic checks.
 5. MIT. One-line install for Claude Code. English port of the rules is the top
    open issue if anyone wants a first PR. <link>
 
