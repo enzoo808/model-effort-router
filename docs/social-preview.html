@@ -53,7 +53,7 @@
   .card .prompt { color: #7d8590; font-size: 21px; margin-bottom: 14px; }
   .card .prompt .cmd { color: #58a6ff; }
   .row { font-size: 22px; line-height: 1.52; white-space: pre; }
-  .lbl { color: #7d8590; }
+  .lbl { color: #7d8590; display: inline-block; width: 170px; }
   .badge { color: #3fb950; font-weight: 600; }
   .ev {
     margin-top: 11px;
@@ -67,11 +67,11 @@
   }
   .ev .k { color: #7d8590; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .claude { color: #d2a8ff; }
-  .codex  { color: #7ee787; }
+  .oc     { color: #7ee787; }
   .dim { color: #6e7681; }
   .foot {
     position: absolute;
-    bottom: 30px;
+    bottom: 14px;
     left: 84px;
     right: 84px;
     display: flex;
@@ -84,7 +84,7 @@
 </style>
 </head>
 <body>
-  <div class="kicker">Claude Code · claude.ai · OpenCode Go skill</div>
+  <div class="kicker">Claude Code · claude.ai · Antigravity · OpenCode Go skill</div>
   <h1>model<span class="slash">-</span>effort<span class="slash">-</span>router</h1>
   <div class="tag">
     Paste a task &rarr; get the model + effort for Claude, Antigravity <b>and</b> your OpenCode Go plan
@@ -94,13 +94,14 @@
 
   <div class="card">
     <div class="prompt"><span class="cmd">/model-secici</span>  label these 200 customer reviews positive/negative</div>
-    <div class="row"><span class="lbl">Claude:</span>   <span class="claude">Haiku 5.5</span> <span class="dim">·</span> effort: low</div>
-    <div class="row"><span class="lbl">OpenCode:</span> <span class="badge">&#10003; RECOMMENDED AI</span> <span class="dim">· #1</span> <span class="codex">DeepSeek V4.1 Flash</span> <span class="dim">·</span> low <span class="dim">· #2</span> <span class="codex">MiMo-V2.6-Flash</span></div>
-    <div class="ev"><span class="k">Evidence:</span> Labelling is D=0 bulk work, so OpenCode runs it &mdash; the Flash tier buys hundreds of such batches a month on USD 60&ndash;100 caps and keeps Claude&rsquo;s quota for harder work.</div>
+    <div class="row"><span class="lbl">Claude:</span> <span class="claude">Haiku 5.5</span> <span class="dim">·</span> effort: low</div>
+    <div class="row"><span class="lbl">Antigravity:</span> <span class="dim">Gemini 4 Hydrogen</span> <span class="dim">·</span> effort: low</div>
+    <div class="row"><span class="lbl">OpenCode:</span> <span class="badge">&#10003; RECOMMENDED AI</span> <span class="dim">· #1</span> <span class="oc">DeepSeek V4.1 Flash</span> <span class="dim">·</span> low <span class="dim">· #2</span> <span class="oc">MiMo-V2.6-Flash</span></div>
+    <div class="ev"><span class="k">Evidence:</span> Labelling is D=0 bulk work, so the OpenCode pair runs it; the badge follows the capability-first comparison on the task's own anchors (CF1), never on price or quota.</div>
   </div>
 
   <div class="foot">
-    <span>Protects your rate-limit windows &mdash; not your wallet.</span>
+    <span>Routes only &mdash; never runs your task.</span>
     <span class="r">MIT · sourced from the docs · 80 regression evals</span>
   </div>
 </body>
