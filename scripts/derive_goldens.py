@@ -33,7 +33,7 @@ ARM_LINE = {"Claude": "Claude", "Antigravity": "Antigravity", "OpenCode": "OpenC
 
 
 def cell(out, nc, ana, row, d, r3, nc1, analysis):
-    col = ("2", "3") if (d == 2 and r3) else ("2", "le2") if d == 2 else ("3", "le2")
+    col = (str(d), "3" if r3 else "le2")
     key = (row,) + col
     if nc1 and key in nc:
         return nc[key]
@@ -81,8 +81,8 @@ def decide(spec: dict, bundle) -> dict:
         return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "np": spec.get("np"), "first_stage": "d<=1", "rows": ["other"]}
     cells = [(row, cell(out, nc, ana, row, d, spec.get("r3", False), spec.get("nc1", False), spec.get("analysis", False)))
              for row in rows]
-    # two dominant tags: the stronger first stage decides; equal strength -> the first row named
-    row, c = sorted(cells, key=lambda rc: STRENGTH[rc[1]["rank"][0][1]])[0]
+    # two dominant tags: the stronger first stage decides; equal strength -> fixed order between the first arms
+    row, c = sorted(cells, key=lambda rc: (STRENGTH[rc[1]["rank"][0][1]], B.ORDER.index(rc[1]["rank"][0][0])))[0]
     order = [tuple(x) for x in c["rank"]]
     if spec.get("mech"):
         # MECH1: the mechanism row decides for Claude unless another row carries a clean (unmarked) direction
@@ -103,7 +103,8 @@ def decide(spec: dict, bundle) -> dict:
         order = [x for x in order if x[0] != "Claude"] + [("Claude", "")]   # the table's own marks stay
     ag = ag_pick(ag_res, spec, row)
     return {"order": order, "ag": ag, "row": row, "np": spec.get("np"),
-            "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated"}
+            "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated",
+            "why": c.get("why"), "leader": c.get("leader"), "dirs": c.get("dirs", {}), "labels": c.get("labels", {})}
 
 
 NP = " — not recommended"
@@ -135,6 +136,16 @@ def evidence(spec: dict, dec: dict) -> str | None:
     if mark == "=":
         if dec.get("unrated"):
             return pre + "No anchor is published for two lines at the rungs they run (%s), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives %s." % (an, arm)
+        if dec.get("why") == "single" and dec.get("leader"):
+            ldr = dec["leader"]
+            single_a = next(a for a, d_ in dec["dirs"].items() if d_ == ldr)
+            ldr_who = dec["labels"].get(ldr, ldr)
+            return pre + "Tie on %s (%s leads %s alone): the fixed order OpenCode, Antigravity, Claude gives %s." % (
+                an, ldr_who, B.SHORT_ANCHOR[single_a], arm)
+        if dec.get("why") == "split":
+            parts = ["%s %s" % (B.SHORT_ANCHOR[a], d_) for a, d_ in dec["dirs"].items() if d_ is not None]
+            return pre + "Tie on %s (anchors disagree: %s): the fixed order OpenCode, Antigravity, Claude gives %s." % (
+                an, " vs ".join(parts), arm)
         return pre + "Tie within 1.05 on %s: the fixed order OpenCode, Antigravity, Claude gives %s (%s)." % (an, arm, who)
     if mark == "†":
         return pre + "%s leads on %s (%s), but on one anchor or with the anchors disagreeing: low-confidence." % (arm, an, who)

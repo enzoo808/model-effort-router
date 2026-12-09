@@ -1,6 +1,6 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-48",
+  "policy_version": "iteration-49",
   "compiled": "2026-12-08",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
@@ -548,7 +548,7 @@
       "O1": "**O1 · orchestration load.** `O = high` when the session must run three or more distinct phases, where a phase is a stretch of work that produces a different kind of deliverable and whose output is consumed by a later phase. The phases that count are research, implementation, independent verification, packaging, data or schema migration, documentation that a later phase works from, and triage. The whole edit-run-repair implementation loop is one phase: tests you write for your own change, the repo's own checks run on it (build, lint, CI, an e2e or eval suite, fresh-agent eval runs included) and the docs, README, changelog or mirrored copies that describe it are all inside it.",
       "UC1": "**UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh`. Never on Haiku 5.5.",
       "B1": "**B1 · evidence applicability.** A benchmark row takes part in the badge decision only if the capability it measures is one of the dominant tags named for this prompt in Step 2. Applicability is checked before evidence quality and before any tie-break, and a row that is not applicable does not enter the comparison at all, however strong its number.",
-      "BD1": "**BD1 · agreeing measurements.** A CF1 lead carries no `low-confidence` only when at least two independent measurements agree — an independent evaluator's run on two anchors, or a vendor's table that favours its rival — at least one of them tier A or B, and none disagrees. The same benchmark re-published on a second page is one measurement, a tie is not opposition, and an aggregate never counts. A lead on one anchor or one evaluator still decides, and `Evidence:` says `low-confidence`.",
+      "BD1": "**BD1 · agreeing measurements.** A clean CF1 lead requires perf ≥ 1.05 × every other and at least two agreeing independent measurements — an independent evaluator's run on two anchors, or a vendor table favouring its rival — at least one tier A or B, with none led by another candidate by 1.05. A re-published number is one measurement, a tie is not opposition, and an aggregate never counts. A single-anchor, single-evaluator or disagreeing lead ties at `R ≤ 2` (fixed order); only at `R = 3` does a single unopposed measurement decide (`low-confidence`).",
       "MECH1": "**MECH1 · mechanism rows.** `ultracode` driven by `O = high`, or a task routed to `opusplan`, names something OpenCode does not have, so it decides the badge for Claude unless the other capability row carries a benchmark direction under BD1, which wins. When MECH1 decides, `Evidence:` names the mechanism and says neither `tie` nor `low-confidence`: the table's marks describe a CF1 result, which MECH1 replaced.",
       "TG1": "**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`, preview-tool screenshots). Either gate (computer-use, or this one) fires when any phase needs its means — even a small sub-phase, such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.",
       "NC1": "**NC1 · non-confidential unlock.** Only when the user says the work is non-confidential or personal: Gemini 4 Argon returns to the pool (55-day retention is accepted), GPT 6 Luna stays in the pool (30-day retention is accepted), and Muse Spark 1.3 Contributor returns with its USD 60 cap — but VR1 keeps all three out of the pairs on data (Muse has no Omniscience v1.1 row and the pool orders on v1.1; Grok 4.7 stays above the ceiling and does not return). Except in the right-hand column, where Argon (GM1) is already `#1` and the row's former `#1` stays `#2`. Never infer non-confidentiality from the prompt's tone.",
@@ -562,7 +562,7 @@
       "VR1": "**VR1 · value-ratio selection.** Candidates are the rated Go models that pass the Step 1 gates and whose share of the shared monthly allowance — `100 ÷ tasks_mo` — is at or below the 2% ceiling; a model above the ceiling or with no `tasks_mo` is never `#1` or `#2` and keeps only its A1-OC escalation role (Argon keeps GM1). `share_eff = max(share, 0.40)` (a model buying 250+ tasks a month is not allowance-bound). `perf` = the mean, over the row's anchors that rate the model, of its score ÷ the best candidate's on that anchor (Elo rows GDPval-AA / AA-Briefcase: `2 ÷ (1 + 10^((best−m)/400))`; lower-better rows best ÷ score; Arena Agent and the Omniscience INDEX, v1 and v1.1, never feed perf; versions never mix). `E = perf ÷ share_eff`; a candidate is eligible only at `F`% of the best candidate's perf — `F = 50` in the left column (`D ≤ 2 ∧ R ≤ 2`), `70` in the right (`D = 3` or `R = 3`) — and takes `#1` only if rated on at least `min(N_row, 2)` of the row's anchors (it may still take `#2`). Sorted by E, the top two are tied when `E1 ÷ E2 < 1.5`: the right column takes the higher perf, the left the lower `share_eff` (equal `share_eff`: the higher E stays first); otherwise the higher E wins; `#2` = the same test among the rest. Today that makes tier **B** (routable): MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4 and GLM-5.3 (share 0.65%); tier **P** (above the ceiling or n/p — A1-OC only): Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max, Qwen4 Max, GLM-5.4, MiniMax M4; Gemini 4 Argon where Rule GM1 allows it, and, under NC1, GPT 6 Luna and Muse Spark 1.3 Contributor. Qwen3.8 Flash is unrated — no independent row for the served model — so it is never `#1` or `#2` either.",
       "AG1": "**AG1 · Antigravity line.** The router only recommends, so the Antigravity line never reads as if the prompt cannot run there: it always names the arm's best model and rung — the AG2 pick for the prompt's row, depth and rung rules (no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline prints the pick plus ` — not recommended: <true reason, ≤ 12 words>`: offensive security, biology-adjacent R&D, computer-use and `AG-OPT` `unconfirmed` say `no verified evidence`; `latency-volume` (no first-token row) and a context over 512k name the limit (Neon's 512k in-harness cap; Carbon's and Hydrogen's are n/p). Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so confidential work — the default — is not recommended **while `AG-OPT` is `unconfirmed`**; `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. A line marked not recommended cannot take the badge and leaves the CF1 comparison like a declining arm.",
       "AG2": "**AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes (AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59). `D ≤ 1`: **Hydrogen** `low` (Haiku-class has no AA `low` row; `D ≤ 1` follows the depth rule without a capability comparison, with Hydrogen `low` AA Index 26.9 unused by CF1). `D = 2`: **Hydrogen** `high`. `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; within the 1.05 band the cheaper model by Google's list price wins: Hydrogen (USD 1.50 / USD 7.50 per 1M tokens), then Neon (USD 3 / USD 15), then Carbon (USD 4 / USD 20); list prices are only the cost-order signal, Antigravity meters work done, not tokens. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.",
-      "CF1": "**CF1 · capability-first badge.** Candidates are the lines that name a model — Claude, Antigravity, OpenCode `#1` — each at the rung it runs. **(a)** An arm that declines (Step 1), is marked not recommended (AG1) or lacks the context window drops out; one arm left takes the badge; MECH1 and the `D ≤ 1` line below still apply. **(b)** When the user states that an arm's limit is reached or near, that arm drops out of the comparison (its line still prints, without the badge) and `Evidence:` names it. **(c)** Take the row's own Step 2 anchors (B1) that at least two candidates publish at those rungs, same version only; score each candidate against the best (Elo rows `2 ÷ (1 + 10^((best − m)/400))`, lower-better rows best ÷ score; an index that is not a ratio scale never counts); perf = the mean over the candidate's anchors. A candidate leads when its perf is at least 1.05 × every other's; a lead on two agreeing anchors is clean (BD1), a lead on one anchor, one evaluator or disagreeing anchors still decides and `Evidence:` says `low-confidence`. **(d)** Within 1.05, or when a candidate publishes no anchor, it is a tie: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names that order. **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates the Claude line (Step 7 rule 2), whose row is n/p at the escalated rung, so the badge goes to the first other arm of the cell's order, with the mark the table shows."
+      "CF1": "**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a clean lead: perf ≥ 1.05 × every other AND ≥ 2 agreeing anchors (BD1) with none led by another by 1.05. At `R = 3`, a single unopposed measurement (one anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or a lead on one anchor, one evaluator or disagreeing anchors at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. \"Hydrogen leads TB 4.0 alone\"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark."
     }
   },
   "skill_md_must_not_appear": [
@@ -674,7 +674,8 @@
     "Antigravity (one model, when Rule AG1 opens the arm)",
     "`D ≤ 1`, any tag: **Carbon** `low`",
     "among the three Gemini models) over the row's anchors",
-    "higher AA Intelligence Index v5.0.2 at that rung wins, Neon over Carbon"
+    "higher AA Intelligence Index v5.0.2 at that rung wins, Neon over Carbon",
+    "a lead on one anchor, one evaluator or disagreeing anchors still decides"
   ],
   "haiku_5_5": {
     "claude_pick_rule": "H1",
@@ -958,7 +959,7 @@
   },
   "badge_cells": {
     "rule": "CF1",
-    "note": "iteration-47: DERIVED by scripts/derive_badges.py from the `claude`, `antigravity` and `anchors` sections of skill/opencode-evidence.json; scripts/check_antigravity.py fails unless SKILL.md's badge table, this mirror and opencode-benchmarks.md section 31 equal what it derives. Each cell is the order of the three lines [arm, mark]: the first arm takes the badge, the rest is what is left when an arm drops out. Marks: dagger = low-confidence, equals = tie (fixed order OpenCode, Antigravity, Claude), empty = a clean lead. D=3 is one column (R<=2 and R=3 are identical).",
+    "note": "iteration-49: DERIVED by scripts/derive_badges.py from the `claude`, `antigravity` and `anchors` sections of skill/opencode-evidence.json; scripts/check_antigravity.py fails unless SKILL.md's badge table, this mirror and opencode-benchmarks.md section 31 equal what it derives. Each cell is the order of the three lines [arm, mark]: the first arm takes the badge, the rest is what is left when an arm drops out. Marks: dagger = R=3 single unopposed anchor lead (low-confidence), equals = tie (within 1.05, unrated, or single-anchor/disagreeing at R<=2; fixed order OpenCode, Antigravity, Claude), empty = clean two-anchor lead. D=3 is split into R<=2 and R=3.",
     "lead_ratio": 1.05,
     "tie_order": [
       "OpenCode",
@@ -994,11 +995,11 @@
             ""
           ],
           [
-            "Claude",
-            "†"
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
+            "Claude",
             ""
           ]
         ],
@@ -1008,15 +1009,29 @@
             ""
           ],
           [
+            "OpenCode",
+            "="
+          ],
+          [
             "Claude",
-            "†"
+            ""
+          ]
+        ],
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
           ],
           [
             "OpenCode",
             ""
           ]
         ],
-        "d3": [
+        "d3_r3": [
           [
             "Antigravity",
             "="
@@ -1034,15 +1049,15 @@
       "terminal-tool": {
         "d2_r_le_2": [
           [
+            "OpenCode",
+            "="
+          ],
+          [
             "Antigravity",
-            "†"
+            "="
           ],
           [
             "Claude",
-            "†"
-          ],
-          [
-            "OpenCode",
             ""
           ]
         ],
@@ -1060,7 +1075,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "†"
@@ -1104,7 +1133,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ],
+          [
+            "OpenCode",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "="
@@ -1123,21 +1166,21 @@
         "d2_r_le_2": [
           [
             "OpenCode",
-            "†"
-          ],
-          [
-            "Claude",
-            "†"
+            "="
           ],
           [
             "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
             ""
           ]
         ],
         "d2_r3": [
           [
             "OpenCode",
-            "†"
+            "="
           ],
           [
             "Claude",
@@ -1148,7 +1191,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Claude",
             "†"
@@ -1166,11 +1223,11 @@
       "workflow-automation": {
         "d2_r_le_2": [
           [
-            "Antigravity",
-            "†"
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
+            "Antigravity",
             "="
           ],
           [
@@ -1192,7 +1249,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "†"
@@ -1215,7 +1286,7 @@
           ],
           [
             "Antigravity",
-            "†"
+            "="
           ],
           [
             "Claude",
@@ -1236,7 +1307,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "OpenCode",
             "="
@@ -1254,11 +1339,11 @@
       "research-synthesis": {
         "d2_r_le_2": [
           [
-            "Antigravity",
-            "†"
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
+            "Antigravity",
             "="
           ],
           [
@@ -1280,7 +1365,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            ""
+          ],
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             ""
@@ -1324,7 +1423,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ],
+          [
+            "OpenCode",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "="
@@ -1342,15 +1455,15 @@
       "doc-data-understanding": {
         "d2_r_le_2": [
           [
+            "OpenCode",
+            "="
+          ],
+          [
             "Antigravity",
-            "†"
+            "="
           ],
           [
             "Claude",
-            "†"
-          ],
-          [
-            "OpenCode",
             ""
           ]
         ],
@@ -1368,7 +1481,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "†"
@@ -1386,15 +1513,15 @@
       "other": {
         "d2_r_le_2": [
           [
+            "OpenCode",
+            "="
+          ],
+          [
             "Antigravity",
-            "†"
+            "="
           ],
           [
             "Claude",
-            "†"
-          ],
-          [
-            "OpenCode",
             ""
           ]
         ],
@@ -1412,7 +1539,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "†"
@@ -1432,19 +1573,33 @@
       "agentic-code": {
         "d2_r3": [
           [
-            "Antigravity",
-            "†"
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
-            "†"
+            "Antigravity",
+            ""
           ],
           [
             "Claude",
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "="
@@ -1474,7 +1629,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "†"
@@ -1504,7 +1673,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ],
+          [
+            "OpenCode",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "="
@@ -1534,10 +1717,24 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
           [
             "OpenCode",
-            "†"
+            "="
+          ],
+          [
+            "Antigravity",
+            ""
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
+          [
+            "OpenCode",
+            "="
           ],
           [
             "Antigravity",
@@ -1564,7 +1761,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "OpenCode",
+            "="
+          ],
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "OpenCode",
             "="
@@ -1594,7 +1805,21 @@
             ""
           ]
         ],
-        "d3": [
+        "d3_r_le_2": [
+          [
+            "Antigravity",
+            "="
+          ],
+          [
+            "Claude",
+            ""
+          ],
+          [
+            "OpenCode",
+            ""
+          ]
+        ],
+        "d3_r3": [
           [
             "Antigravity",
             "="

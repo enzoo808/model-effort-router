@@ -12,12 +12,12 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-48 -->
+<!-- routing-policy-version: iteration-49 -->
 
 Route the user's prompt — **do not run it**. Print four lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
 effort) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
 
-**Principle.** Each arm line is the most fit pick for its own arm and independent of the other two — sufficient for the task, neither stronger or pricier than the work needs nor a small model that cannot do it (Claude by depth class, Antigravity by the same classes, OpenCode by VR1). Rule CF1 then compares those three fit lines on the task's own anchors at the rung each runs; quota never sets the badge (the user steers quotas and says when a limit is reached, CF1 b). Inside
+**Principle.** Each arm line is the most fit pick for its own arm and independent of the other two — sufficient for the task, neither stronger or pricier than needed nor too small (Claude by depth class, Antigravity by the same classes, OpenCode by VR1). Rule CF1 compares those three lines on the task's own anchors at each line's rung: a candidate takes the badge only on a clean two-anchor lead (BD1) — or at `R = 3` on a single unopposed measurement — else fixed order OpenCode, Antigravity, Claude decides; quota never sets the badge (the user names reached limits, CF1 b). Inside
 OpenCode, pick the pair on the **price-performance tier** of the Go pool and the lowest-quota model × effort that stays on the frontier. Protected resources: Claude's 5-hour
 window and Go's **one shared allowance** (plan USD 10/month; 5-hour window = 20% of it,
 weekly 50%; a model's monthly limit is its weight on it, Rule CAP1) — seven Go models sit above
@@ -288,15 +288,7 @@ decision (Rule B1).
 >
 > `orchestration` is a tag only when **O1** fires; UC1's *width* limb (`W=3 ∧ D≥2`) is breadth, not phase sequencing.
 >
-> **AA anchors after Index v5 (27 Oct 2026).** Every figure below is AA Index v4.3.2 or a single
-> benchmark row and stays frozen; a row is compared only with rows of the same benchmark version.
-> *Unchanged, still comparable:* Terminal-Bench 4.0, AA-Briefcase v1.1, GDP.pdf, AutomationBench-AA
-> (they stayed in the Index). *Out of the Index but still published at the same version, so old rows stay
-> comparable with each other:* GDPval-AA v2.1, AA-LCR v1.1, SciCode (**under review** after a dataset audit —
-> its rows only ever back a † cell). *Replaced by another benchmark or version, so old rows never meet new
-> ones:* HLE → HLE-Diamond, CritPt → CritPt v2 (hard subset), AA-Omniscience v1 → v1.1, MLCR-AA (flagged
-> "Updated"; its values no longer match the old scale). Arena Agent Arena is relative to the day's average
-> model: rows of different dates are not compared. Per-anchor table: `opencode-benchmarks.md` §14.
+> **AA anchors after Index v5 (27 Oct 2026).** Every figure is AA Index v4.3.2 or a single benchmark row; versions never mix. *Comparable:* Terminal-Bench 4.0, AA-Briefcase v1.1, GDP.pdf, AutomationBench-AA (kept in Index), GDPval-AA v2.1, AA-LCR v1.1, SciCode (**under review** — backs no clean cell). *Replaced (never mix old/new):* HLE → HLE-Diamond, CritPt → CritPt v2 (hard), AA-Omniscience v1 → v1.1, MLCR-AA ("Updated"). Arena Agent is relative to day's average (never mix dates). Table: `opencode-benchmarks.md` §14.
 
 ---
 
@@ -606,7 +598,7 @@ prices; one figure on two pages is one number; saturated benchmarks (TB 2.1,
 SWE-bench Verified) are unused. **Never interpolate between rungs, never invent a
 number — `n/p` is an answer.** An AA row with no effort label belongs to the model's only reasoning rung when its catalogue offers exactly one (Hy4: `high`; MiMo-V2.6: `default`); where the catalogue offers several rungs, an unlabelled row stays n/p for the badge.
 
-**"Meaningfully better"** — dominance and the effort rules below — needs a published interval, standard error, repeated-trial variance or an owner-published threshold: AA's Elo rows (AA-Briefcase v1.1, GDPval-AA v2.1) publish 95% intervals (a gap that clears both is a direction), its score rows none, DeepSWE v1.1 ±6–9 (benchlm mirror, low confidence). **The badge does not use that bar:** Rule CF1 compares perf at 1.05 and lets a lead on one anchor decide with `low-confidence`. Score spread is not uncertainty; at `R=3` widen the bar; if unsure take the stronger candidate.
+**"Meaningfully better"** — dominance and the effort rules below — needs a published interval, standard error, repeated-trial variance or an owner-published threshold: AA's Elo rows (AA-Briefcase v1.1, GDPval-AA v2.1) publish 95% intervals (a gap that clears both is a direction), its score rows none, DeepSWE v1.1 ±6–9 (benchlm mirror, low confidence). **The badge bar is CF1:** perf ≥ 1.05 × every other on at least two agreeing anchors (BD1) with none opposing; a single unopposed measurement decides only at `R = 3` (`low-confidence`). Score spread is not uncertainty; at `R=3` widen the bar; if unsure take the stronger candidate.
 
 **Dominance** — A dominates B if A is not meaningfully worse on the task capability
 and clearly better on one axis, in order; a dominated candidate is never emitted.
@@ -616,13 +608,13 @@ pressure** (cost/task ÷ cap, then the 5-hour output-token budget) → reasoning
 → output tokens → latency.
 
 - **E1** `Sonnet 5.5 · max` (56, ~197k tokens) is dominated by `Opus 5.5 · xhigh` (56, fewer tokens); Anthropic's footnote: Sonnet scores *lower* at `max` on FrontierCode. Never emit it; escalate to `Opus 5.5 · xhigh`.
-- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53 = 53; Opus 5.5 58 vs 56, +73% AA cost per task, a token-use proxy; AA v5 +66%) → `max` needs M1.
-- **E5** open models are the exception: `max` buys +11 (GLM-5.3 34 → 45; routable under VR1) and +14 (Kimi K3 30 → 44; A1-OC only) — and DeepSeek V4.1 Flash 1017 non-reasoning 19 → `max` 32 (AA v5), which is why DeepSeek writes `max` from `D ≥ 2` (E7).
-- **E6** dominated, never emitted: `GLM-5.3 · low` (→ GLM-5.3-Flash 42 @ 0.25), `Kimi K3 · low` (→ MiMo-V2.6-Flash; OpenCode offers Kimi `max` only), DeepSeek V4 Pro (→ V4.1 Flash), MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus (TB 2/1/1), Qwen3.8 Max (→ MiMo-V2.6-Pro) except via A1-OC. Grok 4.7 and GPT 6 Luna are not dominated — retention *eliminates* them; Grok 4.7 is above the ceiling (VR1).
-- **E8** `Haiku 5.5 · xhigh` / `max` is never emitted: AA Max is 43 but 162k output tokens per task against Sonnet 5.5 High 47 and 37k. Haiku stops at `medium` (H1); needing more makes it a Sonnet 5.5 task.
-- **E9** Claude Haiku 5.5 is rated on Go but never emitted there: High 38 @ USD 0.08 on a USD 15 cap with 30-day retention is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60 cap, 0-day), Max 43 @ 0.21 by GLM-5.3-Flash (42 @ 0.25, USD 60 cap). Use it on the Claude line, where no dollar cap applies.
-- **E10** Gemini 3.8 Flash is never emitted: 41 @ USD 1.24 per AA task against MiMo-V2.6-Pro 46 @ USD 0.13; its one edge (AA-Omniscience 30) is covered by Argon. It is not offered on Go (Google API / Zen only).
-- **E11** Gemini 4 Argon is written at `high` only: AA measured `high` (51) and `medium` (48, 13 Nov 2026) — Google's default is `medium` — but every GM1 and badge figure is a `high`-rung one, so the emitted rung stays the evidence rung; `max` is rejected (HTTP 400). Its spend: GM1 and Step 7 rule 11 (the limit is USD 15, Go console 3 Dec 2026).
+- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53=53; Opus 5.5 58 vs 56, +73% AA cost/task; AA v5 +66%) → `max` needs M1.
+- **E5** open models are the exception: `max` buys +11 (GLM-5.3 34→45; VR1 routable) and +14 (Kimi K3 30→44; A1-OC) — DeepSeek V4.1 Flash 1017 non-reasoning 19 → `max` 32 (AA v5), so DeepSeek writes `max` from `D ≥ 2` (E7).
+- **E6** dominated, never emitted: `GLM-5.3 · low` (→ GLM-5.3-Flash 42), `Kimi K3 · low` (→ MiMo-V2.6-Flash; Go offers Kimi `max` only), DeepSeek V4 Pro (→ V4.1 Flash), MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus (TB 2/1/1), Qwen3.8 Max (→ MiMo-V2.6-Pro) except via A1-OC. Grok 4.7 and GPT 6 Luna are retention-eliminated (Grok also > VR1 ceiling).
+- **E8** `Haiku 5.5 · xhigh`/`max` is never emitted (AA Max 43 @ 162k output tokens vs Sonnet 5.5 High 47 @ 37k): stops at `medium` (H1).
+- **E9** Claude Haiku 5.5 is never emitted on Go: High 38 @ USD 0.08 (USD 15 cap, 30-day) is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60, 0-day), Max 43 by GLM-5.3-Flash (42). Use it on the Claude line.
+- **E10** Gemini 3.8 Flash is never emitted (41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not on Go).
+- **E11** Gemini 4 Argon writes `high` only (every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026).
 
 **Effort rung:** the lowest rung that reaches the capability the task needs; round
 down when the next rung is inside the band, never when the low→high gap is real.
@@ -638,7 +630,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 <!-- /rule:B1 -->
 
 <!-- rule:BD1 -->
-**BD1 · agreeing measurements.** A CF1 lead carries no `low-confidence` only when at least two independent measurements agree — an independent evaluator's run on two anchors, or a vendor's table that favours its rival — at least one of them tier A or B, and none disagrees. The same benchmark re-published on a second page is one measurement, a tie is not opposition, and an aggregate never counts. A lead on one anchor or one evaluator still decides, and `Evidence:` says `low-confidence`.
+**BD1 · agreeing measurements.** A clean CF1 lead requires perf ≥ 1.05 × every other and at least two agreeing independent measurements — an independent evaluator's run on two anchors, or a vendor table favouring its rival — at least one tier A or B, with none led by another candidate by 1.05. A re-published number is one measurement, a tie is not opposition, and an aggregate never counts. A single-anchor, single-evaluator or disagreeing lead ties at `R ≤ 2` (fixed order); only at `R = 3` does a single unopposed measurement decide (`low-confidence`).
 <!-- /rule:BD1 -->
 
 <!-- rule:MECH1 -->
@@ -646,42 +638,42 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 <!-- /rule:MECH1 -->
 
 <!-- rule:CF1 -->
-**CF1 · capability-first badge.** Candidates are the lines that name a model — Claude, Antigravity, OpenCode `#1` — each at the rung it runs. **(a)** An arm that declines (Step 1), is marked not recommended (AG1) or lacks the context window drops out; one arm left takes the badge; MECH1 and the `D ≤ 1` line below still apply. **(b)** When the user states that an arm's limit is reached or near, that arm drops out of the comparison (its line still prints, without the badge) and `Evidence:` names it. **(c)** Take the row's own Step 2 anchors (B1) that at least two candidates publish at those rungs, same version only; score each candidate against the best (Elo rows `2 ÷ (1 + 10^((best − m)/400))`, lower-better rows best ÷ score; an index that is not a ratio scale never counts); perf = the mean over the candidate's anchors. A candidate leads when its perf is at least 1.05 × every other's; a lead on two agreeing anchors is clean (BD1), a lead on one anchor, one evaluator or disagreeing anchors still decides and `Evidence:` says `low-confidence`. **(d)** Within 1.05, or when a candidate publishes no anchor, it is a tie: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names that order. **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates the Claude line (Step 7 rule 2), whose row is n/p at the escalated rung, so the badge goes to the first other arm of the cell's order, with the mark the table shows.
+**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a clean lead: perf ≥ 1.05 × every other AND ≥ 2 agreeing anchors (BD1) with none led by another by 1.05. At `R = 3`, a single unopposed measurement (one anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or a lead on one anchor, one evaluator or disagreeing anchors at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. "Hydrogen leads TB 4.0 alone"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.
 <!-- /rule:CF1 -->
 
-**Order:** (1) hard gate or context window — CF1 a; (2) a stated limit — CF1 b; (3) MECH1; (4) the table — CF1 c–d; (5) a stated shortfall — CF1 e. **Two dominant tags:** read both rows; the stronger first stage decides (a clean lead, then a `†` lead, then a `=` tie; equal: the fixed order between the two first arms), and a MECH1 row yields to a clean lead in the other row.
+**Order:** (1) hard gate or context window — CF1 a; (2) a stated limit — CF1 b; (3) MECH1; (4) the table — CF1 c–d; (5) a stated shortfall — CF1 e. **Two dominant tags:** read both rows; the stronger first stage decides (a clean lead, then a `†` lead at `R = 3`, then a `=` tie; equal: the fixed order between the two first arms), and a MECH1 row yields to a clean lead in the other row.
 
 **Rows are read at the rung each line runs** (Step 5): Claude — Sonnet 5.5 `high` at `D = 2`, `xhigh` at `D = 3` off the flagship list, Opus 5.5 `xhigh` on it (`max` under M1); Antigravity — AG2; OpenCode — its written rung. A row published only at another rung (AA's default Max listing, Arena Agent, Vals without a rung) is n/p; MLCR-AA's new scale never meets the pool's old one. Figures: AA, read 8 Dec 2026; `scripts/derive_badges.py` derives every cell and `opencode-benchmarks.md` §31 holds the numbers.
 
 ### Badge table
 
-| Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3` | Anchors (B1) |
-|---|---|---|---|---|
-| `agentic-code` | AG › CL † › OC | AG › CL † › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
-| `terminal-tool` | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | TB 4.0 |
-| `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
-| `knowledge-work` | OC † › CL † › AG | OC † › CL † › AG | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
-| `workflow-automation` | AG † › OC = › CL | AG † › OC = › CL | AG † › CL † › OC | AutomationBench-AA |
-| `long-context` | OC = › AG † › CL | OC = › AG † › CL | OC = › AG † › CL | MLCR-AA |
-| `research-synthesis` | AG † › OC = › CL | AG † › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
-| `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
-| `doc-data-understanding` | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | GDP.pdf |
-| anything else | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | Index v5.0.2 |
+| Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` | Anchors (B1) |
+|---|---|---|---|---|---|
+| `agentic-code` | AG › OC = › CL | AG › OC = › CL | AG = › CL › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
+| `terminal-tool` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | TB 4.0 |
+| `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
+| `knowledge-work` | OC = › AG = › CL | OC = › CL † › AG | OC = › AG = › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
+| `workflow-automation` | OC = › AG = › CL | AG † › OC = › CL | OC = › AG = › CL | AG † › CL † › OC | AutomationBench-AA |
+| `long-context` | OC = › AG = › CL | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL | MLCR-AA |
+| `research-synthesis` | OC = › AG = › CL | AG † › OC = › CL | AG › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
+| `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
+| `doc-data-understanding` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | GDP.pdf |
+| anything else | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | Index v5.0.2 |
 
-`OC` OpenCode · `AG` Antigravity · `CL` Claude. **The first arm takes the badge**; the arms after it are what is left when one drops out (CF1 a, b). `†` after an arm: its lead rests on one anchor or on two that disagree, so `Evidence:` says `low-confidence`; `=`: a tie, so `Evidence:` says `tie`; no mark: a clean lead. The last arm carries no mark. Only OpenCode `#1` enters the comparison, so a gate that changes `#2` leaves the cell as it is. `D = 3` holds for `R ≤ 2` and `R = 3`. **`D = 3` read-only analysis on a flagship tag** (Claude line Sonnet 5.5 `xhigh`): the same order, a leading `=` there is a clean lead. `max` under M1 moves no cell. **With NC1** Gemini 4 Argon is `#1` in the right-hand column of the six GM1 rows (GM1) and the order becomes:
+`OC` OpenCode · `AG` Antigravity · `CL` Claude. **First arm takes the badge**; later arms are what remains when one drops out (CF1 a, b; on `research-synthesis` `D = 2, R ≤ 2` without Claude, `{AG, OC}` gives AG cleanly on both anchors). `†`: `R = 3` single unopposed anchor lead (`low-confidence`); `=`: tie — within 1.05, unrated, or single-anchor/disagreeing at `R ≤ 2` (`tie`, name any single-anchor leader in ≤ 12 words); unmarked: clean lead. Last arm is unmarked. Only OpenCode `#1` enters. **`D = 3` read-only analysis on a flagship tag** (Sonnet 5.5 `xhigh`): same order, leading `=` is clean. `max` under M1 moves no cell. **NC1** puts Gemini 4 Argon `#1` in the right column of the six GM1 rows:
 
-| NC1, Argon `#1` | `D = 2`, `R = 3` | `D = 3` |
-|---|---|---|
-| `agentic-code` | AG † › OC † › CL | AG = › CL † › OC |
-| `terminal-tool` | OC † › AG † › CL | AG † › OC = › CL |
-| `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC |
-| `research-synthesis` | OC † › AG † › CL | OC † › AG › CL |
-| `workflow-automation` | OC = › AG † › CL | OC = › AG † › CL |
-| `science` | OC = › AG › CL | AG = › CL › OC |
+| NC1, Argon `#1` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` |
+|---|---|---|---|
+| `agentic-code` | OC = › AG › CL | AG = › OC = › CL | AG = › CL † › OC |
+| `terminal-tool` | OC † › AG † › CL | OC = › AG = › CL | AG † › OC = › CL |
+| `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC | AG = › CL › OC |
+| `research-synthesis` | OC † › AG † › CL | OC = › AG › CL | OC = › AG › CL |
+| `workflow-automation` | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL |
+| `science` | OC = › AG › CL | AG = › CL › OC | AG = › CL › OC |
 
 **`D ≤ 1`:** no capability row decides, so the three lines tie and the order is `OC › AG › CL` — whatever the Claude pick (Haiku 5.5 included); the Claude line still names what to run. **`latency-volume`** (first-token bound): `OC › CL` — Antigravity is not recommended (AG1); DeepSeek V4.1 Flash 142 tok/s on the served 1017 revision (222 tok/s, TTFT 1.1 s on the earlier one; AA's 49.4 s to the first answer token counts reasoning, a different measure); Haiku 5.5 has no measured first-token figure. **`orchestration`, or a task routed to `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
 
-`Evidence:` names the arm that leads, the anchor(s) from the table's last column and `tie` or `low-confidence` as marked, and when an arm dropped out says which and why. It quotes a figure only when this file prints one — never invent a number. Both arms gated alike or Step 0 blocked → no badge.
+`Evidence:` names the arm that leads, the anchor(s) from the table's last column and `tie` or `low-confidence` as marked (for a `=` tie with a single-anchor leader, name that leader in ≤ 12 words, e.g. "Hydrogen leads TB 4.0 alone"), and when an arm dropped out says which and why. It quotes a figure only when this file prints one — never invent a number. Both arms gated alike or Step 0 blocked → no badge.
 
 ---
 
@@ -738,7 +730,7 @@ Evidence: <one sentence, ≤ 30 words>
 ```
 
 - Exactly one badge, right after the ecosystem label. `Evidence:` names ≤ 2 signals;
-  a `†` lead (or `anything else`) must say `low-confidence`, a `=` tie must say `tie`.
+  a `†` lead (`R = 3`) must say `low-confidence`, a `=` tie must say `tie` (and name any single-anchor leader in ≤ 12 words).
 - Write `default` where OpenCode offers no variant (MiMo-V2.6).
 - Extras, own line each, in order: `opusplan` ⚠️ (directly under the Claude line) ·
   data / DeepSeek / Gemini / Ultracode / Fable-biology lines (Step 7) · speed line · `R=3` → `Do not apply without human
@@ -781,9 +773,9 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Find the race condition that flakes in prod sometimes"*
 ```
 Claude: Opus 5.5 · effort: xhigh
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh
-OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high
-Evidence: Reproducing the race reads terminal-tool with deep-reasoning; Neon xhigh leads Terminal-Bench 4.0 (63.6 against Opus 5.5 xhigh 59.6) on one anchor, so low-confidence.
+Antigravity: Gemini 4 Neon · effort: xhigh
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high
+Evidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
 ⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 
@@ -792,7 +784,7 @@ Evidence: Reproducing the race reads terminal-tool with deep-reasoning; Neon xhi
 Claude: Sonnet 5.5 · effort: high
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
-Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while Sonnet leads accuracy (50.3% vs 48.2%): low-confidence.
+Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while accuracy ties within 1.05: low-confidence.
 Do not apply without human review.
 ```
 
@@ -801,7 +793,7 @@ Do not apply without human review.
 Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
-Evidence: A finished deck is knowledge-work; OpenCode leads on GDPval-AA (DeepSeek 1745.77 vs Sonnet high 1552, Hydrogen n/p) while Sonnet leads AA-Briefcase (1631.9): low-confidence.
+Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
 ```
 
