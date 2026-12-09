@@ -1,0 +1,23 @@
+{
+  "name": "model-effort-router",
+  "description": "Model and effort routing for Claude, Antigravity (Gemini 4) and OpenCode Go.",
+  "owner": {
+    "name": "enzoo808",
+    "url": "https://github.com/enzoo808"
+  },
+  "plugins": [
+    {
+      "name": "model-secici",
+      "source": ".",
+      "description": "Routes a prompt to the best-fit model and effort on Claude, Antigravity and OpenCode Go. It never runs the task.",
+      "category": "productivity",
+      "tags": [
+        "model-selection",
+        "llm-router",
+        "claude-code-skill",
+        "opencode",
+        "antigravity"
+      ]
+    }
+  ]
+}
