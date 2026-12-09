@@ -4,6 +4,23 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-50 (9 Dec 2026): second-source external rows, Zapier `pass^5`, pairwise CF1
+
+- **External evidence (`skill/opencode-evidence.json` → `external`, `opencode-benchmarks.md` §32).** Added Zapier AutomationBench 1.5.3 (`pass^5`, `uniform` harness), official Terminal-Bench 4.1 (`vendor-agent` harness — Claude Code, Antigravity CLI, mini-swe-agent), Anthropic Sonnet 5.5 vendor table (`2026-09-28`, `vendor-agent`, non-decisive), ARC-AGI-2 (`uniform`), and Vals Terminal-Bench-Science v0.1 (`uniform`, `Mini-SWE-agent`, page `Updated 12/3/2026`).
+- **AA live re-check (9 Dec 2026).** Plain `Invoke-WebRequest` GETs of `artificialanalysis.ai/models/claude-sonnet-5-5` (`releaseDate: 2026-09-28`), `/claude-opus-5-5` (`2026-09-22`), `/changelog`, `/evaluations/gdpval-aa`, and `/evaluations/aa-briefcase`: all router-rung GDPval-AA v2.1 and AA-Briefcase v1.1 values (`Sonnet high` 1552 / 1631.89, `Sonnet xhigh` 1744.75 / 1733.6, `Opus xhigh` 1838.59 / 1755.46) are **unchanged** from the 8 Dec read. AA publishes no per-eval update date and no notice of the pre-release structured-output bug or a re-run; Anthropic's claim is **unconfirmed**, and vendor 1844 / 1811 stay non-decisive (`vendor-agent`, rung unstated).
+- **Official Terminal-Bench 4.1 harness caveat.** Recorded as a **within-arm sanity check only** (never a CF1 cross-arm anchor): each vendor ran its own harness (`Claude Code` vs `Antigravity CLI` vs `mini-swe-agent`) and Claude rows exist only at `max` (none at router rungs Sonnet `high`/`xhigh`, Opus `xhigh`). Within arms, OpenCode pool ordering (`GLM-5.3` 41.2 > `DeepSeek 1017` 38.5 ≈ `Hy4` 37.9 ≈ `GLM-5.3-Flash` 37.0 > `MiMo-V2.6-Pro` 27.0 > `Flash` 16.1) and Gemini depth separation (`Carbon` 64.5 / `Neon` 61.2 > `Hydrogen` 56.4) hold.
+- **Pairwise `CF1` / `BD1` clean-lead rule.** A candidate's clean lead over a rival requires `≥ 1.05×` on at least two agreeing anchors that rate **both** the winner and that rival at their router rungs (with none opposing); the badge goes to a candidate with a clean lead over every other rated candidate, else fixed order (`R = 3` single unopposed measurement rule unchanged). Resolves `drop_consistency` without any waiver when one rival is unrated on a second anchor (`GLM-5.3-Flash` absent on Zapier).
+- **`workflow-automation` (`Zapier AutomationBench 1.5.3 pass^5`, second anchor; `GLM-5.3-Flash` unrated, no substitution).**
+  - Base cells (first-arm badge unchanged across all 40 base cells): `D=2 R≤2` & `D=3 R≤2` `OC = › AG = › CL` → `OC = › AG › CL` (second-stage `AG › CL` clean across AA + Zapier); `D=2 R=3` `AG † › OC = › CL` unchanged; `D=3 R=3` `AG † › CL † › OC` unchanged.
+  - NC1 (`Gemini 4 Argon high` = `28%` on Zapier): `D=2 R=3` `OC = › AG † › CL` → `AG † › OC › CL`; `D=3 R≤2` `OC = › AG = › CL` → `OC = › AG › CL`; `D=3 R=3` `OC = › AG † › CL` → `AG † › OC › CL`.
+- **ARC-AGI-2 rung-exact refresh.** Opus 5.5 `High` `93.33`, `XHigh` `92.50` (router `D=3` rung — anchor updated `91.7 → 92.5`), `Max` `91.67` (`M1` rung; old `91.7`); zero derived cell changes.
+- **Goldens changed (3 of 80, `Evidence:` anchor-list wording only via `scripts/derive_goldens.py`):** `m1`, `w1`, `ar1` (badges, models, efforts, tie/low-confidence flags unchanged; listed in `evals/routing/results/iteration-50/coldrun-list.md`).
+- **Open decision (no rule change in iteration-50).** On Zapier, Claude effort matters sharply (`Sonnet 5.5` High 8, XHigh 17, Max 35; `Opus 5.5` High 14, XHigh 23, Max 27) while the router writes Sonnet `high` at `D = 2`, and AA's Sonnet TB sits far below official `max` — left open for a dedicated effort-rule review.
+- **Bytes.** `skill/SKILL.md` `77,902 → 78,381` B (ceiling `79,000` B).
+- Cold run: Sonnet 5.5 pending (batched at the user's request).
+
+---
+
 ## iteration-49 (9 Dec 2026): a single-anchor lead no longer takes the badge
 
 Finding (8 Dec 2026): in the iteration-48 badge table (30 cells at `D ≥ 2`) Antigravity was first in 24 cells, OpenCode in 5, Claude in 1, and 14 of the 24 Antigravity cells rested on one AA anchor (`†`, `low-confidence`). One anchor from one evaluator does not capture how Claude or the OpenCode pair perform (tool use, instruction following, long agent runs), and widening the lead margin (`1.05` → `1.25`) leaves Antigravity first in 24 of 36 cells — so the fix raises the evidence bar.

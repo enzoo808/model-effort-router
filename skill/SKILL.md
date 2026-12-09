@@ -12,7 +12,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-49 -->
+<!-- routing-policy-version: iteration-50 -->
 
 Route the user's prompt — **do not run it**. Print four lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
 effort) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
@@ -270,7 +270,7 @@ decision (Rule B1).
 | **long-context** | read a large corpus, map/summarise across hundreds of pages or a whole repo | AA-LCR v1.1 · MLCR-AA + the context-window spec |
 | **computer-use** | drive a browser or desktop GUI, click through an app, screenshots | OSWorld (⚠️ version + scoring mode) — gated on the OpenCode arm |
 | **science** | genomics, chemistry, physics, research engineering, lab pipelines | Terminal-Bench-Science 0.1 · CritPt v2 · HLE-Diamond · SciCode (under review) |
-| **workflow-automation** | wire up business workflows, integrations, multi-tool orchestration | AutomationBench-AA · ITBench · EnterpriseOps-Gym |
+| **workflow-automation** | wire up business workflows, integrations, multi-tool orchestration | AutomationBench-AA · Zapier 1.5.3 pass^5 · ITBench · EnterpriseOps-Gym |
 | **doc-data-understanding** | scanned documents, PDFs, charts, tables, multimodal extraction | AA GDP.pdf (one independent row) |
 | **parallel-independent** | 3+ targets or strands that proceed unaware of each other and merge at the end | *no product mechanism on either arm now* |
 | **orchestration** | three or more distinct phases in one session (Rule O1) | *product mechanism:* `ultracode` (Claude) |
@@ -592,7 +592,7 @@ has one rung to write (Gemini 4 Argon: `high`).
 
 **Comparable only if** benchmark, version, harness, tools, scaffold and effort all
 match — else `not directly comparable`. AA Index versions never mix (all figures
-v4.3.2); vendor tables never pool with AA; AA's Coding Agent Index is a harness ×
+v4.3.2); vendor tables never pool with AA; official Terminal-Bench 4.1 uses per-vendor agent harnesses and lists Claude only at `max`, so it is a within-arm sanity check only (never a CF1 cross-arm anchor); AA's Coding Agent Index is a harness ×
 model aggregate containing TB 4.0 → context only, never a direction; AA prices ≠ Go
 prices; one figure on two pages is one number; saturated benchmarks (TB 2.1,
 SWE-bench Verified) are unused. **Never interpolate between rungs, never invent a
@@ -630,7 +630,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 <!-- /rule:B1 -->
 
 <!-- rule:BD1 -->
-**BD1 · agreeing measurements.** A clean CF1 lead requires perf ≥ 1.05 × every other and at least two agreeing independent measurements — an independent evaluator's run on two anchors, or a vendor table favouring its rival — at least one tier A or B, with none led by another candidate by 1.05. A re-published number is one measurement, a tie is not opposition, and an aggregate never counts. A single-anchor, single-evaluator or disagreeing lead ties at `R ≤ 2` (fixed order); only at `R = 3` does a single unopposed measurement decide (`low-confidence`).
+**BD1 · agreeing measurements.** A clean CF1 lead requires perf ≥ 1.05 × every other AND pairwise agreement against every other rated candidate: at least two agreeing independent measurements that rate both (an independent evaluator's run on two anchors, or a vendor table favouring its rival) — at least one tier A or B — with no such shared anchor led by that rival by 1.05. A re-published number is one measurement, a tie is not opposition, and an aggregate never counts. A lead on one anchor, on one evaluator, on disagreeing anchors or lacking two shared agreeing anchors against any rival ties at `R ≤ 2` (fixed order); only at `R = 3` does a single unopposed measurement decide (`low-confidence`).
 <!-- /rule:BD1 -->
 
 <!-- rule:MECH1 -->
@@ -638,7 +638,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 <!-- /rule:MECH1 -->
 
 <!-- rule:CF1 -->
-**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a clean lead: perf ≥ 1.05 × every other AND ≥ 2 agreeing anchors (BD1) with none led by another by 1.05. At `R = 3`, a single unopposed measurement (one anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or a lead on one anchor, one evaluator or disagreeing anchors at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. "Hydrogen leads TB 4.0 alone"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.
+**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a pairwise clean lead: perf ≥ 1.05 × every other AND against every other rated candidate, ≥ 2 agreeing anchors (BD1) that rate both, with no shared anchor led by that rival by 1.05. At `R = 3`, a single unopposed measurement (every rival trailed on ≥ 1 shared anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or lacking ≥ 2 shared agreeing anchors against any rival at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. "Hydrogen leads TB 4.0 alone"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.
 <!-- /rule:CF1 -->
 
 **Order:** (1) hard gate or context window — CF1 a; (2) a stated limit — CF1 b; (3) MECH1; (4) the table — CF1 c–d; (5) a stated shortfall — CF1 e. **Two dominant tags:** read both rows; the stronger first stage decides (a clean lead, then a `†` lead at `R = 3`, then a `=` tie; equal: the fixed order between the two first arms), and a MECH1 row yields to a clean lead in the other row.
@@ -653,7 +653,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 | `terminal-tool` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | TB 4.0 |
 | `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
 | `knowledge-work` | OC = › AG = › CL | OC = › CL † › AG | OC = › AG = › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
-| `workflow-automation` | OC = › AG = › CL | AG † › OC = › CL | OC = › AG = › CL | AG † › CL † › OC | AutomationBench-AA |
+| `workflow-automation` | OC = › AG › CL | AG † › OC = › CL | OC = › AG › CL | AG † › CL † › OC | AutomationBench-AA · Zapier 1.5.3 pass^5 |
 | `long-context` | OC = › AG = › CL | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL | MLCR-AA |
 | `research-synthesis` | OC = › AG = › CL | AG † › OC = › CL | AG › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
 | `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
@@ -668,7 +668,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 | `terminal-tool` | OC † › AG † › CL | OC = › AG = › CL | AG † › OC = › CL |
 | `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC | AG = › CL › OC |
 | `research-synthesis` | OC † › AG † › CL | OC = › AG › CL | OC = › AG › CL |
-| `workflow-automation` | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL |
+| `workflow-automation` | AG † › OC › CL | OC = › AG › CL | AG † › OC › CL |
 | `science` | OC = › AG › CL | AG = › CL › OC | AG = › CL › OC |
 
 **`D ≤ 1`:** no capability row decides, so the three lines tie and the order is `OC › AG › CL` — whatever the Claude pick (Haiku 5.5 included); the Claude line still names what to run. **`latency-volume`** (first-token bound): `OC › CL` — Antigravity is not recommended (AG1); DeepSeek V4.1 Flash 142 tok/s on the served 1017 revision (222 tok/s, TTFT 1.1 s on the earlier one; AA's 49.4 s to the first answer token counts reasoning, a different measure); Haiku 5.5 has no measured first-token figure. **`orchestration`, or a task routed to `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
@@ -820,5 +820,5 @@ Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 fo
 ## If detail is needed
 
 `reference.md` §8 examples · §10 edge cases · §11–§14 evidence maps · §17 Claude 5.5 · §19 Haiku 5.5 · §23 Claude 5.2 generation
-`opencode-benchmarks.md` — the 23-model evidence, variants, rung curves, sources (§13 Argon and the free models · §14 AA v5 anchors · §17 Qwen4 Max, Hy4, Arena · §25 the `#2` slot · §28 the 8 Dec console · §29 the Step 4-OC evidence column · §30 the Antigravity rows · §31 the badge table's figures).
+`opencode-benchmarks.md` — the 23-model evidence, variants, rung curves, sources (§13 Argon and the free models · §14 AA v5 anchors · §17 Qwen4 Max, Hy4, Arena · §25 the `#2` slot · §28 the 8 Dec console · §29 the Step 4-OC evidence column · §30 the Antigravity rows · §31 the badge table's figures · §32 external sources).
 **Never load them to route a prompt.**

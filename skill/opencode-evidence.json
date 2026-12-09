@@ -164,7 +164,7 @@
     "free_twins": "opencode/deepseek-v4.1-flash-free is the paid DeepSeek V4.1 Flash 1017 under a free listing (same canonical id deepseek/deepseek-v4.1-flash-1017, same release date; free-lane.md class A) and opencode/mimo-v2.6-flash-free is MiMo-V2.6-Flash (canonical xiaomi/mimo-v2.6-flash, class A); Rule FR1 (iteration-44) lets the twin stand in for the paid model only where the paid model already holds a pair slot."
   },
   "iteration_43": {
-    "date": "2026-12-01 (date: 1 Aral\u0131k 2026 Sal\u0131 12:13:00)",
+    "date": "2026-12-01 (date: 1 Aralık 2026 Salı 12:13:00)",
     "method": "manager-evidence.md (manager validation) + evidence-complete.md and sources3/*.csv (worker collection); no web reads in this pass",
     "aa_v5_0_2_score_rows": "Index | TB 4.0 | TB 4.1 | HLE-Diamond | CritPt v2 Hard | FrontierCode 2.0 | TB-Science 0.1 | Omniscience v1.1 index; 0-100 scale, no interval. Hy4 34.6|37.4|37.9|32.7|39.0|31.2|12.9|5.4; MiMo-V2.6-Pro 29.9|34.8|35.4|15.2|34.0|24.0|5.7|-4.5; DeepSeek V4.1 Flash 1017 max 32.4|33.8|32.3|25.3|25.0|28.2|12.9|0.9; GLM-5.3-Flash max 27.7|32.8|32.8|18.2|24.5|17.2|4.8|0.7; MiMo-V2.6-Flash 26.8|n/p|n/p|n/p|n/p|n/p|4.3|n/p; Gemini 4 Argon high 50.5|57.1|58.1|56.7|52.5|25.7|52.9|46.1; Sonnet 5.5 high 41.5|43.9|43.9|33.8|51.5|25.5|34.3|18.7; Sonnet xhigh 49.9|57.1|56.6|44.1|57.5|35.6|52.4|20.6; Opus 5.5 xhigh 57.5|59.6|59.6|64.0|67.5|44.2|61.9|43.1",
     "omniscience_v1_1_accuracy_hallucination": "Sonnet high 50.3% / 63.6%; Sonnet xhigh 50.9% / 61.7%; Opus xhigh 65.5% / 65.0%; Argon high 48.3% / 4.3%; MiMo-Pro 34.8% / 60.2%; GLM-5.3-Flash max 28.2% / 38.3%; DeepSeek max 39.6% / 64.1%; Hy4 50.0% / 89.1%",
@@ -214,7 +214,10 @@
   ],
   "anchors": {
     "AA-HLE-Diamond": {
-      "tags": ["deep-reasoning", "science"],
+      "tags": [
+        "deep-reasoning",
+        "science"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -224,13 +227,21 @@
       "values": {
         "GLM-5.4": 36.9,
         "MiniMax M4": 43.7,
-        "Hy4": 32.7, "MiMo-V2.6-Pro": 15.2, "DeepSeek V4.1 Flash": 25.3,
-        "GLM-5.3-Flash": 18.2, "Gemini 4 Argon": 56.7, "GLM-5.3": 17.9,
-        "Claude Opus 5.5": 64.0, "Claude Sonnet 5.5": 33.8
+        "Hy4": 32.7,
+        "MiMo-V2.6-Pro": 15.2,
+        "DeepSeek V4.1 Flash": 25.3,
+        "GLM-5.3-Flash": 18.2,
+        "Gemini 4 Argon": 56.7,
+        "GLM-5.3": 17.9,
+        "Claude Opus 5.5": 64.0,
+        "Claude Sonnet 5.5": 33.8
       }
     },
     "AA-CritPt v2 (Hard)": {
-      "tags": ["deep-reasoning", "science"],
+      "tags": [
+        "deep-reasoning",
+        "science"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -240,13 +251,20 @@
       "values": {
         "GLM-5.4": 52.0,
         "MiniMax M4": 49.0,
-        "Hy4": 39.0, "MiMo-V2.6-Pro": 34.0, "DeepSeek V4.1 Flash": 25.0,
-        "GLM-5.3-Flash": 24.5, "Gemini 4 Argon": 52.5, "GLM-5.3": 33.5,
-        "Claude Opus 5.5": 67.5, "Claude Sonnet 5.5": 51.5
+        "Hy4": 39.0,
+        "MiMo-V2.6-Pro": 34.0,
+        "DeepSeek V4.1 Flash": 25.0,
+        "GLM-5.3-Flash": 24.5,
+        "Gemini 4 Argon": 52.5,
+        "GLM-5.3": 33.5,
+        "Claude Opus 5.5": 67.5,
+        "Claude Sonnet 5.5": 51.5
       }
     },
     "AA-Terminal-Bench-Science 0.1": {
-      "tags": ["science"],
+      "tags": [
+        "science"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -256,9 +274,15 @@
       "values": {
         "GLM-5.4": 24.8,
         "MiniMax M4": 43.3,
-        "Hy4": 12.9, "MiMo-V2.6-Pro": 5.7, "DeepSeek V4.1 Flash": 12.9,
-        "GLM-5.3-Flash": 4.8, "MiMo-V2.6-Flash": 4.3, "Gemini 4 Argon": 52.9, "GLM-5.3": 9.5,
-        "Claude Opus 5.5": 61.9, "Claude Sonnet 5.5": 34.3
+        "Hy4": 12.9,
+        "MiMo-V2.6-Pro": 5.7,
+        "DeepSeek V4.1 Flash": 12.9,
+        "GLM-5.3-Flash": 4.8,
+        "MiMo-V2.6-Flash": 4.3,
+        "Gemini 4 Argon": 52.9,
+        "GLM-5.3": 9.5,
+        "Claude Opus 5.5": 61.9,
+        "Claude Sonnet 5.5": 34.3
       }
     },
     "AA Intelligence Index v5.0.2": {
@@ -272,14 +296,22 @@
       "values": {
         "GLM-5.4": 41.7,
         "MiniMax M4": 46.7,
-        "Hy4": 34.6, "MiMo-V2.6-Pro": 29.9, "DeepSeek V4.1 Flash": 32.4,
-        "GLM-5.3-Flash": 27.7, "MiMo-V2.6-Flash": 26.8, "Gemini 4 Argon": 50.5, "GLM-5.3": 31.6,
-        "Claude Sonnet 5.5 high": 41.5, "Claude Sonnet 5.5 xhigh": 49.9,
+        "Hy4": 34.6,
+        "MiMo-V2.6-Pro": 29.9,
+        "DeepSeek V4.1 Flash": 32.4,
+        "GLM-5.3-Flash": 27.7,
+        "MiMo-V2.6-Flash": 26.8,
+        "Gemini 4 Argon": 50.5,
+        "GLM-5.3": 31.6,
+        "Claude Sonnet 5.5 high": 41.5,
+        "Claude Sonnet 5.5 xhigh": 49.9,
         "Claude Opus 5.5 xhigh": 57.5
       }
     },
     "AA Terminal-Bench 4.1": {
-      "tags": ["agentic-code"],
+      "tags": [
+        "agentic-code"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -289,13 +321,19 @@
       "values": {
         "GLM-5.4": 46.5,
         "MiniMax M4": 56.1,
-        "Hy4": 37.9, "MiMo-V2.6-Pro": 35.4, "DeepSeek V4.1 Flash": 32.3,
-        "GLM-5.3-Flash": 32.8, "Gemini 4 Argon": 58.1,
-        "Claude Sonnet 5.5 xhigh": 56.6, "Claude Opus 5.5 xhigh": 59.6
+        "Hy4": 37.9,
+        "MiMo-V2.6-Pro": 35.4,
+        "DeepSeek V4.1 Flash": 32.3,
+        "GLM-5.3-Flash": 32.8,
+        "Gemini 4 Argon": 58.1,
+        "Claude Sonnet 5.5 xhigh": 56.6,
+        "Claude Opus 5.5 xhigh": 59.6
       }
     },
     "AA FrontierCode-AA 2.0": {
-      "tags": ["agentic-code"],
+      "tags": [
+        "agentic-code"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -305,14 +343,21 @@
       "values": {
         "GLM-5.4": 28.2,
         "MiniMax M4": 32.9,
-        "Hy4": 31.2, "MiMo-V2.6-Pro": 24.0, "DeepSeek V4.1 Flash": 28.2,
-        "GLM-5.3-Flash": 17.2, "Gemini 4 Argon": 25.7, "GLM-5.3": 21.6,
-        "Claude Sonnet 5.5 high": 25.5, "Claude Sonnet 5.5 xhigh": 35.6,
+        "Hy4": 31.2,
+        "MiMo-V2.6-Pro": 24.0,
+        "DeepSeek V4.1 Flash": 28.2,
+        "GLM-5.3-Flash": 17.2,
+        "Gemini 4 Argon": 25.7,
+        "GLM-5.3": 21.6,
+        "Claude Sonnet 5.5 high": 25.5,
+        "Claude Sonnet 5.5 xhigh": 35.6,
         "Claude Opus 5.5 xhigh": 44.2
       }
     },
     "AA-Omniscience v1.1 index": {
-      "tags": ["research-synthesis"],
+      "tags": [
+        "research-synthesis"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -322,14 +367,22 @@
       "values": {
         "GLM-5.4": 17.2,
         "MiniMax M4": 16.4,
-        "Hy4": 5.4, "MiMo-V2.6-Pro": -4.5, "DeepSeek V4.1 Flash": 0.9,
-        "GLM-5.3-Flash": 0.7, "Gemini 4 Argon": 46.1, "GLM-5.3": 6.0, "MiMo-V2.6-Flash": -10.8,
-        "Claude Sonnet 5.5 high": 18.7, "Claude Sonnet 5.5 xhigh": 20.6,
+        "Hy4": 5.4,
+        "MiMo-V2.6-Pro": -4.5,
+        "DeepSeek V4.1 Flash": 0.9,
+        "GLM-5.3-Flash": 0.7,
+        "Gemini 4 Argon": 46.1,
+        "GLM-5.3": 6.0,
+        "MiMo-V2.6-Flash": -10.8,
+        "Claude Sonnet 5.5 high": 18.7,
+        "Claude Sonnet 5.5 xhigh": 20.6,
         "Claude Opus 5.5 xhigh": 43.1
       }
     },
     "AA-Omniscience v1.1 accuracy": {
-      "tags": ["research-synthesis"],
+      "tags": [
+        "research-synthesis"
+      ],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -339,13 +392,19 @@
       "values": {
         "GLM-5.4": 26.0,
         "MiniMax M4": 41.0,
-        "MiMo-V2.6-Pro": 34.8, "GLM-5.3": 32.3, "GLM-5.3-Flash": 28.2,
-        "MiMo-V2.6-Flash": 27.2, "DeepSeek V4.1 Flash": 39.6, "Gemini 4 Argon": 48.3,
+        "MiMo-V2.6-Pro": 34.8,
+        "GLM-5.3": 32.3,
+        "GLM-5.3-Flash": 28.2,
+        "MiMo-V2.6-Flash": 27.2,
+        "DeepSeek V4.1 Flash": 39.6,
+        "Gemini 4 Argon": 48.3,
         "Hy4": 50.0
       }
     },
     "AA-Omniscience v1.1 hallucination rate (lower better)": {
-      "tags": ["research-synthesis"],
+      "tags": [
+        "research-synthesis"
+      ],
       "higher_better": false,
       "evaluator": "Artificial Analysis",
       "indep": true,
@@ -355,9 +414,15 @@
       "values": {
         "GLM-5.4": 11.9,
         "MiniMax M4": 41.6,
-        "Hy4": 89.1, "MiMo-V2.6-Pro": 60.2, "DeepSeek V4.1 Flash": 64.1,
-        "GLM-5.3-Flash": 38.3, "Gemini 4 Argon": 4.3, "GLM-5.3": 38.9, "MiMo-V2.6-Flash": 52.2,
-        "Claude Sonnet 5.5 high": 63.6, "Claude Sonnet 5.5 xhigh": 61.7,
+        "Hy4": 89.1,
+        "MiMo-V2.6-Pro": 60.2,
+        "DeepSeek V4.1 Flash": 64.1,
+        "GLM-5.3-Flash": 38.3,
+        "Gemini 4 Argon": 4.3,
+        "GLM-5.3": 38.9,
+        "MiMo-V2.6-Flash": 52.2,
+        "Claude Sonnet 5.5 high": 63.6,
+        "Claude Sonnet 5.5 xhigh": 61.7,
         "Claude Opus 5.5 xhigh": 65.0
       }
     },
@@ -753,7 +818,15 @@
         "DeepSeek V4 Pro": 61.3,
         "Kimi K3": 60.4,
         "GPT 6 Luna": 59.3,
-        "Claude Opus 5.5": 91.7
+        "Claude Opus 5.5": 92.5
+      },
+      "opus_5_5_rungs": {
+        "high": 93.33,
+        "xhigh": 92.5,
+        "max": 91.67
+      },
+      "revision_notes": {
+        "Claude Opus 5.5": "arcprize.org/leaderboard (verified 2026-12-09): card headline 93.33% is High; XHigh is 92.50% (router D=3 Opus rung); Max is 91.67% (M1 rung; old 91.7 figure). Anchor points at xhigh (92.5)."
       }
     },
     "GDPval-AA (Elo)": {
@@ -1298,6 +1371,33 @@
         "Hy4": "row 'Hy4' (39.39); rung n/p (Vals states no rung); single revision"
       },
       "note": "Same benchmark as AA Terminal-Bench 4.0 but a different harness (Mini-SWE-agent) - kept as its own anchor. Wired into derive_opencode_rows.py TAGS['agentic-code'] since iteration-29; in iteration-28 it sat in this file but was NOT read by the derivation (the iteration-28 wording 'Vals TB 4.0 31.8' was evidence-cell text, not a derivation input). Adding it moved no band or pair (agentic-code: MiMo-V2.6-Pro 0.77, DeepSeek 0.65, GLM-5.3-Flash 0.57)."
+    },
+    "Zapier AutomationBench 1.5.3 (pass^5)": {
+      "tags": [
+        "workflow-automation"
+      ],
+      "higher_better": true,
+      "evaluator": "Zapier (benchmark owner)",
+      "indep": true,
+      "ci": null,
+      "version": "AutomationBench 1.5.3 pass^5 (100 tasks x 5 trials, uniform harness, captured 2026-12-09)",
+      "values": {
+        "Gemini 4 Argon": 28,
+        "DeepSeek V4.1 Flash": 14,
+        "Kimi K3.1 Pro": 45,
+        "Claude Fable 5.2": 45,
+        "Claude Sonnet 5.5": 35,
+        "Claude Opus 5.5": 27,
+        "Claude Haiku 5.5": 6,
+        "Gemini 3.8 Flash": 18
+      },
+      "absent": [
+        "GLM-5.3-Flash",
+        "GLM-5.3",
+        "Hy4",
+        "MiMo-V2.6-Pro",
+        "MiMo-V2.6-Flash"
+      ]
     }
   },
   "usage": {
@@ -4176,6 +4276,31 @@
             ]
           }
         }
+      },
+      "Zapier AutomationBench 1.5.3 (pass^5)": {
+        "higher_better": true,
+        "tags": [
+          "workflow-automation"
+        ],
+        "note": "Zapier AutomationBench 1.5.3 pass^5 (100 tasks x 5 trials, uniform harness, captured 2026-12-09). Hydrogen has no xhigh row on Zapier, so this anchor sits in derive_badges.py EXTRA (Hydrogen D=2 high 44, Neon D=3 xhigh 71).",
+        "values": {
+          "Gemini 4 Neon": {
+            "low": 43,
+            "medium": 45,
+            "high": 55,
+            "xhigh": 71
+          },
+          "Gemini 4 Carbon": {
+            "low": 35,
+            "medium": 37,
+            "high": 45
+          },
+          "Gemini 4 Hydrogen": {
+            "low": 19,
+            "medium": 36,
+            "high": 44
+          }
+        }
       }
     }
   },
@@ -4201,7 +4326,7 @@
       }
     },
     "verified_iteration_47": "8 Dec 2026, plain GETs of artificialanalysis.ai/models/<slug> (claude-sonnet-5-5, claude-opus-5-5, gemini-4-neon, gemini-4-carbon, gemini-4-hydrogen; embedded `initialModels` records parsed): all 214 Claude and Gemini figures in this file and in antigravity.anchors equal the live records (tolerance 0.06; Elo intervals 0.16), 0 differences. The OpenCode `#1` rows the table reads (DeepSeek V4.1 Flash 1017 Max, GLM-5.3-Flash Max, GLM-5.3 Max, Tencent Hy4, Gemini 4 Argon High) equal the live records on every non-Elo anchor; the AA-Briefcase and GDPval-AA Elo points of GLM-5.3-Flash, GLM-5.3, Hy4, Argon and MiMo-V2.6-Flash drifted up to 16 points since the 1 Dec read (AA re-estimates the Elo; DeepSeek's two rows, the only ones the knowledge-work cells read, are unchanged).",
-  "n_p_rows": {
+    "n_p_rows": {
       "Claude Haiku 5.5": "AA lists only the Max record of Claude Haiku 5.5 (re-read 8 Dec 2026 by plain GET): no row at `low` or `medium` for any CF1 anchor. The line runs only at D <= 1, where the badge is OpenCode whatever the Claude pick, so no cell depends on it.",
       "Claude Fable 5.2": "AA lists only the Max record of Claude Fable 5.2 (re-read 8 Dec 2026 by plain GET): no row at `high` for any CF1 anchor. The biology gate and the 1000+ file gate leave one arm (Claude), so no cell depends on it."
     },
@@ -4399,7 +4524,1376 @@
             1766.5
           ]
         }
+      },
+      "Zapier AutomationBench 1.5.3 (pass^5)": {
+        "Claude Opus 5.5": {
+          "low": 11,
+          "medium": 15,
+          "high": 14,
+          "xhigh": 23,
+          "max": 27
+        },
+        "Claude Sonnet 5.5": {
+          "low": 3,
+          "medium": 3,
+          "high": 8,
+          "xhigh": 17,
+          "max": 35
+        }
       }
+    }
+  },
+  "external": {
+    "date": "2026-12-09",
+    "scope": "iteration-50 second-source and vendor benchmark rows. Zapier AutomationBench 1.5.3 pass^5 is wired as a second workflow-automation anchor (uniform harness); official TB 4.1, Anthropic vendor rows, ARC-AGI-2 extras, and Vals TB-Science v0.1 are recorded with provenance/harness flags.",
+    "aa_recheck_2026_12_09": {
+      "method": "plain Invoke-WebRequest GET of artificialanalysis.ai/models/claude-sonnet-5-5, /claude-opus-5-5, /changelog, /evaluations/gdpval-aa, /evaluations/aa-briefcase on 2026-12-09",
+      "result": "unchanged — all router-rung GDPval-AA v2.1 and AA-Briefcase v1.1 values match the 2026-12-08 evidence; no per-eval update timestamp and no re-run or pre-release bug notice on AA",
+      "verdict": "vendor claim unconfirmed; vendor 1844 / 1811 remain non-decisive vendor rows (unstated rung, vendor harness)",
+      "live_aa_values": {
+        "Claude Sonnet 5.5": {
+          "release_date": "2026-09-28",
+          "high": {
+            "gdpval_aa": [
+              1552,
+              1531.87,
+              1572.14
+            ],
+            "briefcase": [
+              1631.89,
+              1623.48,
+              1641.42
+            ]
+          },
+          "xhigh": {
+            "gdpval_aa": [
+              1744.75,
+              1723.02,
+              1766.47
+            ],
+            "briefcase": [
+              1733.6,
+              1724.52,
+              1743.43
+            ]
+          },
+          "max": {
+            "gdpval_aa": [
+              1837.82,
+              1814.35,
+              1861.29
+            ],
+            "briefcase": [
+              1809.81,
+              1800.98,
+              1820.78
+            ]
+          }
+        },
+        "Claude Opus 5.5": {
+          "release_date": "2026-09-22",
+          "xhigh": {
+            "gdpval_aa": [
+              1838.59,
+              1817.22,
+              1859.97
+            ],
+            "briefcase": [
+              1755.46,
+              1746.75,
+              1765.37
+            ]
+          },
+          "max": {
+            "gdpval_aa": [
+              1866.27,
+              1840.43,
+              1892.12
+            ],
+            "briefcase": [
+              1794.38,
+              1784.47,
+              1804.13
+            ]
+          }
+        }
+      }
+    },
+    "zapier_automationbench_1_5_3": {
+      "absent_models": [
+        "GLM-5.3-Flash",
+        "GLM-5.3",
+        "Hy4",
+        "MiMo-V2.6-Pro",
+        "MiMo-V2.6-Flash"
+      ],
+      "rows": [
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "XHigh",
+          "score": 71,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 26.4,
+          "cost_per_task_usd": 2.15
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "High",
+          "score": 55,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 29.0,
+          "cost_per_task_usd": 1.25
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "Medium",
+          "score": 45,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 30.3,
+          "cost_per_task_usd": 0.75
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "Low",
+          "score": 43,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 33.1,
+          "cost_per_task_usd": 0.47
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "High",
+          "score": 45,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 22.5,
+          "cost_per_task_usd": 4.52
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "Medium",
+          "score": 37,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 19.4,
+          "cost_per_task_usd": 2.9
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "Low",
+          "score": 35,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 17.6,
+          "cost_per_task_usd": 1.4
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "High",
+          "score": 44,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 23.9,
+          "cost_per_task_usd": 0.64
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "Medium",
+          "score": 36,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 24.2,
+          "cost_per_task_usd": 0.35
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "Low",
+          "score": 19,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 14.6,
+          "cost_per_task_usd": 0.19
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Argon",
+          "rung_as_written": "High",
+          "score": 28,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 17.0,
+          "cost_per_task_usd": 2.47
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Argon",
+          "rung_as_written": "Medium",
+          "score": 22,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 14.5,
+          "cost_per_task_usd": 1.47
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 4 Argon",
+          "rung_as_written": "Low",
+          "score": 17,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 11.1,
+          "cost_per_task_usd": 0.88
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "Max",
+          "score": 45,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 21.2,
+          "cost_per_task_usd": 5.27
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "XHigh",
+          "score": 38,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 22.9,
+          "cost_per_task_usd": 2.88
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "High",
+          "score": 32,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 21.2,
+          "cost_per_task_usd": 2.24
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "Medium",
+          "score": 28,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 19.8,
+          "cost_per_task_usd": 1.83
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "Low",
+          "score": 23,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 16.2,
+          "cost_per_task_usd": 1.76
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Max",
+          "score": 35,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 19.8,
+          "cost_per_task_usd": 1.11
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "XHigh",
+          "score": 17,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 12.4,
+          "cost_per_task_usd": 0.53
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "High",
+          "score": 8,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 6.0,
+          "cost_per_task_usd": 0.42
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Medium",
+          "score": 3,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 2.5,
+          "cost_per_task_usd": 0.33
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Low",
+          "score": 3,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 2.4,
+          "cost_per_task_usd": 0.32
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "Max",
+          "score": 27,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 18.4,
+          "cost_per_task_usd": 1.58
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "XHigh",
+          "score": 23,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 16.8,
+          "cost_per_task_usd": 1.07
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "High",
+          "score": 14,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 11.4,
+          "cost_per_task_usd": 0.91
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "Medium",
+          "score": 15,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 12.1,
+          "cost_per_task_usd": 0.84
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "Low",
+          "score": 11,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 10.0,
+          "cost_per_task_usd": 0.66
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "Max",
+          "score": 6,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 3.8,
+          "cost_per_task_usd": 0.06
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "XHigh",
+          "score": 6,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 4.2,
+          "cost_per_task_usd": 0.04
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "High",
+          "score": 3,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 2.3,
+          "cost_per_task_usd": 0.03
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "Medium",
+          "score": 2,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 1.5,
+          "cost_per_task_usd": 0.02
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "Low",
+          "score": 0,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 0.0,
+          "cost_per_task_usd": 0.02
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "DeepSeek V4.1 Flash",
+          "rung_as_written": "Max",
+          "score": 14,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 6.9,
+          "cost_per_task_usd": 0.08
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "DeepSeek V4.1 Flash",
+          "rung_as_written": "High",
+          "score": 11,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 5.8,
+          "cost_per_task_usd": 0.08
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "DeepSeek V4.1 Flash",
+          "rung_as_written": "None",
+          "score": 2,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 1.1,
+          "cost_per_task_usd": 0.04
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Kimi K3.1 Pro",
+          "rung_as_written": "Max",
+          "score": 45,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 19.0,
+          "cost_per_task_usd": 0.77
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Kimi K3.1 Pro",
+          "rung_as_written": "High",
+          "score": 17,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 11.0,
+          "cost_per_task_usd": 0.32
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Kimi K3.1 Pro",
+          "rung_as_written": "Low",
+          "score": 3,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 1.8,
+          "cost_per_task_usd": 0.27
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 3.8 Flash",
+          "rung_as_written": "High",
+          "score": 18,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 10.2,
+          "cost_per_task_usd": 0.78
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 3.8 Flash",
+          "rung_as_written": "Medium",
+          "score": 12,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 7.4,
+          "cost_per_task_usd": 0.67
+        },
+        {
+          "source_url": "https://zapier.com/benchmarks",
+          "benchmark": "AutomationBench",
+          "version": "1.5.3 (pass^5, 100 tasks x 5 trials)",
+          "model_as_written": "Gemini 3.8 Flash",
+          "rung_as_written": "Low",
+          "score": 4,
+          "interval": null,
+          "source_date": "2026-12-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Zapier",
+          "harness": "uniform",
+          "mastery_pct": 2.6,
+          "cost_per_task_usd": 0.39
+        }
+      ]
+    },
+    "official_terminal_bench_4_1": {
+      "cf1_role": "within-arm sanity check only (not a CF1 cross-arm anchor: vendor-agent harness differs per arm and Claude rows exist only at max)",
+      "rows": [
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Opus 5.5",
+          "rung_as_written": "max",
+          "score": 65.8,
+          "interval": "+-3.1",
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Fable 5.2",
+          "rung_as_written": "max",
+          "score": 65.8,
+          "interval": "+-2.8",
+          "source_date": "2026-11-09",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "high",
+          "score": 64.5,
+          "interval": "+-3.2",
+          "source_date": "2026-10-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Antigravity CLI"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Sonnet 5.5",
+          "rung_as_written": "max",
+          "score": 63.9,
+          "interval": "+-3.0",
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "xhigh",
+          "score": 61.2,
+          "interval": "+-2.8",
+          "source_date": "2026-11-18",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Antigravity CLI"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Kimi K3.1 Pro",
+          "rung_as_written": "max",
+          "score": 59.7,
+          "interval": "+-4.2",
+          "source_date": "2026-10-24",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "high",
+          "score": 56.4,
+          "interval": "+-3.0",
+          "source_date": "2026-11-12",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Antigravity CLI"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Gemini 4 Argon",
+          "rung_as_written": "high",
+          "score": 55.5,
+          "interval": "+-2.8",
+          "source_date": "2026-09-30",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Antigravity CLI"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "GLM 5.4",
+          "rung_as_written": "max",
+          "score": 44.2,
+          "interval": "+-3.4",
+          "source_date": "2026-12-02",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "GLM-5.3",
+          "rung_as_written": "max",
+          "score": 41.2,
+          "interval": "+-3.3",
+          "source_date": "2026-08-14",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Haiku 5.5",
+          "rung_as_written": "max",
+          "score": 40.0,
+          "interval": "+-3.6",
+          "source_date": "2026-10-07",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "DeepSeek V4.1 Flash 1017",
+          "rung_as_written": "max",
+          "score": 38.5,
+          "interval": "+-3.8",
+          "source_date": "2026-10-17",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Hy4",
+          "rung_as_written": "max",
+          "score": 37.9,
+          "interval": "+-3.5",
+          "source_date": "2026-11-04",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "GLM-5.3-Flash",
+          "rung_as_written": "max",
+          "score": 37.0,
+          "interval": "+-3.6",
+          "source_date": "2026-08-26",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "MiMo V2.6 Pro",
+          "rung_as_written": "none",
+          "score": 27.0,
+          "interval": "+-3.6",
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "mini-swe-agent"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "MiMo V2.6 Flash",
+          "rung_as_written": "none",
+          "score": 16.1,
+          "interval": "+-3.4",
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "mini-swe-agent"
+        }
+      ]
+    },
+    "anthropic_sonnet_5_5_vendor": {
+      "cf1_role": "vendor evidence only (vendor-reported, favours Anthropic; non-decisive)",
+      "footnote_2": "Artificial Analysis ran GDPval-AA and AA-Briefcase on a pre-release deployment of Sonnet 5.5 on the Claude Platform with a bug that could degrade structured-output responses; Anthropic expects any effect to be small and understate performance (fixed since).",
+      "rows": [
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "Terminal-Bench 4.0",
+          "version": "4.0",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "not stated",
+          "score": 70.6,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": null
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "Terminal-Bench 4.0",
+          "version": "4.0",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "Xhigh (footnote 1)",
+          "score": 66.4,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": null
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "Terminal-Bench 4.0",
+          "version": "4.0",
+          "model_as_written": "Claude Sonnet 5",
+          "rung_as_written": "not stated",
+          "score": 10.3,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": null
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "FrontierCode 1.1 (Main)",
+          "version": "1.1",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Xhigh",
+          "score": 52.1,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "not FrontierCode-AA 2.0"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "FrontierCode 1.1 (Main)",
+          "version": "1.1",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Max",
+          "score": 46.2,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "not FrontierCode-AA 2.0"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "FrontierCode 1.1 (Main)",
+          "version": "1.1",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "not stated",
+          "score": 54.4,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "not FrontierCode-AA 2.0"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "GDPval-AA",
+          "version": "v2.1",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "not stated",
+          "score": 1844,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "non-decisive vendor row"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "GDPval-AA",
+          "version": "v2.1",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "not stated",
+          "score": 1846,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "non-decisive vendor row"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "AA-Briefcase",
+          "version": "v1.1",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "not stated",
+          "score": 1811,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "non-decisive vendor row"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "AA-Briefcase",
+          "version": "v1.1",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "not stated",
+          "score": 1822,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "non-decisive vendor row"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "Humanity's Last Exam (with tools)",
+          "version": "HLE with tools",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "not stated",
+          "score": 64.5,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "not HLE-Diamond"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "Humanity's Last Exam (with tools)",
+          "version": "HLE with tools",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "not stated",
+          "score": 67.7,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": "not HLE-Diamond"
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "OSWorld",
+          "version": "2.1 (partial)",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "not stated",
+          "score": 80.1,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": null
+        },
+        {
+          "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
+          "benchmark": "OSWorld",
+          "version": "2.1 (partial)",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "not stated",
+          "score": 81.8,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Anthropic (vendor-reported)",
+          "harness": "vendor-agent",
+          "note": null
+        }
+      ]
+    },
+    "arc_agi_2_official": {
+      "rows": [
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "High",
+          "score": 93.33,
+          "interval": null,
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-09",
+          "evaluator": "ARC Prize",
+          "harness": "uniform",
+          "note": "card headline best score"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "XHigh",
+          "score": 92.5,
+          "interval": null,
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-09",
+          "evaluator": "ARC Prize",
+          "harness": "uniform",
+          "note": "router D=3 Opus rung"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "Max",
+          "score": 91.67,
+          "interval": null,
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-09",
+          "evaluator": "ARC Prize",
+          "harness": "uniform",
+          "note": "M1 rung; old 91.7 anchor"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "DeepSeek V4.1 Flash 1017",
+          "rung_as_written": "Max",
+          "score": 78.1,
+          "interval": null,
+          "source_date": "2026-10-17",
+          "fetch_date": "2026-12-09",
+          "evaluator": "ARC Prize",
+          "harness": "uniform",
+          "note": "78.06% raw"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "GLM-5.3-Flash",
+          "rung_as_written": "Max",
+          "score": 65.8,
+          "interval": null,
+          "source_date": "2026-08-26",
+          "fetch_date": "2026-12-09",
+          "evaluator": "ARC Prize",
+          "harness": "uniform",
+          "note": "65.83% raw"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Argon",
+          "rung_as_written": "High",
+          "score": 91.3,
+          "interval": null,
+          "source_date": "2026-10-13",
+          "fetch_date": "2026-12-09",
+          "evaluator": "ARC Prize",
+          "harness": "uniform",
+          "note": "91.25% raw"
+        }
+      ]
+    },
+    "vals_tb_science_0_1": {
+      "rows": [
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "DeepSeek V4.1 Flash",
+          "rung_as_written": "Max",
+          "score": 1.43,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "GLM 5.3 Flash",
+          "rung_as_written": "Max",
+          "score": 2.86,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "GLM 5.3",
+          "rung_as_written": "Max",
+          "score": 5.71,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "MiMo V2.6 Pro",
+          "rung_as_written": "none (single-rung)",
+          "score": 2.86,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "MiMo V2.6 Flash",
+          "rung_as_written": "none (single-rung)",
+          "score": 4.29,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "Gemini 4 Argon",
+          "rung_as_written": "High",
+          "score": 48.57,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "n/p",
+          "score": 50.0,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        },
+        {
+          "source_url": "https://vals.ai/benchmarks/terminal-bench-science",
+          "benchmark": "Terminal-Bench-Science",
+          "version": "0.1",
+          "model_as_written": "Claude Opus 5.5",
+          "rung_as_written": "n/p",
+          "score": 50.0,
+          "interval": null,
+          "source_date": "2026-12-03",
+          "fetch_date": "2026-12-09",
+          "evaluator": "Vals AI",
+          "harness": "uniform",
+          "agent_harness": "Mini-SWE-agent"
+        }
+      ]
     }
   }
 }
