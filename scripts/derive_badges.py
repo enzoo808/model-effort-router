@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive the `✅ RECOMMENDED AI` badge table by Rule CF1 (capability first, iteration-49).
+"""Derive the `✅ RECOMMENDED AI` badge table by Rule CF1 (capability first, iteration-50).
 
     python scripts/derive_badges.py             # print the table and the variants
     python scripts/derive_badges.py --table     # the SKILL.md badge table, exactly as shipped
@@ -8,21 +8,23 @@
     python scripts/derive_badges.py --selftest  # CF1 unit cases
 
 Inputs (all in skill/opencode-evidence.json, nothing is typed by hand):
-  claude        the Claude line's AA rows at the rungs the router writes (read 8 Dec 2026)
-  antigravity   Gemini 4 Neon / Carbon / Hydrogen at every picker rung (read 8 Dec 2026); the line itself is
-                derive_antigravity_rows.py (Rule AG2)
+  claude        the Claude line's AA rows (read 8 Dec 2026) + Zapier 1.5.3 pass^5 at the rungs the router writes
+  antigravity   Gemini 4 Neon / Carbon / Hydrogen at every picker rung (AA 8 Dec 2026 + Zapier 1.5.3 pass^5); the
+                line itself is derive_antigravity_rows.py (Rule AG2)
   anchors       the OpenCode pool's rows (`#1` of the VR1 pair from derive_opencode_rows.py, at its written rung)
 
 Rule CF1, step by step (the three lines that name a model: Claude, Antigravity, OpenCode `#1`):
   1. Anchors = the row's own Step 2 anchors (B1) that at least two candidates publish at the rung each line
      runs (same version only). perf(c) = mean over c's anchors of c's score ÷ the best candidate's (Elo rows:
      2 ÷ (1 + 10^((best − m)/400)); lower-better rows best ÷ score; the Omniscience INDEX never feeds perf).
-  2. A candidate takes the badge from the fixed order only on a CLEAN lead: perf >= 1.05 × every other AND
-     the lead holds on at least two agreeing anchors (BD1) with no anchor led by another candidate by 1.05.
-  3. A lead on one anchor, on one evaluator or on disagreeing anchors is a tie at R <= 2 (fixed order
-     OpenCode, Antigravity, Claude; Evidence says `tie` and names the single-anchor leader in <= 12 words).
-     At R = 3, an unopposed single-anchor lead (one anchor leads by 1.05, none disagrees) still decides
-     with `low-confidence` (`†`). A candidate with no anchor at all or within 1.05 also ties (fixed order).
+  2. A candidate takes the badge from the fixed order only on a PAIRWISE CLEAN lead: perf >= 1.05 × every other
+     AND for every other rated candidate, the lead holds (>= 1.05 ×, same direction) on at least two anchors
+     that rate BOTH of them (BD1) with no such shared anchor led by that rival by 1.05.
+  3. A lead on one anchor, on one evaluator, on disagreeing anchors, or without >= 2 shared agreeing anchors
+     against every rival is a tie at R <= 2 (fixed order OpenCode, Antigravity, Claude; Evidence says `tie` and
+     names the single-anchor leader in <= 12 words). At R = 3, an unopposed single-anchor lead (each rival trailed
+     on at least one shared anchor, none opposing) still decides with `low-confidence` (`†`). A candidate with no
+     anchor at all or within 1.05 also ties (fixed order).
 
 `scripts/check_opencode_pool.py` and `scripts/check_antigravity.py` fail unless SKILL.md, the policy mirror
 and opencode-benchmarks.md equal what this script derives.
@@ -44,7 +46,7 @@ POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 
 LEAD = 1.05
 ORDER = ["OpenCode", "Antigravity", "Claude"]          # the tie order
-EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"]}        # Step 2 anchors beyond the Antigravity set
+EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"], "workflow-automation": ["Zapier AutomationBench 1.5.3 (pass^5)"]}        # Step 2 anchors beyond the Antigravity set
 OC_ALIAS = {"AA AutomationBench-AA": "AA AutomationBench", "MLCR-AA (read 8 Dec 2026)": None}
 ELO = {"AA-Briefcase", "GDPval-AA (Elo)"}
 NONRATIO = {"AA-Omniscience v1.1 index"}
@@ -56,6 +58,7 @@ SHORT_ANCHOR = {"AA Terminal-Bench 4.0": "TB 4.0", "AA FrontierCode-AA 2.0": "Fr
                 "AA-HLE-Diamond": "HLE-Diamond", "AA-CritPt v2 (Hard)": "CritPt v2",
                 "AA-Terminal-Bench-Science 0.1": "TB-Science", "AA-Briefcase": "AA-Briefcase",
                 "GDPval-AA (Elo)": "GDPval-AA", "AA AutomationBench-AA": "AutomationBench-AA",
+                "Zapier AutomationBench 1.5.3 (pass^5)": "Zapier 1.5.3 pass^5",
                 "MLCR-AA (read 8 Dec 2026)": "MLCR-AA", "GDP.pdf": "GDP.pdf",
                 "AA-Omniscience v1.1 accuracy": "Omniscience accuracy",
                 "AA-Omniscience v1.1 hallucination rate (lower better)": "Omniscience hallucination",
@@ -137,6 +140,8 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2") ->
     used, perfs = [], {c: [] for c in cands}
     detail = {}
     dirs = {}
+    raw_vals = {}
+    hbs = {}
     for a in anchors:
         vals = {c: cands[c]["get"](a) for c in cands}
         vals = {c: v for c, v in vals.items() if v is not None}
@@ -145,6 +150,8 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2") ->
         hb = a not in ("AA-Omniscience v1.1 hallucination rate (lower better)",)
         rat = ratio(a, hb, vals)
         used.append(a)
+        raw_vals[a] = vals
+        hbs[a] = hb
         detail[a] = {c: (vals[c][0], round(rat[c], 3)) for c in vals}
         dirs[a] = anchor_direction(a, vals, rat)
         for c, rate in rat.items():
@@ -160,12 +167,35 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2") ->
         w = band[0]
         agree = sum(1 for a in used if dirs[a] == w)
         against = sum(1 for a in used if dirs[a] not in (None, w))
-        if agree >= 2 and against == 0:
+        pairwise_clean = True
+        pairwise_unopposed = True
+        any_pair_against = False
+        for rival in cands:
+            if rival == w:
+                continue
+            p_agree = 0
+            p_against = 0
+            for a in used:
+                if w in raw_vals[a] and rival in raw_vals[a]:
+                    sub_v = {w: raw_vals[a][w], rival: raw_vals[a][rival]}
+                    sub_r = ratio(a, hbs[a], sub_v)
+                    pd = anchor_direction(a, sub_v, sub_r)
+                    if pd == w:
+                        p_agree += 1
+                    elif pd == rival:
+                        p_against += 1
+            if p_against > 0:
+                any_pair_against = True
+            if p_agree < 2 or p_against > 0:
+                pairwise_clean = False
+            if p_agree < 1 or p_against > 0:
+                pairwise_unopposed = False
+        if pairwise_clean:
             res.update(kind="lead", arm=w, low=False, why="lead")
-        elif r == "3" and agree == 1 and against == 0:
+        elif r == "3" and agree >= 1 and against == 0 and pairwise_unopposed:
             res.update(kind="lead", arm=w, low=True, why="r3_single")
         else:
-            why = "single" if (agree == 1 and against == 0) else "split"
+            why = "split" if (against > 0 or any_pair_against) else "single"
             res.update(kind="tie", arm=[c for c in ORDER if c in cands][0], why=why, low=False, leader=w)
     else:
         res.update(kind="tie", arm=[c for c in ORDER if c in band][0], why="band", low=False, band=band)
@@ -325,17 +355,20 @@ def diff_lines(base, other, label):
 
 def markdown(out, ag_res, data, policy) -> list[str]:
     base, ana, m1, nc = variants(data, policy, ag_res)
-    L = ["## 31. The badge table, derived (Rule CF1, iteration-49)", "",
+    L = ["## 31. The badge table, derived (Rule CF1, iteration-50)", "",
          "Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of "
-         "`opencode-evidence.json` (AA rows read 8 Dec 2026; the OpenCode rows were read 1 Dec 2026 and re-checked against the "
-         "live AA pages on 8 Dec; each model at the rung it writes). No figure is typed by hand and "
-         "`scripts/check_antigravity.py` fails if this section drifts. Each cell lists the three lines (the Claude line, the "
-         "Antigravity line, OpenCode `#1`, each at the rung it runs), every Step 2 anchor that at least two of them publish "
-         "with the score and its ratio to the best, the mean ratio (perf) and the order. Clean `lead` = perf at least 1.05 × the "
-         "next on two or more agreeing anchors with none opposing (BD1); `†` = `R = 3` single unopposed anchor lead (`low-confidence`); "
-         "`=` / `tie` = within 1.05, unrated, or a single-anchor / one-evaluator / disagreeing-anchor lead at `R ≤ 2` (fixed order OpenCode, "
-         "Antigravity, Claude). The order is CF1 run on all three lines, then on the two left, so an arm that drops out "
-         "(a stated limit, a gate) simply skips ahead.", "",
+         "`opencode-evidence.json` (AA rows read 8 Dec 2026 and re-verified 9 Dec; OpenCode rows read 1 Dec 2026 and re-checked "
+         "against live AA pages 8 Dec; Zapier AutomationBench 1.5.3 pass^5 captured 9 Dec; each model at the rung it writes). "
+         "No figure is typed by hand and `scripts/check_antigravity.py` fails if this section drifts. Each cell lists the three lines "
+         "(the Claude line, the Antigravity line, OpenCode `#1`, each at the rung it runs), every Step 2 anchor that at least two of "
+         "them publish with the score and its ratio to the best, the mean ratio (perf) and the order. Clean `lead` = perf at least "
+         "1.05 × every other AND pairwise lead (>= 1.05 ×) on two or more agreeing anchors rating both the winner and each rival with "
+         "none opposing (BD1); `†` = `R = 3` unopposed single-anchor lead (`low-confidence`); `=` / `tie` = within 1.05, unrated, or "
+         "lacking two shared agreeing anchors against any rival at `R ≤ 2` (fixed order OpenCode, Antigravity, Claude). Official "
+         "Terminal-Bench 4.1 uses per-vendor agent harnesses and lists Claude only at `max`, so it serves only as a within-arm sanity "
+         "check (pool order GLM-5.3 41.2 > DeepSeek 1017 38.5 ≈ Hy4 37.9 ≈ GLM-5.3-Flash 37.0 > MiMo-V2.6-Pro 27.0 > Flash 16.1; "
+         "Gemini D=3 Neon 61.2 / Carbon 64.5 > Hydrogen 56.4), not a CF1 cross-arm anchor. The order is CF1 run on all three lines, "
+         "then on the two left, so an arm that drops out (a stated limit, a gate) simply skips ahead.", "",
          "Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-confidence` as the table says (when `=` had a "
          "single-anchor leader at `R ≤ 2`, name that leader on its anchor in ≤ 12 words); a figure is quoted only from the table below.", ""]
     for row in ROW_ORDER:
@@ -396,6 +429,19 @@ def selftest() -> list[str]:
     r = cf1(mk({"Claude": {"h": t(50)}, "Antigravity": {"h": t(10)}, "OpenCode": {"h": t(25)}}), "r", ["h"], r="3")
     if (r["arm"], r["kind"], r["low"]) != ("Claude", "lead", True):
         fails.append("unit6: R=3 Claude 50 vs 10 / 25 decides with low-confidence; got %s" % r)
+    # Pairwise clean-lead tests:
+    # unit7a: Claude beats Antigravity cleanly on x & y (2 shared anchors), but OpenCode only publishes x (1 shared anchor) -> tie at R<=2
+    r = cf1(mk({"Claude": {"x": t(80), "y": t(80)}, "Antigravity": {"x": t(50), "y": t(50)}, "OpenCode": {"x": t(60)}}), "r", ["x", "y"], r="le2")
+    if (r["arm"], r["kind"], r["low"], r.get("leader")) != ("OpenCode", "tie", False, "Claude"):
+        fails.append("unit7a: pairwise clean over AG but only 1 shared anchor with OC -> tie, OpenCode first; got %s" % r)
+    # unit7b: same as unit7a at R=3 -> Claude decides with low-confidence (†)
+    r = cf1(mk({"Claude": {"x": t(80), "y": t(80)}, "Antigravity": {"x": t(50), "y": t(50)}, "OpenCode": {"x": t(60)}}), "r", ["x", "y"], r="3")
+    if (r["arm"], r["kind"], r["low"]) != ("Claude", "lead", True):
+        fails.append("unit7b: pairwise clean over AG and 1 unopposed shared anchor with OC at R=3 -> Claude low-confidence; got %s" % r)
+    # unit7c: Claude leads both Antigravity and OpenCode on both shared anchors -> clean lead
+    r = cf1(mk({"Claude": {"x": t(80), "y": t(80)}, "Antigravity": {"x": t(50), "y": t(50)}, "OpenCode": {"x": t(60), "y": t(60)}}), "r", ["x", "y"], r="le2")
+    if (r["arm"], r["kind"], r["low"]) != ("Claude", "lead", False):
+        fails.append("unit7c: both rivals beaten on 2 shared anchors -> clean lead Claude; got %s" % r)
     return fails
 
 
