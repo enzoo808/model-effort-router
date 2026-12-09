@@ -36,3 +36,10 @@
 | `f1` | changed `D=2` (`knowledge-work`) | PASS | — | — | Sonnet 5.5 `high`, Hydrogen `high`, OpenCode `low-confidence` badge |
 | `z1` | changed `D=2` `R=3` (`research-synthesis`) | PASS | — | — | Sonnet 5.5 `high`, Hydrogen `high`, Antigravity `low-confidence` badge |
 | `a2` | changed `D=1` (summary) | PASS | — | — | Haiku 5.5 `medium`, Hydrogen `low`, OpenCode tie badge |
+
+
+## Pending Sonnet 5.5 cold run — iteration-49 delta (16 ids, 2 batches of 8)
+
+See also [`../iteration-49/coldrun-list.md`](../iteration-49/coldrun-list.md) for the 16 evals changed by iteration-49:
+- Batch A (8): `c2`, `d1`, `v1`, `ter1`, `m1`, `ar1`, `r1`, `x1`
+- Batch B (8): `kw2`, `kw2tr`, `e1`, `f1`, `u1`, `kw1`, `ag4`, `np6` (`[NP6-UNCONFIRMED]`)

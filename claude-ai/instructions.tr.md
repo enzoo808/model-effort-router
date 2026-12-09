@@ -1,6 +1,6 @@
 # Claude.ai Proje Talimatı
 
-<!-- routing-policy-version: iteration-48 -->
+<!-- routing-policy-version: iteration-49 -->
 
 > **Bu artık fallback yöntemi.** claude.ai 29 Temmuz 2026 itibarıyla native
 > custom Skills destekliyor (Settings > Features > Custom Skills, Pro/Max/
@@ -8,7 +8,7 @@
 > üretilen `dist/model-secici.zip`'i yükle, her sohbette otomatik çalışır,
 > tek bir Project'e bağlı kalmaz. Bu dosyayı yalnızca code execution
 > kapalıysa/yoksa kullan. Bkz. `README.md` → "claude.ai / Claude Desktop".
-> **8 Aralık 2026 (iteration-47):** rozet artık **yetenek-öncelikli** (Kural CF1): Claude satırı, Antigravity satırı ve OpenCode `#1` görevin kendi çıpalarında, her birinin koştuğu kademede karşılaştırılır; SM1 ve AG3 kalktı, kota rozeti belirlemez (kullanıcı kotayı kendisi yönlendirir ve bir limit dolunca söyler); `AG-OPT: confirmed` gönderilen değerdir; her cevap dört satırı da yazar (kapalı bir kol da satırını yazar). Aşağıdaki eski iterasyon notları tarihçedir.
+> **9 Aralık 2026 (iteration-49):** tek-çıpa önceliği artık `R ≤ 2`'de rozeti almaz: Kural CF1'de aday sabit sıradan rozeti yalnız **temiz** iki-çıpalı bir öncelikle (BD1, çelişen çıpa yok) alır; `R ≤ 2`'deki tek çıpa / tek değerlendirici / çelişen çıpa eşitliktir (sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır), yalnız `R = 3`'te tek uyumlu ölçüm hâlâ karar verir (`low-confidence`, `†`). `D = 3` bu yüzden `R ≤ 2` ve `R = 3` sütunlarına ayrıldı. Aşağıdaki eski iterasyon notları tarihçedir.
 > **6 Ekim 2026 (iteration-21):** ikinci kol Codex'ten **OpenCode Go**'ya geçti.
 > **8 Ekim 2026 (iteration-22):** **Claude Haiku 5.5** (7 Eki) Haiku 4.5'in yerini aldı — hafif-kota seçimi (Kural H1).
 > **14 Ekim 2026 (iteration-23):** OpenCode **varsayılan** (Kural SM1) ve havuz **fiyat-performans katmanına** daraltıldı (Kural BUD1).
@@ -42,7 +42,7 @@ eforuyla** söyle — ikisi birlikte, tek kısa çıktıda — ve `✅ RECOMMEND
 **prompt için en iyi çalışan modelin ekosistemine** (Kural CF1). OpenCode kolunda önce görev için
 iki modeli **seç**, sonra her birinin eforunu belirle.
 
-**Karar prensibi.** Her kol satırı kendi kolu için en uygun (*fit*) seçimdir ve diğer ikisinden bağımsızdır — görev için yeterli, işin gerektirdiğinden daha güçlü veya pahalı olmayan ve işi yapamayacak kadar küçük olmayan (Claude derinlik sınıfıyla, Antigravity aynı sınıflarla, OpenCode VR1 ile). Kural CF1 sonra bu üç uygun satırı görevin kendi çıpalarında, her birinin koştuğu kademede karşılaştırır; kota rozeti belirlemez. OpenCode'un içinde çifti fiyat-performans katmanından (CAP1, VR1) seç:
+**Karar prensibi.** Her kol satırı kendi kolu için en uygun (*fit*) seçimdir ve diğer ikisinden bağımsızdır — görev için yeterli, işin gerektirdiğinden daha güçlü veya pahalı olmayan ve işi yapamayacak kadar küçük olmayan (Claude derinlik sınıfıyla, Antigravity aynı sınıflarla, OpenCode VR1 ile). Kural CF1 sonra bu üç uygun satırı görevin kendi çıpalarında, her birinin koştuğu kademede karşılaştırır: aday rozeti yalnız temiz bir iki-çıpalı öncelikle (BD1) — ya da `R = 3`'te tek uyumlu ölçümle — alır, aksi halde sabit sıra OpenCode, Antigravity, Claude belirler; kota rozeti belirlemez. OpenCode'un içinde çifti fiyat-performans katmanından (CAP1, VR1) seç:
 göreve özgü capability sınırında kalan EN DÜŞÜK kotalı model × efor kombinasyonu. Bu **"hep en ucuz"** değil, **"hep en güçlü"** değil,
 **"en yüksek benchmark kazanır"** hiç değil.
 
@@ -626,7 +626,7 @@ Model adlandıran üç satırı — **Claude satırı**, **Antigravity satırı*
 <!-- /rule:B1 -->
 
 <!-- rule:BD1 -->
-**BD1 · uyuşan ölçümler.** Bir CF1 önceliği `low-confidence` taşımaz **yalnız** birbirini doğrulayan **en az iki bağımsız ölçüm** varsa — bağımsız bir değerlendiricinin iki çıpadaki koşusu **veya** rakibi lehine olan bir vendor tablosu — biri en az A/B kademesinde, ve **çelişen hiçbiri**. Aynı benchmark'ın ikinci sayfada yeniden yayımlanması tek ölçümdür, eşitlik muhalefet değildir, aggregate hiç sayılmaz. Tek çıpada ya da tek değerlendiricide öncelik yine karar verir ve `Evidence:` `low-confidence` der.
+**BD1 · uyuşan ölçümler.** Temiz bir CF1 önceliği, perf'in diğer her adayın en az 1,05 katı olmasını ve en az iki bağımsız ölçümün uyuşmasını gerektirir — bağımsız bir değerlendiricinin iki çıpadaki koşusu **veya** rakibi lehine olan bir vendor tablosu — biri en az A/B kademesinde, ve hiçbir çıpada başka adayın 1,05 ile önde olmaması. Aynı benchmark'ın ikinci sayfada yeniden yayımlanması tek ölçümdür, eşitlik muhalefet değildir, aggregate hiç sayılmaz. Tek çıpada, tek değerlendiricide ya da çelişen çıpalarda kalan öncelik `R ≤ 2`'de karar vermez (eşitlik → sabit sıra); yalnız `R = 3`'te tek uyumlu ölçüm hâlâ karar verir (`low-confidence`).
 <!-- /rule:BD1 -->
 
 <!-- rule:MECH1 -->
@@ -636,42 +636,42 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 <!-- /rule:MECH1 -->
 
 <!-- rule:CF1 -->
-**CF1 · yetenek-öncelikli rozet.** Adaylar model adlandıran satırlardır — Claude, Antigravity, OpenCode `#1` — her biri koştuğu kademede. **(a)** Reddeden (Adım 1), önerilmez diye işaretli (AG1) ya da bağlam penceresi yetmeyen kol çıkar; tek kol kalırsa rozet onundur; MECH1 ve aşağıdaki `D ≤ 1` satırı yine geçerli. **(b)** Kullanıcı bir kolun limitinin dolduğunu ya da dolmak üzere olduğunu söylerse o kol karşılaştırmadan çıkar (satırı yine yazılır, rozetsiz) ve `Evidence:` onu adlandırır. **(c)** Satırın kendi Adım 2 çıpalarından (B1), en az iki adayın o kademelerde yayımladıklarını al, yalnız aynı sürüm; her adayı en iyiye göre puanla (Elo satırları `2 ÷ (1 + 10^((best − m)/400))`, düşük-iyi satırlar best ÷ score; oran ölçeği olmayan indeks hiç sayılmaz); perf = adayın çıpaları üzerinden ortalama. Bir aday, perf'i diğer her adayın en az 1,05 katıysa öndedir; iki uyuşan çıpada önde olmak temizdir (BD1), tek çıpada, tek değerlendiricide ya da çelişen çıpalarda önde olmak yine karar verir ve `Evidence:` `low-confidence` der. **(d)** 1,05 içinde ya da bir aday hiç çıpa yayımlamıyorsa eşitliktir: sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve sırayı adlandırır. **(e)** Belirtilmiş bir yetersizlik rozeti yetmeyen koldan Claude satırına taşır (OpenCode: Kural A1-OC); Claude yetmezliği Claude satırını yükseltir (Adım 7 kural 2), satırı yükseltilen seviyede n/p'dir ve rozet tablodaki ilk diğer kola, tabloda gösterilen işaretiyle gider.
+**CF1 · yetenek-öncelikli rozet.** Adaylar model adlandıran satırlardır — Claude, Antigravity, OpenCode `#1` — her biri koştuğu kademede. **(a)** Reddeden (Adım 1), önerilmez diye işaretli (AG1) ya da bağlam penceresi yetmeyen kol çıkar; tek kol kalırsa rozet onundur; MECH1 ve aşağıdaki `D ≤ 1` satırı yine geçerli. **(b)** Kullanıcı bir kolun limitinin dolduğunu ya da dolmak üzere olduğunu söylerse o kol karşılaştırmadan çıkar (satırı yine yazılır, rozetsiz) ve `Evidence:` onu adlandırır. **(c)** Satırın kendi Adım 2 çıpalarından (B1), en az iki adayın o kademelerde yayımladıklarını al, yalnız aynı sürüm; her adayı en iyiye göre puanla (Elo satırları `2 ÷ (1 + 10^((best − m)/400))`, düşük-iyi satırlar best ÷ score; oran ölçeği olmayan indeks hiç sayılmaz); perf = adayın çıpaları üzerinden ortalama. Bir aday sabit sıradan rozeti yalnız temiz bir öncelikle alır: perf ≥ 1,05 × diğer her aday VE en az iki uyuşan çıpa (BD1), başka adayın 1,05 ile önde olduğu çıpa yok. `R = 3`'te tek uyumlu ölçüm (bir çıpada 1,05, karşı çıkan yok) yine `low-confidence` ile karar verir. **(d)** 1,05 içinde, bir aday hiç çıpa yayımlamıyorsa ya da `R ≤ 2`'de öncelik tek çıpaya, tek değerlendiriciye veya çelişen çıpalara dayanıyorsa (`R = 3`'te de çelişen çıpalarda) eşitliktir: sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır (örn. "Hydrogen leads TB 4.0 alone"). **(e)** Belirtilmiş bir yetersizlik rozeti yetmeyen koldan Claude satırına taşır (OpenCode: Kural A1-OC); Claude yetmezliği Claude satırını yükseltir (Adım 7 kural 2), satırı yükseltilen seviyede n/p'dir ve rozet tablodaki ilk diğer kola, tabloda gösterilen işaretiyle gider.
 <!-- /rule:CF1 -->
 
-**Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir.
+**Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `R = 3`'te `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir.
 
 **Satırlar her hattın koştuğu kademede okunur** (Adım 5): Claude — `D = 2`'de Sonnet 5.5 `high`, `D = 3`'te amiral gemisi listesi dışında Sonnet 5.5 `xhigh`, listede Opus 5.5 `xhigh` (M1 altında `max`); Antigravity — AG2; OpenCode — yazılan kademesi. Yalnız başka bir kademede yayımlanan satır (AA'nın varsayılan Max listesi, Arena Agent, kademe belirtmeyen Vals) n/p'dir; MLCR-AA'nın yeni ölçeği havuzun eski ölçeğiyle asla karşılaştırılmaz. Rakamlar: AA, 8 Aralık 2026'da okundu; her hücreyi `scripts/derive_badges.py` türetir, sayılar `opencode-benchmarks.md` §31'de.
 
 ### Rozet tablosu
 
-| Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3` | Anchors (B1) |
-|---|---|---|---|---|
-| `agentic-code` | AG › CL † › OC | AG › CL † › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
-| `terminal-tool` | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | TB 4.0 |
-| `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
-| `knowledge-work` | OC † › CL † › AG | OC † › CL † › AG | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
-| `workflow-automation` | AG † › OC = › CL | AG † › OC = › CL | AG † › CL † › OC | AutomationBench-AA |
-| `long-context` | OC = › AG † › CL | OC = › AG † › CL | OC = › AG † › CL | MLCR-AA |
-| `research-synthesis` | AG † › OC = › CL | AG † › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
-| `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
-| `doc-data-understanding` | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | GDP.pdf |
-| anything else | AG † › CL † › OC | AG † › CL † › OC | AG † › CL † › OC | Index v5.0.2 |
+| Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` | Anchors (B1) |
+|---|---|---|---|---|---|
+| `agentic-code` | AG › OC = › CL | AG › OC = › CL | AG = › CL › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
+| `terminal-tool` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | TB 4.0 |
+| `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
+| `knowledge-work` | OC = › AG = › CL | OC = › CL † › AG | OC = › AG = › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
+| `workflow-automation` | OC = › AG = › CL | AG † › OC = › CL | OC = › AG = › CL | AG † › CL † › OC | AutomationBench-AA |
+| `long-context` | OC = › AG = › CL | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL | MLCR-AA |
+| `research-synthesis` | OC = › AG = › CL | AG † › OC = › CL | AG › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
+| `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
+| `doc-data-understanding` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | GDP.pdf |
+| anything else | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | Index v5.0.2 |
 
-`OC` OpenCode · `AG` Antigravity · `CL` Claude. **İlk kol rozeti alır**; ondan sonrakiler, bir kol çıktığında (CF1 a, b) kalandır. Kolun ardındaki `†`: önceliği tek çıpaya ya da çelişen iki çıpaya dayanır, `Evidence:` `low-confidence` der; `=`: eşitlik, `Evidence:` `tie` der; işaret yok: temiz öncelik. Son kolda işaret yoktur. Karşılaştırmaya yalnız OpenCode `#1` girer; `#2`'yi değiştiren bir kapı hücreyi değiştirmez. `D = 3`, `R ≤ 2` ve `R = 3` için aynıdır. **Amiral gemisi etiketinde `D = 3` salt-okuma analiz** (Claude satırı Sonnet 5.5 `xhigh`): aynı sıra, baştaki `=` orada temiz öncelik demektir. M1 altında `max` hiçbir hücreyi oynatmaz. **NC1 ile** Gemini 4 Argon, altı GM1 satırının sağ sütununda `#1`'dir (GM1) ve sıra şöyle olur:
+`OC` OpenCode · `AG` Antigravity · `CL` Claude. **İlk kol rozeti alır**; ondan sonrakiler, bir kol çıktığında (CF1 a, b) kalandır (`research-synthesis` `D = 2, R ≤ 2`'de Claude çıkarsa `{AG, OC}` iki çıpada da temiz AG verir). `†`: `R = 3`'te tek uyumlu çıpa önceliği, `Evidence:` `low-confidence` der; `=`: eşitlik (1,05 içi, puanlanmamış veya `R ≤ 2`'de tek/çelişen çıpa), `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır; işaretsiz: temiz öncelik. Son kolda işaret yoktur. Karşılaştırmaya yalnız OpenCode `#1` girer; `#2`'yi değiştiren bir kapı hücreyi değiştirmez. **Amiral gemisi etiketinde `D = 3` salt-okuma analiz** (Claude satırı Sonnet 5.5 `xhigh`): aynı sıra, baştaki `=` orada temiz öncelik demektir. M1 altında `max` hiçbir hücreyi oynatmaz. **NC1 ile** Gemini 4 Argon, altı GM1 satırının sağ sütununda `#1`'dir (GM1):
 
-| NC1, Argon `#1` | `D = 2`, `R = 3` | `D = 3` |
-|---|---|---|
-| `agentic-code` | AG † › OC † › CL | AG = › CL † › OC |
-| `terminal-tool` | OC † › AG † › CL | AG † › OC = › CL |
-| `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC |
-| `research-synthesis` | OC † › AG † › CL | OC † › AG › CL |
-| `workflow-automation` | OC = › AG † › CL | OC = › AG † › CL |
-| `science` | OC = › AG › CL | AG = › CL › OC |
+| NC1, Argon `#1` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` |
+|---|---|---|---|
+| `agentic-code` | OC = › AG › CL | AG = › OC = › CL | AG = › CL † › OC |
+| `terminal-tool` | OC † › AG † › CL | OC = › AG = › CL | AG † › OC = › CL |
+| `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC | AG = › CL › OC |
+| `research-synthesis` | OC † › AG † › CL | OC = › AG › CL | OC = › AG › CL |
+| `workflow-automation` | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL |
+| `science` | OC = › AG › CL | AG = › CL › OC | AG = › CL › OC |
 
 **`D ≤ 1`:** hiçbir capability satırı belirlemez; üç satır eşittir ve sıra `OC › AG › CL` — Claude seçimi ne olursa olsun (Haiku 5.5 dahil); Claude satırı yine ne çalıştıracağını söyler. **`latency-volume`** (ilk-token bağlı): `OC › CL` — Antigravity reddeder (AG1); DeepSeek V4.1 Flash 1017'de 142 t/s (eski revizyonda 222 t/s, TTFT 1.1 s; AA'nın ilk cevap token'ına 49.4 s'si akıl yürütmeyi sayar, başka bir ölçü); Haiku 5.5'in ölçülmüş ilk-token değeri yok. **`orchestration` veya `opusplan`a giden görev:** `CL` (MECH1; Claude çıkmışsa alttaki etiketin satırını oku).
 
-`Evidence:` önde olan kolu, tablonun son sütunundaki çıpa(lar)ı ve işaretlendiği gibi `tie` ya da `low-confidence`'ı söyler; bir kol çıktıysa hangisini ve nedenini söyler. Rakamı yalnız bu dosya basıyorsa yazar — asla rakam uydurma. Her iki kol aynı sonuca kapılandıysa ya da Adım 0 blokladıysa rozet yok.
+`Evidence:` önde olan kolu, tablonun son sütunundaki çıpa(lar)ı ve işaretlendiği gibi `tie` ya da `low-confidence`'ı söyler (`=` eşitlikte tek-çıpa liderini ≤ 12 kelimede adlandırır); bir kol çıktıysa hangisini ve nedenini söyler. Rakamı yalnız bu dosya basıyorsa yazar — asla rakam uydurma. Her iki kol aynı sonuca kapılandıysa ya da Adım 0 blokladıysa rozet yok.
 
 ## Çıktı formatı
 
@@ -685,7 +685,7 @@ Evidence: <tek cümle>
 ```
 
 - Rozet **ekosistem etiketinden hemen sonra** durur; çıktıda **tam bir** rozet.
-- `Evidence:` **tek cümle**, en fazla **1–2** sinyal. **`†` öncelik ya da "başka her şey" satırı `low-confidence` içermek ZORUNDA; `=` eşitlik `tie` içermek ZORUNDA.**
+- `Evidence:` **tek cümle**, en fazla **1–2** sinyal. **`R = 3`'te `†` öncelik `low-confidence` içermek ZORUNDA; `=` eşitlik `tie` içermek ZORUNDA (tek-çıpa liderini ≤ 12 kelimede adlandırır).**
 - Her Claude ve OpenCode modeli efor alır; OpenCode'ta (varyantı olmayan MiMo-V2.6 için `default`). OpenCode kapıdan reddederse:
   `OpenCode: use Claude — <neden>` (model yok, `#` yok).
 
@@ -738,9 +738,9 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Prod'da ara sıra düşen race condition'ı bul"* (D3DIAG → D=3; yeniden üretim ve bisect artefaktı sürer → amiral gemisi listesi)
 ```
 Claude: Opus 5.5 · effort: xhigh
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh
-OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high
-Evidence: Reproducing the race reads terminal-tool with deep-reasoning; Neon xhigh leads Terminal-Bench 4.0 (63.6 against Opus 5.5 xhigh 59.6) on one anchor, so low-confidence.
+Antigravity: Gemini 4 Neon · effort: xhigh
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high
+Evidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
 ⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 
@@ -749,7 +749,7 @@ Evidence: Reproducing the race reads terminal-tool with deep-reasoning; Neon xhi
 Claude: Sonnet 5.5 · effort: high
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
-Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while Sonnet leads accuracy (50.3% vs 48.2%): low-confidence.
+Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while accuracy ties within 1.05: low-confidence.
 Do not apply without human review.
 ```
 
@@ -758,7 +758,7 @@ Do not apply without human review.
 Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
-Evidence: A finished deck is knowledge-work; OpenCode leads on GDPval-AA (DeepSeek 1745.77 vs Sonnet high 1552, Hydrogen n/p) while Sonnet leads AA-Briefcase (1631.9): low-confidence.
+Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
 ```
 
@@ -777,7 +777,7 @@ Do not apply without human review.
 Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
-Evidence: The finished memo is knowledge-work; OpenCode leads on GDPval-AA (DeepSeek 1745.77 vs Sonnet high 1552, Hydrogen n/p) while Sonnet leads AA-Briefcase (1631.9): low-confidence.
+Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
 ```
 
@@ -805,4 +805,4 @@ Clarify: which file or function is broken, what does it do now, and what should 
 
 ---
 
-*Senkron: `skill/SKILL.md` **iteration-48** (8 Aralık 2026). iteration-48 AG1'i yeniden yazdı (Antigravity satırı her zaman en iyi modeli ve kademeyi yazar, kapı tetiklenince ` — not recommended: <gerekçe>` ekler, yalnız TG1 `use Claude` yazar) ve AG2'yi Claude satırının derinlik sınıflarıyla eşitledi (`D ≤ 1`: Hydrogen `low`; `D = 2`: Hydrogen `high`; `D = 3`: Carbon `high` ve Neon `xhigh` arasından en yüksek perf). iteration-47: iteration-47 rozeti yetenek-öncelikli yaptı (Kural CF1; SM1 ve AG3 kalktı), `BD1`/`PO1`/`CAP1`/`A1-OC`/`AG1`/`AG2` yeniden yazıldı, rozet tablosu üç satırın sırasını gösterir ve `scripts/derive_badges.py` ile türetilir, `AG-OPT: confirmed`, her cevap dört satırı yazar. Önceki: iteration-46 bu aynaya Antigravity kolunu (Kurallar AG1–AG3, dört satırlı çıktı, `AG-OPT` sabiti, türetilmiş Adım 4-AG tablosu) ekledi; Step 4-OC kanıt sütunu ve havuz notları `SKILL.md`'de kısaltıldı (bu aynada zaten özetti). iteration-45: iteration-45 bu aynaya GLM-5.4 ve MiniMax M4'ü (katman P, `görev/ay` n/p), Step 5'in USD 60 sınırlı-süre tavanını ve SubQ Savant 1.4 Free'yi (asla seçilmez) taşıdı; çiftler ve altın cevaplar değişmedi; soğuk koşu sonuçları `evals/routing/results/iteration-45/`'te; iteration-44 bu aynaya Kural VR1'i (isimle premium katmanının yerini alan değer-oranı seçimi), yeni çiftleri, Hy4'ün olgusal-hatırla kapısına girişini, `science`'ın GM1'e girişini, Argon'un USD 15 limitini ve ücretsiz ikiz satırlarını taşıdı; iteration-43 bu aynaya aynı-sürüm kanıtı, Hy4 `high` kademe kuralını ve bölünen rozet satırını taşıdı; iteration-42 bu aynaya konsol limit düzeltmelerini (Kimi K3.1 Pro tavanı USD 60; Kimi K2.7 Code Go'dan çıktı) ve iki netleştirme cümlesini taşıdı; soğuk koşu BEKLİYOR ve benchmark yenilemesi ekran görüntüleriyle iteration-43'e bırakıldı; ondan önce iteration-41 bu aynaya yalnız gerçekleri taşıdı (DeepSeek anlaşma tarihi, Argon'un indiriminin bitişi, GLM-5.3 limiti, `görev/ay` sütunu, Opus 4.8'in hızlı modunun kalkması, ücretsiz/ücretli model listeleri); ondan önce iteration-40 bu aynaya dolar kıyasının kaldırılmasını (verimlilik = kota baskısı), `agentic-code`/`terminal-tool` `#2`'nin yeniden türetilmesini (Hy4 · DeepSeek V4.1 Flash), PO1'in `#2` cümlesini ve TG1'in alt-faz cümlesini taşıdı; ondan önce iteration-39 bu aynada GM1/NC1/FR1 cümlelerini kısalttı, A1-OC ve `research-synthesis` rozet hücresini netleştirdi ve `agentic-code` satırını SKILL.md ile eşitledi; ondan önce iteration-38 bu aynaya TG1'i (yalnızca Claude'a özgü araç kapısı) ekledi; daha önce iteration-36, bu aynayı SKILL.md'ye geri hizaladı: A1-OC'nin rozet cümlesi ve GLM/Kimi/Qwen listesi, D3DIAG'ın puanlama yarısı (iki işaret → `D=3`; sınırlı ve düşmanca teşhis; bisect/yeniden üretim ile okuma farkı), şema/DB migrasyonu `R=2`, `knowledge-work` rozet kanıtı (`R ≤ 2`'de OpenCode †), amiral gemisi listesi ve "inşa eder, değiştirir veya sürer" şartı, A1, Adım 7 kural 13 (Fable biyoloji satırı) ve otomatik satır sırası, M1'in `max` şartı, W tanımı, `high`'ın yalnız API varsayılanı olması, NC1'in sağ sütun istisnası, 1000+ dosya kapısının efor kuralı, Grok 4.7'nin 500k bağlam elemesi, eski çıpa adları ve AA Index v5 notu. Önceki sürümlerin geçmişi `CHANGELOG.md`'de. Her kural, SKILL.md'deki kural işaretinin (HTML yorumu) aynısıyla burada da işaretlidir; `scripts/check_mirror_rules.py` (CI'da) işareti de, sondaki `mirror-omits` bildirimi de olmayan kuralı yakalar.*
+*Senkron: `skill/SKILL.md` **iteration-49** (9 Aralık 2026). iteration-49 tek-çıpa önceliğinin rozeti almasını kaldırdı (`BD1` ve `CF1` yeniden yazıldı): bir aday sabit sıradan rozeti yalnız temiz iki-çıpalı öncelikle alır (perf ≥ 1,05 × diğerleri, en az iki uyuşan çıpa, çelişen yok); `R ≤ 2`'de tek çıpa / tek değerlendirici / çelişen çıpa eşitliktir (sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır), `R = 3`'te tek uyumlu ölçüm hâlâ `low-confidence` (`†`) ile karar verir; `D = 3` bu yüzden `R ≤ 2` ve `R = 3` sütunlarına ayrıldı ve örnekler güncellendi. iteration-48 AG1'i yeniden yazdı (Antigravity satırı her zaman en iyi modeli ve kademeyi yazar, kapı tetiklenince ` — not recommended: <gerekçe>` ekler, yalnız TG1 `use Claude` yazar) ve AG2'yi Claude satırının derinlik sınıflarıyla eşitledi (`D ≤ 1`: Hydrogen `low`; `D = 2`: Hydrogen `high`; `D = 3`: Carbon `high` ve Neon `xhigh` arasından en yüksek perf). iteration-47: iteration-47 rozeti yetenek-öncelikli yaptı (Kural CF1; SM1 ve AG3 kalktı), `BD1`/`PO1`/`CAP1`/`A1-OC`/`AG1`/`AG2` yeniden yazıldı, rozet tablosu üç satırın sırasını gösterir ve `scripts/derive_badges.py` ile türetilir, `AG-OPT: confirmed`, her cevap dört satırı yazar. Önceki: iteration-46 bu aynaya Antigravity kolunu (Kurallar AG1–AG3, dört satırlı çıktı, `AG-OPT` sabiti, türetilmiş Adım 4-AG tablosu) ekledi; Step 4-OC kanıt sütunu ve havuz notları `SKILL.md`'de kısaltıldı (bu aynada zaten özetti). iteration-45: iteration-45 bu aynaya GLM-5.4 ve MiniMax M4'ü (katman P, `görev/ay` n/p), Step 5'in USD 60 sınırlı-süre tavanını ve SubQ Savant 1.4 Free'yi (asla seçilmez) taşıdı; çiftler ve altın cevaplar değişmedi; soğuk koşu sonuçları `evals/routing/results/iteration-45/`'te; iteration-44 bu aynaya Kural VR1'i (isimle premium katmanının yerini alan değer-oranı seçimi), yeni çiftleri, Hy4'ün olgusal-hatırla kapısına girişini, `science`'ın GM1'e girişini, Argon'un USD 15 limitini ve ücretsiz ikiz satırlarını taşıdı; iteration-43 bu aynaya aynı-sürüm kanıtı, Hy4 `high` kademe kuralını ve bölünen rozet satırını taşıdı; iteration-42 bu aynaya konsol limit düzeltmelerini (Kimi K3.1 Pro tavanı USD 60; Kimi K2.7 Code Go'dan çıktı) ve iki netleştirme cümlesini taşıdı; soğuk koşu BEKLİYOR ve benchmark yenilemesi ekran görüntüleriyle iteration-43'e bırakıldı; ondan önce iteration-41 bu aynaya yalnız gerçekleri taşıdı (DeepSeek anlaşma tarihi, Argon'un indiriminin bitişi, GLM-5.3 limiti, `görev/ay` sütunu, Opus 4.8'in hızlı modunun kalkması, ücretsiz/ücretli model listeleri); ondan önce iteration-40 bu aynaya dolar kıyasının kaldırılmasını (verimlilik = kota baskısı), `agentic-code`/`terminal-tool` `#2`'nin yeniden türetilmesini (Hy4 · DeepSeek V4.1 Flash), PO1'in `#2` cümlesini ve TG1'in alt-faz cümlesini taşıdı; ondan önce iteration-39 bu aynada GM1/NC1/FR1 cümlelerini kısalttı, A1-OC ve `research-synthesis` rozet hücresini netleştirdi ve `agentic-code` satırını SKILL.md ile eşitledi; ondan önce iteration-38 bu aynaya TG1'i (yalnızca Claude'a özgü araç kapısı) ekledi; daha önce iteration-36, bu aynayı SKILL.md'ye geri hizaladı: A1-OC'nin rozet cümlesi ve GLM/Kimi/Qwen listesi, D3DIAG'ın puanlama yarısı (iki işaret → `D=3`; sınırlı ve düşmanca teşhis; bisect/yeniden üretim ile okuma farkı), şema/DB migrasyonu `R=2`, `knowledge-work` rozet kanıtı (`R ≤ 2`'de OpenCode †), amiral gemisi listesi ve "inşa eder, değiştirir veya sürer" şartı, A1, Adım 7 kural 13 (Fable biyoloji satırı) ve otomatik satır sırası, M1'in `max` şartı, W tanımı, `high`'ın yalnız API varsayılanı olması, NC1'in sağ sütun istisnası, 1000+ dosya kapısının efor kuralı, Grok 4.7'nin 500k bağlam elemesi, eski çıpa adları ve AA Index v5 notu. Önceki sürümlerin geçmişi `CHANGELOG.md`'de. Her kural, SKILL.md'deki kural işaretinin (HTML yorumu) aynısıyla burada da işaretlidir; `scripts/check_mirror_rules.py` (CI'da) işareti de, sondaki `mirror-omits` bildirimi de olmayan kuralı yakalar.*
