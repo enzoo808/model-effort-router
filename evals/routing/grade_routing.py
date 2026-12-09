@@ -472,6 +472,16 @@ def main():
             if grade_one(gold, chr(10).join(swapped))[0]:
                 mutation_fail.append("the grader accepted an answer with the Antigravity and OpenCode lines swapped")
         mutation_fail.extend(selftest_antigravity())
+        # SX1 (iteration-51): tag in list at D=2 expects xhigh (rejects high); non-SX1 D=2 expects high; D=1/D=3 unchanged
+        by_id = {e["id"]: e for e in evals}
+        for eid in ("b1", "ter1", "m1"):
+            g = by_id[eid]
+            if grade_one(g, g["golden_output"].replace("effort: xhigh", "effort: high", 1))[0]:
+                mutation_fail.append(f"SX1: {eid} accepted effort: high at D=2")
+        for eid, wrong in (("u1", "effort: xhigh"), ("a3", "effort: xhigh"), ("c2", "effort: high")):
+            g = by_id[eid]
+            if grade_one(g, g["golden_output"].splitlines()[0].replace(g["expected_claude"].split(" · ")[1], wrong, 1) + "\n" + "\n".join(g["golden_output"].splitlines()[1:]))[0]:
+                mutation_fail.append(f"SX1: {eid} accepted {wrong}")
         for m in mutation_fail:
             print(f"[FAIL] grader self-test: {m}")
         if not mutation_fail:

@@ -12,7 +12,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-50 -->
+<!-- routing-policy-version: iteration-51 -->
 
 Route the user's prompt — **do not run it**. Print four lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
 effort) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
@@ -430,6 +430,10 @@ risk does not raise the model, it raises human oversight.
 |---|---|
 | 0 | `low` · 1 `medium` · 2 `high` · 3 `xhigh` |
 
+<!-- rule:SX1 -->
+**SX1 · Sonnet 5.5 `xhigh` at `D = 2` on three rows.** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Sonnet 5.5 line is written at `xhigh`, not `high`. Every other tag at `D = 2` stays `high`; `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay as they are (`max` still only through M1).
+<!-- /rule:SX1 -->
+
 <!-- rule:M1 -->
 **M1 · `max`.** Emit `max` only when `D = 3` and `R = 3` and the model is a flagship (Opus 5.5 / Opus 4.8 / Fable 5.2 / Mythos 5.2) and the difficulty is one indivisible novel-design or formal decision. Otherwise `xhigh`.
 <!-- /rule:M1 -->
@@ -643,17 +647,17 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 
 **Order:** (1) hard gate or context window — CF1 a; (2) a stated limit — CF1 b; (3) MECH1; (4) the table — CF1 c–d; (5) a stated shortfall — CF1 e. **Two dominant tags:** read both rows; the stronger first stage decides (a clean lead, then a `†` lead at `R = 3`, then a `=` tie; equal: the fixed order between the two first arms), and a MECH1 row yields to a clean lead in the other row.
 
-**Rows are read at the rung each line runs** (Step 5): Claude — Sonnet 5.5 `high` at `D = 2`, `xhigh` at `D = 3` off the flagship list, Opus 5.5 `xhigh` on it (`max` under M1); Antigravity — AG2; OpenCode — its written rung. A row published only at another rung (AA's default Max listing, Arena Agent, Vals without a rung) is n/p; MLCR-AA's new scale never meets the pool's old one. Figures: AA, read 8 Dec 2026; `scripts/derive_badges.py` derives every cell and `opencode-benchmarks.md` §31 holds the numbers.
+**Rows are read at the rung each line runs** (Step 5): Claude — Sonnet 5.5 `xhigh` at `D = 2` on `agentic-code`, `terminal-tool` and `workflow-automation` (SX1) and `high` on other tags, `xhigh` at `D = 3` off the flagship list, Opus 5.5 `xhigh` on it (`max` under M1); Antigravity — AG2; OpenCode — its written rung. A row published only at another rung (AA's default Max listing, Arena Agent, Vals without a rung) is n/p; MLCR-AA's new scale never meets the pool's old one. Figures: AA, read 8 Dec 2026; `scripts/derive_badges.py` derives every cell and `opencode-benchmarks.md` §31 holds the numbers.
 
 ### Badge table
 
 | Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` | Anchors (B1) |
 |---|---|---|---|---|---|
-| `agentic-code` | AG › OC = › CL | AG › OC = › CL | AG = › CL › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
-| `terminal-tool` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | TB 4.0 |
+| `agentic-code` | AG = › CL › OC | AG = › CL › OC | AG = › CL › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
+| `terminal-tool` | OC = › AG = › CL | CL † › AG † › OC | OC = › AG = › CL | AG † › CL † › OC | TB 4.0 |
 | `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
 | `knowledge-work` | OC = › AG = › CL | OC = › CL † › AG | OC = › AG = › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
-| `workflow-automation` | OC = › AG › CL | AG † › OC = › CL | OC = › AG › CL | AG † › CL † › OC | AutomationBench-AA · Zapier 1.5.3 pass^5 |
+| `workflow-automation` | OC = › AG › CL | AG † › CL † › OC | OC = › AG › CL | AG † › CL † › OC | AutomationBench-AA · Zapier 1.5.3 pass^5 |
 | `long-context` | OC = › AG = › CL | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL | MLCR-AA |
 | `research-synthesis` | OC = › AG = › CL | AG † › OC = › CL | AG › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
 | `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
@@ -664,8 +668,8 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 
 | NC1, Argon `#1` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` |
 |---|---|---|---|
-| `agentic-code` | OC = › AG › CL | AG = › OC = › CL | AG = › CL † › OC |
-| `terminal-tool` | OC † › AG † › CL | OC = › AG = › CL | AG † › OC = › CL |
+| `agentic-code` | AG = › CL † › OC | AG = › OC = › CL | AG = › CL † › OC |
+| `terminal-tool` | OC = › CL † › AG | OC = › AG = › CL | AG † › OC = › CL |
 | `deep-reasoning` | AG † › OC † › CL | AG = › CL › OC | AG = › CL › OC |
 | `research-synthesis` | OC † › AG † › CL | OC = › AG › CL | OC = › AG › CL |
 | `workflow-automation` | AG † › OC › CL | OC = › AG › CL | AG † › OC › CL |
@@ -685,8 +689,7 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
    effort unchanged. One shared note, not one per arm.
 2. **Escalation is a model change, not an effort change** — Claude: Step 4;
    OpenCode: Rule A1-OC; a stated Antigravity shortfall moves the badge to the Claude line (CF1 e) and changes no model.
-3. **`D=3` outside the flagship capability list → Sonnet 5.5 at `xhigh`** on the
-   Claude arm.
+3. **Sonnet 5.5 at `xhigh`:** `D=3` outside the flagship list, and `D=2` on `agentic-code`, `terminal-tool` or `workflow-automation` (Rule SX1).
 4. **User knowledge:** low/medium on Opus 5.5 is not "waste" — Anthropic
    recommends them "liberally as your primary control for token cost".
 5. **No `ultracode` for work under 30 min.** For one-off depth, write
@@ -763,10 +766,10 @@ Clarify: which file or function is broken, what does it do now, and what should 
 
 *"Refactor the payment module across these 40 files to use the new idempotency-key API, update every caller, and make the test suite pass."*
 ```
-Claude: Sonnet 5.5 · effort: high
+Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
-Evidence: Agentic-code at D=2: Hydrogen high leads on Terminal-Bench 4.0 and FrontierCode-AA 2.0 (54.0 / 36.3 against Sonnet high 43.9 / 25.5 and DeepSeek 33.8 / 28.2).
+Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (same 1017 model, zero allowance, 200k / 32k) stands in while the offer lasts.
 ```
 
