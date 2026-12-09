@@ -4310,7 +4310,8 @@
     "source": "artificialanalysis.ai model pages and comparison pages for Claude Opus 5.5 and Claude Sonnet 5.5, read by plain GET on 8 Dec 2026 (iteration-46 worker; moved here from antigravity.anchors.*.claude_reference). Each row is AA's effort record of that name; no row is interpolated, an absent rung is n/p.",
     "line_rungs": {
       "Claude Sonnet 5.5": {
-        "D=2": "high",
+        "D=2 (Rule SX1: agentic-code, terminal-tool, workflow-automation)": "xhigh",
+        "D=2 (all other tags)": "high",
         "D=3 off the flagship list": "xhigh",
         "D=3 analysis on a flagship tag": "xhigh"
       },

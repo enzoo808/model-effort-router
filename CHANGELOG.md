@@ -4,6 +4,26 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-51 (9 Dec 2026): Sonnet 5.5 `xhigh` at `D = 2` on `agentic-code`, `terminal-tool`, `workflow-automation`
+
+- **Rule `SX1` (Step 4, Claude arm).** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Claude line writes Sonnet 5.5 at `xhigh` instead of `high`. Every other tag at `D = 2`, `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay unchanged; `max` stays behind Rule M1. Step 7 rule 3, the badge-table reading line, worked examples, `evals/policy/routing_policy.json`, `claude-ai/instructions.tr.md`, `README.md`, `README.tr.md`, `docs/assets/demo.svg`, and `docs/how-it-works.md` updated to match.
+- **Evidence (`skill/opencode-evidence.json`, `opencode-benchmarks.md` §32.2).** Zapier AutomationBench 1.5.3 `pass^5` Sonnet 5.5 climbs from `High` 8 (USD 0.42/task) to `XHigh` 17 (USD 0.53/task) and `Max` 35 (USD 1.11/task); AA Terminal-Bench 4.0 climbs from `high` 43.9 to `xhigh` 57.1; AA FrontierCode-AA 2.0 from `high` 25.5 to `xhigh` 35.6; AA AutomationBench-AA from `high` 59.4 to `xhigh` 65.5. `max` stays out under Rule E1 (`Sonnet 5.5 · max` is dominated by `Opus 5.5 · xhigh`, and Anthropic's FrontierCode 1.1 Main table puts Sonnet `Xhigh` 52.1 above `Max` 46.2).
+- **Badge cells changed (`scripts/derive_badges.py`, `opencode-benchmarks.md` §31):**
+  - Base cells (4 of 40):
+    - `agentic-code` `D=2, R≤2`: `AG › OC = › CL` → `AG = › CL › OC` (first arm stays `AG`, clean → `=`)
+    - `agentic-code` `D=2, R=3`: `AG › OC = › CL` → `AG = › CL › OC` (first arm stays `AG`, clean → `=`)
+    - `terminal-tool` `D=2, R=3`: `AG † › CL † › OC` → `CL † › AG † › OC` (first arm moves `AG †` → `CL †`)
+    - `workflow-automation` `D=2, R=3`: `AG † › OC = › CL` → `AG † › CL † › OC` (first arm stays `AG †`)
+  - NC1 cells (2 of 18):
+    - `agentic-code` `D=2, R=3`: `OC = › AG › CL` → `AG = › CL † › OC` (first arm moves `OC =` → `AG =`)
+    - `terminal-tool` `D=2, R=3`: `OC † › AG † › CL` → `OC = › CL † › AG` (first arm stays `OC`, `†` → `=`)
+- **Goldens changed (14 of 80 via `scripts/derive_goldens.py`; `evals/routing/results/iteration-51/coldrun-list.md`):**
+  - Claude effort `high` → `xhigh` on all 14: `b1` (`antigravity` → `antigravity=`), `b2` (`antigravity` → `antigravity=`), `c1` (`claude` → `claude`), `c3` (`antigravity` → `antigravity=`), `o2` (`antigravity` → `antigravity=`), `o3` (`antigravity` → `claude`, MECH1 no longer yields to a clean direction), `m1` (`opencode=` → `opencode=`), `p1` (`antigravity` → `antigravity=`), `w1` (`antigravity†` → `antigravity†`), `ter1` (`opencode=` → `opencode=`), `al1` (`antigravity` → `antigravity=`), `tg5` (`claude` → `claude`), `tg6` (`antigravity` → `antigravity=`), `np6` (`opencode=` → `claude`, Claude leads OpenCode cleanly on both TB 4.0 and FrontierCode-AA 2.0).
+- **Bytes.** `skill/SKILL.md` `78,381 → 78,927` B (ceiling `79,000` B).
+- Cold run: Sonnet 5.5 pending (batched at the user's request).
+
+---
+
 ## iteration-50 (9 Dec 2026): second-source external rows, Zapier `pass^5`, pairwise CF1
 
 - **External evidence (`skill/opencode-evidence.json` → `external`, `opencode-benchmarks.md` §32).** Added Zapier AutomationBench 1.5.3 (`pass^5`, `uniform` harness), official Terminal-Bench 4.1 (`vendor-agent` harness — Claude Code, Antigravity CLI, mini-swe-agent), Anthropic Sonnet 5.5 vendor table (`2026-09-28`, `vendor-agent`, non-decisive), ARC-AGI-2 (`uniform`), and Vals Terminal-Bench-Science v0.1 (`uniform`, `Mini-SWE-agent`, page `Updated 12/3/2026`).
