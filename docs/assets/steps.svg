@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="190" viewBox="0 0 1000 190" role="img" aria-labelledby="t d">
   <title id="t">Three steps: install, restart, ask</title>
-  <desc id="d">1. Install the skill with one command. 2. Start a new Claude Code session. 3. Type /model-secici followed by your task.</desc>
+  <desc id="d">1. Install the skill for Claude Code with one command, or upload the claude.ai zip. 2. Start a new Claude Code session. 3. Type /model-secici followed by your task — the answer covers Claude, Antigravity and OpenCode Go; Antigravity and OpenCode need no separate install.</desc>
   <defs>
     <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
     <style>
@@ -20,7 +20,7 @@
   <text x="80" y="62" class="h">Install</text>
   <rect x="44" y="84" width="236" height="34" rx="8" fill="#010409" stroke="#30363d"/>
   <text x="58" y="106" class="c">./install.sh</text>
-  <text x="44" y="144" class="s">or the one-liner below</text>
+  <text x="44" y="144" class="s">Claude Code · or claude.ai zip</text>
 
   <!-- arrow -->
   <path d="M306 95 H340" stroke="#58a6ff" stroke-width="3" stroke-linecap="round"/><path d="M334 88 L342 95 L334 102" stroke="#58a6ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
@@ -42,5 +42,5 @@
   <text x="756" y="62" class="h">Ask</text>
   <rect x="720" y="84" width="236" height="34" rx="8" fill="#010409" stroke="#30363d"/>
   <text x="732" y="106" class="c">/model-secici <tspan fill="#8b949e">&lt;task&gt;</tspan></text>
-  <text x="720" y="144" class="s">get model + effort + badge</text>
+  <text x="720" y="144" class="s" style="font-size:12px">Claude · Antigravity · OpenCode</text>
 </svg>

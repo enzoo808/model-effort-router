@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="model-effort-router — işi geçecek en düşük kotalı model ve efor, Claude ve OpenCode Go için" width="100%">
+<img src="docs/assets/hero.svg" alt="model-effort-router — Claude, Antigravity ve OpenCode Go için göreve en uygun model ve efor. Yönlendirir, çalıştırmaz." width="100%">
 
 <br>
 
@@ -21,7 +21,7 @@
 > ### Bir görev yapıştır. Hangi model ve eforda çalıştıracağını öğren.
 > **Claude** için, **Antigravity** (Google AI Pro, izin verildiğinde) için *ve* **OpenCode Go** planın için — ayrıca hangisini kullanacağını. Görevi asla çalıştırmaz, yalnızca yönlendirir.
 
-**Hangi Claude modelini ve eforunu kullanmalıyım?** **Sonnet mi Opus mu, hangi efor?**, **OpenCode Go model seçimi** ve **Antigravity'de Gemini 4 Neon / Carbon / Hydrogen** aynı cevaba çıkar: `model-effort-router` görevi puanlar, bağımsız benchmark'larla karşılaştırır ve dört satırda cevap verir — bir Claude modeli ve eforu, bir Antigravity Gemini modeli ve kademesi, sıralı iki OpenCode Go seçimi ve bir `Evidence:` cümlesi. Görevi asla çalıştırmayan, yalnızca yönlendiren bir [Claude skill](https://docs.claude.com/en/docs/claude-code/skills)'idir. Çıktısı İngilizcedir ve her dilde yazılmış prompt'u yönlendirir. Model seçimini refleksle, her seferinde en büyüğüyle yapmak gerçekten tükenen iki şeyi eritir — **Claude'un 5 saatlik penceresini** ve **OpenCode Go'nun tüm modellerce paylaşılan aylık kotasını** — bu yüzden eşiği yine geçen en düşük kotalı birleşimden başlar.
+**Hangi Claude modelini ve eforunu kullanmalıyım?** **Sonnet mi Opus mu, hangi efor?**, **OpenCode Go model seçimi** ve **Antigravity'de Gemini 4 Neon / Carbon / Hydrogen** aynı cevaba çıkar: `model-effort-router` görevi puanlar, bağımsız benchmark'larla karşılaştırır ve dört satırda cevap verir — bir Claude modeli ve eforu, bir Antigravity Gemini modeli ve kademesi, sıralı iki OpenCode Go seçimi ve bir `Evidence:` cümlesi. Görevi asla çalıştırmayan, yalnızca yönlendiren bir [Claude skill](https://docs.claude.com/en/docs/claude-code/skills)'idir. Çıktısı İngilizcedir ve her dilde yazılmış prompt'u yönlendirir. Model seçimini refleksle, her seferinde en büyüğüyle yapmak gerçekten tükenen iki şeyi eritir — **Claude'un 5 saatlik penceresini** ve **OpenCode Go'nun tüm modellerce paylaşılan aylık kotasını** — bu yüzden her kol için bu prompt'a en uygun modeli bağımsız benchmark'larla karşılaştırarak seçer; her kolun içinde eşiği geçen en düşük kotalı model × eforu kullanır.
 
 <div align="center">
 <img src="docs/assets/demo.svg" alt="Terminal demosu: 40 dosyalık refactor Antigravity'ye (Hydrogen high) gider; prod'daki race condition tek çıpada eşitlik sayılır ve OpenCode'a (GLM-5.3-Flash) gider" width="860">
@@ -32,7 +32,7 @@
 ## ⚡ Hızlı başlangıç
 
 <div align="center">
-<img src="docs/assets/steps.svg" alt="Adım 1: ./install.sh ile kur. Adım 2: Claude Code'u yeniden başlat. Adım 3: /model-secici yaz ve görevini ekle." width="860">
+<img src="docs/assets/steps.svg" alt="Adım 1: skill'i Claude Code için kur (./install.sh) ya da claude.ai zip'ini yükle. Adım 2: yeni bir Claude Code oturumu aç. Adım 3: /model-secici yaz ve görevini ekle — cevap Claude, Antigravity ve OpenCode Go'yu kapsar; Antigravity ve OpenCode için ayrı kurulum gerekmez." width="860">
 </div>
 
 <br>
@@ -60,7 +60,7 @@ Sonra **yeni** bir Claude Code oturumu aç ve sor:
 /model-secici  Ödeme modülünü şu 40 dosyada yeni idempotency-key API'sine geçir ve testleri geçir
 ```
 
-Hepsi bu. Başka bir yol mu istiyorsun (claude.ai, tek bir proje, yalnızca OpenCode)? Aşağıdaki **[Kurulum](#-kurulum)** bölümüne bak. Bir şey mi çalışmıyor? **[Sorun giderme](#sorun-giderme)**.
+Hepsi bu. Başka bir yol mu istiyorsun (claude.ai, tek bir proje ya da cevabı OpenCode'da uygulamak)? Aşağıdaki **[Kurulum](#-kurulum)** bölümüne bak. Bir şey mi çalışmıyor? **[Sorun giderme](#sorun-giderme)**.
 
 <br>
 
@@ -70,7 +70,7 @@ Hepsi bu. Başka bir yol mu istiyorsun (claude.ai, tek bir proje, yalnızca Open
 <tr>
 <td width="33%" valign="top">
 
-### 🔀 İki ekosistem, tek cevap
+### 🔀 Üç kol, tek cevap
 Bir **Claude** seçimi, bir **Antigravity** Gemini modeli, sıralı **iki OpenCode modeli** (`#1`, `#2`) — her biri *kendi* eforuyla — ve **tek** ✅ öneri.
 
 </td>
@@ -82,8 +82,8 @@ Rozet, *bu* prompt için en iyi çalışan modele gider: Claude satırı, Antigr
 </td>
 <td width="33%" valign="top">
 
-### 💸 Bütçe öncelikli
-Gerçekten tükenenleri korur: Claude'un 5 saatlik penceresi ve Go'nun **paylaşılan kotası**. Premium modeller yalnızca yükseltme içindir.
+### 💸 Kotayı gözeten
+Her kolun içinde gerçekten tükenenleri korur: Claude'un 5 saatlik penceresi ve Go'nun **paylaşılan kotası**. Premium modeller yalnızca yükseltme içindir.
 
 </td>
 </tr>
@@ -116,8 +116,8 @@ Bir benchmark yalnızca görevin ihtiyacını ölçüyorsa sayılır ve bir yön
 
 | | Sıradan "model seçici" | **model-effort-router** |
 |---|---|---|
-| **Kapsam** | Tek sağlayıcı, bir model adı | **İki ekosistem**, model **ve efor seviyesi**, yan yana |
-| **Çıktı** | "En güçlü modeli kullan" | Claude seçimi + sıralı iki OpenCode seçimi (kendi eforlarıyla) + **tek** öneri |
+| **Kapsam** | Tek sağlayıcı, bir model adı | **Üç kol**, model **ve efor seviyesi**, yan yana |
+| **Çıktı** | "En güçlü modeli kullan" | Claude seçimi + Antigravity seçimi + sıralı iki OpenCode seçimi (kendi eforlarıyla) + **tek** öneri |
 | **Dayanak** | His, liderlik tablosu sırası | **Göreve bağlı kanıt**, önce karşılaştırılabilirlik |
 | **Maliyet modeli** | "Ucuz olan iyidir" | 5 saatlik pencere ve **Go'nun paylaşılan kotası** |
 | **Risk** | Korkutucu iş için büyük model | **Risk model katmanını değil, insan denetimini artırır** — pahalı model değil, inceleme notu alırsın |
@@ -303,7 +303,7 @@ Cevabı değiştiren sözler:
 
 | Söyle | Etki |
 |---|---|
-| *"bu iş gizli değil"* | İstemleri saklayan ya da eğitimde kullanan GPT 6 Luna ve Muse Spark 1.3'ü açar. Üslupla asla varsayılmaz. |
+| *"bu iş gizli değil"* | İstemleri saklayan ya da eğitimde kullanan GPT 6 Luna, Muse Spark 1.3 ve Gemini 4 Argon'u açar. Üslupla asla varsayılmaz. |
 | *"önceki bir OpenCode denemesi yetersiz kaldı"* | Yükseltir: `#2` premium bir OpenCode modeli olur. Rozet OpenCode'daysa ve `D ≥ 2`'yse Claude'a geçer; Antigravity ya da Claude önceliği değişmez. |
 | *"Go kotam doldu"* (ya da dolmak üzere) | Go modelini değiştirmek işe yaramaz: hepsi tek kotadan yer. `Evidence:` işe yarayanı söyler — bir Zen ücretsiz ikizi, Extra Usage (krediden ödenir) ya da Claude satırı. |
 
@@ -336,7 +336,7 @@ Her görev dört eksende, 0–3 arası puanlanır:
 
 Karar ilkesi tek cümlede:
 
-> **Görevin yetenek sınırında kalan en düşük kotalı model × efor birleşimini seç.** Göreve ilişkin fark anlamlıysa güçlü adayı, yetenek savunulabilir bir denklik bandının içindeyse kota açısından verimli olanı tercih et.
+> **Her kol için bu prompt'a en uygun model × eforu bağımsız benchmark'larla karşılaştırarak seç; her kolun içinde görevin yetenek sınırında kalan en düşük kotalı birleşimi seç.** Göreve ilişkin fark anlamlıysa güçlü adayı, yetenek savunulabilir bir denklik bandının içindeyse kota açısından verimli olanı tercih et.
 
 "Hep en ucuz" değil. "Hep en güçlü" değil. "En yüksek benchmark kazanır" da değil.
 Her kapı ve kural dahil adım adım ayrıntı: **[docs/how-it-works.md](docs/how-it-works.md)** (İngilizce).
@@ -356,7 +356,7 @@ Her kapı ve kural dahil adım adım ayrıntı: **[docs/how-it-works.md](docs/ho
 | Bir CVE için exploit PoC | `Opus 4.8 · xhigh` | Neon `xhigh` — not recommended | `use Claude` | **Claude** — OpenCode bu kapıyı reddeder; Antigravity için doğrulanmış kanıt yok |
 | *"Şu kodu düzelt"* | *(model yok, rozet yok — sorar: hangi kod? nasıl bozuk? bitti ne demek?)* | | | |
 
-Daha fazla örnek (21 satırlık tam tablo) için [İngilizce README](README.md#-examples).
+Daha fazla örnek (tam tablo) için [İngilizce README](README.md#-examples).
 
 <br>
 
@@ -456,7 +456,7 @@ Kural CF1, Claude satırını, Antigravity satırını ve OpenCode `#1`'i görev
 Altı Claude modeli (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlara ayrılmış 23 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen. Tam liste [Model havuzu](#-model-havuzu)'nda.
 
 ### Claude'un 5 saatlik penceresini ve OpenCode Go kotasını nasıl korur?
-Görevin yetenek sınırında kalan en düşük kotalı model × eforla başlar ve premium modelleri yalnızca yükseltme olarak tutar. Go'nun ücretli modelleri tek bir kotayı paylaşır, bu yüzden model değiştirmek kotayı doldurmaz; bir limitin dolduğunu söyle, o kol karşılaştırmadan çıkar. Bkz. [Ne elde edersin](#-ne-elde-edersin) ve [Prompt nasıl yazılır](#prompt-nasıl-yazılır).
+Her kol için bu prompt'a en uygun modeli bağımsız benchmark'larla karşılaştırarak seçer; her kolun içinde görevin yetenek sınırında kalan en düşük kotalı model × eforla başlar ve premium modelleri yalnızca yükseltme olarak tutar. Go'nun ücretli modelleri tek bir kotayı paylaşır, bu yüzden model değiştirmek kotayı doldurmaz; bir limitin dolduğunu söyle, o kol karşılaştırmadan çıkar. Bkz. [Ne elde edersin](#-ne-elde-edersin) ve [Prompt nasıl yazılır](#prompt-nasıl-yazılır).
 
 ### Benchmark verisi ne kadar güncel?
 Yönlendirme politikası **iteration-51** (9 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kasım 2026, 1 Aralık 2026'da okundu); fiyatlar, limitler ve saklama koşulları satır bazında tarihlidir. Bkz. [Hisle değil, kanıtla](#-hisle-değil-kanıtla).
@@ -492,6 +492,6 @@ MIT — bkz. [LICENSE](LICENSE).
 <div align="center">
 <br>
 
-*Cüzdanını değil, hız-limit pencerelerini korur.*
+*Üç yapay zekâ aboneliğini yeteneğe göre yönlendirir ve her birinin limitlerini korur.*
 
 </div>
