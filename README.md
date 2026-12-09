@@ -21,8 +21,7 @@
 > ### Paste a task. Get the model and effort to run it on.
 > For **Claude**, **Antigravity** (Google AI Pro, when allowed) *and* your **OpenCode Go** plan — plus which to use. It never runs the task. It only routes it.
 
-Most people pick a model by reflex: the biggest one, every time. That quietly burns the two things that actually run out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance**.
-`model-effort-router` is a [Claude skill](https://docs.claude.com/en/docs/claude-code/skills) that scores your task, checks it against independent benchmarks, and answers in four lines. Its output is English; it routes prompts written in any language.
+**Which Claude model and effort should I use?** **Sonnet vs Opus effort**, the **OpenCode Go model choice**, and **Gemini 4 Neon / Carbon / Hydrogen in Antigravity** all get one answer: `model-effort-router` scores your task, checks it against independent benchmarks, and replies in four lines — a Claude model and effort, one Antigravity Gemini model and rung, two ordered OpenCode Go picks, and one `Evidence:` sentence. It is a [Claude skill](https://docs.claude.com/en/docs/claude-code/skills) that never runs your task; it only routes it. Its output is English, and it routes prompts written in any language. Picking the biggest model by reflex burns what actually runs out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance** — so it starts from the lowest-quota combination that still clears the bar.
 
 <div align="center">
 <img src="docs/assets/demo.svg" alt="Terminal demo: a 40-file refactor gets the badge on Antigravity (Hydrogen high); a production race condition ties on one anchor and goes to OpenCode (GLM-5.3-Flash)" width="860">
@@ -220,6 +219,20 @@ OpenCode has no skill mechanism: the router just prints an `OpenCode:` line and 
 3. Set the effort with **`variant_cycle`** (`ctrl+t`) until it shows the effort the router named — or pick it directly with `#variant`: `opencode run --model opencode-go/deepseek-v4.1-flash#high "…"` (the same `provider/model#variant` form works in agent and command `model` fields; the root `model` setting keeps no variant).
    MiMo-V2.6 exposes no variants (thinking is always on), so the router writes `default` and there is nothing to cycle.
 4. If `#1` errors or is overloaded, use `#2`. If Go says a limit is reached, or the result falls short, tell the router (see [Writing a good prompt](#writing-a-good-prompt)): every paid Go model draws on the same allowance, so it names what still helps (a Zen free twin, Extra Usage, or Claude); a shortfall escalates.
+
+</details>
+
+<details>
+<summary><b>⑤ Claude Code — as a plugin (marketplace)</b></summary>
+
+<br>
+
+```text
+/plugin marketplace add enzoo808/model-effort-router
+/plugin install model-secici@model-effort-router
+```
+
+Plugin skills are namespaced under the plugin name; after install, the skill runs as `/model-secici:model-secici` in a new session.
 
 </details>
 
@@ -438,6 +451,34 @@ These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on ever
 - **Prices, caps and retention terms are dated.** They are a snapshot (see each row's date) and OpenCode Go can change them — corrections with a primary source are the most valuable contribution.
 - **The badge says which model is best, not which quota to spend.** Where the Antigravity or Claude line leads cleanly (two agreeing anchors, or a single unopposed anchor at `R = 3`), the badge goes there even if your OpenCode quota is fuller; say "my Claude limit is reached" (or Antigravity, or Go) and that arm leaves the comparison. Single-anchor leads at `R ≤ 2` tie to the fixed order (`OpenCode`, `Antigravity`, `Claude`); the derived table is one block in [`skill/SKILL.md`](skill/SKILL.md).
 - **Only `SKILL.md` is the source of truth** for routing; the `claude-ai/` fallback is a hand-synced derivative.
+
+<br>
+
+## ❓ FAQ
+
+### What is model-effort-router?
+`model-effort-router` is a Claude skill that scores a task, checks independent benchmarks, and returns one Claude model × effort, one Antigravity Gemini 4 model and rung, and two ordered OpenCode Go picks — then marks one ecosystem ✅ RECOMMENDED AI. It never runs the task. Start with [What you get](#-what-you-get) and [Reading the answer](#-reading-the-answer).
+
+### How do I install it in Claude Code or claude.ai?
+Claude Code: run the one-liner in [Quick start](#-quick-start), or clone the repo and run `./install.sh` (`install.ps1` on Windows). claude.ai: turn on code execution, then upload the latest `model-secici.zip` under Settings → Custom Skills. Both routes, with a verify step, are in [Install](#-install).
+
+### Does it run my task?
+No. It only routes: it prints the model and effort to use, and you run the task yourself in Claude, Antigravity or OpenCode. See [Reading the answer](#-reading-the-answer).
+
+### Does it need an API key?
+No. The skill is a folder of text and JSON files — no Python, Node or API key. An OpenCode Go plan is optional and only needed if you want to act on the `OpenCode:` line; see [Before you start](#before-you-start).
+
+### How is the ✅ RECOMMENDED AI badge decided?
+Rule CF1 compares the Claude line, the Antigravity line and OpenCode `#1` on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode, then Antigravity, then Claude — see [How it decides](#-how-it-decides).
+
+### Which models does it cover?
+Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 23 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in [The model pool](#-the-model-pool).
+
+### How does it protect the Claude 5-hour window and the OpenCode Go allowance?
+It starts from the lowest-quota model × effort that stays on the task's capability frontier, and keeps premium models as escalation only. Go's paid models share one allowance, so switching models does not refill it; say a limit is reached and that arm leaves the comparison. See [What you get](#-what-you-get) and [Writing a good prompt](#writing-a-good-prompt).
+
+### How current is the benchmark data?
+The routing policy is **iteration-51** (9 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](#-built-on-evidence-not-vibes).
 
 <br>
 

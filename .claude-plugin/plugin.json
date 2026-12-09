@@ -1,0 +1,22 @@
+{
+  "name": "model-secici",
+  "displayName": "Model Seçici",
+  "description": "Routes a prompt to the best-fit model and effort on Claude, Antigravity and OpenCode Go. It never runs the task.",
+  "author": {
+    "name": "enzoo808",
+    "url": "https://github.com/enzoo808"
+  },
+  "homepage": "https://github.com/enzoo808/model-effort-router",
+  "repository": "https://github.com/enzoo808/model-effort-router",
+  "license": "MIT",
+  "keywords": [
+    "model-selection",
+    "llm-router",
+    "claude-code-skill",
+    "opencode",
+    "antigravity"
+  ],
+  "skills": [
+    "./skill/"
+  ]
+}

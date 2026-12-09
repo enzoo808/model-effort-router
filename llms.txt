@@ -1,0 +1,29 @@
+# model-effort-router
+
+> Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity (Gemini 4) and OpenCode Go. It prints one Claude model × effort, one Antigravity model and rung, two ordered OpenCode picks, and one capability-first ✅ recommendation. It never runs the task.
+
+## Start
+
+- [README](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): what it is, quick start, install, FAQ, model pool and worked examples.
+- [Install in Claude Code](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): one-liner, clone, plugin and per-project routes, plus update and uninstall.
+- [Install in claude.ai](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): turn on code execution, then upload the latest model-secici.zip as a custom skill.
+- [FAQ](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): install, scope, API key, badge rule, model coverage and data currency.
+- [install.sh](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/install.sh) · [install.ps1](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/install.ps1): one-command installs for Claude Code.
+
+## How it works
+
+- [How it decides](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/docs/how-it-works.md): Step 0 to Step 7, hard gates, R/D/W/C scoring and Rule CF1.
+- [SKILL.md](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/SKILL.md): the routing rules, single source of truth.
+- [Model pool and tiers](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): six Claude models, 23 rated OpenCode Go models, Gemini 4 Neon / Carbon / Hydrogen.
+- [Worked examples](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): tasks with Claude, Antigravity and OpenCode picks and the badge.
+
+## Evidence and history
+
+- [CHANGELOG](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/CHANGELOG.md): every routing-policy iteration, newest first.
+- [OpenCode benchmarks](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-benchmarks.md): evidence per model, with sources.
+- [Evidence JSON](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-evidence.json): machine-readable rows the checks derive from.
+- [Validation](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): 80 deterministic regression prompts and the CI checks.
+
+## Turkish
+
+- [README.tr.md](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.tr.md): Turkish mirror of the README.

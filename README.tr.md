@@ -21,8 +21,7 @@
 > ### Bir görev yapıştır. Hangi model ve eforda çalıştıracağını öğren.
 > **Claude** için, **Antigravity** (Google AI Pro, izin verildiğinde) için *ve* **OpenCode Go** planın için — ayrıca hangisini kullanacağını. Görevi asla çalıştırmaz, yalnızca yönlendirir.
 
-Çoğumuz model seçimini refleksle yaparız: her seferinde en büyüğü. Bu da gerçekten tükenen iki şeyi sessizce eritir: **Claude'un 5 saatlik penceresini** ve **OpenCode Go'nun tüm modellerce paylaşılan aylık kotasını**.
-`model-effort-router` bir [Claude skill](https://docs.claude.com/en/docs/claude-code/skills)'idir: görevi puanlar, bağımsız benchmark'larla karşılaştırır ve dört satırda cevap verir.
+**Hangi Claude modelini ve eforunu kullanmalıyım?** **Sonnet mi Opus mu, hangi efor?**, **OpenCode Go model seçimi** ve **Antigravity'de Gemini 4 Neon / Carbon / Hydrogen** aynı cevaba çıkar: `model-effort-router` görevi puanlar, bağımsız benchmark'larla karşılaştırır ve dört satırda cevap verir — bir Claude modeli ve eforu, bir Antigravity Gemini modeli ve kademesi, sıralı iki OpenCode Go seçimi ve bir `Evidence:` cümlesi. Görevi asla çalıştırmayan, yalnızca yönlendiren bir [Claude skill](https://docs.claude.com/en/docs/claude-code/skills)'idir. Çıktısı İngilizcedir ve her dilde yazılmış prompt'u yönlendirir. Model seçimini refleksle, her seferinde en büyüğüyle yapmak gerçekten tükenen iki şeyi eritir — **Claude'un 5 saatlik penceresini** ve **OpenCode Go'nun tüm modellerce paylaşılan aylık kotasını** — bu yüzden eşiği yine geçen en düşük kotalı birleşimden başlar.
 
 <div align="center">
 <img src="docs/assets/demo.svg" alt="Terminal demosu: 40 dosyalık refactor Antigravity'ye (Hydrogen high) gider; prod'daki race condition tek çıpada eşitlik sayılır ve OpenCode'a (GLM-5.3-Flash) gider" width="860">
@@ -223,6 +222,20 @@ OpenCode tarafında skill mekanizması yok: router yalnızca bir `OpenCode:` sat
 
 </details>
 
+<details>
+<summary><b>⑤ Claude Code — eklenti (marketplace) olarak</b></summary>
+
+<br>
+
+```text
+/plugin marketplace add enzoo808/model-effort-router
+/plugin install model-secici@model-effort-router
+```
+
+Eklenti skill'leri eklenti adıyla ad alanına girer; kurulumdan sonra skill yeni oturumda `/model-secici:model-secici` olarak çalışır.
+
+</details>
+
 ### Güncelle · kaldır
 
 **Güncelle** — kullandığın yolu tekrarla. Tek satırla mı kurdun? Hızlı başlangıçtaki komutu yeniden çalıştır. Klondan mı kurdun?
@@ -419,6 +432,34 @@ Bunlar, [`checks.yml`](.github/workflows/checks.yml)'nin her push ve pull reques
 - **Fiyatlar, limitler ve saklama koşulları tarihlidir.** Anlık görüntüdür (her satırın tarihine bak) ve OpenCode Go bunları değiştirebilir — birincil kaynaklı düzeltmeler en değerli katkıdır.
 - **Rozet hangi modelin en iyi olduğunu söyler, hangi kotayı harcayacağını değil.** Antigravity ya da Claude satırı temiz öndeyse (iki uyuşan çıpa ya da `R = 3`'te tek uyumlu çıpa), OpenCode kotan daha doluysa bile rozet oraya gider; "Claude limitim doldu" (ya da Antigravity, ya da Go) de ve o kol karşılaştırmadan çıkar. `R ≤ 2`'deki tek-çıpa öncelikleri sabit sıraya (`OpenCode`, `Antigravity`, `Claude`) düşer; türetilen tablo [`skill/SKILL.md`](skill/SKILL.md) içinde tek bir bloktur.
 - **Yönlendirmede tek doğruluk kaynağı `SKILL.md`'dir**; `claude-ai/` yedeği elle senkronlanan bir türevdir.
+
+<br>
+
+## ❓ SSS
+
+### model-effort-router nedir?
+`model-effort-router`, bir görevi puanlayan, bağımsız benchmark'larla karşılaştıran ve tek bir Claude modeli × eforu, tek bir Antigravity Gemini 4 modeli ve kademesi, sıralı iki OpenCode Go seçimi döndüren bir Claude skill'idir — sonra bunlardan birini ✅ RECOMMENDED AI işaretler. Görevi asla çalıştırmaz. [Ne elde edersin](#-ne-elde-edersin) ve [Cevabı okumak](#-cevabı-okumak) ile başla.
+
+### Claude Code'a ya da claude.ai'a nasıl kurarım?
+Claude Code: [Hızlı başlangıç](#-hızlı-başlangıç)'taki tek satırı çalıştır ya da depoyu klonlayıp `./install.sh` (`Windows`'ta `install.ps1`) çalıştır. claude.ai: code execution'ı aç, sonra Settings → Custom Skills altında en yeni `model-secici.zip` dosyasını yükle. Her iki yol da doğrulama adımıyla [Kurulum](#-kurulum)'da anlatılır.
+
+### Görevimi çalıştırır mı?
+Hayır. Yalnızca yönlendirir: kullanılacak modeli ve eforu yazar, görevi Claude, Antigravity ya da OpenCode'da sen çalıştırırsın. Bkz. [Cevabı okumak](#-cevabı-okumak).
+
+### API anahtarı gerektirir mi?
+Hayır. Skill bir metin ve JSON dosyaları klasörüdür — Python, Node ya da API anahtarı gerekmez. OpenCode Go planı isteğe bağlıdır ve yalnızca `OpenCode:` satırına göre hareket etmek istersen gerekir; bkz. [Başlamadan önce](#başlamadan-önce).
+
+### ✅ RECOMMENDED AI rozeti nasıl belirlenir?
+Kural CF1, Claude satırını, Antigravity satırını ve OpenCode `#1`'i görevin kendi çıpalarında, her satırın koştuğu kademede karşılaştırır. Temiz bir öncelik için en az iki uyuşan çıpada her rakibe karşı performans ≥ 1,05× ve karşıt çıpa olmaması gerekir; aksi her durum OpenCode, sonra Antigravity, sonra Claude sırasına giden bir eşitliktir — bkz. [Nasıl karar verir](#-nasıl-karar-verir).
+
+### Hangi modelleri kapsar?
+Altı Claude modeli (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlara ayrılmış 23 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen. Tam liste [Model havuzu](#-model-havuzu)'nda.
+
+### Claude'un 5 saatlik penceresini ve OpenCode Go kotasını nasıl korur?
+Görevin yetenek sınırında kalan en düşük kotalı model × eforla başlar ve premium modelleri yalnızca yükseltme olarak tutar. Go'nun ücretli modelleri tek bir kotayı paylaşır, bu yüzden model değiştirmek kotayı doldurmaz; bir limitin dolduğunu söyle, o kol karşılaştırmadan çıkar. Bkz. [Ne elde edersin](#-ne-elde-edersin) ve [Prompt nasıl yazılır](#prompt-nasıl-yazılır).
+
+### Benchmark verisi ne kadar güncel?
+Yönlendirme politikası **iteration-51** (9 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kasım 2026, 1 Aralık 2026'da okundu); fiyatlar, limitler ve saklama koşulları satır bazında tarihlidir. Bkz. [Hisle değil, kanıtla](#-hisle-değil-kanıtla).
 
 <br>
 
