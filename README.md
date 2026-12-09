@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" alt="model-effort-router — the lowest-quota model and effort that still clears the bar, for Claude and OpenCode Go" width="100%">
+<img src="docs/assets/hero.svg" alt="model-effort-router — the best-fit model and effort for the task, on Claude, Antigravity and OpenCode Go. It routes. It doesn't run." width="100%">
 
 <br>
 
@@ -21,7 +21,7 @@
 > ### Paste a task. Get the model and effort to run it on.
 > For **Claude**, **Antigravity** (Google AI Pro, when allowed) *and* your **OpenCode Go** plan — plus which to use. It never runs the task. It only routes it.
 
-**Which Claude model and effort should I use?** **Sonnet vs Opus effort**, the **OpenCode Go model choice**, and **Gemini 4 Neon / Carbon / Hydrogen in Antigravity** all get one answer: `model-effort-router` scores your task, checks it against independent benchmarks, and replies in four lines — a Claude model and effort, one Antigravity Gemini model and rung, two ordered OpenCode Go picks, and one `Evidence:` sentence. It is a [Claude skill](https://docs.claude.com/en/docs/claude-code/skills) that never runs your task; it only routes it. Its output is English, and it routes prompts written in any language. Picking the biggest model by reflex burns what actually runs out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance** — so it starts from the lowest-quota combination that still clears the bar.
+**Which Claude model and effort should I use?** **Sonnet vs Opus effort**, the **OpenCode Go model choice**, and **Gemini 4 Neon / Carbon / Hydrogen in Antigravity** all get one answer: `model-effort-router` scores your task, checks it against independent benchmarks, and replies in four lines — a Claude model and effort, one Antigravity Gemini model and rung, two ordered OpenCode Go picks, and one `Evidence:` sentence. It is a [Claude skill](https://docs.claude.com/en/docs/claude-code/skills) that never runs your task; it only routes it. Its output is English, and it routes prompts written in any language. Picking the biggest model by reflex burns what actually runs out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance** — so it picks the best-fit model for this prompt on each arm, compared on independent benchmarks; inside each arm, the lowest-quota model × effort that clears the bar.
 
 <div align="center">
 <img src="docs/assets/demo.svg" alt="Terminal demo: a 40-file refactor gets the badge on Antigravity (Hydrogen high); a production race condition ties on one anchor and goes to OpenCode (GLM-5.3-Flash)" width="860">
@@ -32,7 +32,7 @@
 ## ⚡ Quick start
 
 <div align="center">
-<img src="docs/assets/steps.svg" alt="Step 1: install with ./install.sh. Step 2: restart Claude Code. Step 3: type /model-secici and your task." width="860">
+<img src="docs/assets/steps.svg" alt="Step 1: install the skill for Claude Code (./install.sh) or upload the claude.ai zip. Step 2: start a new Claude Code session. Step 3: type /model-secici and your task — the answer covers Claude, Antigravity and OpenCode Go; Antigravity and OpenCode need no separate install." width="860">
 </div>
 
 <br>
@@ -60,7 +60,7 @@ Then open a **new** Claude Code session and ask:
 /model-secici  Refactor the payment module across these 40 files to the new idempotency-key API and make the tests pass
 ```
 
-That's it. Prefer a different route (claude.ai, a single project, OpenCode only)? See **[Install](#-install)** below. Something not working? See **[Troubleshooting](#troubleshooting)**.
+That's it. Prefer a different route (claude.ai, a single project, or acting on the answer in OpenCode)? See **[Install](#-install)** below. Something not working? See **[Troubleshooting](#troubleshooting)**.
 
 <br>
 
@@ -70,7 +70,7 @@ That's it. Prefer a different route (claude.ai, a single project, OpenCode only)
 <tr>
 <td width="33%" valign="top">
 
-### 🔀 Two ecosystems, one answer
+### 🔀 Three arms, one answer
 A **Claude** pick, one **Antigravity** Gemini model, **two OpenCode models** in order (`#1`, `#2`) — each with *its own* effort — and **one** ✅ recommendation.
 
 </td>
@@ -82,8 +82,8 @@ The badge goes to the model that works best for *this* prompt: the Claude line, 
 </td>
 <td width="33%" valign="top">
 
-### 💸 Budget-first
-Protects what really runs out: Claude's 5-hour window and Go's **shared allowance**. Premium models are escalation only.
+### 💸 Quota-aware
+Inside each arm, protects what really runs out: Claude's 5-hour window and Go's **shared allowance**. Premium models are escalation only.
 
 </td>
 </tr>
@@ -116,8 +116,8 @@ Models that log or train on prompts are out unless *you* say the work is non-con
 
 | | Typical "model picker" | **model-effort-router** |
 |---|---|---|
-| **Scope** | One vendor, a model name | **Two ecosystems**, a model **and its effort level**, side by side |
-| **Output** | "Use the strongest model" | Claude pick + two ordered OpenCode picks with their own efforts + **one** recommendation |
+| **Scope** | One vendor, a model name | **Three arms**, a model **and its effort level**, side by side |
+| **Output** | "Use the strongest model" | Claude pick + Antigravity pick + two ordered OpenCode picks with their own efforts + **one** recommendation |
 | **Basis** | Vibes, leaderboard rank | **Task-bound evidence**, comparability checked first |
 | **Cost model** | "Cheaper is better" | The 5-hour window and **Go's shared allowance** |
 | **Risk** | Bigger model for scarier work | **Risk raises human oversight, not model tier** — you get a review note, not a pricier model |
@@ -334,7 +334,7 @@ Every task is scored on four axes, each 0–3:
 
 The decision principle, in one sentence:
 
-> **Select the lowest-quota model × effort combination that stays on the task-specific capability frontier.** Prefer the stronger candidate when the task-relevant difference is meaningful; prefer the more quota-efficient one when capability sits inside a defensible equivalence band.
+> **Pick the best-fit model × effort for this prompt on each arm, compared on independent benchmarks; inside each arm, select the lowest-quota combination that stays on the task-specific capability frontier.** Prefer the stronger candidate when the task-relevant difference is meaningful; prefer the more quota-efficient one when capability sits inside a defensible equivalence band.
 
 Not "always cheapest". Not "always strongest". Not "highest benchmark wins".
 Step-by-step detail, with every gate and rule: **[docs/how-it-works.md](docs/how-it-works.md)**.
@@ -475,7 +475,7 @@ Rule CF1 compares the Claude line, the Antigravity line and OpenCode `#1` on the
 Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 23 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in [The model pool](#-the-model-pool).
 
 ### How does it protect the Claude 5-hour window and the OpenCode Go allowance?
-It starts from the lowest-quota model × effort that stays on the task's capability frontier, and keeps premium models as escalation only. Go's paid models share one allowance, so switching models does not refill it; say a limit is reached and that arm leaves the comparison. See [What you get](#-what-you-get) and [Writing a good prompt](#writing-a-good-prompt).
+It picks the best-fit model for this prompt on each arm, compared on independent benchmarks; inside each arm it starts from the lowest-quota model × effort that stays on the task's capability frontier, and keeps premium models as escalation only. Go's paid models share one allowance, so switching models does not refill it; say a limit is reached and that arm leaves the comparison. See [What you get](#-what-you-get) and [Writing a good prompt](#writing-a-good-prompt).
 
 ### How current is the benchmark data?
 The routing policy is **iteration-51** (9 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](#-built-on-evidence-not-vibes).
@@ -511,6 +511,6 @@ MIT — see [LICENSE](LICENSE).
 <div align="center">
 <br>
 
-*Protects your rate-limit windows — not your wallet.*
+*Routes three AI subscriptions by capability and protects each one's limits.*
 
 </div>

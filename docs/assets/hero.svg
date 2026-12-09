@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
-  <title id="t">model-effort-router</title>
-  <desc id="d">One task goes in, the router picks a model and effort level for Claude and for OpenCode Go, and marks one of the two as recommended.</desc>
+  <title id="t">model-effort-router — the best-fit model + effort on Claude, Antigravity and OpenCode Go</title>
+  <desc id="d">One task goes in, the router picks the best-fit model and effort on each arm — Claude, Antigravity and OpenCode Go — compares them on independent benchmarks, and marks one as recommended. It routes; it doesn't run.</desc>
   <defs>
     <radialGradient id="g1" cx="85%" cy="-10%" r="65%">
       <stop offset="0" stop-color="#388bfd" stop-opacity=".30"/>
@@ -32,10 +32,10 @@
   <rect x=".5" y=".5" width="1279" height="359" rx="17.5" fill="none" stroke="#30363d"/>
 
   <!-- wordmark -->
-  <text x="72" y="92" font-size="17" letter-spacing="3" fill="#7d8590">CLAUDE CODE  ·  CLAUDE.AI  ·  OPENCODE GO</text>
+  <text x="72" y="92" font-size="16" letter-spacing="2.5" fill="#7d8590">CLAUDE CODE  ·  CLAUDE.AI  ·  ANTIGRAVITY  ·  OPENCODE GO</text>
   <text x="72" y="160" font-size="54" font-weight="700" letter-spacing="-1.5" fill="#f0f6fc">model<tspan fill="#58a6ff">-</tspan>effort<tspan fill="#58a6ff">-</tspan>router</text>
-  <text x="72" y="208" font-size="19" fill="#adbac7">The <tspan font-weight="700" fill="#f0f6fc">lowest-quota model + effort</tspan> that still clears the bar —</text>
-  <text x="72" y="238" font-size="19" fill="#adbac7">for Claude <tspan font-weight="700" fill="#f0f6fc">and</tspan> OpenCode Go. It routes. It doesn't run.</text>
+  <text x="72" y="208" font-size="19" fill="#adbac7">The <tspan font-weight="700" fill="#f0f6fc">best-fit model + effort</tspan> for the task, on Claude,</text>
+  <text x="72" y="238" font-size="19" fill="#adbac7">Antigravity and OpenCode Go. It routes. It doesn't run.</text>
 
   <!-- chips -->
   <g font-size="15">
@@ -58,18 +58,23 @@
     <text x="214" y="172" font-size="13" text-anchor="middle" fill="#8b949e">R · D</text>
     <text x="214" y="190" font-size="13" text-anchor="middle" fill="#8b949e">W · C</text>
     <!-- branches -->
-    <path class="flow" d="M250 166 C 292 140, 300 96, 338 96" stroke="url(#lineC)" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path class="flow" d="M250 190 C 292 216, 300 260, 338 260" stroke="#3fb950" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="flow" d="M250 166 C 292 136, 300 68, 338 68" stroke="url(#lineC)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="flow" d="M250 178 C 285 178, 310 172, 338 172" stroke="#d29922" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path class="flow" d="M250 190 C 292 220, 300 276, 338 276" stroke="#3fb950" stroke-width="3" fill="none" stroke-linecap="round"/>
     <!-- claude -->
-    <rect x="338" y="62" width="150" height="68" rx="12" fill="#161b22" stroke="#d2a8ff"/>
-    <text x="413" y="90" font-size="17" font-weight="700" text-anchor="middle" fill="#d2a8ff">Claude</text>
-    <text x="413" y="113" font-size="14" text-anchor="middle" fill="#8b949e">model · effort</text>
+    <rect x="338" y="41" width="158" height="54" rx="12" fill="#161b22" stroke="#d2a8ff"/>
+    <text x="417" y="61" font-size="17" font-weight="700" text-anchor="middle" fill="#d2a8ff">Claude</text>
+    <text x="417" y="82" font-size="13" text-anchor="middle" fill="#8b949e">model · effort</text>
+    <!-- antigravity -->
+    <rect x="338" y="145" width="158" height="54" rx="12" fill="#161b22" stroke="#e3b341"/>
+    <text x="417" y="165" font-size="17" font-weight="700" text-anchor="middle" fill="#f2cc60">Antigravity</text>
+    <text x="417" y="186" font-size="13" text-anchor="middle" fill="#8b949e">Gemini 4 · effort</text>
     <!-- opencode -->
-    <rect x="338" y="226" width="150" height="68" rx="12" fill="#161b22" stroke="#3fb950"/>
-    <text x="413" y="254" font-size="17" font-weight="700" text-anchor="middle" fill="#3fb950">OpenCode</text>
-    <text x="413" y="277" font-size="14" text-anchor="middle" fill="#8b949e">#1 · #2 + effort</text>
+    <rect x="338" y="249" width="158" height="54" rx="12" fill="#161b22" stroke="#3fb950"/>
+    <text x="417" y="269" font-size="17" font-weight="700" text-anchor="middle" fill="#3fb950">OpenCode</text>
+    <text x="417" y="290" font-size="13" text-anchor="middle" fill="#8b949e">#1 · #2 + effort</text>
     <!-- badge -->
-    <rect x="338" y="304" width="150" height="26" rx="13" fill="#0f2d18" stroke="#2ea043"/>
-    <text x="413" y="322" font-size="13" text-anchor="middle" fill="#56d364">✓ RECOMMENDED AI</text>
+    <rect x="338" y="316" width="158" height="26" rx="13" fill="#0f2d18" stroke="#2ea043"/>
+    <text x="417" y="334" font-size="13" text-anchor="middle" fill="#56d364">✓ RECOMMENDED AI</text>
   </g>
 </svg>

@@ -63,7 +63,7 @@ buried.
 >
 > It's sourced from the official docs, every uncertain claim is labelled, and
 > there's a deterministic regression eval (cold agents read the rules fresh and
-> route a fixed prompt set; a regex grader checks the output). Currently a 45-prompt set (iteration-31 cold-agent run on the nine prompts the change touches: 9/9 after two prompts were sharpened; `i1` skipped), plus separate no-LLM checks: policy sync, pool/badge-table checks, worked-example checks and README-facts consistency (the old benchmark validator/compiler suite was removed upstream).
+> route a fixed prompt set; a regex grader checks the output). Currently an 80-prompt set, plus separate no-LLM checks: policy sync, pool/badge-table checks, worked-example checks and README-facts consistency (the old benchmark validator/compiler suite was removed upstream).
 >
 > Repo: <link>
 
@@ -83,10 +83,12 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 > run anything.
 >
 > It's built around one idea: the common mistake is reaching for the biggest
-> model by reflex. It scores risk/depth/breadth/context, picks the lowest-quota
-> model × effort that stays on the task's capability frontier in each arm, and
-> gives the ✅ RECOMMENDED AI badge to the line whose model works best for the
-> prompt on the task's own benchmarks — never on price.
+> model by reflex. It scores risk/depth/breadth/context, compares the best-fit
+> model for the prompt on each arm — Claude, Antigravity, OpenCode Go — on
+> independent benchmarks, and inside each arm picks the lowest-quota model ×
+> effort that stays on the task's capability frontier. The ✅ RECOMMENDED AI
+> badge goes to the line whose model works best for the prompt on the task's
+> own benchmarks — never on price.
 >
 > Install is one PowerShell line for Claude Code, or a zip upload for claude.ai.
 > MIT, sourced from the official docs, has a regression eval suite.

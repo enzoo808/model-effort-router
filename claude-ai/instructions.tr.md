@@ -695,7 +695,7 @@ Evidence: <tek cümle>
 
 **Otomatik eklenen satırlar (bu sırayla):** (1) veri politikası, DeepSeek, MiMo ve Gemini satırları (Adım 4 kural 9–11 ve 14);
 (2) Claude satırı `ultracode` taşıyorsa: `Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.` (SKILL.md Adım 7 kural 12);
-(3) Fable biyoloji satırı (kural 13); (4) `R=3` → **`Do not apply without human review.`** — **en sonda**, iki ekosistemi birden kapsayan tek satır.
+(3) Fable biyoloji satırı (kural 13); (4) `R=3` → **`Do not apply without human review.`** — **en sonda**, üç kolu birden kapsayan tek satır.
 (`opusplan` uyarısı ve `/fast` speed line bu web yüzeyinde yok.)
 
 ## Referans: model kısıtları
