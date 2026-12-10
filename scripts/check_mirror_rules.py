@@ -29,6 +29,61 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULE = re.compile(r"<!--\s*rule:([A-Za-z0-9_-]+)\s*-->")
 OMITS = re.compile(r"<!--\s*mirror-omits:([^>]*?)-->")
+RULE_OUT1 = re.compile(r"<!--\s*rule:OUT1\s*-->")
+DESC_TAIL = "Reply with the answer block only."
+TOP_N = 40
+
+
+def _split(text: str) -> tuple[str, list[str], int]:
+    """Return (frontmatter, lines, first body line index)."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return "", lines, 0
+    try:
+        end = lines.index("---", 1)
+    except ValueError:
+        return "", lines, 0
+    return "\n".join(lines[1:end]), lines, end + 1
+
+
+def _description(fm: str) -> str:
+    m = re.search(r"(?ms)^description:[ \t]*(.*?)(?=^\S|\Z)", fm)
+    return " ".join(m.group(1).split()) if m else ""
+
+
+def placement(skill: str, mirror: str) -> list[str]:
+    """OUT1 must lead the body; the description must end with its one-line order."""
+    errors: list[str] = []
+    fm, lines, body = _split(skill)
+    if not _description(fm).endswith(DESC_TAIL):
+        errors.append("skill/SKILL.md frontmatter description does not end with %r" % DESC_TAIL)
+    if not any(RULE_OUT1.search(ln) for ln in lines[body:body + TOP_N]):
+        errors.append("skill/SKILL.md does not place <!-- rule:OUT1 --> in the first %d "
+                      "lines of the body" % TOP_N)
+    if not any(RULE_OUT1.search(ln) for ln in mirror.splitlines()[:TOP_N]):
+        errors.append("claude-ai/instructions.tr.md does not carry <!-- rule:OUT1 --> in its "
+                      "first %d lines" % TOP_N)
+    return errors
+
+
+def placement_selftest() -> list[str]:
+    head = ("---\nname: x\ndescription: >-\n  Routes. Reply with the answer block only.\n"
+            "---\n\n# T\n\n<!-- routing-policy-version: iteration-56 -->\n\n")
+    tail = "<!-- rule:OUT1 -->\nx\n<!-- /rule:OUT1 -->\n"
+    ok = head + tail + "filler\n" * 50
+    moved = head + "filler\n" * 50 + tail
+    cases = [
+        (ok, "<!-- rule:OUT1 -->\ntr\n", False),
+        (moved, "<!-- rule:OUT1 -->\ntr\n", True),
+        (ok, "tr\n", True),
+        (ok.replace(DESC_TAIL, "No tail."), "<!-- rule:OUT1 -->\ntr\n", True),
+    ]
+    fails = []
+    for n, (skill, mirror, want) in enumerate(cases, 1):
+        if bool(placement(skill, mirror)) != want:
+            fails.append("placement selftest case %d: expected %s" % (n, "a failure" if want else "pass"))
+    return fails
+
 
 
 def check(skill: str, mirror: str) -> tuple[list[str], list[str]]:
@@ -65,7 +120,7 @@ def selftest() -> list[str]:
         got, errs = check(skill, mirror)
         if got != want or bool(errs) != want_err:
             fails.append("selftest case %d: uncovered %s (want %s), errors %s" % (n, got, want, errs))
-    return fails
+    return fails + placement_selftest()
 
 
 def main() -> int:
@@ -73,7 +128,7 @@ def main() -> int:
         fails = selftest()
         for f in fails:
             print("ERROR [mirror-rules] %s" % f)
-        print("mirror-rules selftest %s" % ("FAILED" if fails else "OK (7 cases)"))
+        print("mirror-rules selftest %s" % ("FAILED" if fails else "OK (11 cases)"))
         return 1 if fails else 0
     broken = selftest()  # seven cheap cases, so CI notices a broken guard too
     if broken:
@@ -83,6 +138,7 @@ def main() -> int:
     skill = (root / "skill" / "SKILL.md").read_text(encoding="utf-8")
     mirror = (root / "claude-ai" / "instructions.tr.md").read_text(encoding="utf-8")
     uncovered, errors = check(skill, mirror)
+    errors.extend(placement(skill, mirror))
     for i in uncovered:
         print("ERROR [mirror-rules] rule %s is in skill/SKILL.md but the mirror neither carries "
               "<!-- rule:%s --> nor lists it in <!-- mirror-omits: ... -->" % (i, i))

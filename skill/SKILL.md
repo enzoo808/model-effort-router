@@ -7,12 +7,16 @@ description: >-
   rates — Go's routable tier and Go's Gemini 4 Argon for hard cases (NC1) —
   each with an effort), and which ecosystem to use — the one whose model works
   best for the prompt. Use for "which model / effort / AI should I use" or
-  /model-secici.
+  /model-secici. Reply with the answer block only.
 ---
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-55 -->
+<!-- routing-policy-version: iteration-56 -->
+
+<!-- rule:OUT1 -->
+**OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
+<!-- /rule:OUT1 -->
 
 Route the user's prompt — **do not run it**. Print four lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
 effort) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
@@ -25,7 +29,7 @@ the share ceiling (2% of it per real task) or have no share yet and are kept out
 the unmeasured free lane: Rules GM1, NC1, FR1. Antigravity (Google AI Pro) spends its own Gemini quota, shown only as percentages: Rules AG1–AG2. When in doubt, round **down**.
 
 **Run Steps 0–6 in one pass, silently.** If Step 0 is clean and no gate fires,
-score once — do not re-derive. Follow Rule OUT1 (output lines only, then stop). `opencode-benchmarks.md`
+score once — do not re-derive. Then print the answer block only (Rule OUT1). `opencode-benchmarks.md`
 and `reference.md` are audit data — never load them
 to route.
 
@@ -732,9 +736,7 @@ OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <level> · #2 <Model> ·
 Evidence: <one sentence, ≤ 30 words>
 ```
 
-<!-- rule:OUT1 -->
-**OUT1 · nothing after the answer.** Print the answer lines and extras, then stop: no recommendation, comment, translation, summary or question after the last line. The badge is the pick; naming another model contradicts it. A 'why?' waits for next turn.
-<!-- /rule:OUT1 -->
+Rule OUT1 (at the top): the answer block only — print the lines, then stop.
 
 - Exactly one badge, right after the ecosystem label. `Evidence:` names ≤ 2 signals;
   a `†` lead (`R = 3`) must say `low-confidence`, a `=` tie must say `tie` (and name any single-anchor leader in ≤ 12 words).
