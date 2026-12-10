@@ -34,7 +34,7 @@ No. It only routes: it prints the model and effort to use, and you run the task 
 No. The skill is a folder of text and JSON files — no Python, Node or API key. An OpenCode Go plan is optional and only needed if you want to act on the `OpenCode:` line; see [Before you start](https://github.com/enzoo808/model-effort-router#before-you-start).
 
 ### How is the ✅ RECOMMENDED AI badge decided?
-Rule CF1 compares the Claude line, the Antigravity line and OpenCode `#1` on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode, then Antigravity, then Claude — see [How it decides](how-it-works.html).
+Rule CF1 compares the Claude line, the Antigravity line and OpenCode `#1` on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode, then Antigravity, then Claude — except at `D = 3` Rule TL1 bars any rated arm with `perf < best / 1.5` from taking a tie or fixed-order badge — see [How it decides](how-it-works.html).
 
 ### Which models does it cover?
 Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 23 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in [The model pool](https://github.com/enzoo808/model-effort-router#-the-model-pool).
@@ -43,7 +43,7 @@ Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 
 It picks the best-fit model for this prompt on each arm, compared on independent benchmarks; inside each arm it starts from the lowest-quota model × effort that stays on the task's capability frontier, and keeps premium models as escalation only. Go's paid models share one allowance, so switching models does not refill it; say a limit is reached and that arm leaves the comparison. See [What you get](https://github.com/enzoo808/model-effort-router#-what-you-get) and [Writing a good prompt](https://github.com/enzoo808/model-effort-router#writing-a-good-prompt).
 
 ### How current is the benchmark data?
-The routing policy is **iteration-51** (9 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
+The routing policy is **iteration-55** (10 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
 
 ## Links
 

@@ -1,6 +1,6 @@
 # Claude.ai Proje Talimatı
 
-<!-- routing-policy-version: iteration-51 -->
+<!-- routing-policy-version: iteration-55 -->
 
 > **Bu artık fallback yöntemi.** claude.ai 29 Temmuz 2026 itibarıyla native
 > custom Skills destekliyor (Settings > Features > Custom Skills, Pro/Max/
@@ -8,6 +8,7 @@
 > üretilen `dist/model-secici.zip`'i yükle, her sohbette otomatik çalışır,
 > tek bir Project'e bağlı kalmaz. Bu dosyayı yalnızca code execution
 > kapalıysa/yoksa kullan. Bkz. `README.md` → "claude.ai / Claude Desktop".
+> **10 Aralık 2026 (iteration-55):** Kural **TL1** (`D = 3` geride kalma koruması: satırın çıpalarında puanlanan ve `perf < best / 1.5` kalan aday sabit sıra veya tek-çıpa eşitliğiyle rozeti alamaz; `terminal-tool`, `doc-data-understanding` ve `anything else` `D = 3, R ≤ 2` hücreleri OpenCode'dan Antigravity'ye geçer, puanlanmamış ve `D ≤ 2` hücreleri değişmez) ve Kural **OUT1** (yanıttan ve listelenen ek satırlardan sonra hiçbir tavsiye, yorum, çeviri, özet veya soru yazma).
 > **9 Aralık 2026 (iteration-51):** Kural **SX1** — `agentic-code`, `terminal-tool` veya `workflow-automation` (iki baskın etiket varsa ikisinden biri) satırlarında `D = 2` iken Sonnet 5.5 satırı `high` değil `xhigh` yazılır; diğer etiketler `high` kalır, `D ≤ 1`, `D = 3`, Haiku 5.5 ve Opus kuralları aynıdır (`max` hâlâ yalnız M1 ile). `terminal-tool` `D = 2, R = 3` (`CL †`), `agentic-code` `D = 2` (`AG =`) ve `NC1` `agentic-code`/`terminal-tool` `D = 2, R = 3` güncellendi.
 > **9 Aralık 2026 (iteration-50):** Kural **CF1** / **BD1** temiz önceliği **ikili (pairwise)** yapıldı (kazanan, puanlanan her rakibi o ikisini de ölçen en az iki uyuşan çıpada ≥ 1,05× ile geçmeli; aksi halde `R ≤ 2` eşitlik); `workflow-automation` ikinci çıpa olarak **Zapier AutomationBench 1.5.3 `pass^5`**'i aldı (`GLM-5.3-Flash` puansız/`n/p`, taban ilk kolları değişmedi, yalnız ikinci aşama `AG › CL` netleşti ve `NC1` güncellendi); resmi TB 4.1 yalnız kol-içi sağlamlık kontrolüdür.
 > **9 Aralık 2026 (iteration-49):** tek-çıpa önceliği artık `R ≤ 2`'de rozeti almaz: Kural CF1'de aday sabit sıradan rozeti yalnız **temiz** iki-çıpalı bir öncelikle (BD1, çelişen çıpa yok) alır; `R ≤ 2`'deki tek çıpa / tek değerlendirici / çelişen çıpa eşitliktir (sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır), yalnız `R = 3`'te tek uyumlu ölçüm hâlâ karar verir (`low-confidence`, `†`). `D = 3` bu yüzden `R ≤ 2` ve `R = 3` sütunlarına ayrıldı. Aşağıdaki eski iterasyon notları tarihçedir.
@@ -643,7 +644,11 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 **CF1 · yetenek-öncelikli rozet.** Adaylar model adlandıran satırlardır — Claude, Antigravity, OpenCode `#1` — her biri koştuğu kademede. **(a)** Reddeden (Adım 1), önerilmez diye işaretli (AG1) ya da bağlam penceresi yetmeyen kol çıkar; tek kol kalırsa rozet onundur; MECH1 ve aşağıdaki `D ≤ 1` satırı yine geçerli. **(b)** Kullanıcı bir kolun limitinin dolduğunu ya da dolmak üzere olduğunu söylerse o kol karşılaştırmadan çıkar (satırı yine yazılır, rozetsiz) ve `Evidence:` onu adlandırır. **(c)** Satırın kendi Adım 2 çıpalarından (B1), en az iki adayın o kademelerde yayımladıklarını al, yalnız aynı sürüm; her adayı en iyiye göre puanla (Elo satırları `2 ÷ (1 + 10^((best − m)/400))`, düşük-iyi satırlar best ÷ score; oran ölçeği olmayan indeks hiç sayılmaz); perf = adayın çıpaları üzerinden ortalama. Bir aday sabit sıradan rozeti yalnız ikili (pairwise) temiz bir öncelikle alır: perf ≥ 1,05 × diğer her aday VE puanlanan diğer her rakibe karşı ikisini de ölçen ≥ 2 uyuşan çıpa (BD1), o rakibin 1,05 ile önde olduğu ortak çıpa yok. `R = 3`'te tek uyumlu ölçüm (her rakibin ≥ 1 ortak çıpada 1,05 ile geride kalması, karşı çıkan yok) yine `low-confidence` ile karar verir. **(d)** 1,05 içinde, bir aday hiç çıpa yayımlamıyorsa ya da `R ≤ 2`'de herhangi bir rakibe karşı ≥ 2 ortak uyuşan çıpa yoksa (`R = 3`'te çelişen çıpalarda) eşitliktir: sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır (örn. "Hydrogen leads TB 4.0 alone"). **(e)** Belirtilmiş bir yetersizlik rozeti yetmeyen koldan Claude satırına taşır (OpenCode: Kural A1-OC); Claude yetmezliği Claude satırını yükseltir (Adım 7 kural 2), satırı yükseltilen seviyede n/p'dir ve rozet tablodaki ilk diğer kola, tabloda gösterilen işaretiyle gider.
 <!-- /rule:CF1 -->
 
-**Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `R = 3`'te `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir.
+<!-- rule:TL1 -->
+**TL1 · geride kalma koruması (`D = 3`).** `D = 3`'te (her `R` için), satırın çıpalarında puanlanan ve `perf < best / 1.5` (kesin `<`) olan aday sabit sıra veya tek-çıpa eşitliğiyle rozeti alamaz; sıra, en iyinin 1,5× içindeki kollar arasında işler, işaretler değişmez (`=`, `†`). Puanlanmamış adaylar ve `D ≤ 2` değişmez. `Evidence:` geride kalan kolu adlandırır: `<arm> trails by more than 1.5x`.
+<!-- /rule:TL1 -->
+
+**Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d + TL1; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `R = 3`'te `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir.
 
 **Satırlar her hattın koştuğu kademede okunur** (Adım 5): Claude — `D = 2`'de `agentic-code`, `terminal-tool` ve `workflow-automation` satırlarında Sonnet 5.5 `xhigh` (SX1) ve diğer etiketlerde `high`, `D = 3`'te amiral gemisi listesi dışında Sonnet 5.5 `xhigh`, listede Opus 5.5 `xhigh` (M1 altında `max`); Antigravity — AG2; OpenCode — yazılan kademesi. Yalnız başka bir kademede yayımlanan satır (AA'nın varsayılan Max listesi, Arena Agent, kademe belirtmeyen Vals) n/p'dir; MLCR-AA'nın yeni ölçeği havuzun eski ölçeğiyle asla karşılaştırılmaz. Rakamlar: AA, 8 Aralık 2026'da okundu; her hücreyi `scripts/derive_badges.py` türetir, sayılar `opencode-benchmarks.md` §31'de.
 
@@ -652,15 +657,15 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 | Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` | Anchors (B1) |
 |---|---|---|---|---|---|
 | `agentic-code` | AG = › CL › OC | AG = › CL › OC | AG = › CL › OC | AG = › CL › OC | TB 4.0 · FrontierCode-AA 2.0 |
-| `terminal-tool` | OC = › AG = › CL | CL † › AG † › OC | OC = › AG = › CL | AG † › CL † › OC | TB 4.0 |
+| `terminal-tool` | OC = › AG = › CL | CL † › AG † › OC | AG = › CL = › OC | AG † › CL † › OC | TB 4.0 |
 | `deep-reasoning` | AG › CL › OC | AG › CL † › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 |
 | `knowledge-work` | OC = › AG = › CL | OC = › CL † › AG | OC = › AG = › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
 | `workflow-automation` | OC = › AG › CL | AG † › CL † › OC | OC = › AG › CL | AG † › CL † › OC | AutomationBench-AA · Zapier 1.5.3 pass^5 |
 | `long-context` | OC = › AG = › CL | OC = › AG † › CL | OC = › AG = › CL | OC = › AG † › CL | MLCR-AA |
 | `research-synthesis` | OC = › AG = › CL | AG † › OC = › CL | AG › OC = › CL | AG › OC = › CL | Omniscience accuracy · Omniscience hallucination |
 | `science` | AG › CL › OC | AG › CL › OC | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
-| `doc-data-understanding` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | GDP.pdf |
-| anything else | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | Index v5.0.2 |
+| `doc-data-understanding` | OC = › AG = › CL | AG † › CL † › OC | AG = › OC = › CL | AG † › CL † › OC | GDP.pdf |
+| anything else | OC = › AG = › CL | AG † › CL † › OC | AG = › CL = › OC | AG † › CL † › OC | Index v5.0.2 |
 
 `OC` OpenCode · `AG` Antigravity · `CL` Claude. **İlk kol rozeti alır**; ondan sonrakiler, bir kol çıktığında (CF1 a, b) kalandır (`research-synthesis` `D = 2, R ≤ 2`'de Claude çıkarsa `{AG, OC}` iki çıpada da temiz AG verir). `†`: `R = 3`'te tek uyumlu çıpa önceliği, `Evidence:` `low-confidence` der; `=`: eşitlik (1,05 içi, puanlanmamış veya `R ≤ 2`'de tek/çelişen çıpa), `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır; işaretsiz: temiz öncelik. Son kolda işaret yoktur. Karşılaştırmaya yalnız OpenCode `#1` girer; `#2`'yi değiştiren bir kapı hücreyi değiştirmez. **Amiral gemisi etiketinde `D = 3` salt-okuma analiz** (Claude satırı Sonnet 5.5 `xhigh`): aynı sıra, baştaki `=` orada temiz öncelik demektir. M1 altında `max` hiçbir hücreyi oynatmaz. **NC1 ile** Gemini 4 Argon, altı GM1 satırının sağ sütununda `#1`'dir (GM1):
 
@@ -687,6 +692,10 @@ Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 modeli> · effort: <kademe>[ — 
 OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <seviye> · #2 <Model> · effort: <seviye>
 Evidence: <tek cümle>
 ```
+
+<!-- rule:OUT1 -->
+**OUT1 · yanıttan sonra hiçbir şey yok.** Yanıt satırlarını ve listelenen ek satırları yaz, sonra dur: son satırdan sonra öneri, yorum, çeviri, özet veya soru yazma. Rozetin kendisi öneridir; başka bir modeli adlandıran cümle onunla çelişir. "Neden?" bir sonraki turda yanıtlanır.
+<!-- /rule:OUT1 -->
 
 - Rozet **ekosistem etiketinden hemen sonra** durur; çıktıda **tam bir** rozet.
 - `Evidence:` **tek cümle**, en fazla **1–2** sinyal. **`R = 3`'te `†` öncelik `low-confidence` içermek ZORUNDA; `=` eşitlik `tie` içermek ZORUNDA (tek-çıpa liderini ≤ 12 kelimede adlandırır).**
@@ -742,9 +751,9 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 *"Prod'da ara sıra düşen race condition'ı bul"* (D3DIAG → D=3; yeniden üretim ve bisect artefaktı sürer → amiral gemisi listesi)
 ```
 Claude: Opus 5.5 · effort: xhigh
-Antigravity: Gemini 4 Neon · effort: xhigh
-OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high
-Evidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high
+Evidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone; OpenCode trails by more than 1.5x): the fixed order gives Antigravity.
 ⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 

@@ -104,7 +104,8 @@ def decide(spec: dict, bundle) -> dict:
     ag = ag_pick(ag_res, spec, row)
     return {"order": order, "ag": ag, "row": row, "np": spec.get("np"),
             "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated",
-            "why": c.get("why"), "leader": c.get("leader"), "dirs": c.get("dirs", {}), "labels": c.get("labels", {})}
+            "why": c.get("why"), "leader": c.get("leader"), "dirs": c.get("dirs", {}),
+            "labels": c.get("labels", {}), "trailed": c.get("trailed", [])}
 
 
 NP = " — not recommended"
@@ -140,12 +141,16 @@ def evidence(spec: dict, dec: dict) -> str | None:
             ldr = dec["leader"]
             single_a = next(a for a, d_ in dec["dirs"].items() if d_ == ldr)
             ldr_who = dec["labels"].get(ldr, ldr)
-            return pre + "Tie on %s (%s leads %s alone): the fixed order OpenCode, Antigravity, Claude gives %s." % (
-                an, ldr_who, B.SHORT_ANCHOR[single_a], arm)
+            skipped = [t for t in dec.get("trailed", []) if B.ORDER.index(t) < B.ORDER.index(arm)]
+            tr = ("; %s trails by more than 1.5x" % ", ".join(skipped)) if skipped else ""
+            return pre + "Tie on %s (%s leads %s alone%s): the fixed order OpenCode, Antigravity, Claude gives %s." % (
+                an, ldr_who, B.SHORT_ANCHOR[single_a], tr, arm)
         if dec.get("why") == "split":
             parts = ["%s %s" % (B.SHORT_ANCHOR[a], d_) for a, d_ in dec["dirs"].items() if d_ is not None]
-            return pre + "Tie on %s (anchors disagree: %s): the fixed order OpenCode, Antigravity, Claude gives %s." % (
-                an, " vs ".join(parts), arm)
+            skipped = [t for t in dec.get("trailed", []) if B.ORDER.index(t) < B.ORDER.index(arm)]
+            tr = ("; %s trails by more than 1.5x" % ", ".join(skipped)) if skipped else ""
+            return pre + "Tie on %s (anchors disagree: %s%s): the fixed order OpenCode, Antigravity, Claude gives %s." % (
+                an, " vs ".join(parts), tr, arm)
         return pre + "Tie within 1.05 on %s: the fixed order OpenCode, Antigravity, Claude gives %s (%s)." % (an, arm, who)
     if mark == "†":
         return pre + "%s leads on %s (%s), but on one anchor or with the anchors disagreeing: low-confidence." % (arm, an, who)

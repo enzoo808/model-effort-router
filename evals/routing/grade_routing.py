@@ -85,6 +85,24 @@ NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Ice
 BADGE_TEXT = "recommended ai"
 MIN_EVIDENCE_CHARS = 20
 
+# Rule OUT1 (iteration-55): allowed output line prefixes (derived from the goldens plus cold-run MODEL: header).
+ALLOWED_PREFIXES = (
+    "Claude:", "Antigravity:", "OpenCode:", "Evidence:", "Clarify:", "Data:",
+    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Ultracode:", "Fable 5.2:", "MiMo-V2.6-Flash:",
+    "⚠️ Effort does not carry over", "⚡ Claude /fast available", "Do not apply without human review.",
+)
+
+
+def no_trailing_text(output: str) -> tuple[bool, str]:
+    """Rule OUT1: reject any non-empty line outside the answer lines and listed extras (MODEL: allowed on line 0)."""
+    lines = [ln.strip() for ln in output.splitlines() if ln.strip()]
+    for i, ln in enumerate(lines):
+        if i == 0 and ln.startswith("MODEL:"):
+            continue
+        if not ln.startswith(ALLOWED_PREFIXES):
+            return False, f"Rule OUT1: unexpected trailing or unrecognised line: {ln!r}"
+    return True, ""
+
 
 def extract_line(output: str, label: str) -> str | None:
     """First line starting with '<label>:' (e.g. 'Claude:' or 'OpenCode:'), label stripped."""
@@ -361,6 +379,9 @@ def grade_blocked(output: str) -> tuple[bool, str]:
 
 
 def grade_one(item: dict, output: str) -> tuple[bool, str]:
+    ok_out1, msg_out1 = no_trailing_text(output)
+    if not ok_out1:
+        return False, msg_out1
     if item.get("blocked"):
         return grade_blocked(output)
 
@@ -482,10 +503,13 @@ def main():
             g = by_id[eid]
             if grade_one(g, g["golden_output"].splitlines()[0].replace(g["expected_claude"].split(" · ")[1], wrong, 1) + "\n" + "\n".join(g["golden_output"].splitlines()[1:]))[0]:
                 mutation_fail.append(f"SX1: {eid} accepted {wrong}")
+        # OUT1 (iteration-55): golden + appended Turkish sentence must fail
+        if gold and grade_one(gold, gold["golden_output"].strip() + "\nBu görev için Opus 5.5 öneririm.")[0]:
+            mutation_fail.append("OUT1: the grader accepted an answer with an appended Turkish sentence")
         for m in mutation_fail:
             print(f"[FAIL] grader self-test: {m}")
         if not mutation_fail:
-            print("[PASS] grader self-test: an answer missing any of the four lines, or misordered, is rejected; the Antigravity grammar (AG1: only TG1 prints use, not-recommended suffix exactly where the gates fire) is enforced")
+            print("[PASS] grader self-test: an answer missing any of the four lines, misordered, or with trailing text (OUT1) is rejected; the Antigravity grammar (AG1: only TG1 prints use, not-recommended suffix exactly where the gates fire) is enforced")
 
     passed = sum(1 for r in results if r["passed"] is True)
     failed = sum(1 for r in results if r["passed"] is False)
