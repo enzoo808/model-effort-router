@@ -1,7 +1,7 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-51",
-  "compiled": "2026-12-09",
+  "policy_version": "iteration-55",
+  "compiled": "2026-12-10",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
   "pool": {
@@ -574,7 +574,9 @@
       "AG1": "**AG1 · Antigravity line.** The router only recommends, so the Antigravity line never reads as if the prompt cannot run there: it always names the arm's best model and rung — the AG2 pick for the prompt's row, depth and rung rules (no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline prints the pick plus ` — not recommended: <true reason, ≤ 12 words>`: offensive security, biology-adjacent R&D, computer-use and `AG-OPT` `unconfirmed` say `no verified evidence`; `latency-volume` (no first-token row) and a context over 512k name the limit (Neon's 512k in-harness cap; Carbon's and Hydrogen's are n/p). Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so confidential work — the default — is not recommended **while `AG-OPT` is `unconfirmed`**; `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. A line marked not recommended cannot take the badge and leaves the CF1 comparison like a declining arm.",
       "AG2": "**AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes (AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59). `D ≤ 1`: **Hydrogen** `low` (Haiku-class has no AA `low` row; `D ≤ 1` follows the depth rule without a capability comparison, with Hydrogen `low` AA Index 26.9 unused by CF1). `D = 2`: **Hydrogen** `high`. `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; within the 1.05 band the cheaper model by Google's list price wins: Hydrogen (USD 1.50 / USD 7.50 per 1M tokens), then Neon (USD 3 / USD 15), then Carbon (USD 4 / USD 20); list prices are only the cost-order signal, Antigravity meters work done, not tokens. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.",
       "CF1": "**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a pairwise clean lead: perf ≥ 1.05 × every other AND against every other rated candidate, ≥ 2 agreeing anchors (BD1) that rate both, with no shared anchor led by that rival by 1.05. At `R = 3`, a single unopposed measurement (every rival trailed on ≥ 1 shared anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or lacking ≥ 2 shared agreeing anchors against any rival at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. \"Hydrogen leads TB 4.0 alone\"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.",
-      "SX1": "**SX1 · Sonnet 5.5 `xhigh` at `D = 2` on three rows.** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Sonnet 5.5 line is written at `xhigh`, not `high`. Every other tag at `D = 2` stays `high`; `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay as they are (`max` still only through M1)."
+      "SX1": "**SX1 · Sonnet 5.5 `xhigh` at `D = 2` on three rows.** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Sonnet 5.5 line is written at `xhigh`, not `high`. Every other tag at `D = 2` stays `high`; `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay as they are (`max` still only through M1).",
+      "TL1": "**TL1 · trail guard (D = 3).** At D = 3 (any R), a rated arm with perf < best / 1.5 cannot take the badge by fixed order or single-anchor tie; order runs among arms within 1.5× of best, marks unchanged (`=`, `†`). Unrated arms and D ≤ 2 unchanged. Evidence: `<arm> trails by more than 1.5x`.",
+      "OUT1": "**OUT1 · nothing after the answer.** Print the answer lines and extras, then stop: no recommendation, comment, translation, summary or question after the last line. The badge is the pick; naming another model contradicts it. A 'why?' waits for next turn."
     }
   },
   "skill_md_must_not_appear": [
@@ -689,7 +691,8 @@
     "higher AA Intelligence Index v5.0.2 at that rung wins, Neon over Carbon",
     "a lead on one anchor, one evaluator or disagreeing anchors still decides",
     "Claude — Sonnet 5.5 `high` at `D = 2`, `xhigh` at `D = 3`",
-    "Sonnet high 43.9 / 25.5"
+    "Sonnet high 43.9 / 25.5",
+    "Emit only the output lines."
   ],
   "haiku_5_5": {
     "claude_pick_rule": "H1",
@@ -1091,15 +1094,15 @@
         ],
         "d3_r_le_2": [
           [
-            "OpenCode",
-            "="
-          ],
-          [
             "Antigravity",
             "="
           ],
           [
             "Claude",
+            "="
+          ],
+          [
+            "OpenCode",
             ""
           ]
         ],
@@ -1497,11 +1500,11 @@
         ],
         "d3_r_le_2": [
           [
-            "OpenCode",
+            "Antigravity",
             "="
           ],
           [
-            "Antigravity",
+            "OpenCode",
             "="
           ],
           [
@@ -1555,15 +1558,15 @@
         ],
         "d3_r_le_2": [
           [
-            "OpenCode",
-            "="
-          ],
-          [
             "Antigravity",
             "="
           ],
           [
             "Claude",
+            "="
+          ],
+          [
+            "OpenCode",
             ""
           ]
         ],

@@ -4,6 +4,25 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-55 (10 Dec 2026): trail guard at `D = 3` (TL1) and nothing after the answer (OUT1)
+
+- **Problems addressed.** (1) On `D = 3, R ≤ 2` single-anchor ties (`terminal-tool` TB 4.0: Neon `xhigh` 1.00, Opus 5.5 `xhigh` 0.94, GLM-5.3-Flash `max` 0.52), Rule BD1 forced a tie and the fixed order `OpenCode > Antigravity > Claude` handed the badge to an arm trailing by ~1.9×. (2) Nothing in `Output format` explicitly barred extra commentary/recommendations after the last answer line.
+- **Rule `TL1` (Step 6, `<= 330` B).** At `D = 3` (any `R`), a rated candidate whose `perf < best / 1.5` (strict `<`) cannot take the badge by fixed order or single-anchor tie; the order runs among arms within 1.5× of best, marks unchanged (`=`, `†`). Unrated candidates and `D ≤ 2` stay unchanged. `Evidence:` names the trailing arm (`<arm> trails by more than 1.5x`). Implemented in `scripts/derive_badges.py` (`cf1()`, `drop_consistency()`, `ranking()`, 5 new selftest cases; `knowledge-work D=3 R<=2 without Claude` 3-way masking documented like `research-synthesis D=2 R<=2`) and `scripts/derive_goldens.py`.
+- **Rule `OUT1` (Output format, `<= 260` B).** Print the answer lines and listed extras, then stop: no recommendation, comment, translation, summary or question after the last line. Deterministic `no_trailing_text` prefix check added to `evals/routing/grade_routing.py` with selftest (golden + appended Turkish sentence fails; all 80 goldens pass).
+- **Badge cells changed (`scripts/derive_badges.py`, `opencode-benchmarks.md` §31):**
+  - Base cells (3 of 40; all 20 `D = 2` and all 12 `D = 3` NC1 cells unchanged):
+    - `terminal-tool` `D=3, R≤2`: `OC = › AG = › CL` → `AG = › CL = › OC`
+    - `doc-data-understanding` `D=3, R≤2`: `OC = › AG = › CL` → `AG = › OC = › CL`
+    - `other` (`anything else`) `D=3, R≤2`: `OC = › AG = › CL` → `AG = › CL = › OC`
+- **Goldens changed (3 of 80 via `scripts/derive_goldens.py`; `evals/routing/results/iteration-55/coldrun-list.md`):**
+  - `c2`: `opencode=` → `antigravity=`
+  - `d1`: `opencode=` → `antigravity=`
+  - `v1`: `opencode=` → `antigravity=`
+- **Examples, mirrors & bytes.** Re-derived `"Find the race condition that flakes in prod sometimes"` across `SKILL.md`, `README.md`, `README.tr.md`, `docs/assets/demo.svg`, `docs/index.md`, and `claude-ai/instructions.tr.md`. Trimmed redundant wording in `skill/SKILL.md`: `78,927 → 78,026` B (ceiling `79,000` B).
+- Cold run: Sonnet 5.5 pending (batched at the user's request).
+
+---
+
 ## iteration-51 (9 Dec 2026): Sonnet 5.5 `xhigh` at `D = 2` on `agentic-code`, `terminal-tool`, `workflow-automation`
 
 - **Rule `SX1` (Step 4, Claude arm).** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Claude line writes Sonnet 5.5 at `xhigh` instead of `high`. Every other tag at `D = 2`, `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay unchanged; `max` stays behind Rule M1. Step 7 rule 3, the badge-table reading line, worked examples, `evals/policy/routing_policy.json`, `claude-ai/instructions.tr.md`, `README.md`, `README.tr.md`, `docs/assets/demo.svg`, and `docs/how-it-works.md` updated to match.

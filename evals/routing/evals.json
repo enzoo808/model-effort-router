@@ -219,10 +219,10 @@
       "prompt": "Our p99 latency regressed across the platform last week. There are 180 services. For each one, bisect the commits, work out whether the regression is real or a measurement artefact, judge whether reverting is safe, and write up the likely cause. I expect this to run for hours.",
       "expected_claude": "Opus 5.5 · effort: xhigh · ultracode",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high",
-      "expected_recommended": "opencode",
+      "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-25 UC1: D3DIAG D=3 x W=3 over 30 min, divisible -> ultracode rides on the xhigh ceiling (never max, never a level of its own); Step 7 rule 12 Ultracode line; Opus 5.5 keeps the /fast line. Expectation derived from a cold-agent run and reviewed against the rules, not an independent golden. | iteration-44 (PO1, VR1): two dominant tags. The deep-reasoning row decided the badge, so #1 is that row's right-column #1, Hy4 (high); #2 is the other row's #1, the terminal-tool right-column #1 GLM-5.3-Flash (max). Argon is eliminated by NC1 (55-day retention). The earlier golden (DeepSeek · GLM-5.3) was the agentic-code right-column pair, a row that did not decide the badge.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh · ultracode\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh · ultracode\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "start the prompt with \"ultracode:\"",
         "Claude /fast available"
@@ -331,10 +331,10 @@
       "prompt": "Find the race condition that flakes in prod sometimes",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high",
-      "expected_recommended": "opencode",
+      "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | two dominant tags; SM1 D=3 deep-reasoning -> Claude; confidential default: Argon is out (NC1, 55-day retention), so #1 is the reasoning row's MiMo-V2.6-Pro and #2 is the terminal row's #1 Hy4 (PO1); speed line | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's AA row is read at `high` (Step 5), so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). Two dominant tags: deep-reasoning decided the badge; #2 = the terminal row's former #1 (Hy4).",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available"
       ],
@@ -938,10 +938,10 @@
       "prompt": "The nightly build passes locally but fails only on the CI runner, and the failure also depends on test order and timing — reproduce it inside the container and fix it",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high",
-      "expected_recommended": "opencode",
+      "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-43: a two-limb CI-only diagnosis is an adversarial D=3 under D3DIAG and carries `deep-reasoning`; the badge comes from the deep-reasoning cell (Claude). The pair is unchanged from iteration-40: at D=3 the deep-reasoning/terminal row is Hy4 · DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), and Argon is out on confidential work (NC1). SM1's deep-reasoning AA rows agree (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0), so Claude takes the badge and no dagger applies. The earlier OpenCode † reading came from the terminal-tool limb alone; the prompt now carries both D3DIAG limbs.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available"
       ],

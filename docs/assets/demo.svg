@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="524" viewBox="0 0 1100 524" role="img" aria-labelledby="t d">
   <title id="t">model-secici in a terminal</title>
-  <desc id="d">Two prompts routed. A 40-file refactor gets the badge on Antigravity (Gemini 4 Hydrogen, high). Finding a production race condition gets it on OpenCode (GLM-5.3-Flash max, Hy4 high) as a tie: a single-anchor lead does not decide at R≤2.</desc>
+  <desc id="d">Two prompts routed. A 40-file refactor gets the badge on Antigravity (Gemini 4 Hydrogen, high). Finding a production race condition also goes to Antigravity (Gemini 4 Neon, xhigh) under Rule TL1: Neon leads TB 4.0 alone and OpenCode trails by more than 1.5x.</desc>
   <defs>
     <style>
       text { font-family: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace; font-size: 15px; fill: #c9d1d9; white-space: pre; }
@@ -33,10 +33,10 @@
   <g class="step s4"><text x="28" y="249"><tspan class="dim">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); …</tspan></text></g>
   <g class="step s5"><text x="28" y="297"><tspan class="cmd">❯ /model-secici</tspan><tspan class="task"> Find the race condition that flakes in prod sometimes</tspan></text></g>
   <g class="step s6"><text x="28" y="332"><tspan class="claude">Claude:   </tspan><tspan class="task">Opus 5.5 · effort: </tspan><tspan class="eff">xhigh</tspan></text></g>
-  <g class="step s6"><text x="28" y="354"><tspan class="claude">Antigravity: </tspan><tspan class="task">Gemini 4 Neon · effort: </tspan><tspan class="eff">xhigh</tspan></text></g>
-  <g class="step s7"><text x="28" y="376"><tspan class="oc">OpenCode: </tspan><tspan class="ok">✅ RECOMMENDED AI</tspan><tspan class="dim"> · </tspan><tspan class="task">#1 GLM-5.3-Flash · effort: </tspan><tspan class="eff">max</tspan><tspan class="dim"> · </tspan><tspan class="task">#2 Hy4 · effort: </tspan><tspan class="eff">high</tspan></text></g>
-  <g class="step s8"><text x="28" y="404"><tspan class="ev">Evidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone): the fixed order OpenCode, Antigravity,</tspan></text></g>
-  <g class="step s8"><text x="28" y="426"><tspan class="ev">          Claude gives OpenCode.</tspan></text></g>
+  <g class="step s6"><text x="28" y="354"><tspan class="claude">Antigravity: </tspan><tspan class="ok">✅ RECOMMENDED AI</tspan><tspan class="dim"> · </tspan><tspan class="task">Gemini 4 Neon · effort: </tspan><tspan class="eff">xhigh</tspan></text></g>
+  <g class="step s7"><text x="28" y="376"><tspan class="oc">OpenCode: </tspan><tspan class="task">#1 GLM-5.3-Flash · effort: </tspan><tspan class="eff">max</tspan><tspan class="dim"> · </tspan><tspan class="task">#2 Hy4 · effort: </tspan><tspan class="eff">high</tspan></text></g>
+  <g class="step s8"><text x="28" y="404"><tspan class="ev">Evidence: Tie on TB 4.0 (Neon xhigh leads TB 4.0 alone; OpenCode trails by more than 1.5x):</tspan></text></g>
+  <g class="step s8"><text x="28" y="426"><tspan class="ev">          the fixed order gives Antigravity.</tspan></text></g>
   <g class="step s8"><text x="28" y="448"><tspan class="dim">⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).</tspan></text></g>
 
   <text x="28" y="496" class="dim" style="font-size:13px">Abridged example output. The badge is computed from the task's own benchmarks, not habit — Claude, Antigravity or OpenCode, whichever leads.</text>

@@ -45,6 +45,7 @@ DATA = ROOT / "skill" / "opencode-evidence.json"
 POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 
 LEAD = 1.05
+TRAIL = 1.5                                            # Rule TL1: at D = 3, rated perf < best / 1.5 (strict <) cannot take tie/order
 ORDER = ["OpenCode", "Antigravity", "Claude"]          # the tie order
 EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"], "workflow-automation": ["Zapier AutomationBench 1.5.3 (pass^5)"]}        # Step 2 anchors beyond the Antigravity set
 OC_ALIAS = {"AA AutomationBench-AA": "AA AutomationBench", "MLCR-AA (read 8 Dec 2026)": None}
@@ -140,7 +141,7 @@ def anchor_direction(anchor: str, vals: dict[str, tuple], rat: dict[str, float])
     return a
 
 
-def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2") -> dict:
+def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2", d: str = "2") -> dict:
     """cands: arm -> {"label": str, "get": fn(anchor)->tuple|None}. Returns the verdict."""
     used, perfs = [], {c: [] for c in cands}
     detail = {}
@@ -163,8 +164,15 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2") ->
             perfs[c].append(rate)
     perf = {c: sum(p) / len(p) for c, p in perfs.items() if p}
     res = {"anchors": used, "detail": detail, "perf": {c: round(v, 3) for c, v in perf.items()}, "dirs": dirs}
+    trailed = []
+    if d == "3" and perf:
+        best = max(perf.values())
+        # Strict `<`: an arm sitting at exact best / 1.5 (e.g. 40 vs 60) stays eligible (TL1).
+        trailed = [c for c in cands if c in perf and perf[c] < best / TRAIL]
+    eligible = [c for c in cands if c not in trailed]
+    res["trailed"] = trailed
     if len(perf) < len(cands) or not perf:
-        res.update(kind="tie", arm=[c for c in ORDER if c in cands][0], why="unrated", low=False)
+        res.update(kind="tie", arm=[c for c in ORDER if c in eligible][0], why="unrated", low=False)
         return res
     best = max(perf.values())
     band = [c for c in cands if best / perf[c] < LEAD]
@@ -201,9 +209,10 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2") ->
             res.update(kind="lead", arm=w, low=True, why="r3_single")
         else:
             why = "split" if (against > 0 or any_pair_against) else "single"
-            res.update(kind="tie", arm=[c for c in ORDER if c in cands][0], why=why, low=False, leader=w)
+            res.update(kind="tie", arm=[c for c in ORDER if c in eligible][0], why=why, low=False, leader=w)
     else:
-        res.update(kind="tie", arm=[c for c in ORDER if c in band][0], why="band", low=False, band=band)
+        pool = [c for c in band if c in eligible] or eligible
+        res.update(kind="tie", arm=[c for c in ORDER if c in pool][0], why="band", low=False, band=band)
     return res
 
 
@@ -223,34 +232,34 @@ def cell_for(data, policy, ag_res, row, d, r, nc1=False, variant="line"):
                         "get": lambda a, m=agv["model"], g=agv["rung"]: ag_value(data, a, m, g)},
         "OpenCode": {"label": f"{oc} {oc_rung}", "get": lambda a, oc=oc: oc_value(data, a, oc)},
     }
-    res = cf1(cands, row, anchors_of(row), r=r)
+    res = cf1(cands, row, anchors_of(row), r=r, d=d)
     res["labels"] = {c: cands[c]["label"] for c in cands}
-    res["rank"] = ranking(cands, row, r=r)
-    res["without"] = {g: ranking({c: v for c, v in cands.items() if c != g}, row, r=r) for g in cands}
-    res["drop_bad"] = drop_consistency(cands, row, r=r)
+    res["rank"] = ranking(cands, row, r=r, d=d)
+    res["without"] = {g: ranking({c: v for c, v in cands.items() if c != g}, row, r=r, d=d) for g in cands}
+    res["drop_bad"] = drop_consistency(cands, row, r=r, d=d)
     return res
 
 
-def ranking(cands: dict, row: str, r: str = "le2") -> list[tuple[str, str]]:
+def ranking(cands: dict, row: str, r: str = "le2", d: str = "2") -> list[tuple[str, str]]:
     """The full order [(arm, mark)]: the CF1 winner of all three, then the CF1 winner of the two left, then the last
     arm (no mark). An arm that drops out (limit reached, gate) is skipped; the first arm left takes the badge."""
     left, out = dict(cands), []
     while len(left) > 1:
-        res = cf1(left, row, anchors_of(row), r=r)
+        res = cf1(left, row, anchors_of(row), r=r, d=d)
         out.append((res["arm"], "†" if res["low"] else "=" if res["kind"] == "tie" else ""))
         del left[res["arm"]]
     out.extend((c, "") for c in left)
     return out
 
 
-def drop_consistency(cands: dict, row: str, r: str = "le2") -> list[str]:
+def drop_consistency(cands: dict, row: str, r: str = "le2", d: str = "2") -> list[str]:
     """Dropping any one arm must give the same winner as the ranking says (first arm left)."""
     bad = []
-    full = ranking(cands, row, r=r)
+    full = ranking(cands, row, r=r, d=d)
     for gone in cands:
         sub = {c: v for c, v in cands.items() if c != gone}
         want = next(a for a, _ in full if a != gone)
-        got = cf1(sub, row, anchors_of(row), r=r)["arm"]
+        got = cf1(sub, row, anchors_of(row), r=r, d=d)["arm"]
         if got != want:
             bad.append("%s without %s: CF1 on the rest gives %s, the ranking says %s" % (row, gone, got, want))
     return bad
@@ -326,6 +335,12 @@ def check_derived(out, ana, m1) -> list[str]:
             if msg == "research-synthesis without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode" \
                     and v is out.get(("research-synthesis", "2", "le2")):
                 continue
+            # 3-way masking under TL1: on knowledge-work D=3 R<=2, Claude lets GDPval-AA (Elo 1744.8 vs OpenCode 1745.77)
+            # enter the cell (OpenCode perf 0.781 >= 1/1.5); when Claude drops out, Antigravity is n/p on GDPval-AA so only
+            # AA-Briefcase remains, where OpenCode (1570.42) trails Antigravity (1696.6) at 0.654 < 1/1.5 (TL1 gives Antigravity).
+            if msg == "knowledge-work without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode" \
+                    and v is out.get(("knowledge-work", "3", "le2")):
+                continue
             bad.append(msg)
     for k, v in out.items():
         if not 1 <= len(v["rank"]) <= 3:
@@ -360,7 +375,7 @@ def diff_lines(base, other, label):
 
 def markdown(out, ag_res, data, policy) -> list[str]:
     base, ana, m1, nc = variants(data, policy, ag_res)
-    L = ["## 31. The badge table, derived (Rule CF1, iteration-51)", "",
+    L = ["## 31. The badge table, derived (Rule CF1 + TL1, iteration-55)", "",
          "Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of "
          "`opencode-evidence.json` (AA rows read 8 Dec 2026 and re-verified 9 Dec; OpenCode rows read 1 Dec 2026 and re-checked "
          "against live AA pages 8 Dec; Zapier AutomationBench 1.5.3 pass^5 captured 9 Dec; each model at the rung it writes). "
@@ -369,7 +384,7 @@ def markdown(out, ag_res, data, policy) -> list[str]:
          "them publish with the score and its ratio to the best, the mean ratio (perf) and the order. Clean `lead` = perf at least "
          "1.05 × every other AND pairwise lead (>= 1.05 ×) on two or more agreeing anchors rating both the winner and each rival with "
          "none opposing (BD1); `†` = `R = 3` unopposed single-anchor lead (`low-confidence`); `=` / `tie` = within 1.05, unrated, or "
-         "lacking two shared agreeing anchors against any rival at `R ≤ 2` (fixed order OpenCode, Antigravity, Claude). Official "
+         "lacking two shared agreeing anchors against any rival at `R ≤ 2` (fixed order OpenCode, Antigravity, Claude, filtered at `D = 3` by Rule TL1: rated candidates with `perf < best / 1.5` cannot take the badge through the fixed order or a single-anchor tie). Official "
          "Terminal-Bench 4.1 uses per-vendor agent harnesses and lists Claude only at `max`, so it serves only as a within-arm sanity "
          "check (pool order GLM-5.3 41.2 > DeepSeek 1017 38.5 ≈ Hy4 37.9 ≈ GLM-5.3-Flash 37.0 > MiMo-V2.6-Pro 27.0 > Flash 16.1; "
          "Gemini D=3 Neon 61.2 / Carbon 64.5 > Hydrogen 56.4), not a CF1 cross-arm anchor. The order is CF1 run on all three lines, "
@@ -460,6 +475,23 @@ def selftest() -> list[str]:
     for row in ("deep-reasoning", "knowledge-work", "long-context", "research-synthesis", "science", "doc-data-understanding", "other"):
         if claude_line(row, "2") != ("Claude Sonnet 5.5", "high"):
             fails.append("sx1: other tag %s at D=2 should stay high, got %s" % (row, claude_line(row, "2")))
+    # TL1 (iteration-55): at D=3, rated candidates with perf < best / 1.5 (strict <) cannot take tie/fixed order
+    r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {"x": t(40)}}), "r", ["x"], r="le2", d="3")
+    if (r["arm"], r["kind"], r.get("trailed")) != ("Antigravity", "tie", ["OpenCode"]):
+        fails.append("tl1_d3: D=3 OpenCode 0.5 < 1/1.5 must move badge to Antigravity; got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {"x": t(40)}}), "r", ["x"], r="le2", d="2")
+    if (r["arm"], r["kind"], r.get("trailed")) != ("OpenCode", "tie", []):
+        fails.append("tl1_d2: D=2 same shape must stay OpenCode; got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {}}), "r", ["x"], r="le2", d="3")
+    if (r["arm"], r["kind"]) != ("OpenCode", "tie"):
+        fails.append("tl1_unrated: D=3 unrated OpenCode must stay unchanged (OpenCode); got %s" % r)
+    # Boundary (strict `<`): 40 / 60 == 2 / 3 == best / 1.5 -> stays eligible; 39 / 60 == 0.65 < 2 / 3 -> excluded
+    r = cf1(mk({"Claude": {"x": t(60)}, "Antigravity": {"x": t(45)}, "OpenCode": {"x": t(40)}}), "r", ["x"], r="le2", d="3")
+    if (r["arm"], r["kind"], r.get("trailed")) != ("OpenCode", "tie", []):
+        fails.append("tl1_boundary_eq: exact 1.5 ratio (40 vs 60) must stay eligible (strict <); got %s" % r)
+    r = cf1(mk({"Claude": {"x": t(60)}, "Antigravity": {"x": t(45)}, "OpenCode": {"x": t(39)}}), "r", ["x"], r="le2", d="3")
+    if (r["arm"], r["kind"], r.get("trailed")) != ("Antigravity", "tie", ["OpenCode"]):
+        fails.append("tl1_boundary_lt: 39 vs 60 (< best / 1.5) must exclude OpenCode; got %s" % r)
     return fails
 
 
