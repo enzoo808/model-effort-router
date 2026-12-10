@@ -42,8 +42,11 @@ Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 
 ### How does it protect the Claude 5-hour window and the OpenCode Go allowance?
 It picks the best-fit model for this prompt on each arm, compared on independent benchmarks; inside each arm it starts from the lowest-quota model × effort that stays on the task's capability frontier, and keeps premium models as escalation only. Go's paid models share one allowance, so switching models does not refill it; say a limit is reached and that arm leaves the comparison. See [What you get](https://github.com/enzoo808/model-effort-router#-what-you-get) and [Writing a good prompt](https://github.com/enzoo808/model-effort-router#writing-a-good-prompt).
 
+### My chat adds its own recommendation after the router's answer. What do I do?
+The badge is the router's recommendation, and chat models sometimes add a comment of their own. Add this sentence to your claude.ai **Settings → Preferences** (or Project instructions): *"After a model-secici answer, add no comment, advice or summary; reply with the code block only and never recommend a different model."* If a contradiction repeats, report it as an issue with a screenshot.
+
 ### How current is the benchmark data?
-The routing policy is **iteration-55** (10 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
+The routing policy is **iteration-56** (10 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
 
 ## Links
 

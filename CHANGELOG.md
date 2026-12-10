@@ -4,6 +4,17 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-56 (10 Dec 2026): answer block only (OUT1 first, preference tip)
+
+- **Problem addressed.** In claude.ai the router's answer was correct but the host chat model appended its own Turkish sentence after the code block (e.g. "Bu da kritik bir teşhis olduğu için Claude Opus 5.5 öneririm."), contradicting the badge (Antigravity / OpenCode). OUT1 sat in `Output format` and said "after the last line", so text after the code block read as allowed.
+- **Rule `OUT1` (moved to the top of the body, `<= 480 B`):** **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn. `Output format` now carries a one-line pointer. The frontmatter description ends with `Reply with the answer block only.`; the Turkish mirror carries the same rule in its first 40 lines.
+- **README tip.** `README.md`, `README.tr.md` and `docs/index.md` gained a FAQ entry: the badge is the recommendation; add the preference sentence ("After a model-secici answer, add no comment, advice or summary; reply with the code block only and never recommend a different model." / Turkish equivalent) under claude.ai Settings → Preferences or Project instructions, and report a repeated contradiction with a screenshot.
+- **Check.** `scripts/check_mirror_rules.py` now fails unless OUT1 sits in the first 40 lines of the SKILL.md body, the description ends with the sentence, and the Turkish mirror carries the rule in its first 40 lines; its selftest adds a case where OUT1 moved to the end must fail.
+- **No badge, pool or golden change.** Routing behaviour is identical; `SKILL.md` 78,026 → 78,332 B (ceiling 79,000 B).
+- Cold run: not applicable (no routing behaviour changed); live check by the user in claude.ai.
+
+---
+
 ## iteration-55 (10 Dec 2026): trail guard at `D = 3` (TL1) and nothing after the answer (OUT1)
 
 - **Problems addressed.** (1) On `D = 3, R ≤ 2` single-anchor ties (`terminal-tool` TB 4.0: Neon `xhigh` 1.00, Opus 5.5 `xhigh` 0.94, GLM-5.3-Flash `max` 0.52), Rule BD1 forced a tie and the fixed order `OpenCode > Antigravity > Claude` handed the badge to an arm trailing by ~1.9×. (2) Nothing in `Output format` explicitly barred extra commentary/recommendations after the last answer line.
