@@ -1,16 +1,55 @@
 {
+  "iteration_59": {
+    "date": "2026-12-15",
+    "scope": "15 Dec benchmark refresh: MLCR-AA option (b) all-arm new scale + retired old scale; Briefcase/GDPval Elo drift + precision updates; Arena Agent 12 Dec scores & p50 costs; Vals TB4 GLM-5.4/M4; ARC-AGI-2 Neon/Carbon/Hydrogen/Sonnet wired into deep-reasoning CF1; DeepSeek 1214 still 404 on AA (all rows remain 1017); DeepSeek V4 Pro tau2 n/p on model page (96.2 re-confirmed on eval page); TB 2.1 re-measure noted (unused saturated anchor)."
+  },
   "iteration_57": {
     "date": "2026-12-15 (plain GETs of models.dev/api.json, opencode.ai/console/go, artificialanalysis.ai/models/deepseek-v4-1-flash-1214)",
     "scope": "iteration-57: Go models.dev deepseek-v4.1-flash moved to DeepSeek V4.1 Flash 1214 on 2026-12-14 (canonical deepseek/deepseek-v4.1-flash-1214, context 1M, output 384k, USD 0.15/0.60); Go console still labels the row 'DeepSeek V4.1 Flash 1017' (limits unchanged: USD 100 / 43,300 req per 5 h, Go Plus USD 200 / 86,700, all 30 models and limits identical to 8/10 Dec). Zen paid deepseek-v4.1-flash and deepseek-v4.1-flash-ultra-fast are still 1017; new deepseek-v4.1-flash-fast (2026-12-15, USD 0.6/2.4) is 1214; free twin deepseek-v4.1-flash-free is still 1017 (200k/32k). AA 1214 URL returns HTTP 404; no Vals, Arena or official TB row for 1214 exists. Only new Go id on models.dev: muse-ember-1.1-free (never selected). Every DeepSeek figure stays labelled 1017; no pair, badge or ranking change."
   },
   "pool_revisions": {
-    "MiMo-V2.6-Pro": {"go_id": "mimo-v2.6-pro", "console_label": "MiMo-V2.6-Pro", "served_revision": "xiaomi/mimo-v2.6-pro", "measured_revision": "xiaomi/mimo-v2.6-pro"},
-    "GLM-5.3": {"go_id": "glm-5.3", "console_label": "GLM-5.3", "served_revision": "zhipuai/glm-5.3", "measured_revision": "zhipuai/glm-5.3"},
-    "Kimi K3": {"go_id": "kimi-k3", "console_label": "Kimi K3", "served_revision": "moonshotai/kimi-k3", "measured_revision": "moonshotai/kimi-k3"},
-    "Grok 4.7": {"go_id": "grok-4.7", "console_label": "Grok 4.7", "served_revision": "xai/grok-4.7", "measured_revision": "xai/grok-4.7"},
-    "Muse Spark 1.3 Contributor": {"go_id": "muse-spark-1.3-contributor", "console_label": "Muse Spark 1.3 Contributor", "served_revision": "meta/muse-spark-1.3", "measured_revision": "meta/muse-spark-1.3"},
-    "GLM-5.3-Flash": {"go_id": "glm-5.3-flash", "console_label": "GLM-5.3-Flash", "served_revision": "zhipuai/glm-5.3-flash", "measured_revision": "zhipuai/glm-5.3-flash"},
-    "MiMo-V2.6-Flash": {"go_id": "mimo-v2.6-flash", "console_label": "MiMo-V2.6-Flash", "served_revision": "xiaomi/mimo-v2.6-flash", "measured_revision": "xiaomi/mimo-v2.6-flash"},
+    "MiMo-V2.6-Pro": {
+      "go_id": "mimo-v2.6-pro",
+      "console_label": "MiMo-V2.6-Pro",
+      "served_revision": "xiaomi/mimo-v2.6-pro",
+      "measured_revision": "xiaomi/mimo-v2.6-pro"
+    },
+    "GLM-5.3": {
+      "go_id": "glm-5.3",
+      "console_label": "GLM-5.3",
+      "served_revision": "zhipuai/glm-5.3",
+      "measured_revision": "zhipuai/glm-5.3"
+    },
+    "Kimi K3": {
+      "go_id": "kimi-k3",
+      "console_label": "Kimi K3",
+      "served_revision": "moonshotai/kimi-k3",
+      "measured_revision": "moonshotai/kimi-k3"
+    },
+    "Grok 4.7": {
+      "go_id": "grok-4.7",
+      "console_label": "Grok 4.7",
+      "served_revision": "xai/grok-4.7",
+      "measured_revision": "xai/grok-4.7"
+    },
+    "Muse Spark 1.3 Contributor": {
+      "go_id": "muse-spark-1.3-contributor",
+      "console_label": "Muse Spark 1.3 Contributor",
+      "served_revision": "meta/muse-spark-1.3",
+      "measured_revision": "meta/muse-spark-1.3"
+    },
+    "GLM-5.3-Flash": {
+      "go_id": "glm-5.3-flash",
+      "console_label": "GLM-5.3-Flash",
+      "served_revision": "zhipuai/glm-5.3-flash",
+      "measured_revision": "zhipuai/glm-5.3-flash"
+    },
+    "MiMo-V2.6-Flash": {
+      "go_id": "mimo-v2.6-flash",
+      "console_label": "MiMo-V2.6-Flash",
+      "served_revision": "xiaomi/mimo-v2.6-flash",
+      "measured_revision": "xiaomi/mimo-v2.6-flash"
+    },
     "DeepSeek V4.1 Flash": {
       "go_id": "deepseek-v4.1-flash",
       "console_label": "DeepSeek V4.1 Flash 1017",
@@ -28,19 +67,86 @@
         "terminal-bench.ai"
       ]
     },
-    "GPT 6 Luna": {"go_id": "gpt-6-luna", "console_label": "GPT-6 Luna", "served_revision": "openai/gpt-6-luna", "measured_revision": "openai/gpt-6-luna"},
-    "Qwen3.8 Flash": {"go_id": "qwen3.8-flash", "console_label": "Qwen3.8 Flash", "served_revision": "alibaba/qwen3.8-flash", "measured_revision": null, "note": "unrated (AA/Arena 'Qwen3.8-Flash-Next' is a different model)"},
-    "Qwen3.8 Max": {"go_id": "qwen3.8-max", "console_label": "Qwen3.8 Max", "served_revision": "alibaba/qwen3.8-max", "measured_revision": null, "note": "AA tests 0902; Go's served build is unconfirmed"},
-    "DeepSeek V4 Pro": {"go_id": "deepseek-v4-pro", "console_label": "DeepSeek V4 Pro", "served_revision": "deepseek/deepseek-v4-pro", "measured_revision": "deepseek/deepseek-v4-pro"},
-    "MiniMax M3": {"go_id": "minimax-m3", "console_label": "MiniMax-M3", "served_revision": "minimax/MiniMax-M3", "measured_revision": "minimax/MiniMax-M3"},
-    "Qwen3.7 Plus": {"go_id": "qwen3.7-plus", "console_label": "Qwen3.7 Plus", "served_revision": "alibaba/qwen3.7-plus", "measured_revision": "alibaba/qwen3.7-plus"},
-    "Claude Haiku 5.5": {"go_id": "claude-haiku-5-5", "console_label": "Claude Haiku 5.5", "served_revision": "anthropic/claude-haiku-5-5", "measured_revision": "anthropic/claude-haiku-5-5"},
-    "Gemini 4 Argon": {"go_id": "gemini-4-argon", "console_label": "Gemini 4 Argon", "served_revision": "google/gemini-4-argon", "measured_revision": "google/gemini-4-argon"},
-    "Kimi K3.1 Pro": {"go_id": "kimi-k3.1-pro", "console_label": "Kimi K3.1 Pro", "served_revision": "moonshotai/kimi-k3.1-pro", "measured_revision": "moonshotai/kimi-k3.1-pro"},
-    "Qwen4 Max": {"go_id": "qwen4-max", "console_label": "Qwen4 Max", "served_revision": "alibaba/qwen4-max", "measured_revision": "alibaba/qwen4-max"},
-    "Hy4": {"go_id": "hy4", "console_label": "Hy4", "served_revision": "tencent/hy4", "measured_revision": "tencent/hy4"},
-    "GLM-5.4": {"go_id": "glm-5.4", "console_label": "GLM-5.4", "served_revision": "zhipuai/glm-5.4", "measured_revision": "zhipuai/glm-5.4"},
-    "MiniMax M4": {"go_id": "minimax-m4", "console_label": "MiniMax M4", "served_revision": "minimax/MiniMax-M4", "measured_revision": "minimax/MiniMax-M4"}
+    "GPT 6 Luna": {
+      "go_id": "gpt-6-luna",
+      "console_label": "GPT-6 Luna",
+      "served_revision": "openai/gpt-6-luna",
+      "measured_revision": "openai/gpt-6-luna"
+    },
+    "Qwen3.8 Flash": {
+      "go_id": "qwen3.8-flash",
+      "console_label": "Qwen3.8 Flash",
+      "served_revision": "alibaba/qwen3.8-flash",
+      "measured_revision": null,
+      "note": "unrated (AA/Arena 'Qwen3.8-Flash-Next' is a different model)"
+    },
+    "Qwen3.8 Max": {
+      "go_id": "qwen3.8-max",
+      "console_label": "Qwen3.8 Max",
+      "served_revision": "alibaba/qwen3.8-max",
+      "measured_revision": null,
+      "note": "AA tests 0902; Go's served build is unconfirmed"
+    },
+    "DeepSeek V4 Pro": {
+      "go_id": "deepseek-v4-pro",
+      "console_label": "DeepSeek V4 Pro",
+      "served_revision": "deepseek/deepseek-v4-pro",
+      "measured_revision": "deepseek/deepseek-v4-pro"
+    },
+    "MiniMax M3": {
+      "go_id": "minimax-m3",
+      "console_label": "MiniMax-M3",
+      "served_revision": "minimax/MiniMax-M3",
+      "measured_revision": "minimax/MiniMax-M3"
+    },
+    "Qwen3.7 Plus": {
+      "go_id": "qwen3.7-plus",
+      "console_label": "Qwen3.7 Plus",
+      "served_revision": "alibaba/qwen3.7-plus",
+      "measured_revision": "alibaba/qwen3.7-plus"
+    },
+    "Claude Haiku 5.5": {
+      "go_id": "claude-haiku-5-5",
+      "console_label": "Claude Haiku 5.5",
+      "served_revision": "anthropic/claude-haiku-5-5",
+      "measured_revision": "anthropic/claude-haiku-5-5"
+    },
+    "Gemini 4 Argon": {
+      "go_id": "gemini-4-argon",
+      "console_label": "Gemini 4 Argon",
+      "served_revision": "google/gemini-4-argon",
+      "measured_revision": "google/gemini-4-argon"
+    },
+    "Kimi K3.1 Pro": {
+      "go_id": "kimi-k3.1-pro",
+      "console_label": "Kimi K3.1 Pro",
+      "served_revision": "moonshotai/kimi-k3.1-pro",
+      "measured_revision": "moonshotai/kimi-k3.1-pro"
+    },
+    "Qwen4 Max": {
+      "go_id": "qwen4-max",
+      "console_label": "Qwen4 Max",
+      "served_revision": "alibaba/qwen4-max",
+      "measured_revision": "alibaba/qwen4-max"
+    },
+    "Hy4": {
+      "go_id": "hy4",
+      "console_label": "Hy4",
+      "served_revision": "tencent/hy4",
+      "measured_revision": "tencent/hy4"
+    },
+    "GLM-5.4": {
+      "go_id": "glm-5.4",
+      "console_label": "GLM-5.4",
+      "served_revision": "zhipuai/glm-5.4",
+      "measured_revision": "zhipuai/glm-5.4"
+    },
+    "MiniMax M4": {
+      "go_id": "minimax-m4",
+      "console_label": "MiniMax M4",
+      "served_revision": "minimax/MiniMax-M4",
+      "measured_revision": "minimax/MiniMax-M4"
+    }
   },
   "iteration_45": {
     "date": "2026-12-08 (date run: 8 Dec 2026 08:28; Go console PDF captured 8 Dec 2026 08:24; AA, models.dev and Zen read by plain GET on 8 Dec 2026)",
@@ -277,7 +383,8 @@
         "Gemini 4 Argon": 56.7,
         "GLM-5.3": 17.9,
         "Claude Opus 5.5": 64.0,
-        "Claude Sonnet 5.5": 33.8
+        "Claude Sonnet 5.5": 33.8,
+        "Gemini 3.8 Flash": 47.8
       }
     },
     "AA-CritPt v2 (Hard)": {
@@ -301,7 +408,8 @@
         "Gemini 4 Argon": 52.5,
         "GLM-5.3": 33.5,
         "Claude Opus 5.5": 67.5,
-        "Claude Sonnet 5.5": 51.5
+        "Claude Sonnet 5.5": 51.5,
+        "Gemini 3.8 Flash": 18.3
       }
     },
     "AA-Terminal-Bench-Science 0.1": {
@@ -481,16 +589,16 @@
       "n_tasks": "66 (per AA Coding Agent Index page)",
       "values": {
         "Gemini 4 Argon": 57.1,
-        "Gemini 3.8 Flash": 20.0,
+        "Gemini 3.8 Flash": 19.7,
         "MiniMax M3.1 Flash": 25.8,
         "GLM-5.3": 41.9,
-        "Qwen3.8 Max": 39.0,
+        "Qwen3.8 Max": 38.9,
         "MiMo-V2.6-Pro": 34.8,
         "Muse Spark 1.3": 33.3,
         "GLM-5.3-Flash": 32.8,
         "Grok 4.7": 25.8,
-        "MiMo-V2.6-Flash": 23.0,
-        "DeepSeek V4 Pro": 14.0,
+        "MiMo-V2.6-Flash": 22.7,
+        "DeepSeek V4 Pro": 14.1,
         "Kimi K3": 12.6,
         "GPT 6 Luna": 12.6,
         "MiniMax M3": 2.0,
@@ -571,78 +679,87 @@
       "indep": true,
       "ci": null,
       "values": {
-        "Claude Opus 5.5": 18.19,
-        "Claude Sonnet 5.5": 15.29,
-        "Gemini 4 Argon": 10.0,
-        "MiniMax M3": 11.18,
-        "Qwen4 Max": 7.46,
-        "Hy4": 5.67,
-        "Kimi K3.1 Pro": 3.95,
-        "GLM-5.3-Flash": 3.7,
-        "Grok 4.7": 1.78,
-        "MiMo-V2.6-Pro": 1.5,
-        "Gemini 3.8 Flash": 1.44,
-        "Muse Spark 1.3": 1.2,
-        "DeepSeek V4.1 Flash": 1.13,
-        "Qwen3.8 Max": 0.87,
-        "GPT 6 Luna": 0.79,
-        "MiMo-V2.6-Flash": 0.64,
-        "Claude Haiku 5.5": 0.37,
-        "Kimi K3": 0.24,
-        "GLM-5.3": 0.03
+        "Claude Opus 5.5": 25.97,
+        "Claude Sonnet 5.5": 17.48,
+        "Gemini 4 Argon": 12.57,
+        "MiniMax M3": -13.75,
+        "Qwen4 Max": 5.38,
+        "Hy4": 5.55,
+        "Kimi K3.1 Pro": 5.33,
+        "GLM-5.3-Flash": -4.59,
+        "Grok 4.7": 2.04,
+        "MiMo-V2.6-Pro": -0.03,
+        "Gemini 3.8 Flash": 2.31,
+        "Muse Spark 1.3": 1.07,
+        "DeepSeek V4.1 Flash": -0.44,
+        "Qwen3.8 Max": -1.02,
+        "GPT 6 Luna": -0.56,
+        "MiMo-V2.6-Flash": -2.15,
+        "Claude Haiku 5.5": -0.41,
+        "Kimi K3": 0.45,
+        "GLM-5.3": -0.4,
+        "GLM-5.4": 0.54,
+        "MiniMax M4": 8.51
       },
       "cost_per_task_p50_usd": {
-        "Claude Opus 5.5": 7.1,
-        "Claude Sonnet 5.5": 6.2,
-        "Gemini 4 Argon": 1.35,
-        "MiniMax M3": 0.8,
-        "Qwen4 Max": 0.51,
-        "Hy4": 0.4,
-        "GLM-5.3-Flash": 0.22,
+        "Claude Opus 5.5": 7.93,
+        "Claude Sonnet 5.5": 4.91,
+        "Gemini 4 Argon": 1.23,
+        "MiniMax M3": 0.39,
+        "Qwen4 Max": 1.91,
+        "Hy4": 0.57,
+        "Kimi K3.1 Pro": 1.51,
+        "GLM-5.3-Flash": 0.19,
         "Grok 4.7": 3.44,
-        "MiMo-V2.6-Pro": 0.19,
-        "Gemini 3.8 Flash": 0.93,
-        "Muse Spark 1.3": 0.58,
+        "MiMo-V2.6-Pro": 0.17,
+        "Gemini 3.8 Flash": 0.87,
+        "Muse Spark 1.3": 0.63,
         "DeepSeek V4.1 Flash": 0.17,
-        "Qwen3.8 Max": 1.45,
-        "GPT 6 Luna": 0.11,
-        "MiMo-V2.6-Flash": 0.08,
+        "Qwen3.8 Max": 1.62,
+        "GPT 6 Luna": 0.1,
+        "MiMo-V2.6-Flash": 0.07,
         "Claude Haiku 5.5": 0.15,
-        "Kimi K3": 1.6,
-        "GLM-5.3": 1.29,
-        "Qwen3.7 Plus": 0.17
+        "Kimi K3": 1.36,
+        "GLM-5.3": 1.28,
+        "GLM-5.4": 1.0,
+        "MiniMax M4": 0.67,
+        "Qwen3.7 Plus": 0.18
       },
-      "note": "ONE single-date snapshot for every row (iteration-32): the Agent Arena page header 'Nov 13, 2026', read 2026-11-17 (arena.ai/leaderboard/agent; the page updates live). Net improvement is relative to the day's average model, so the 6 Oct, 8 Nov and 10 Nov rows are gone from this anchor and are never compared with these. Rows with no page row are absent (n/p): DeepSeek V4 Pro, Kimi K2.7 Code, Qwen3.8 Flash (the only Qwen3.8 Flash-class row is 'Qwen3.8-Flash-Next', a different model). MiniMax M3 reads 11.18 +-1.19 (44,375 sessions). Headline rung per model: Qwen4 Max is the '(xHigh)' row; Hy4 is unlabelled (rung n/p); both rows are marked Preliminary. ITERATION-41 (2026-12-01): `cost_per_task_p50_usd` is the Agent Arena page headed 'Nov 22, 2026' (cost per task P50, whole column refreshed; rung rows: Opus 5.5 Max, Sonnet 5.5 Max, Haiku 5.5 High, GPT 6 Luna Max, Qwen4 Max xHigh Preliminary, Hy4 Preliminary, Argon High, DeepSeek V4.1 Flash 20261017 Max, GLM-5.3 Max). Kimi K3.1 Pro has no cost on that page (N/A) so it is out of the cost dict. The `values` / `ci_pm` rows stay the 13 Nov NET-IMPROVEMENT scores: from 22 Nov the page publishes an 'Agent Arena Index' (Elo-like, about +-12) instead, so the two are never mixed; the previous cost column is kept under `cost_per_task_p50_usd_13nov_superseded`.",
+      "note": "ONE single-date snapshot for every row (iteration-59, 2026-12-15): HF dataset lmarena-ai/leaderboard-dataset config agent split latest, published 2026-12-12 (net-outcome fraction with 95% CI and cost_per_task_p50). Supersedes both 13 Nov scores and 22 Nov cost p50; Kimi K3.1 Pro, GLM-5.4 and MiniMax M4 now carry Arena rows. Non-ratio signed score: never feeds perf; cost p50 feeds VR1 tasks/mo.",
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
         "DeepSeek V4.1 Flash": 4.02,
         "_note": "Oct snapshot 4.02; Arena's revision for that row not stated"
       },
       "ci_pm": {
-        "Claude Opus 5.5": 2.03,
-        "Claude Sonnet 5.5": 2.89,
-        "Gemini 4 Argon": 0.89,
-        "MiniMax M3": 1.19,
-        "Qwen4 Max": 1.34,
-        "Hy4": 1.25,
-        "Kimi K3.1 Pro": 1.11,
-        "GLM-5.3-Flash": 0.73,
-        "Grok 4.7": 1.5,
-        "MiMo-V2.6-Pro": 0.91,
-        "Gemini 3.8 Flash": 0.86,
-        "Muse Spark 1.3": 0.87,
-        "DeepSeek V4.1 Flash": 0.51,
-        "Qwen3.8 Max": 0.69,
-        "GPT 6 Luna": 0.46,
-        "MiMo-V2.6-Flash": 1.01,
-        "Claude Haiku 5.5": 1.01,
-        "Kimi K3": 0.62,
-        "GLM-5.3": 0.85
+        "Claude Opus 5.5": 2.78,
+        "Claude Sonnet 5.5": 4.06,
+        "Gemini 4 Argon": 1.29,
+        "MiniMax M3": 1.66,
+        "Qwen4 Max": 1.71,
+        "Hy4": 1.18,
+        "Kimi K3.1 Pro": 1.4,
+        "GLM-5.3-Flash": 1.14,
+        "Grok 4.7": 2.11,
+        "MiMo-V2.6-Pro": 0.83,
+        "Gemini 3.8 Flash": 1.23,
+        "Muse Spark 1.3": 1.34,
+        "DeepSeek V4.1 Flash": 0.52,
+        "Qwen3.8 Max": 1.06,
+        "GPT 6 Luna": 0.5,
+        "MiMo-V2.6-Flash": 0.74,
+        "Claude Haiku 5.5": 1.38,
+        "Kimi K3": 1.0,
+        "GLM-5.3": 1.43,
+        "GLM-5.4": 2.76,
+        "MiniMax M4": 2.96
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "Arena row 'DeepSeek-V4.1-Flash-20261017 (Max)' = the 1017 build, 89,101 sessions",
-        "Claude Haiku 5.5": "High rung (the row Arena lists)",
-        "GPT 6 Luna": "Max rung ($0.08); Medium / Low are separate rows"
+        "DeepSeek V4.1 Flash": "Arena row 'DeepSeek-V4.1-Flash-20261017 (Max)' = the 1017 build",
+        "Claude Opus 5.5": "Max rung ($7.93); High rung is separate ($2.38, 18.12%); XHigh n/p",
+        "Claude Sonnet 5.5": "Max rung ($4.91); High rung is separate ($1.01, 11.09%); XHigh n/p",
+        "Claude Haiku 5.5": "High rung ($0.15)",
+        "GPT 6 Luna": "Max rung ($0.10); Medium ($0.03) / Low ($0.01) are separate rows"
       },
       "cost_per_task_p50_usd_13nov_superseded": {
         "Claude Opus 5.5": 5.89,
@@ -665,6 +782,69 @@
         "Kimi K3": 0.91,
         "GLM-5.3": 0.95,
         "Qwen3.7 Plus": 0.18
+      },
+      "values_13nov_superseded": {
+        "Claude Opus 5.5": 18.19,
+        "Claude Sonnet 5.5": 15.29,
+        "Gemini 4 Argon": 10.0,
+        "MiniMax M3": 11.18,
+        "Qwen4 Max": 7.46,
+        "Hy4": 5.67,
+        "Kimi K3.1 Pro": 3.95,
+        "GLM-5.3-Flash": 3.7,
+        "Grok 4.7": 1.78,
+        "MiMo-V2.6-Pro": 1.5,
+        "Gemini 3.8 Flash": 1.44,
+        "Muse Spark 1.3": 1.2,
+        "DeepSeek V4.1 Flash": 1.13,
+        "Qwen3.8 Max": 0.87,
+        "GPT 6 Luna": 0.79,
+        "MiMo-V2.6-Flash": 0.64,
+        "Claude Haiku 5.5": 0.37,
+        "Kimi K3": 0.24,
+        "GLM-5.3": 0.03
+      },
+      "ci_pm_13nov_superseded": {
+        "Claude Opus 5.5": 2.03,
+        "Claude Sonnet 5.5": 2.89,
+        "Gemini 4 Argon": 0.89,
+        "MiniMax M3": 1.19,
+        "Qwen4 Max": 1.34,
+        "Hy4": 1.25,
+        "Kimi K3.1 Pro": 1.11,
+        "GLM-5.3-Flash": 0.73,
+        "Grok 4.7": 1.5,
+        "MiMo-V2.6-Pro": 0.91,
+        "Gemini 3.8 Flash": 0.86,
+        "Muse Spark 1.3": 0.87,
+        "DeepSeek V4.1 Flash": 0.51,
+        "Qwen3.8 Max": 0.69,
+        "GPT 6 Luna": 0.46,
+        "MiMo-V2.6-Flash": 1.01,
+        "Claude Haiku 5.5": 1.01,
+        "Kimi K3": 0.62,
+        "GLM-5.3": 0.85
+      },
+      "cost_per_task_p50_usd_22nov_superseded": {
+        "Claude Opus 5.5": 7.1,
+        "Claude Sonnet 5.5": 6.2,
+        "Gemini 4 Argon": 1.35,
+        "MiniMax M3": 0.8,
+        "Qwen4 Max": 0.51,
+        "Hy4": 0.4,
+        "GLM-5.3-Flash": 0.22,
+        "Grok 4.7": 3.44,
+        "MiMo-V2.6-Pro": 0.19,
+        "Gemini 3.8 Flash": 0.93,
+        "Muse Spark 1.3": 0.58,
+        "DeepSeek V4.1 Flash": 0.17,
+        "Qwen3.8 Max": 1.45,
+        "GPT 6 Luna": 0.11,
+        "MiMo-V2.6-Flash": 0.08,
+        "Claude Haiku 5.5": 0.15,
+        "Kimi K3": 1.6,
+        "GLM-5.3": 1.29,
+        "Qwen3.7 Plus": 0.17
       }
     },
     "Terminal-Bench 2.1 (Vals)": {
@@ -857,11 +1037,17 @@
       "indep": true,
       "ci": null,
       "values": {
-        "Gemini 4 Argon": 91.3,
-        "DeepSeek V4 Pro": 61.3,
-        "Kimi K3": 60.4,
-        "GPT 6 Luna": 59.3,
-        "Claude Opus 5.5": 92.5
+        "Claude Opus 5.5": 92.5,
+        "Claude Sonnet 5.5": 83.89,
+        "Claude Haiku 5.5": 30.69,
+        "Gemini 4 Argon": 91.25,
+        "Gemini 3.8 Flash": 89.17,
+        "DeepSeek V4.1 Flash": 78.06,
+        "GLM-5.3-Flash": 65.83,
+        "Grok 4.7": 61.39,
+        "DeepSeek V4 Pro": 61.25,
+        "Kimi K3": 60.42,
+        "GPT 6 Luna": 59.31
       },
       "opus_5_5_rungs": {
         "high": 93.33,
@@ -881,22 +1067,22 @@
       "indep": true,
       "ci": null,
       "values": {
-        "Gemini 4 Argon": 1623,
-        "Gemini 3.8 Flash": 1436,
-        "MiniMax M3.1 Flash": 1458,
-        "Grok 4.7": 1715,
-        "MiMo-V2.6-Pro": 1686,
-        "Muse Spark 1.3": 1684,
-        "Qwen3.8 Max": 1671,
-        "GLM-5.3": 1653,
-        "GLM-5.3-Flash": 1647,
-        "MiMo-V2.6-Flash": 1611,
-        "Kimi K3": 1537,
-        "GPT 6 Luna": 1437,
-        "MiniMax M3": 1245,
-        "Claude Opus 5.5": 1866,
-        "Claude Sonnet 5.5": 1839,
-        "Claude Haiku 5.5": 1620,
+        "Gemini 4 Argon": 1636.15,
+        "Gemini 3.8 Flash": 1447.06,
+        "MiniMax M3.1 Flash": 1469.24,
+        "Grok 4.7": 1719.17,
+        "MiMo-V2.6-Pro": 1692.43,
+        "Muse Spark 1.3": 1680.99,
+        "Qwen3.8 Max": 1677.99,
+        "GLM-5.3": 1658.58,
+        "GLM-5.3-Flash": 1649.45,
+        "MiMo-V2.6-Flash": 1620.98,
+        "Kimi K3": 1521.12,
+        "GPT 6 Luna": 1446.36,
+        "MiniMax M3": 1252.48,
+        "Claude Opus 5.5": 1866.27,
+        "Claude Sonnet 5.5": 1837.82,
+        "Claude Haiku 5.5": 1629.15,
         "DeepSeek V4.1 Flash": 1745.77
       },
       "previous_revision": {
@@ -929,26 +1115,26 @@
       "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
         "GLM-5.4": 1653,
-        "MiniMax M4": 1629,
-        "Gemini 4 Argon": 1486,
-        "Gemini 3.8 Flash": 1203,
-        "MiniMax M3.1 Flash": 1474,
-        "Grok 4.7": 1644,
-        "Qwen3.8 Max": 1621,
-        "Muse Spark 1.3": 1583,
-        "MiMo-V2.6-Pro": 1516,
-        "GLM-5.3": 1510,
-        "Kimi K3": 1501,
-        "MiMo-V2.6-Flash": 1495,
-        "GLM-5.3-Flash": 1454,
-        "GPT 6 Luna": 1336,
-        "MiniMax M3": 1091,
-        "Claude Opus 5.5": 1807,
-        "Claude Sonnet 5.5": 1823,
-        "Claude Haiku 5.5": 1578,
+        "MiniMax M4": 1627.05,
+        "Gemini 4 Argon": 1480.86,
+        "Gemini 3.8 Flash": 1205.15,
+        "MiniMax M3.1 Flash": 1471.8,
+        "Grok 4.7": 1629.73,
+        "Qwen3.8 Max": 1594.22,
+        "Muse Spark 1.3": 1581.34,
+        "MiMo-V2.6-Pro": 1508.5,
+        "GLM-5.3": 1493.58,
+        "Kimi K3": 1493.45,
+        "MiMo-V2.6-Flash": 1486.91,
+        "GLM-5.3-Flash": 1445.61,
+        "GPT 6 Luna": 1334.81,
+        "MiniMax M3": 1088.59,
+        "Claude Opus 5.5": 1790.4,
+        "Claude Sonnet 5.5": 1804.66,
+        "Claude Haiku 5.5": 1567.52,
         "DeepSeek V4.1 Flash": 1570.42,
-        "Qwen4 Max": 1686,
-        "Hy4": 1446
+        "Qwen4 Max": 1679.3,
+        "Hy4": 1442.8
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -996,11 +1182,11 @@
       "indep": true,
       "ci": null,
       "values": {
-        "Kimi K3": 94.6,
+        "Kimi K3": 93.0,
         "MiniMax M3": 88.4,
-        "Claude Opus 5.5": 91.2,
-        "Claude Sonnet 5.5": 93.1,
-        "Claude Haiku 5.5": 89.9
+        "Claude Opus 5.5": 90.0,
+        "Claude Sonnet 5.5": 92.1,
+        "Claude Haiku 5.5": 87.7
       }
     },
     "AA EnterpriseOps-Gym": {
@@ -1033,7 +1219,7 @@
         "GLM-5.4": 69.4,
         "MiniMax M4": 70.6,
         "Gemini 4 Argon": 77.5,
-        "Gemini 3.8 Flash": 60.0,
+        "Gemini 3.8 Flash": 59.9,
         "MiniMax M3.1 Flash": 72.5,
         "Grok 4.7": 65.6,
         "MiMo-V2.6-Flash": 64.0,
@@ -1042,7 +1228,7 @@
         "MiMo-V2.6-Pro": 58.6,
         "Kimi K3": 58.3,
         "Muse Spark 1.3": 57.9,
-        "Qwen3.8 Max": 56.0,
+        "Qwen3.8 Max": 56.2,
         "GPT 6 Luna": 53.2,
         "MiniMax M3": 21.3,
         "Claude Opus 5.5": 69.5,
@@ -1126,7 +1312,7 @@
       "ci": null,
       "values": {
         "Gemini 4 Argon": 79.7,
-        "Gemini 3.8 Flash": 81.0,
+        "Gemini 3.8 Flash": 81.3,
         "MiniMax M3.1 Flash": 79.7,
         "Kimi K3": 88.7,
         "MiMo-V2.6-Pro": 86.3,
@@ -1164,21 +1350,50 @@
       "indep": true,
       "ci": null,
       "values": {
-        "GLM-5.3-Flash": 51.1,
-        "GLM-5.3": 48.3,
-        "Muse Spark 1.3": 43.3,
-        "Kimi K3": 38.3,
-        "MiMo-V2.6-Pro": 18.3,
-        "MiniMax M3": 17.2,
-        "GPT 6 Luna": 16.1,
-        "Grok 4.7": 15.0,
-        "Claude Opus 5.5": 66.7,
-        "Claude Sonnet 5.5": 75.0
+        "MiMo-V2.6-Pro": 12.8,
+        "GLM-5.3": 17.2,
+        "Kimi K3": 21.7,
+        "Grok 4.7": 20.0,
+        "Muse Spark 1.3": 13.9,
+        "GLM-5.3-Flash": 11.7,
+        "MiMo-V2.6-Flash": 11.7,
+        "DeepSeek V4.1 Flash": 26.7,
+        "GPT 6 Luna": 26.1,
+        "Qwen3.8 Max": 20.0,
+        "MiniMax M3": 4.4,
+        "Claude Opus 5.5": 27.8,
+        "Claude Sonnet 5.5": 41.7,
+        "Claude Haiku 5.5": 15.0,
+        "MiniMax M3.1 Flash": 16.7,
+        "Gemini 4 Argon": 13.9,
+        "Gemini 3.8 Flash": 10.6,
+        "Kimi K3.1 Pro": 38.3,
+        "Qwen4 Max": 19.4,
+        "Hy4": 32.8,
+        "GLM-5.4": 20.6,
+        "MiniMax M4": 33.9
       },
-      "previous_revision": {
-        "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
-        "DeepSeek V4.1 Flash": 22.8
-      }
+      "retired": {
+        "date": "2026-12-15",
+        "reason": "AA live pages publish only the new MLCR-AA scale; old-scale pool rows retired and all three arms re-read on the new scale (iteration-59 D1b).",
+        "old_scale_values": {
+          "GLM-5.3-Flash": 51.1,
+          "GLM-5.3": 48.3,
+          "Muse Spark 1.3": 43.3,
+          "Kimi K3": 38.3,
+          "MiMo-V2.6-Pro": 18.3,
+          "MiniMax M3": 17.2,
+          "GPT 6 Luna": 16.1,
+          "Grok 4.7": 15.0,
+          "Claude Opus 5.5": 66.7,
+          "Claude Sonnet 5.5": 75.0
+        },
+        "previous_revision": {
+          "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
+          "DeepSeek V4.1 Flash": 22.8
+        }
+      },
+      "note": "New MLCR-AA scale (re-read 2026-12-15 across all three arms; Qwen3.8 Flash and DeepSeek V4 Pro are n/p). Old-scale rows moved to `retired`."
     },
     "AA-Omniscience Index": {
       "tags": [
@@ -1257,7 +1472,7 @@
       "ci": null,
       "values": {
         "Gemini 4 Argon": 61.8,
-        "Gemini 3.8 Flash": 57.0,
+        "Gemini 3.8 Flash": 56.6,
         "MiniMax M3.1 Flash": 53.4,
         "MiMo-V2.6-Pro": 60.9,
         "Kimi K3": 59.5,
@@ -1401,7 +1616,9 @@
         "DeepSeek V4 Pro": 14.14,
         "MiniMax M3.1 Flash": 25.25,
         "Qwen4 Max": 48.48,
-        "Hy4": 39.39
+        "Hy4": 39.39,
+        "MiniMax M4": 44.95,
+        "GLM-5.4": 41.92
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -4089,63 +4306,63 @@
         "values": {
           "Gemini 4 Neon": {
             "xhigh": [
-              1696.6,
-              1686.3,
-              1707.5
+              1691.95,
+              1682.47,
+              1702.49
             ],
             "high": [
-              1631.4,
-              1620.4,
-              1643.0
+              1627.62,
+              1617.3,
+              1638.11
             ],
             "medium": [
-              1516.4,
-              1506.0,
-              1526.9
+              1516.87,
+              1506.84,
+              1527.02
             ],
             "low": [
-              1294.5,
-              1284.4,
-              1305.5
+              1291.48,
+              1282.43,
+              1300.87
             ]
           },
           "Gemini 4 Carbon": {
             "high": [
-              1610.6,
-              1600.8,
-              1621.2
+              1610.63,
+              1600.75,
+              1621.24
             ],
             "medium": [
-              1601.7,
-              1590.5,
-              1612.3
+              1601.74,
+              1590.49,
+              1612.33
             ],
             "low": [
-              1567.1,
-              1556.4,
-              1578.5
+              1567.14,
+              1556.43,
+              1578.45
             ]
           },
           "Gemini 4 Hydrogen": {
             "xhigh": [
-              1566.1,
-              1556.5,
-              1576.8
+              1561.99,
+              1552.19,
+              1572.18
             ],
             "high": [
-              1494.0,
-              1483.7,
-              1504.1
+              1495.93,
+              1486.12,
+              1505.94
             ],
             "medium": [
-              1295.6,
-              1286.2,
-              1305.9
+              1295.03,
+              1285.22,
+              1305.71
             ],
             "low": [
-              948.3,
-              938.0,
-              957.9
+              947.16,
+              936.89,
+              957.59
             ]
           }
         }
@@ -4254,12 +4471,12 @@
           }
         }
       },
-      "MLCR-AA (read 8 Dec 2026)": {
+      "MLCR-AA (new scale)": {
         "higher_better": true,
         "tags": [
           "long-context"
         ],
-        "note": "new-scale MLCR-AA; never compared with the previous-version rows of the pool; AA-LCR is null for all three",
+        "note": "new-scale MLCR-AA (re-verified 2026-12-15 unchanged; now comparable with Claude and OpenCode pool on the new scale; AA-LCR is null for Gemini 4)",
         "values": {
           "Gemini 4 Neon": {
             "xhigh": 31.7,
@@ -4313,9 +4530,9 @@
         "values": {
           "Gemini 4 Carbon": {
             "high": [
-              1732.7,
-              1708.4,
-              1757.0
+              1732.68,
+              1708.36,
+              1757.01
             ]
           }
         }
@@ -4342,6 +4559,32 @@
             "low": 19,
             "medium": 36,
             "high": 44
+          }
+        }
+      },
+      "ARC-AGI-2": {
+        "higher_better": true,
+        "tags": [
+          "deep-reasoning"
+        ],
+        "note": "ARC-AGI-2 v2_Semi_Private (arcprize.org, uniform harness, read 2026-12-15). Wired into derive_badges.py EXTRA for deep-reasoning.",
+        "values": {
+          "Gemini 4 Neon": {
+            "low": 93.75,
+            "medium": 93.75,
+            "high": 93.33,
+            "xhigh": 93.75
+          },
+          "Gemini 4 Carbon": {
+            "low": 49.58,
+            "medium": 94.17,
+            "high": 92.08
+          },
+          "Gemini 4 Hydrogen": {
+            "low": 65.83,
+            "medium": 89.17,
+            "high": 90.0,
+            "xhigh": 92.5
           }
         }
       }
@@ -4444,31 +4687,31 @@
       "AA-Briefcase": {
         "Claude Opus 5.5": {
           "high": [
-            1679.7,
-            1671.8,
-            1688.5
+            1675.32,
+            1667.57,
+            1683.9
           ],
           "xhigh": [
-            1755.5,
-            1746.8,
-            1765.4
+            1753.01,
+            1743.87,
+            1762.48
           ],
           "max": [
-            1794.4,
-            1784.5,
-            1804.1
+            1790.4,
+            1781.22,
+            1800.29
           ]
         },
         "Claude Sonnet 5.5": {
           "high": [
-            1631.9,
-            1623.5,
-            1641.4
+            1627.87,
+            1619.42,
+            1635.94
           ],
           "xhigh": [
-            1733.6,
-            1724.5,
-            1743.4
+            1729.5,
+            1720.92,
+            1739.7
           ]
         }
       },
@@ -4516,15 +4759,27 @@
           "xhigh": 65.5
         }
       },
-      "MLCR-AA (read 8 Dec 2026)": {
+      "MLCR-AA (new scale)": {
         "Claude Opus 5.5": {
+          "low": 19.4,
+          "medium": 22.2,
           "high": 15.0,
           "xhigh": 25.0,
           "max": 27.8
         },
         "Claude Sonnet 5.5": {
+          "low": 19.4,
+          "medium": 17.8,
           "high": 18.9,
-          "xhigh": 20.6
+          "xhigh": 20.6,
+          "max": 41.7
+        },
+        "Claude Haiku 5.5": {
+          "low": 12.2,
+          "medium": 16.1,
+          "high": 15.0,
+          "xhigh": 15.0,
+          "max": 35.0
         }
       },
       "GDP.pdf": {
@@ -4541,31 +4796,31 @@
       "GDPval-AA (Elo)": {
         "Claude Opus 5.5": {
           "high": [
-            1710.4,
-            1690.8,
-            1730.0
+            1710.06,
+            1690.39,
+            1729.73
           ],
           "xhigh": [
-            1838.6,
-            1817.2,
-            1860.0
+            1837.41,
+            1815.99,
+            1858.83
           ],
           "max": [
-            1866.3,
-            1840.4,
-            1892.1
+            1866.27,
+            1840.43,
+            1892.12
           ]
         },
         "Claude Sonnet 5.5": {
           "high": [
-            1552,
-            1531.9,
-            1572.1
+            1550.89,
+            1530.77,
+            1571.02
           ],
           "xhigh": [
             1744.8,
-            1723.0,
-            1766.5
+            1723.05,
+            1766.55
           ]
         }
       },
@@ -4584,12 +4839,26 @@
           "xhigh": 17,
           "max": 35
         }
+      },
+      "ARC-AGI-2": {
+        "Claude Opus 5.5": {
+          "high": 93.33,
+          "xhigh": 92.5,
+          "max": 91.67
+        },
+        "Claude Sonnet 5.5": {
+          "low": 24.03,
+          "medium": 32.78,
+          "high": 67.36,
+          "xhigh": 83.89,
+          "max": 83.89
+        }
       }
     }
   },
   "external": {
-    "date": "2026-12-09",
-    "scope": "iteration-50 second-source and vendor benchmark rows. Zapier AutomationBench 1.5.3 pass^5 is wired as a second workflow-automation anchor (uniform harness); official TB 4.1, Anthropic vendor rows, ARC-AGI-2 extras, and Vals TB-Science v0.1 are recorded with provenance/harness flags.",
+    "date": "2026-12-15",
+    "scope": "iteration-59 update (refreshed 2026-12-15; Zapier, official TB 4.1, Anthropic vendor, Vals TB-Science stay as in iteration-50): ARC-AGI-2 now covers Neon/Carbon/Hydrogen and Sonnet 5.5 at router rungs (3/3 coverage in all deep-reasoning CF1 cells -> wired); Arena Agent (2026-12-12) recorded with rung labels as written (non-ratio signed score, Claude xhigh absent -> non-decisive for CF1).",
     "aa_recheck_2026_12_09": {
       "method": "plain Invoke-WebRequest GET of artificialanalysis.ai/models/claude-sonnet-5-5, /claude-opus-5-5, /changelog, /evaluations/gdpval-aa, /evaluations/aa-briefcase on 2026-12-09",
       "result": "unchanged — all router-rung GDPval-AA v2.1 and AA-Briefcase v1.1 values match the 2026-12-08 evidence; no per-eval update timestamp and no re-run or pre-release bug notice on AA",
@@ -5746,10 +6015,9 @@
           "score": 93.33,
           "interval": null,
           "source_date": "2026-09-22",
-          "fetch_date": "2026-12-09",
+          "fetch_date": "2026-12-15",
           "evaluator": "ARC Prize",
-          "harness": "uniform",
-          "note": "card headline best score"
+          "harness": "uniform"
         },
         {
           "source_url": "https://arcprize.org/leaderboard",
@@ -5760,10 +6028,9 @@
           "score": 92.5,
           "interval": null,
           "source_date": "2026-09-22",
-          "fetch_date": "2026-12-09",
+          "fetch_date": "2026-12-15",
           "evaluator": "ARC Prize",
-          "harness": "uniform",
-          "note": "router D=3 Opus rung"
+          "harness": "uniform"
         },
         {
           "source_url": "https://arcprize.org/leaderboard",
@@ -5774,38 +6041,295 @@
           "score": 91.67,
           "interval": null,
           "source_date": "2026-09-22",
-          "fetch_date": "2026-12-09",
+          "fetch_date": "2026-12-15",
           "evaluator": "ARC Prize",
-          "harness": "uniform",
-          "note": "M1 rung; old 91.7 anchor"
+          "harness": "uniform"
         },
         {
           "source_url": "https://arcprize.org/leaderboard",
           "benchmark": "ARC-AGI-2",
           "version": "v2_Semi_Private",
-          "model_as_written": "DeepSeek V4.1 Flash 1017",
-          "rung_as_written": "Max",
-          "score": 78.1,
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Low",
+          "score": 24.03,
           "interval": null,
-          "source_date": "2026-10-17",
-          "fetch_date": "2026-12-09",
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-15",
           "evaluator": "ARC Prize",
-          "harness": "uniform",
-          "note": "78.06% raw"
+          "harness": "uniform"
         },
         {
           "source_url": "https://arcprize.org/leaderboard",
           "benchmark": "ARC-AGI-2",
           "version": "v2_Semi_Private",
-          "model_as_written": "GLM-5.3-Flash",
-          "rung_as_written": "Max",
-          "score": 65.8,
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Medium",
+          "score": 32.78,
           "interval": null,
-          "source_date": "2026-08-26",
-          "fetch_date": "2026-12-09",
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-15",
           "evaluator": "ARC Prize",
-          "harness": "uniform",
-          "note": "65.83% raw"
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "High",
+          "score": 67.36,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "XHigh",
+          "score": 83.89,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Sonnet 5.5",
+          "rung_as_written": "Max",
+          "score": 83.89,
+          "interval": null,
+          "source_date": "2026-09-28",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "High",
+          "score": 30.69,
+          "interval": null,
+          "source_date": "2026-10-07",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "XHigh",
+          "score": 61.25,
+          "interval": null,
+          "source_date": "2026-10-07",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Haiku 5.5",
+          "rung_as_written": "Max",
+          "score": 61.25,
+          "interval": null,
+          "source_date": "2026-10-07",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "High",
+          "score": 90.42,
+          "interval": null,
+          "source_date": "2026-11-09",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "XHigh",
+          "score": 93.75,
+          "interval": null,
+          "source_date": "2026-11-09",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Claude Fable 5.2",
+          "rung_as_written": "Max",
+          "score": 92.5,
+          "interval": null,
+          "source_date": "2026-11-09",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "Low",
+          "score": 93.75,
+          "interval": null,
+          "source_date": "2026-11-18",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "Medium",
+          "score": 93.75,
+          "interval": null,
+          "source_date": "2026-11-18",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "High",
+          "score": 93.33,
+          "interval": null,
+          "source_date": "2026-11-18",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Neon",
+          "rung_as_written": "XHigh",
+          "score": 93.75,
+          "interval": null,
+          "source_date": "2026-11-18",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "Low",
+          "score": 49.58,
+          "interval": null,
+          "source_date": "2026-11-10",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "Medium",
+          "score": 94.17,
+          "interval": null,
+          "source_date": "2026-11-10",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Carbon",
+          "rung_as_written": "High",
+          "score": 92.08,
+          "interval": null,
+          "source_date": "2026-11-10",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "Low",
+          "score": 65.83,
+          "interval": null,
+          "source_date": "2026-11-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "Medium",
+          "score": 89.17,
+          "interval": null,
+          "source_date": "2026-11-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "High",
+          "score": 90.0,
+          "interval": null,
+          "source_date": "2026-11-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 4 Hydrogen",
+          "rung_as_written": "XHigh",
+          "score": 92.5,
+          "interval": null,
+          "source_date": "2026-11-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
         },
         {
           "source_url": "https://arcprize.org/leaderboard",
@@ -5813,13 +6337,129 @@
           "version": "v2_Semi_Private",
           "model_as_written": "Gemini 4 Argon",
           "rung_as_written": "High",
-          "score": 91.3,
+          "score": 91.25,
           "interval": null,
           "source_date": "2026-10-13",
-          "fetch_date": "2026-12-09",
+          "fetch_date": "2026-12-15",
           "evaluator": "ARC Prize",
-          "harness": "uniform",
-          "note": "91.25% raw"
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Gemini 3.8 Flash",
+          "rung_as_written": "High",
+          "score": 89.17,
+          "interval": null,
+          "source_date": "2026-09-02",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "DeepSeek V4.1 Flash 1017",
+          "rung_as_written": "Max",
+          "score": 78.06,
+          "interval": null,
+          "source_date": "2026-10-17",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "GLM-5.3-Flash",
+          "rung_as_written": "Max",
+          "score": 65.83,
+          "interval": null,
+          "source_date": "2026-08-26",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Grok 4.7",
+          "rung_as_written": "XHigh",
+          "score": 61.39,
+          "interval": null,
+          "source_date": "2026-09-21",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "Kimi K3",
+          "rung_as_written": "Max",
+          "score": 60.42,
+          "interval": null,
+          "source_date": "2026-07-16",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "GPT-6 Luna",
+          "rung_as_written": "Max",
+          "score": 59.31,
+          "interval": null,
+          "source_date": "2026-09-22",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "DeepSeek V4 Pro 0813",
+          "rung_as_written": "Max",
+          "score": 61.25,
+          "interval": null,
+          "source_date": "2026-08-13",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "GPT-6.2 Astra",
+          "rung_as_written": "Max",
+          "score": 95.83,
+          "interval": null,
+          "source_date": "2026-11-17",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://arcprize.org/leaderboard",
+          "benchmark": "ARC-AGI-2",
+          "version": "v2_Semi_Private",
+          "model_as_written": "GPT-6.2 Astra",
+          "rung_as_written": "XHigh",
+          "score": 95.83,
+          "interval": null,
+          "source_date": "2026-11-17",
+          "fetch_date": "2026-12-15",
+          "evaluator": "ARC Prize",
+          "harness": "uniform"
         }
       ]
     },
@@ -5936,6 +6576,569 @@
           "evaluator": "Vals AI",
           "harness": "uniform",
           "agent_harness": "Mini-SWE-agent"
+        }
+      ]
+    },
+    "arena_agent_2026_12_12": {
+      "note": "Non-ratio signed net-outcome fraction; Claude missing xhigh (Opus/Sonnet High & Max only), Antigravity Hydrogen missing high (xHigh only). D=2 coverage 1/3, D=3 2/3 (AG+OC) with NONRATIO metric -> kept non-decisive for CF1.",
+      "rows": [
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Claude Fable 5.2 (Max)",
+          "rung_as_written": "Max",
+          "score": 32.93,
+          "interval": [
+            29.68,
+            36.17
+          ],
+          "sessions": 15543,
+          "cost_per_task_p50_usd": 10.9898,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "GPT-6.3 Astra (Max)",
+          "rung_as_written": "Max",
+          "score": 28.39,
+          "interval": [
+            24.26,
+            32.53
+          ],
+          "sessions": 4631,
+          "cost_per_task_p50_usd": 4.0037,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Claude Opus 5.5 (Max)",
+          "rung_as_written": "Max",
+          "score": 25.97,
+          "interval": [
+            23.19,
+            28.74
+          ],
+          "sessions": 11192,
+          "cost_per_task_p50_usd": 7.927,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Gemini 4 Neon (xHigh)",
+          "rung_as_written": "xHigh",
+          "score": 21.68,
+          "interval": [
+            19.83,
+            23.54
+          ],
+          "sessions": 15357,
+          "cost_per_task_p50_usd": 2.5638,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Gemini 4 Carbon (High)",
+          "rung_as_written": "High",
+          "score": 20.71,
+          "interval": [
+            19.82,
+            21.59
+          ],
+          "sessions": 65841,
+          "cost_per_task_p50_usd": 2.2283,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Claude Opus 5.5 (High)",
+          "rung_as_written": "High",
+          "score": 18.12,
+          "interval": [
+            16.64,
+            19.61
+          ],
+          "sessions": 22445,
+          "cost_per_task_p50_usd": 2.3783,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Claude Sonnet 5.5 (Max)",
+          "rung_as_written": "Max",
+          "score": 17.48,
+          "interval": [
+            13.41,
+            21.54
+          ],
+          "sessions": 6823,
+          "cost_per_task_p50_usd": 4.9062,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Gemini 4 Hydrogen (xHigh)",
+          "rung_as_written": "xHigh",
+          "score": 16.45,
+          "interval": [
+            14.82,
+            18.08
+          ],
+          "sessions": 18223,
+          "cost_per_task_p50_usd": 1.5165,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Gemini 4 Argon (High)",
+          "rung_as_written": "High",
+          "score": 12.57,
+          "interval": [
+            11.29,
+            13.86
+          ],
+          "sessions": 44112,
+          "cost_per_task_p50_usd": 1.2253,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Claude Sonnet 5.5 (High)",
+          "rung_as_written": "High",
+          "score": 11.09,
+          "interval": [
+            8.29,
+            13.89
+          ],
+          "sessions": 9747,
+          "cost_per_task_p50_usd": 1.0058,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "MiniMax-M4",
+          "rung_as_written": null,
+          "score": 8.51,
+          "interval": [
+            5.56,
+            11.47
+          ],
+          "sessions": 21287,
+          "cost_per_task_p50_usd": 0.6651,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Hy4",
+          "rung_as_written": null,
+          "score": 5.55,
+          "interval": [
+            4.37,
+            6.74
+          ],
+          "sessions": 40448,
+          "cost_per_task_p50_usd": 0.574,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Qwen4-Max (xHigh)",
+          "rung_as_written": "xHigh",
+          "score": 5.38,
+          "interval": [
+            3.66,
+            7.09
+          ],
+          "sessions": 16419,
+          "cost_per_task_p50_usd": 1.91,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Kimi K3.1 Pro (Max)",
+          "rung_as_written": "Max",
+          "score": 5.33,
+          "interval": [
+            3.92,
+            6.73
+          ],
+          "sessions": 22900,
+          "cost_per_task_p50_usd": 1.5103,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Gemini 3.8 Flash (High)",
+          "rung_as_written": "High",
+          "score": 2.31,
+          "interval": [
+            1.08,
+            3.54
+          ],
+          "sessions": 39902,
+          "cost_per_task_p50_usd": 0.8669,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Grok 4.7 (xHigh)",
+          "rung_as_written": "xHigh",
+          "score": 2.04,
+          "interval": [
+            -0.08,
+            4.15
+          ],
+          "sessions": 14777,
+          "cost_per_task_p50_usd": 3.4431,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Muse Ember 1.1 (Max)",
+          "rung_as_written": "Max",
+          "score": 1.68,
+          "interval": [
+            -1.4,
+            4.76
+          ],
+          "sessions": 9447,
+          "cost_per_task_p50_usd": 0.0302,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Muse Spark 1.3 (Max)",
+          "rung_as_written": "Max",
+          "score": 1.07,
+          "interval": [
+            -0.27,
+            2.41
+          ],
+          "sessions": 63260,
+          "cost_per_task_p50_usd": 0.6291,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "GLM-5.4 (Max)",
+          "rung_as_written": "Max",
+          "score": 0.54,
+          "interval": [
+            -2.23,
+            3.3
+          ],
+          "sessions": 9061,
+          "cost_per_task_p50_usd": 0.9963,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Kimi K3 (Max)",
+          "rung_as_written": "Max",
+          "score": 0.45,
+          "interval": [
+            -0.55,
+            1.45
+          ],
+          "sessions": 107471,
+          "cost_per_task_p50_usd": 1.3599,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "MiMo-V2.6-Pro",
+          "rung_as_written": null,
+          "score": -0.03,
+          "interval": [
+            -0.86,
+            0.79
+          ],
+          "sessions": 66038,
+          "cost_per_task_p50_usd": 0.1733,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "GLM-5.3 (Max)",
+          "rung_as_written": "Max",
+          "score": -0.4,
+          "interval": [
+            -1.83,
+            1.04
+          ],
+          "sessions": 65266,
+          "cost_per_task_p50_usd": 1.2757,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Claude Haiku 5.5 (High)",
+          "rung_as_written": "High",
+          "score": -0.41,
+          "interval": [
+            -1.79,
+            0.98
+          ],
+          "sessions": 31229,
+          "cost_per_task_p50_usd": 0.1455,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "DeepSeek-V4.1-Flash-20261017 (Max)",
+          "rung_as_written": "Max",
+          "score": -0.44,
+          "interval": [
+            -0.96,
+            0.08
+          ],
+          "sessions": 158472,
+          "cost_per_task_p50_usd": 0.169,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "GPT-6 Luna (Max)",
+          "rung_as_written": "Max",
+          "score": -0.56,
+          "interval": [
+            -1.06,
+            -0.06
+          ],
+          "sessions": 253958,
+          "cost_per_task_p50_usd": 0.1025,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Qwen3.8-Max",
+          "rung_as_written": null,
+          "score": -1.02,
+          "interval": [
+            -2.08,
+            0.05
+          ],
+          "sessions": 63181,
+          "cost_per_task_p50_usd": 1.6238,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "MiMo-V2.6-Flash",
+          "rung_as_written": null,
+          "score": -2.15,
+          "interval": [
+            -2.89,
+            -1.4
+          ],
+          "sessions": 82756,
+          "cost_per_task_p50_usd": 0.0712,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "DeepSeek-V4-Pro (High, 20260813)",
+          "rung_as_written": "High, 20260813",
+          "score": -2.96,
+          "interval": [
+            -5.18,
+            -0.74
+          ],
+          "sessions": 5500,
+          "cost_per_task_p50_usd": null,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "GLM-5.3-Flash",
+          "rung_as_written": null,
+          "score": -4.59,
+          "interval": [
+            -5.72,
+            -3.45
+          ],
+          "sessions": 73798,
+          "cost_per_task_p50_usd": 0.1887,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "Qwen3.7-Plus",
+          "rung_as_written": null,
+          "score": -11.95,
+          "interval": [
+            -14.1,
+            -9.81
+          ],
+          "sessions": 15794,
+          "cost_per_task_p50_usd": 0.1838,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
+        },
+        {
+          "source_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+          "benchmark": "Arena Agent",
+          "version": "2026-12-12 (overall net-outcome fraction)",
+          "model_as_written": "MiniMax-M3",
+          "rung_as_written": null,
+          "score": -13.75,
+          "interval": [
+            -15.41,
+            -12.09
+          ],
+          "sessions": 27980,
+          "cost_per_task_p50_usd": 0.3919,
+          "source_date": "2026-12-12",
+          "fetch_date": "2026-12-15",
+          "evaluator": "LMArena",
+          "harness": "uniform"
         }
       ]
     }

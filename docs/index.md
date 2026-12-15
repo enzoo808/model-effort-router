@@ -49,7 +49,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.5 or Opus 5.5 (`D >= 2`, `R <= 2`, `W >= 2`, `C >= 2`) on `agentic-code`, `long-context` or `research-synthesis` with a read-only exploration phase, it appends ` · subagents: Haiku 5.5 medium` and an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL` (edits, diagnosis, verification and judgement stay on the main model). When a task routes to `opusplan`, the Antigravity line appends ` · Orchestrator: planner Neon high, executor Hydrogen high` (documented single-agent handoff defaults in Settings > Models > Orchestrator, not parallel) without changing the AG2 model or rung. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or `Evidence:`, and Opus-plus-Sonnet fan-out (`SUB2`) remains parked until independent benchmarks exist.
 
 ### How current is the benchmark data?
-The routing policy is **iteration-58** (15 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
+The routing policy is **iteration-59** (15 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
 
 ## Links
 

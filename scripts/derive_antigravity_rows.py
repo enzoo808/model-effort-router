@@ -53,7 +53,7 @@ ROWS = {
     "deep-reasoning": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)"],
     "knowledge-work": ["AA-Briefcase"],
     "workflow-automation": ["AA AutomationBench-AA"],
-    "long-context": ["MLCR-AA (read 8 Dec 2026)"],
+    "long-context": ["MLCR-AA (new scale)"],
     "research-synthesis": ["AA-Omniscience v1.1 accuracy", "AA-Omniscience v1.1 hallucination rate (lower better)"],
     "science": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "AA-Terminal-Bench-Science 0.1"],
     "doc-data-understanding": ["GDP.pdf"],

@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import derive_antigravity_rows as dag  # noqa: E402
 import derive_badges as B  # noqa: E402
+import derive_opencode_rows as OCR  # noqa: E402
 
 ROOT = HERE.parent
 EVALS = ROOT / "evals" / "routing" / "evals.json"
@@ -92,6 +93,42 @@ def ag_pick(ag_res, spec: dict, row: str | None = None):
         a = ag_res.get((row or (spec.get("rows") or ["other"])[0], str(d))) or ag_res[("other", str(d))]
     return ("model", (dag.SHORT[a["model"]], a["rung"]))
 
+OC_EFFORT = {"DeepSeek V4.1 Flash": "max", "GLM-5.3-Flash": "max", "GLM-5.3": "max", "Hy4": "high",
+             "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high"}          # D >= 2 rungs (Step 4-OC effort table)
+DS_LINE = ("DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); "
+           "zero-retention agreement is renewed monthly (valid through 31 Dec 2026).")
+DS_NOTE = "peak hours cost 2×"
+
+
+def oc_expected(spec: dict, dec: dict, data: dict, policy: dict) -> str | None:
+    """Rule VR1 + PO1 + GM1 (iteration-59): the OpenCode line of a plain capability cell, derived from the pairs.
+    Gates, mechanism, limits, shortfalls and D <= 1 keep their hand-written line (None)."""
+    if (spec.get("gate") or spec.get("shortfall") or spec.get("drop") or spec.get("mech") or spec.get("d", 0) <= 1
+            or not dec.get("row")):
+        return None
+    d, r3, nc1 = spec["d"], bool(spec.get("r3")), bool(spec.get("nc1"))
+    tpm = lambda m: policy["pool"]["models"][m]["tasks_per_month"]          # noqa: E731
+
+    def pair(row: str) -> list[str]:
+        col = "right" if (d == 3 or r3) else "left"
+        p, _ = OCR.vr1_pair(data, policy, row, col, "confidential")
+        return ["Gemini 4 Argon", p[0]] if (nc1 and row in B.GM1_ROWS and col == "right") else list(p)
+
+    row = dec["row"]
+    main = pair(row)
+    rows = spec.get("rows") or []
+    first, second = main[0], main[1]
+    if len(rows) == 2:
+        op = pair([x for x in rows if x != row][0])
+        if main[0] == "Gemini 4 Argon":
+            cands = [main[1], op[0] if op[0] != "Gemini 4 Argon" else op[1]]
+            second = max(cands, key=tpm)
+        else:
+            second = op[0] if op[0] != main[0] else op[1]
+            if dec.get("both_ties") and op[0] != main[0] and tpm(op[0]) > tpm(main[0]):
+                first, second = op[0], main[0]
+    return " · ".join("#%d %s · effort: %s" % (i, m, OC_EFFORT[m]) for i, m in enumerate((first, second), 1))
+
 
 def decide(spec: dict, bundle) -> dict:
     out, ag_res, nc, ana = bundle
@@ -135,7 +172,8 @@ def decide(spec: dict, bundle) -> dict:
     if sf == "Claude":
         order = [x for x in order if x[0] != "Claude"] + [("Claude", "")]   # the table's own marks stay
     ag = ag_pick(ag_res, spec, row)
-    return {"order": order, "ag": ag, "row": row, "np": spec.get("np"),
+    both_ties = len(cells) == 2 and all(rc[1]["rank"][0][1] == "=" for rc in cells)
+    return {"order": order, "ag": ag, "row": row, "np": spec.get("np"), "both_ties": both_ties,
             "rows": rows, "first_stage": c["kind"], "unrated": c.get("why") == "unrated",
             "why": c.get("why"), "leader": c.get("leader"), "dirs": c.get("dirs", {}),
             "labels": c.get("labels", {}), "trailed": c.get("trailed", [])}
@@ -190,12 +228,21 @@ def evidence(spec: dict, dec: dict) -> str | None:
     return pre + "%s leads on %s (%s), on agreeing anchors." % (arm, an, who)
 
 
-def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, want_sub3: bool = False) -> str:
+def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, want_sub3: bool = False,
+                   oc_changed: bool = False) -> str:
     lines = [ln for ln in item["golden_output"].strip().splitlines() if not ln.startswith("Subagents:")]
     heads = ("Claude:", "Antigravity:", "OpenCode:", "Evidence:")
     idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     for h in heads[:3]:
         lines[idx[h]] = lines[idx[h]].replace(BADGE, "")
+    if oc_changed:
+        lines[idx["OpenCode:"]] = "OpenCode: " + item["expected_opencode"]
+        has_ds = any(ln.startswith("DeepSeek V4.1 Flash:") for ln in lines)
+        if "DeepSeek V4.1 Flash" in item["expected_opencode"] and not has_ds:
+            lines.insert(idx["Evidence:"] + 1, DS_LINE)
+        elif "DeepSeek V4.1 Flash" not in item["expected_opencode"] and has_ds:
+            lines = [ln for ln in lines if not ln.startswith("DeepSeek V4.1 Flash:")]
+        idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     lines[idx["Claude:"]] = lines[idx["Claude:"]].split(" · subagents:")[0] + (SUB1_SUF if want_sub1 else "")
     kind, val = dec["ag"]
     if kind == "model":
@@ -261,9 +308,19 @@ def build() -> tuple[dict, list[str]]:
             notes.remove("model: haiku")
             item["expected_notes"] = notes
         exp = expectations(spec, dec, want_sub3=want_sub3)
+        oc = oc_expected(spec, dec, data, policy)
+        oc_changed = bool(oc) and oc != item["expected_opencode"]      # only a pair that moved touches the golden
+        if oc_changed:
+            item["expected_opencode"] = oc
+            notes = list(item.get("expected_notes") or [])
+            if "DeepSeek V4.1 Flash" in oc and DS_NOTE not in notes:
+                notes.insert(0, DS_NOTE)
+            elif "DeepSeek V4.1 Flash" not in oc and DS_NOTE in notes:
+                notes.remove(DS_NOTE)
+            item["expected_notes"] = notes
         for k, v in exp.items():
             item[k] = v
-        item["golden_output"] = rewrite_golden(item, spec, dec, want_sub1=want_sub1, want_sub3=want_sub3)
+        item["golden_output"] = rewrite_golden(item, spec, dec, want_sub1=want_sub1, want_sub3=want_sub3, oc_changed=oc_changed)
         item.pop("ag_opt", None)
     return doc, problems
 
