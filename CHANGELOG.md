@@ -4,6 +4,18 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-61 (15 Dec 2026): grader OUT1 fence tolerance, OpenCode pair guard, and iteration-59 cold-run findings
+
+- **Iteration-59 cold run (corrected official result):** re-grading the 73 first-write outputs in `evals/routing/results/iteration-59/` with the fixed OUT1-fence-tolerant grader gives **60/73** (`evals/routing/results/iteration-59/grading-official.json`; earlier diagnostic copy was **60/73** first write and **62/73** after one re-run; 11 `b3` IDs were not run because Sonnet 5.5's `[cyber]` safeguards stopped that agent).
+- **Part A (grader OUT1 fence tolerance, `evals/routing/grade_routing.py`):** `no_trailing_text` now accepts one optional closed code fence (` ``` ` with optional language tag) after an optional `MODEL:` header, while still rejecting text before/after the fence, multiple fence blocks, and unclosed fences; selftest cases added for fenced golden, text after fence, text before fence, two blocks, and unclosed fence.
+- **Part B (OpenCode pair guard & stale evals):** extended `scripts/derive_goldens.py` (`oc_expected` + `--check-pairs`, wired into `.github/workflows/checks.yml`) reusing `derive_opencode_rows.vr1_pair` to check 61 evals (23 gates/blocked skipped); fixed the 8 stale pairs flagged on the unchanged tree (`j1`, `fa1`, `ag8`, `lim1`, `lim1tr`, `sub3` -> `DeepSeek V4.1 Flash · Hy4`; `ctx1`, `np5` -> `DeepSeek V4.1 Flash · GLM-5.3-Flash`, plus updated `ctx1`/`np5` `cf1.evidence` for the new-scale MLCR-AA row); fixed `w4` in `derive_goldens.py` (`d <= 1` with `drop` keeps `"="` when >= 2 arms remain -> `expected_tie: true`, `cf1.evidence` says `tie`).
+- **Part C (prompt disambiguation, no D-table change):** clarified `k1`/`k2` (design from scratch with no prior pipeline to start from and a new prioritisation method -> `D=3`) and `p1` (v2 changes error and async semantics so each caller needs a judgement call -> `D=2`).
+- **Part D (`SKILL.md` fixes for `ctx1` / `np5`):** added a salient `Context > 512k tokens` pointer under `AG-OPT: confirmed` in Step 1 (`Antigravity arm`), clarified Step 3 `W` so read-only mapping of 6–99 distinct units counts as `W=2` while bulk volume for one deliverable stays `C` (`W<=1`), sharpened `ctx1`/`np5` prompts with concrete unit counts (`24 services and 8 shared libraries` / `40 dbt models and SQL scripts`), and bumped `routing-policy-version` / `policy_version` to `iteration-61`. `skill/SKILL.md`: 78,404 -> 78,504 B (+100 B, ceiling 79,000 B).
+- **Cold-run backlog:** 30 evals queued in `evals/routing/results/iteration-61/coldrun-list.md` (`np1` alone in Batch 1; remaining 10 `b3` + changed + `SKILL.md`-affected IDs in Batches 2–4).
+- **Files updated:** `evals/routing/grade_routing.py`, `evals/routing/results/iteration-59/grading-official.json`, `scripts/derive_goldens.py`, `.github/workflows/checks.yml`, `evals/routing/evals.json`, `skill/SKILL.md`, `evals/policy/routing_policy.json`, `claude-ai/instructions.tr.md`, `evals/routing/results/iteration-61/coldrun-list.md`, `README.md`, `README.tr.md`, `CHANGELOG.md`.
+
+---
+
 ## cold-run-iteration-59 (15 Dec 2026): consolidated cold run on fresh Sonnet 5.5 (docs and results only)
 
 - **Run:** one run of the iteration-59 policy (installed skill = repo `skill/`, hashes equal) on fresh Sonnet 5.5 agents, 8 batches, replacing the pending lists of iterations 48, 49, 50, 51, 55, 58 and 59. 73 of 84 evals ran; the 11 ids of batch b3 (`np1`–`np5`, `np7`, `m1`, `w1`, `ar1`, `sub1ed`, `ag7`) are **not run**: Sonnet 5.5's safeguards stopped that agent before it wrote a file, and the run was not retried or reworded.

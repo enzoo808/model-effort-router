@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--59-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/politika-iteration--61-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-84-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
@@ -181,7 +181,7 @@ Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen hi
 <summary><b>eval p1 — önceki OpenCode denemesi yetersiz kaldı; rozet Antigravity'de kalır</b></summary>
 <br>
 
-**Prompt:** The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass
+**Prompt:** The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass
 
 ```text
 Claude: Sonnet 5.5 · effort: xhigh
@@ -406,7 +406,7 @@ python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe 
 
 Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 84 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (15 Aralık 2026, iteration-59):** Iteration-59 benchmark'ları yeniler: MLCR-AA üç kol için yeni ölçekte yeniden okundu, AA-Briefcase/GDPval Elo kayması ve hassasiyet güncellemeleri uygulandı, Arena Agent 12 Aralık skorları ve maliyet p50 bilgilendirici `tasks/mo` sütununu yeniler (katman değişmedi), Vals TB 4.0 GLM-5.4/MiniMax M4 satırları eklendi, ARC-AGI-2 `deep-reasoning` CF1'e bağlandı; 22 altın yeniden türetildi (soğuk koşu (15 Aralık 2026, taze Sonnet 5.5, iteration 48–59 bekleyen listelerini birleştirir): 84 evalin 73'ü çalıştı, 11'i (b3 grubu) modelin güvenlik filtresince durduruldu; gönderilen puanlayıcıyla ilk yazım 0/73 (puanlayıcı OUT1'in istediği kod bloğunu reddediyor, puanlayıcı hatası); çitten bağımsız tanı 60/73, bir yeniden koşudan sonra 62/73; ayrıntı `evals/routing/results/iteration-59/`); `SKILL.md` 78.404 bayt (tavan 79.000). Iteration-58 isteğe bağlı `subagents:` ve `Orchestrator:` son eklerini ekledi (SUB1/SUB3/SUB4; rozet veya çift değişmedi), 4 yeni eval (**toplam 84**). Iteration-57, Go 1214 sunarken DeepSeek rakamlarını **1017** olarak etiketledi ve `scripts/revision_watch.py` ekledi. Iteration-56 OUT1'i yalnızca-cevap-bloğu yaptı; iteration-55 D=3 TL1 iz korumasını ve OUT1'i ekledi. Iteration 52–54 ön sayfa metnini, bulunabilirliği, README ve Pages'i yeniledi. Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
+**Durum (15 Aralık 2026, iteration-61):** Iteration-61, 15 Aralık soğuk koşusunun bulgularını giderir (84 evalin 73'ü çalıştı, 11 `b3` kimliği güvenlik filtresince durduruldu; düzeltilmiş OUT1 kod bloğu toleranslı puanlayıcıyla ilk yazım resmi sonucu `evals/routing/results/iteration-59/grading-official.json` dosyasında **60/73**, tanılama 60/73 ve bir yeniden deneme sonrası 62/73 ile eşleşir): `grade_routing.py` içine tek kod bloğu toleransı ve öz-testler eklendi, CI'a `derive_goldens.py --check-pairs` koruyucusu eklenip 8 bayat OpenCode çifti (`j1`, `fa1`, `ag8`, `lim1`, `lim1tr`, `sub3`, `ctx1`, `np5`) yenilendi, `w4` `expected_tie: true` olarak düzeltildi, `k1`, `k2`, `p1`, `ctx1`, `np5` prompt'ları netleştirildi, Adım 1 `Context > 512k tokens` uyarısı ve Adım 3 salt-okuma `W` açıklaması eklendi (`SKILL.md` 78.504 bayt, tavan 79.000; 30 eval'lik bekleyen soğuk koşu listesi `evals/routing/results/iteration-61/coldrun-list.md`). Iteration-59 benchmark'ları yeniledi; iteration-58 `subagents:` ve `Orchestrator:` eklerini ve 4 yeni eval'i (**toplam 84**) ekledi. Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -474,7 +474,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-59** (15 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 1 Ara 2026'da okundu); fiyatlar, limitler ve saklama şartları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-61** (15 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 1 Ara 2026'da okundu); fiyatlar, limitler ve saklama şartları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası

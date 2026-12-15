@@ -93,12 +93,21 @@ ALLOWED_PREFIXES = (
 )
 
 
+OPEN_FENCE_RE = re.compile(r"^```[^\s`]*$")
+
+
 def no_trailing_text(output: str) -> tuple[bool, str]:
-    """Rule OUT1: reject any non-empty line outside the answer lines and listed extras (MODEL: allowed on line 0)."""
+    """Rule OUT1: reject any non-empty line outside the answer lines and listed extras (MODEL: on line 0; one optional code fence)."""
     lines = [ln.strip() for ln in output.splitlines() if ln.strip()]
-    for i, ln in enumerate(lines):
-        if i == 0 and ln.startswith("MODEL:"):
-            continue
+    if lines and lines[0].startswith("MODEL:"):
+        lines = lines[1:]
+    if any(ln.startswith("```") for ln in lines):
+        if len(lines) < 2 or not OPEN_FENCE_RE.match(lines[0]) or lines[-1] != "```":
+            return False, "Rule OUT1: expected at most one closed code fence wrapping the answer"
+        lines = lines[1:-1]
+        if any(ln.startswith("```") for ln in lines):
+            return False, "Rule OUT1: multiple code fences are not allowed"
+    for ln in lines:
         if not ln.startswith(ALLOWED_PREFIXES):
             return False, f"Rule OUT1: unexpected trailing or unrecognised line: {ln!r}"
     return True, ""
@@ -550,9 +559,23 @@ def main():
             g = by_id[eid]
             if grade_one(g, g["golden_output"].splitlines()[0].replace(g["expected_claude"].split(" · ")[1], wrong, 1) + "\n" + "\n".join(g["golden_output"].splitlines()[1:]))[0]:
                 mutation_fail.append(f"SX1: {eid} accepted {wrong}")
-        # OUT1 (iteration-55): golden + appended Turkish sentence must fail
-        if gold and grade_one(gold, gold["golden_output"].strip() + "\nBu görev için Opus 5.5 öneririm.")[0]:
-            mutation_fail.append("OUT1: the grader accepted an answer with an appended Turkish sentence")
+        # OUT1 (iteration-55 / iteration-61): fence tolerance, trailing text, multiple blocks
+        if gold:
+            g_text = gold["golden_output"].strip()
+            if grade_one(gold, g_text + "\nBu görev için Opus 5.5 öneririm.")[0]:
+                mutation_fail.append("OUT1: the grader accepted an answer with an appended Turkish sentence")
+            if not grade_one(gold, f"```\n{g_text}\n```")[0]:
+                mutation_fail.append("OUT1: the grader rejected a fenced golden")
+            if not grade_one(gold, f"MODEL: claude-sonnet-5-5\n```text\n{g_text}\n```")[0]:
+                mutation_fail.append("OUT1: the grader rejected a fenced golden with MODEL: header and language tag")
+            if grade_one(gold, f"```\n{g_text}\n```\nBu görev için Opus 5.5 öneririm.")[0]:
+                mutation_fail.append("OUT1: the grader accepted text after the closing fence")
+            if grade_one(gold, f"Here you go:\n```\n{g_text}\n```")[0]:
+                mutation_fail.append("OUT1: the grader accepted text before the opening fence")
+            if grade_one(gold, f"```\n{g_text}\n```\n```\n{g_text}\n```")[0]:
+                mutation_fail.append("OUT1: the grader accepted two fenced blocks")
+            if grade_one(gold, f"```\n{g_text}")[0]:
+                mutation_fail.append("OUT1: the grader accepted an unclosed fence")
         for m in mutation_fail:
             print(f"[FAIL] grader self-test: {m}")
         if not mutation_fail:

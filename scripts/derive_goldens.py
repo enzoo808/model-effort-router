@@ -94,23 +94,41 @@ def ag_pick(ag_res, spec: dict, row: str | None = None):
     return ("model", (dag.SHORT[a["model"]], a["rung"]))
 
 OC_EFFORT = {"DeepSeek V4.1 Flash": "max", "GLM-5.3-Flash": "max", "GLM-5.3": "max", "Hy4": "high",
-             "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high"}          # D >= 2 rungs (Step 4-OC effort table)
+             "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high",
+             "Kimi K3.1 Pro": "max", "Qwen3.8 Max": "xhigh", "Grok 4.7": "xhigh"}  # D >= 2 rungs (Step 4-OC)
+A1_OC_PREM = {
+    "agentic-code": "GLM-5.3", "terminal-tool": "GLM-5.3",
+    "workflow-automation": "GLM-5.3", "research-synthesis": "GLM-5.3",
+    "deep-reasoning": "Kimi K3.1 Pro", "science": "Kimi K3.1 Pro",
+    "long-context": "Kimi K3.1 Pro", "doc-data-understanding": "Kimi K3.1 Pro",
+    "knowledge-work": "Qwen3.8 Max",
+}
+STEP1_OC_GATES = ("high-volume", "bulk-gate", "bulk gate", "latency row", "factual-recall")
 DS_LINE = ("DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); "
            "zero-retention agreement is renewed monthly (valid through 31 Dec 2026).")
 DS_NOTE = "peak hours cost 2×"
 
 
-def oc_expected(spec: dict, dec: dict, data: dict, policy: dict) -> str | None:
-    """Rule VR1 + PO1 + GM1 (iteration-59): the OpenCode line of a plain capability cell, derived from the pairs.
-    Gates, mechanism, limits, shortfalls and D <= 1 keep their hand-written line (None)."""
-    if (spec.get("gate") or spec.get("shortfall") or spec.get("drop") or spec.get("mech") or spec.get("d", 0) <= 1
-            or not dec.get("row")):
+def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | None = None) -> str | None:
+    """Rule VR1 + PO1 + GM1 + A1-OC (iteration-61): derive expected_opencode wherever unambiguous.
+    Gates, blocked evals and Step 1 OpenCode bulk/factual-recall gates return None (skipped)."""
+    if spec.get("gate"):
         return None
-    d, r3, nc1 = spec["d"], bool(spec.get("r3")), bool(spec.get("nc1"))
+    d = spec.get("d", 0)
+    if d <= 1:
+        tr = ((item or {}).get("tests_rule") or "").lower()
+        if any(w in tr for w in STEP1_OC_GATES):
+            return None
+        p, _ = OCR.vr1_pair(data, policy, "other", "left", "confidential")
+        return " · ".join("#%d %s · effort: %s" % (i, m, "default" if m == "MiMo-V2.6-Flash" else "low")
+                          for i, m in enumerate(p, 1))
+    if not dec.get("row"):
+        return None
+    r3, nc1 = bool(spec.get("r3")), bool(spec.get("nc1"))
+    col = "right" if (d == 3 or r3) else "left"
     tpm = lambda m: policy["pool"]["models"][m]["tasks_per_month"]          # noqa: E731
 
     def pair(row: str) -> list[str]:
-        col = "right" if (d == 3 or r3) else "left"
         p, _ = OCR.vr1_pair(data, policy, row, col, "confidential")
         return ["Gemini 4 Argon", p[0]] if (nc1 and row in B.GM1_ROWS and col == "right") else list(p)
 
@@ -127,6 +145,17 @@ def oc_expected(spec: dict, dec: dict, data: dict, policy: dict) -> str | None:
             second = op[0] if op[0] != main[0] else op[1]
             if dec.get("both_ties") and op[0] != main[0] and tpm(op[0]) > tpm(main[0]):
                 first, second = op[0], main[0]
+    if spec.get("shortfall") == "OpenCode":
+        if len(rows) != 1:
+            return None
+        if nc1 and row in B.GM1_ROWS and col == "left":
+            second = "Gemini 4 Argon"
+        elif row in A1_OC_PREM:
+            second = A1_OC_PREM[row]
+        elif nc1:
+            second = "Grok 4.7"
+        else:
+            return None
     return " · ".join("#%d %s · effort: %s" % (i, m, OC_EFFORT[m]) for i, m in enumerate((first, second), 1))
 
 
@@ -147,7 +176,8 @@ def decide(spec: dict, bundle) -> dict:
         order = [("OpenCode", "="), ("Antigravity", ""), ("Claude", "")]
         gone = spec.get("drop", [])
         if gone:
-            order = [(a, "") for a, _ in order if a not in gone]
+            left = [a for a, _ in order if a not in gone]
+            order = [(a, "=" if i == 0 and len(left) >= 2 else "") for i, a in enumerate(left)]
         return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "np": spec.get("np"), "first_stage": "d<=1", "rows": ["other"]}
     cells = [(row, cell(out, nc, ana, row, d, spec.get("r3", False), spec.get("nc1", False), spec.get("analysis", False)))
              for row in rows]
@@ -201,7 +231,9 @@ def evidence(spec: dict, dec: dict) -> str | None:
     pre = "".join("%s's limit is reached, so it leaves the comparison; " % g for g in spec.get("drop", []))
     if dec["first_stage"] == "d<=1":
         if pre:
-            return pre + "D≤1 has no capability row, so the fixed order OpenCode, Antigravity, Claude gives %s." % arm
+            if len(dec["order"]) >= 2:
+                return pre + "D≤1 has no capability row, so the rest tie and the fixed order OpenCode, Antigravity, Claude gives %s." % arm
+            return pre + "D≤1 has no capability row, so %s is the only arm left." % arm
         return "D≤1: no capability row decides, so the three lines tie and the fixed order OpenCode, Antigravity, Claude puts OpenCode first."
     an = " and ".join(B.SHORT_ANCHOR[a] for a in B.anchors_of(dec["row"]))
     who = "OpenCode `#1`" if arm == "OpenCode" else "the Claude line" if arm == "Claude" else "Gemini 4 %s %s" % dec["ag"][1]
@@ -308,7 +340,7 @@ def build() -> tuple[dict, list[str]]:
             notes.remove("model: haiku")
             item["expected_notes"] = notes
         exp = expectations(spec, dec, want_sub3=want_sub3)
-        oc = oc_expected(spec, dec, data, policy)
+        oc = oc_expected(spec, dec, data, policy, item)
         oc_changed = bool(oc) and oc != item["expected_opencode"]      # only a pair that moved touches the golden
         if oc_changed:
             item["expected_opencode"] = oc
@@ -325,7 +357,40 @@ def build() -> tuple[dict, list[str]]:
     return doc, problems
 
 
+def check_pairs() -> int:
+    data, policy = B.load()
+    out, ag_res, data, policy = B.derive(data, policy)
+    _, ana_all, _, nc_all = B.variants(data, policy, ag_res)
+    bundle = (out, ag_res, nc_all, ana_all)
+    doc = json.loads(EVALS.read_text(encoding="utf-8"))
+    checked = skipped = 0
+    bad = []
+    for item in doc["evals"]:
+        spec = item.get("cf1")
+        if item.get("blocked") or spec is None:
+            skipped += 1
+            continue
+        dec = decide(spec, bundle)
+        want = oc_expected(spec, dec, data, policy, item)
+        if want is None:
+            skipped += 1
+            continue
+        checked += 1
+        got = item.get("expected_opencode")
+        if got != want:
+            bad.append((item["id"], got, want))
+    if bad:
+        for eid, got, want in bad:
+            print(f"ERROR [eval-pairs] {eid}: expected_opencode {got!r} != derived {want!r}")
+        print(f"eval pairs FAILED: {len(bad)} mismatch(es) across {checked} checked ({skipped} skipped)")
+        return 1
+    print(f"eval pairs OK: {checked} evals match VR1/PO1/GM1/A1-OC ({skipped} skipped: gates/blocked)")
+    return 0
+
+
 def main() -> int:
+    if "--check-pairs" in sys.argv:
+        return check_pairs()
     doc, problems = build()
     text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
     cur = EVALS.read_text(encoding="utf-8")
