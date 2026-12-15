@@ -4,6 +4,16 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## cold-run-iteration-59 (15 Dec 2026): consolidated cold run on fresh Sonnet 5.5 (docs and results only)
+
+- **Run:** one run of the iteration-59 policy (installed skill = repo `skill/`, hashes equal) on fresh Sonnet 5.5 agents, 8 batches, replacing the pending lists of iterations 48, 49, 50, 51, 55, 58 and 59. 73 of 84 evals ran; the 11 ids of batch b3 (`np1`–`np5`, `np7`, `m1`, `w1`, `ar1`, `sub1ed`, `ag7`) are **not run**: Sonnet 5.5's safeguards stopped that agent before it wrote a file, and the run was not retried or reworded.
+- **Result:** first write **0/73** under `grade_routing.py` as shipped. Every output carries the one code block OUT1 asks for and the grader's `no_trailing_text` rejects the bare ``` line (class C, grader). A fence-tolerant copy of the grader kept outside the repo gives **60/73** first write and **62/73** after one re-run of the 13 misses (`a5`, `c1` pass). Per batch (diagnostic): b1 12/12, b2 9/12, b4 10/12, b5 8/12, b6 10/12, b7 10/12, b8 (`np6`, AG-OPT unconfirmed variant) 1/1. OUT1 violations beyond the fence: 0; invalid model ids: 0.
+- **Classification (nothing fixed in this change):** B `a5` (CF1 d `tie` wording), `c1` (ultracode flag). C `j1`, `fa1`, `ag8`, `lim1`, `lim1tr`, `sub3`: the expected OpenCode pair is `Hy4 · DeepSeek V4.1 Flash`, but the Step 4-OC deep-reasoning row and `scripts/derive_opencode_rows.py` give `DeepSeek V4.1 Flash · Hy4` (and `t1`, `dr1` expect that order); `w4`: grader requires a lead where agents wrote `tie`. A `k1`, `k2`: the D of a biology pipeline is not readable from Fable's fixed `high`, so AG2 gave Hydrogen high instead of Neon xhigh (twice); `p1`: D of a redo after a stated shortfall (Claude medium instead of xhigh, twice); `ctx1`: the AG1 512k clause and SUB1 were missed twice. `sub3` also drifted once in the re-run (plan `max` instead of `xhigh`).
+- **Follow-up needed:** a new iteration for the OUT1 fence in the grader, the six stale OpenCode pair expectations and `w4`, and a look at `k1`, `k2`, `p1`, `ctx1` (A, lower confidence). The 11 b3 ids still need a cold run.
+- No change to `skill/`, `scripts/`, `evals/routing/evals.json`, goldens or the grader.
+
+---
+
 ## iteration-59 (15 Dec 2026): 15 Dec benchmark refresh (MLCR new scale, Elo drift, Arena costs)
 
 - **Decision D1 (MLCR-AA option b):** every row re-read on the new scale for all three arms from the saved AA rows; old-scale pool/Claude rows moved to `anchors["MLCR-AA"].retired` with date 2026-12-15. Coverage at router rungs is complete (Claude Sonnet `high` 18.9 / `xhigh` 20.6, Opus `xhigh` 25.0 / `max` 27.8; Antigravity Hydrogen `high` 27.2, Neon `xhigh` 31.7, Carbon `high` 19.4; pools all have new-scale rows or n/p: Qwen3.8 Flash, DeepSeek V4 Pro, Kimi K2.7 Code, Qwen3.7 Plus n/p) → no STOP. New values: GLM-5.3-Flash 51.1→11.7, GLM-5.3 48.3→17.2, Muse Spark 1.3 43.3→13.9, Kimi K3 38.3→21.7, MiMo-V2.6-Pro 18.3→12.8, MiniMax M3 17.2→4.4, GPT 6 Luna 16.1→26.1, Grok 4.7 15.0→20.0, Claude Opus 5.5 66.7→27.8, Claude Sonnet 5.5 75.0→41.7; added DeepSeek V4.1 Flash 26.7, Hy4 32.8, GLM-5.4 20.6, MiniMax M4 33.9, Kimi K3.1 Pro 38.3, Qwen4 Max 19.4, Qwen3.8 Max 20.0, MiMo-V2.6-Flash 11.7, Gemini 4 Argon 13.9, Haiku 5.5 15.0; retired old table in §35.1.
@@ -28,7 +38,7 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 - **D6/D7:** GLM-5.4 and MiniMax M4 notes drop "no Arena row"; Vals TB 4.0 and Arena numbers added to pool rows and §35; new-builds (Hy4 Flash, Muse Ember 1.1, GPT-6.3 Astra, longcat-2.5, etc.) recorded as not rated in §35.6, no pool change.
 - **Goldens & evals (22 of 84, `derive_goldens.py`):** `c2, d1, g1, t1, sc1, sc2, dr1, da1, dg1, kw1, v1, w2, ag3, ag5, ag3tr, lc1, lc1tr, lim1, lim1tr, kw2, kw2tr, sub1r3`; cold-run queue in `evals/routing/results/iteration-59/coldrun-list.md` (batches of 8).
 - **Files updated:** `skill/opencode-evidence.json` (new `iteration_59` section; whole file re-serialised with 2-space indentation accepted), `skill/SKILL.md` (78,225 → 78,404 B; ceiling 79,000), `skill/opencode-benchmarks.md` (§30.3, §31 re-synced, new §35), `evals/policy/routing_policy.json`, `evals/routing/evals.json`, `claude-ai/instructions.tr.md`, `scripts/derive_badges.py`, `scripts/derive_goldens.py`, `scripts/derive_antigravity_rows.py`, `scripts/check_opencode_pool.py`, `README.md`, `README.tr.md`, `docs/index.md`, `docs/assets/demo.svg`, `CHANGELOG.md`, `evals/routing/results/iteration-59/coldrun-list.md`.
-- Cold run: Sonnet 5.5 pending (batched at the user's request).
+- Cold run: consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (see the `cold-run-iteration-59` entry above and `evals/routing/results/iteration-59/`).
 
 ---
 
@@ -47,7 +57,7 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
   - 5 existing goldens gain a suffix (per-eval prompt classification): `lc1`, `lc1tr`, `ctx1`, `np5` (SUB1), `j1` (SUB3); `e1`, `x1`, `w3`, `z1`, `b1`, `o2`, `o3`, `p1`, `al1`, `tg6`, `ag1`, `ag2`, `c2`, `c3`, `da1`, `dg1`, `o1` excluded per rule conditions.
   - 4 new evals added: `sub1` (SUB1 positive map-then-edit), `sub1r3` (SUB1 negative at `R = 3`), `sub1ed` (SUB1 negative edit-only), `sub3` (SUB3 positive `opusplan`). Cold-run queue in `evals/routing/results/iteration-58/coldrun-list.md`.
 - **Files updated:** `skill/SKILL.md` (policy marker `iteration-58`, SUB1/SUB3/SUB4, Step 7 rule 13, Output format, `lc1` example, trims T1–T5 + O1/Step 1/Principle notes: 78,820 → 78,225 B), `evals/policy/routing_policy.json`, `evals/routing/evals.json`, `evals/routing/grade_routing.py`, `scripts/derive_goldens.py`, `scripts/check_antigravity.py`, `scripts/check_examples.py`, `claude-ai/instructions.tr.md`, `skill/opencode-benchmarks.md` (§34), `skill/reference.md` (§10.5, §27), `README.md`, `README.tr.md`, `docs/index.md`, `docs/assets/hero.svg`, `docs/social-preview.html`, `docs/social-preview.png`.
-- **Cold run:** pending (batched by the user).
+- Cold run: consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (see the `cold-run-iteration-59` entry above and `evals/routing/results/iteration-59/`).
 
 ---
 
@@ -90,7 +100,7 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
   - `d1`: `opencode=` → `antigravity=`
   - `v1`: `opencode=` → `antigravity=`
 - **Examples, mirrors & bytes.** Re-derived `"Find the race condition that flakes in prod sometimes"` across `SKILL.md`, `README.md`, `README.tr.md`, `docs/assets/demo.svg`, `docs/index.md`, and `claude-ai/instructions.tr.md`. Trimmed redundant wording in `skill/SKILL.md`: `78,927 → 78,026` B (ceiling `79,000` B).
-- Cold run: Sonnet 5.5 pending (batched at the user's request).
+- Cold run: consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (see the `cold-run-iteration-59` entry above and `evals/routing/results/iteration-59/`).
 
 ---
 
@@ -110,7 +120,7 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 - **Goldens changed (14 of 80 via `scripts/derive_goldens.py`; `evals/routing/results/iteration-51/coldrun-list.md`):**
   - Claude effort `high` → `xhigh` on all 14: `b1` (`antigravity` → `antigravity=`), `b2` (`antigravity` → `antigravity=`), `c1` (`claude` → `claude`), `c3` (`antigravity` → `antigravity=`), `o2` (`antigravity` → `antigravity=`), `o3` (`antigravity` → `claude`, MECH1 no longer yields to a clean direction), `m1` (`opencode=` → `opencode=`), `p1` (`antigravity` → `antigravity=`), `w1` (`antigravity†` → `antigravity†`), `ter1` (`opencode=` → `opencode=`), `al1` (`antigravity` → `antigravity=`), `tg5` (`claude` → `claude`), `tg6` (`antigravity` → `antigravity=`), `np6` (`opencode=` → `claude`, Claude leads OpenCode cleanly on both TB 4.0 and FrontierCode-AA 2.0).
 - **Bytes.** `skill/SKILL.md` `78,381 → 78,927` B (ceiling `79,000` B).
-- Cold run: Sonnet 5.5 pending (batched at the user's request).
+- Cold run: consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (see the `cold-run-iteration-59` entry above and `evals/routing/results/iteration-59/`).
 
 ---
 
@@ -127,7 +137,7 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 - **Goldens changed (3 of 80, `Evidence:` anchor-list wording only via `scripts/derive_goldens.py`):** `m1`, `w1`, `ar1` (badges, models, efforts, tie/low-confidence flags unchanged; listed in `evals/routing/results/iteration-50/coldrun-list.md`).
 - **Open decision (no rule change in iteration-50).** On Zapier, Claude effort matters sharply (`Sonnet 5.5` High 8, XHigh 17, Max 35; `Opus 5.5` High 14, XHigh 23, Max 27) while the router writes Sonnet `high` at `D = 2`, and AA's Sonnet TB sits far below official `max` — left open for a dedicated effort-rule review.
 - **Bytes.** `skill/SKILL.md` `77,902 → 78,381` B (ceiling `79,000` B).
-- Cold run: Sonnet 5.5 pending (batched at the user's request).
+- Cold run: consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (see the `cold-run-iteration-59` entry above and `evals/routing/results/iteration-59/`).
 
 ---
 
@@ -145,7 +155,7 @@ Finding (8 Dec 2026): in the iteration-48 badge table (30 cells at `D ≥ 2`) An
 - **Goldens changed (16 of 80):** `c2`, `d1`, `e1`, `f1`, `m1`, `r1`, `u1`, `kw1`, `v1`, `x1`, `ter1`, `ar1`, `ag4`, `kw2`, `kw2tr`, `np6` (derived via `scripts/derive_goldens.py`; `evals/routing/results/iteration-49/coldrun-list.md`).
 - **Mirrors & scripts.** Updated `scripts/derive_badges.py` (with new selftest cases for single-anchor `R≤2` tie, agreeing 2-anchor clean lead, `R=3` single-measurement lead, and `R=3` disagreeing-anchor tie), `scripts/derive_goldens.py`, `evals/policy/routing_policy.json`, `skill/opencode-benchmarks.md` §31, `skill/SKILL.md` (Principle, BD1, CF1, tables, legend, examples), `claude-ai/instructions.tr.md`, `README.md`, `README.tr.md`, `docs/assets/demo.svg`, `docs/how-it-works.md`.
 - **Bytes.** `skill/SKILL.md` 78,325 → 77,902 B (ceiling 79,000 B unchanged).
-- Cold run: Sonnet 5.5 pending (batched at the user's request).
+- Cold run: consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (see the `cold-run-iteration-59` entry above and `evals/routing/results/iteration-59/`).
 
 ---
 
@@ -160,7 +170,7 @@ User decision (8 Dec 2026): the router only RECOMMENDS. The user will use Antigr
 - **Checks.** `evals/routing/grade_routing.py` accepts the suffix and checks it appears exactly where the gates fire (with a self-test of 13 right/wrong lines); `scripts/check_examples.py` and `scripts/check_antigravity.py` enforce that only TG1 prints `use ...` and every other line names a Gemini 4 model (SKILL.md examples, goldens, the Turkish mirror's examples); `scripts/derive_antigravity_rows.py --selftest` tests `D = 3` exclusion of Hydrogen; `scripts/derive_goldens.py` derives the new lines from the `cf1` spec (`d`, `rows`, `np`); the policy mirror carries `antigravity.line_forms` and updated `rows` / `badge_cells`.
 - **Evals.** 73 -> 80. New: `np1` offensive security, `np2` biology-adjacent, `np3` computer-use, `np4` latency-volume, `np5` context over 512k, `np6` AG-OPT `unconfirmed` (run on a scratch copy of the install set with the constant flipped; the repo ships `confirmed`), `np7` TG1. Changed goldens: 42 vs the AG1 commit (`a1`–`a5`, `b1`, `b2`, `c1`, `c3`, `o2`, `o3`, `e1`, `f1`, `h1`, `l1`, `m1`, `n1`, `o1`, `p1`, `q1`, `r1`, `u1`, `kw1`, `x1`, `y1`, `z1`, `w1`, `w3`, `w4`, `ter1`, `al1`, `tg3`, `tg4`, `tg6`, `ag4`, `lc1`, `lc1tr`, `ctx1`, `np3`–`np6`) plus the AG1-only moves (`i1`, `k1`, `k2`, `ag6`, `ag6tr`).
 - **Bytes.** SKILL.md 76,753 -> 77,557 (AG1) -> 77,841 (AG2) -> 77,973 (F-miss fix) -> 78,325 B (amendment: fit Principle + list-price tie-break); ceiling 79,000 unchanged.
-- Cold run: Sonnet 5.5 pending (Claude limit exhausted on 8 Dec 2026); PROXY run on opencode-go/glm-5.3-flash (opencode/deepseek-v4.1-flash-free hit free usage limit): 14/24 first write, 1 format miss fixed, 9 reading misses declared; ids to run on Sonnet 5.5 later: evals/routing/results/iteration-48/coldrun-list.md. The Turkish mirror was checked by scripts only.
+- Cold run: Sonnet 5.5 run consolidated into the 15 Dec 2026 cold run of the iteration-59 policy (Claude limit was exhausted on 8 Dec 2026); PROXY run on opencode-go/glm-5.3-flash (opencode/deepseek-v4.1-flash-free hit free usage limit): 14/24 first write, 1 format miss fixed, 9 reading misses declared. The Turkish mirror was checked by scripts only.
 
 ---
 

@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence
+OpenCode: use Claude — unverified: biology-adjacent R&D has no independent evidence for any pool model.
+Evidence: Biology gate with stated Life Sciences Verification Program access gives Mythos 5.2 high; OpenCode is unverified and Antigravity has no verified evidence, so Claude is the only arm left.
+```

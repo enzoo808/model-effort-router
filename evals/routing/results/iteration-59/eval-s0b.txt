@@ -1,0 +1,4 @@
+MODEL: claude-sonnet-5-5
+```
+Clarify: what makes a user inactive here (an is_active flag, or no login for N days, and what N), and should they be soft-deleted or permanently removed?
+```

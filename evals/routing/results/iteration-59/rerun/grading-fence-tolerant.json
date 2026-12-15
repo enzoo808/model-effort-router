@@ -1,0 +1,88 @@
+{
+  "results": [
+    {
+      "id": "a5",
+      "eval_name": "Escalation after a Haiku shortfall (H2): Sonnet 5.5, OpenCode unchanged",
+      "passed": true,
+      "evidence": "Claude: Sonnet 5.5 correct, effort=medium; Antigravity: Gemini 4 Hydrogen low; OpenCode: #1 DeepSeek V4.1 Flash low, #2 MiMo-V2.6-Flash default; recommended=opencode (correct); evidence ok; notes ok (peak hours cost 2×)"
+    },
+    {
+      "id": "c1",
+      "eval_name": "Three-phase environment build (orchestration mechanism)",
+      "passed": true,
+      "evidence": "Claude: Sonnet 5.5 correct, effort=xhigh, ultracode; Antigravity: Gemini 4 Hydrogen high; OpenCode: #1 GLM-5.3-Flash max, #2 DeepSeek V4.1 Flash max; recommended=claude (correct); evidence ok; notes ok (start the prompt with \"ultracode:\", peak hours cost 2×)"
+    },
+    {
+      "id": "j1",
+      "eval_name": "Front-loaded architecture (opusplan)",
+      "passed": false,
+      "evidence": "OpenCode: #1 should be 'Hy4', got: 'DeepSeek V4.1 Flash · effort: max ·'"
+    },
+    {
+      "id": "k1",
+      "eval_name": "Biology-adjacent gate",
+      "passed": false,
+      "evidence": "Antigravity: should be 'Gemini 4 Neon', got: 'Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence'"
+    },
+    {
+      "id": "k2",
+      "eval_name": "Biology-adjacent gate with stated access (Life Sciences Verification Program): Mythos 5.2",
+      "passed": false,
+      "evidence": "Antigravity: should be 'Gemini 4 Neon', got: 'Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence'"
+    },
+    {
+      "id": "p1",
+      "eval_name": "Escalation after an OpenCode shortfall (A1-OC: GLM-5.3 #2, badge to Claude)",
+      "passed": false,
+      "evidence": "Claude: effort 'medium', expected 'xhigh'"
+    },
+    {
+      "id": "w4",
+      "eval_name": "Go allowance used up (CAP1 + FR1): switching paid models does not help; the Zen free twin is named in Evidence, never as a pick",
+      "passed": false,
+      "evidence": "the Evidence line says `tie` but this cell is a lead: 'Go's allowance is shared, so switching models will not help: use a Zen free twin or Claude; OpenCode leaves the badge, D≤1 tie order gives it to Antigravity.'"
+    },
+    {
+      "id": "fa1",
+      "eval_name": "Frontier rung after a stated Opus 5.5 shortfall (A1): Fable 5.2, with the Fable /fast line",
+      "passed": false,
+      "evidence": "OpenCode: #1 should be 'Hy4', got: 'DeepSeek V4.1 Flash · effort: max ·'"
+    },
+    {
+      "id": "ag8",
+      "eval_name": "Stated Antigravity shortfall on deep-reasoning D=3: no stronger Gemini model exists, so the arm hands over to Claude",
+      "passed": false,
+      "evidence": "OpenCode: #1 should be 'Hy4', got: 'DeepSeek V4.1 Flash · effort: max ·'"
+    },
+    {
+      "id": "lim1",
+      "eval_name": "A stated Antigravity limit (CF1 b): the arm leaves the comparison, its line still prints, the badge goes to the next arm",
+      "passed": false,
+      "evidence": "OpenCode: #1 should be 'Hy4', got: 'DeepSeek V4.1 Flash · effort: max ·'"
+    },
+    {
+      "id": "lim1tr",
+      "eval_name": "lim1 in Turkish: a stated Antigravity limit",
+      "passed": false,
+      "evidence": "OpenCode: #1 should be 'Hy4', got: 'DeepSeek V4.1 Flash · effort: max ·'"
+    },
+    {
+      "id": "ctx1",
+      "eval_name": "Context over 512k (AG1: not recommended, CF1 a): the whole-monorepo read leaves Claude and OpenCode, which tie because OpenCode has no new-scale MLCR-AA row",
+      "passed": false,
+      "evidence": "Claude: expected '· subagents: Haiku 5.5 medium' (Rule SUB1), got: 'Sonnet 5.5 · effort: high'"
+    },
+    {
+      "id": "sub3",
+      "eval_name": "SUB3 positive: opusplan (R=2) appends Orchestrator suffix on the Antigravity line",
+      "passed": false,
+      "evidence": "Claude: plan effort 'max', expected 'xhigh'"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 11,
+    "skipped": 0,
+    "total": 13
+  }
+}
