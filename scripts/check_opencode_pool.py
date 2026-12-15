@@ -96,11 +96,13 @@ def main() -> int:
     # 1 -- roster -----------------------------------------------------------------
     roster = table_after(skill, "**OpenCode pool — the 23 rated models**")
     roster_caps = {}
+    roster_rows = {}
     for r in roster:
         if len(r) < 10 or not r[0].isdigit():
             continue
         roster_caps[strip_md(r[1])] = int(re.sub(r"\D", "", strip_md(r[6])) or 0)
         name_ = strip_md(r[1])
+        roster_rows[name_] = " | ".join(r)
         if name_ in pool:
             tier_ = strip_md(r[8])
             if tier_ != pool[name_]["tier"]:
@@ -137,6 +139,20 @@ def main() -> int:
                       % (m, meta["tasks_per_month"], PREMIUM_ABOVE_BOUND[m]))
             else:
                 errors.append("premium model %s buys %s tasks/month (sanity bound is <= 35)" % (m, meta["tasks_per_month"]))
+
+    # 1b2 -- revision mismatch informational notice + SKILL.md pool-row label check
+    for m, rev in evidence.get("pool_revisions", {}).items():
+        if m not in pool:
+            continue
+        served = rev.get("served_revision")
+        measured = rev.get("measured_revision")
+        if served and measured and served != measured:
+            print("INFO [opencode-pool] %s: served_revision=%s != measured_revision=%s (since %s)"
+                  % (m, served, measured, rev.get("served_since", "?")))
+            row_txt = roster_rows.get(m, "")
+            if "figures here" not in row_txt and "1017" not in row_txt:
+                errors.append("pool row for %s has served_revision %s != measured_revision %s "
+                              "but lacks 'figures here' or '1017'" % (m, served, measured))
 
     # 1c -- Rule VR1 states membership by data: the rule block must name every tier-P and
     # tier-B model and must not fall back on the retired numeric thresholds (140 / 35).

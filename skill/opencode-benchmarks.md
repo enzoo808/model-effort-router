@@ -1678,6 +1678,7 @@ The Step 4-OC table in `SKILL.md` keeps the pairs and a one-line pointer per row
 
 ### 29.3 Pool-table notes and the never-selected list, as they stood before iteration-46
 
+- **15 Dec 2026 Go console check (`opencode.ai/console/go`, plain GET):** the row still reads `"DeepSeek V4.1 Flash 1017"` and limits are unchanged — USD 100 / 43,300 req per 5 h (Go Plus USD 200 / 86,700); all 30 console models and all other limits are identical to 8 and 10 Dec, while `models.dev/api.json` (`opencode-go`, `deepseek-v4.1-flash`) moved to `"DeepSeek V4.1 Flash 1214"` on 2026-12-14 (see §33).
 - | 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | 32 (0.60) | 100 | 588 | B | **Go serves the 1017 build** (catalogue name "DeepSeek V4.1 Flash 1017"; models.dev: Go and Free moved to it on 2026-10-20). Every figure here is the **1017 revision** unless it says otherwise: AA v5 32 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 at USD 0.14 (13 Nov), GDPval-AA 1746 (95% 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67; **hallucination 64.1% on Omniscience v1.1 — kept out of factual recall**; 142 tok/s. No v4.3.2 row exists for 1017 (`n/p`). Peak hours 2×; cap USD 100 |
 - | 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 51 (7.06) | 15 | 11 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 1 Dec 2026). Cap USD 15 (Go Plus USD 60 / 566 per 5 h; console, 3 Dec 2026); Highest AutomationBench-AA (77.5); Omniscience v1.1 46.1, hallucination 4.3% (lowest rated); HLE-Diamond 56.7; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
 - | 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 29 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M, text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary). Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh` |
@@ -1969,3 +1970,37 @@ Within-arm sanity check: OpenCode pool order (`GLM-5.3` 41.2 > `DeepSeek 1017` 3
 
 - **ARC-AGI-2 (`arcprize.org/leaderboard`):** Opus 5.5 `High` **93.33%** (card headline), `XHigh` **92.50%** (router D=3 rung; evidence anchor updated `91.7 → 92.5`), `Max` **91.67%** (M1 rung; old 91.7); DeepSeek V4.1 Flash 1017 `Max` **78.1%** (2026-10-17); GLM-5.3-Flash `Max` **65.8%** (2026-08-26); Gemini 4 Argon `High` **91.3%** (2026-10-13).
 - **Vals TB-Science v0.1 (`vals.ai/benchmarks/terminal-bench-science`, page `Updated 12/3/2026`, `Mini-SWE-agent`):** GLM-5.3 `Max` **5.71%**, MiMo-V2.6-Flash `default` **4.29%**, MiMo-V2.6-Pro `default` **2.86%**, GLM-5.3-Flash `Max` **2.86%**, DeepSeek V4.1 Flash `Max` **1.43%** (flips AA's DeepSeek 12.9 > GLM-5.3-Flash 4.8 ordering); Gemini 4 Argon `High` **48.57%**; Sonnet 5.5 **50.00%** and Opus 5.5 **50.00%** (rung `n/p`).
+
+---
+
+## 33. Revision watch (15 December 2026, iteration-57)
+
+Checked by plain GET on 15 Dec 2026 (`models.dev/api.json`, `opencode.ai/console/go`, `artificialanalysis.ai/models/deepseek-v4-1-flash-1214`). No 1214 score exists yet; do **not** add any 1214 score until an independent source publishes one.
+
+### 33.1 DeepSeek V4.1 Flash: served vs measured
+
+| Surface | Revision | Notes |
+|---|---|---|
+| Go (`opencode-go/deepseek-v4.1-flash`, `models.dev`) | **1214** | Released / updated `2026-12-14`, canonical `deepseek/deepseek-v4.1-flash-1214`; 1M context, 384k output, USD 0.15 / 0.60, USD 100 cap (43,300 req / 5 h; Go Plus USD 200 / 86,700) |
+| Go console (`opencode.ai/console/go`) | Labelled **1017** | Row still reads `"DeepSeek V4.1 Flash 1017"` on 15 Dec; limits unchanged from 8/10 Dec |
+| AA / Vals / Arena measurements in repo | **1017** | AA `deepseek-v4-1-flash-1017` (read 11 Nov, re-checked 8 Dec; 1214 URL HTTP 404 on 15 Dec), Vals TB 4.0 (19 Nov), Arena Agent (13 Nov) |
+
+### 33.2 Zen DeepSeek build map (`models.dev`, provider `opencode`)
+
+| Zen id | Build (`canonical_model_id`) | Status / pricing (15 Dec 2026) |
+|---|---|---|
+| `deepseek-v4.1-flash` | **1017** (`deepseek/deepseek-v4.1-flash-1017`) | Paid, USD 0.12 / 0.48, 1M / 384k |
+| `deepseek-v4.1-flash-ultra-fast` | **1017** (`deepseek/deepseek-v4.1-flash-1017`) | Paid, USD 1.20 / 4.80, 1M / 384k |
+| `deepseek-v4.1-flash-fast` | **1214** (`deepseek/deepseek-v4.1-flash-1214`) | Paid, new `2026-12-15`, USD 0.60 / 2.40, 1M / 384k |
+| `deepseek-v4.1-flash-free` | **1017** (`deepseek/deepseek-v4.1-flash-1017`) | Free twin (`FR1`), USD 0, 200k / 32k — now the earlier 1017 build (Go serves 1214) |
+
+### 33.3 Refresh trigger & re-derivation checklist
+
+Run `python scripts/revision_watch.py` before an OpenCode update check. Refresh DeepSeek numbers when **any** of these triggers fires:
+1. `https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214` returns HTTP 200 with evaluation scores, **or**
+2. `vals.ai` or official `terminal-bench.ai` lists a `1214` row for DeepSeek V4.1 Flash.
+
+When triggered, update `skill/opencode-evidence.json` and `skill/opencode-benchmarks.md`, then re-derive and verify:
+- `python scripts/derive_opencode_rows.py`
+- `python scripts/derive_badges.py` (update §31 via `--sync` and `SKILL.md` via `--table`)
+- `python scripts/derive_goldens.py`
