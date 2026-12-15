@@ -1491,6 +1491,14 @@ task until the session ends (Step 7 rule 12).
 alias resolution) — see the one-liners in `SKILL.md` Step 4; full figures in §6
 and §0.
 
+**Rule O1 phase glossary (moved from `SKILL.md`):**
+- **Research:** establish how something behaves, or choose between approaches, *before* the shape of the work is known; finding which files to edit is not research.
+- **Implementation:** edit, run tests and the repo's checks (build, lint, CI, e2e/eval suites, fresh-agent eval runs), repair, repeat, then write the change up (README, CHANGELOG, mirrored copies). `locate → edit → test → fix` is one phase regardless of file count or duration (e.g. "port 25 files, run CI, update README and CHANGELOG" = 1 phase).
+- **Independent verification:** check against something other than the artefact just edited (golden-image or traffic replay, smoke run against a deployed environment, checksums on migrated data).
+- **Packaging / Migration / Documentation / Triage:** build/publish/ship; backfill/seed/migrate data or schema; documentation only when a later phase works from it (a runbook the cutover follows); triage turning a run's output into a filed finding. Example of four phases: *"Work out how the current back-pressure behaves, port it, migrate the checkpoint store, replay last week's traffic against it, update the runbook."*
+
+**`ultracode` rationale (moved from `SKILL.md` UC1 note):** Anthropic's workflows page notes dynamic workflows fit best *"when the task is larger than one agent can hold in context, or when the same step needs to run across many items"* — the width limb (100+ units each needing judgement, e.g. a 180-service audit). At `D ≤ 1` width buys nothing (`150 files of one rename` is `medium`). The O limb is for workloads whose deliverables feed each other (narrowed by O1; no measurement backs it). Since v2.1.284 `ultracode` no longer forces `xhigh`; `high` is the floor because a 30-minute unattended run is where Sonnet 5.5 at `low`/`medium` stops to check in. The indivisible-chain guard uses M1's test (`max` and `ultracode` are never paired).
+
 ### 10.6. Codex arm — notes
 
 **Effort ladder (iteration-12).** The Codex `D → effort` map was
@@ -3084,4 +3092,11 @@ Antigravity data use off) or the user says the work is non-confidential (NC1). *
 Orchestrator Settings, whose text says a larger orchestrator with a faster, cheaper executor gives high quality for fewer tokens (planner options on AI Pro: Neon, Carbon, Claude Opus 5.5; executor: Hydrogen, Neon, Claude
 Sonnet 5.5) — is not a router row: no independent benchmark measures the pair, so it is never emitted. It is the only vendor statement that Hydrogen is the cheaper model, which is why Hydrogen sits first in AG2's tie-break
 order. Claude models inside Antigravity draw on the separate Claude-and-GPT quota group and fall under Anthropic's commercial terms as well (Terms §8); their Low/Medium/High rungs are not mapped to AA's, so the arm never writes them.
+
+## 27. Subagent split & Orchestrator suffixes — iteration-58 (15 Dec 2026)
+
+- **Claude Code subagent model selection (`code.claude.com/docs/en/sub-agents`, `/model-config`, `/costs`, fetched 15 Dec 2026):** Model choice order is per-invocation `model` param > agent frontmatter `model:` > `CLAUDE_CODE_SUBAGENT_MODEL` > parent model. Built-in `Explore`, `Plan` and `general-purpose` subagents use the **parent** model (`CLAUDE_CODE_SUBAGENT_MODEL` alone does not move `Explore` or `Plan` without `..._FORCE=1`, and forcing it overrides custom subagents including edits). Subagent requests draw toward the same session and weekly plan limits as the main conversation.
+- **SUB1:** When Claude is `Sonnet 5.5` or `Opus 5.5` (`D >= 2`, `R <= 2`, `W >= 2`, `C >= 2`), `agentic-code`, `long-context` or `research-synthesis` dominates, and the prompt has a read-only exploration phase (`find`, `read`, `map`, `summarise`, no edits), append ` · subagents: Haiku 5.5 medium` (E8 cap) plus the auto `Subagents:` extras line advising per-call `model: haiku` and warning against `CLAUDE_CODE_SUBAGENT_MODEL`. Partial independent evidence on reading (`AA-LCR` 77 vs 78), weak on agentic loops (`TB 4.0` 22 vs 44), so edits, diagnosis, verifying the edited artefact and judgement stay on the main model.
+- **SUB3 (narrow):** On `opusplan` tasks, append ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line (Settings > Models > Orchestrator; single-agent handoff, not parallel; AG2 pick unchanged).
+- **SUB4:** Suffixes are quota/mechanism hints only and never alter CF1 perf, ties, the badge or `Evidence:`. **SUB2** (Opus + Sonnet mechanical fan-out under `ultracode`) is parked for lack of independent evidence (`opencode-benchmarks.md` §34).
 

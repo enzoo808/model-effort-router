@@ -1,6 +1,6 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-57",
+  "policy_version": "iteration-58",
   "compiled": "2026-12-10",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
@@ -576,7 +576,10 @@
       "CF1": "**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a pairwise clean lead: perf ≥ 1.05 × every other AND against every other rated candidate, ≥ 2 agreeing anchors (BD1) that rate both, with no shared anchor led by that rival by 1.05. At `R = 3`, a single unopposed measurement (every rival trailed on ≥ 1 shared anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or lacking ≥ 2 shared agreeing anchors against any rival at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. \"Hydrogen leads TB 4.0 alone\"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.",
       "SX1": "**SX1 · Sonnet 5.5 `xhigh` at `D = 2` on three rows.** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Sonnet 5.5 line is written at `xhigh`, not `high`. Every other tag at `D = 2` stays `high`; `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay as they are (`max` still only through M1).",
       "TL1": "**TL1 · trail guard (D = 3).** At D = 3 (any R), a rated arm with perf < best / 1.5 cannot take the badge by fixed order or single-anchor tie; order runs among arms within 1.5× of best, marks unchanged (`=`, `†`). Unrated arms and D ≤ 2 unchanged. Evidence: `<arm> trails by more than 1.5x`.",
-      "OUT1": "**OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn."
+      "OUT1": "**OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.",
+      "SUB1": "**SUB1 · read-only exploration split.** On Sonnet 5.5 or Opus 5.5 (`D>=2`, `R<=2`, `W>=2`, `C>=2`), if `agentic-code`, `long-context` or `research-synthesis` dominates with a read-only exploration phase (find, read, map, summarise, no edits), append ` · subagents: Haiku 5.5 medium` (E8). Never at `D<=1`, `R=3`, `opusplan`, or for edits, diagnosis, verifying edited artefacts or judgement; main keeps those.",
+      "SUB3": "**SUB3 · Orchestrator on the Antigravity line.** When a task routes to `opusplan` (Step 4), append ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line (Settings > Models > Orchestrator; pairs two models in one conversation, not parallel). Model and rung before the suffix stay unchanged (AG2). No other trigger.",
+      "SUB4": "**SUB4 · suffixes decide nothing.** A `subagents:` or `Orchestrator:` suffix is a quota or mechanism hint only and decides nothing: CF1 perf, ties, the badge and `Evidence:` ignore both, `Evidence:` never cites them as a reason, and no suffix replaces a line's model or rung. No independent quality measurement exists; only documented behaviour may carry a suffix."
     }
   },
   "skill_md_must_not_appear": [
@@ -796,6 +799,10 @@
     "fable_biology": {
       "trigger": "Claude line is Fable 5.2 and the biology-adjacent gate fired in Step 1",
       "text": "Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused."
+    },
+    "subagents": {
+      "trigger": "Claude line carries `subagents:` (SUB1)",
+      "text": "Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim."
     }
   },
   "antigravity": {
@@ -971,7 +978,7 @@
       "note": "the Antigravity line is a CF1 candidate like the other two; it takes the badge when the cell's first arm is AG."
     },
     "line_forms": {
-      "model": "Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>",
+      "model": "Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>[ · Orchestrator: planner Neon high, executor Hydrogen high]",
       "not_recommended": "Antigravity: <Gemini 4 model> · effort: <rung> — not recommended: <true reason, <= 12 words>  (where a gate in `gates` fires; no badge; the arm leaves the CF1 comparison; AG2 pick for the prompt's row, depth and rung, the `anything else` cell when no row)",
       "tg1_only": "Antigravity: use Claude — <reason naming TG1, <= 20 words>  (the only line that may start with `use`)"
     }

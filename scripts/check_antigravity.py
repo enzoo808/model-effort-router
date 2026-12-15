@@ -42,13 +42,19 @@ GATE_WORDS = ["offensive security", "biology-adjacent", "computer-use", "TG1", "
 
 
 NP_MARK = " — not recommended"
-MODEL_LINE = re.compile(r"(Gemini 4 (?:Neon|Carbon|Hydrogen)) · effort: (\w+)(?:" + NP_MARK + r": (.+))?$")
+ORCH_PLANNERS = ("Neon", "Carbon", "Hydrogen", "Claude Opus 5.5")
+ORCH_EXECUTORS = ("Hydrogen", "Neon", "Claude Sonnet 5.5")
+MODEL_LINE = re.compile(
+    r"(Gemini 4 (?:Neon|Carbon|Hydrogen)) · effort: (\w+)"
+    r"(?: · Orchestrator: planner (Neon|Carbon|Hydrogen|Claude Opus 5\.5) (\w+), executor (Hydrogen|Neon|Claude Sonnet 5\.5) (\w+))?"
+    r"(?:" + NP_MARK + r": (.+))?$"
+)
 
 
 def ag_line_errors(raw: str, ag: dict) -> list[str]:
     """Rule AG1 (iteration-48): only TG1 prints `use ...` (as `use Claude — <reason, <= 20 words>`); every other
-    Antigravity line names a Gemini 4 model at a picker rung, optionally ` — not recommended: <reason, <= 12 words>`;
-    a line marked not recommended carries no badge."""
+    Antigravity line names a Gemini 4 model at a picker rung, optionally ` · Orchestrator: ...` (Rule SUB3) and/or
+    ` — not recommended: <reason, <= 12 words>`; a line marked not recommended carries no badge."""
     body = raw.replace("✅ RECOMMENDED AI · ", "")
     if body.startswith("use "):
         if not re.match(r"use Claude — \S", body) or len(body.split(" — ", 1)[1].split()) > 20 or "TG1" not in body:
@@ -58,9 +64,15 @@ def ag_line_errors(raw: str, ag: dict) -> list[str]:
     if not mm or mm.group(2) not in ag["models"][mm.group(1)]["picker_rungs"]:
         return ["Antigravity line is not a Gemini 4 model at a picker rung (only TG1 may print `use ...`): %r" % body]
     errs = []
-    if mm.group(3) is not None and len(mm.group(3).split()) > 12:
+    if mm.group(3) is not None:
+        for role, model_short, rung in (("planner", mm.group(3), mm.group(4)), ("executor", mm.group(5), mm.group(6))):
+            full = "Gemini 4 " + model_short
+            allowed = ag["models"][full]["picker_rungs"] if full in ag["models"] else ("low", "medium", "high")
+            if rung not in allowed:
+                errs.append("Orchestrator %s %s rung %r not in %s" % (role, model_short, rung, allowed))
+    if mm.group(7) is not None and len(mm.group(7).split()) > 12:
         errs.append("not-recommended reason is over 12 words: %r" % body)
-    if mm.group(3) is not None and "RECOMMENDED AI" in raw:
+    if mm.group(7) is not None and "RECOMMENDED AI" in raw:
         errs.append("a line marked not recommended cannot carry the badge: %r" % raw)
     return errs
 

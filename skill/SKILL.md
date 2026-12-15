@@ -12,7 +12,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-57 -->
+<!-- routing-policy-version: iteration-58 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
@@ -21,12 +21,7 @@ description: >-
 Route the user's prompt — **do not run it**. Print four lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
 effort) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
 
-**Principle.** Each arm line is the most fit pick for its own arm and independent of the other two — sufficient for the task, neither stronger or pricier than needed nor too small (Claude by depth class, Antigravity by the same classes, OpenCode by VR1). Rule CF1 compares those three lines on the task's own anchors at each line's rung: a candidate takes the badge only on a clean two-anchor lead (BD1) — or at `R = 3` on a single unopposed measurement — else fixed order OpenCode, Antigravity, Claude decides; quota never sets the badge (the user names reached limits, CF1 b). Inside
-OpenCode, pick the pair on the **price-performance tier** of the Go pool and the lowest-quota model × effort that stays on the frontier. Protected resources: Claude's 5-hour
-window and Go's **one shared allowance** (plan USD 10/month; 5-hour window = 20% of it,
-weekly 50%; a model's monthly limit is its weight on it, Rule CAP1) — seven Go models sit above
-the share ceiling (2% of it per real task) or have no share yet and are kept out of the default pairs (Rule VR1). Gemini 4 Argon (hard cases, non-confidential only) and
-the unmeasured free lane: Rules GM1, NC1, FR1. Antigravity (Google AI Pro) spends its own Gemini quota, shown only as percentages: Rules AG1–AG2. When in doubt, round **down**.
+**Principle.** Each arm line picks the best-fit model × effort for its own arm — sufficient, neither oversized nor undersized — then Rule CF1 compares them on the task's own anchors at their run rungs: a clean two-anchor lead (BD1) — or one unopposed anchor at `R = 3` — takes the badge, else fixed order OpenCode, Antigravity, Claude (quota never sets the badge, CF1 b). Protected: Claude's 5-hour window, Go's **one shared allowance** (USD 10/month; 5h = 20%, weekly 50%; CAP1/VR1 cap each model's share at 2%), and Antigravity's percentage quotas (AG1–AG2). Gemini 4 Argon and the free lane: GM1, NC1, FR1. When in doubt, round **down**.
 
 **Run Steps 0–6 in one pass, silently.** If Step 0 is clean and no gate fires,
 score once — do not re-derive. Then print the answer block only (Rule OUT1). `opencode-benchmarks.md`
@@ -200,7 +195,7 @@ availability do not trade against efficiency.
 |---|---|---|
 | Sub-second latency **or** high-volume classification/parsing (at `D ≤ 1`) | Deciding | **Haiku 5.5**, effort `low`. Stop (Rule H2 overrides it after a Haiku shortfall) |
 | **Offensive security:** exploit generation, penetration testing, binary-based vulnerability scanning | Deciding | **Opus 4.8**, effort floor `xhigh` (W/duration can still add `ultracode`) — with Cyber Verification Program access, **Mythos 5.2** |
-| **Biology-adjacent R&D:** genomics, protein/chemistry-heavy pipeline, bio-CTF | Deciding | **Fable 5.2**, effort `high` (fixed; the D table does not raise it) — Anthropic's vendor-reported table has Fable 5.2 at `high` matching Opus 5.5 at `max` on FrontierCode 2.0, and Fable draws on a separate weekly limit. With Life Sciences Verification Program access (a verified organisation), **Mythos 5.2**. Fable 5.2's biology classifiers can block research tasks: on the first flagged request Claude Code moves the session to Opus 5, and later flagged requests are refused there. Opus 5.5 runs the same classifiers, with the same fallback |
+| **Biology-adjacent R&D:** genomics, protein/chemistry-heavy pipeline, bio-CTF | Deciding | **Fable 5.2**, effort `high` (fixed; D table does not raise it; separate weekly limit) — with Life Sciences Verification Program access, **Mythos 5.2**. Biology classifiers may fall back to Opus 5 and refuse later flagged requests (Step 7; same on Opus 5.5) |
 | **1000+ files / whole-codebase scale** | Deciding | **Fable 5.2**, effort ← D (the D=3 rung is `xhigh`; `max` only under M1; `ultracode` as a flag when the session runs over 30 minutes) — this is a scale gate, not a classifier carve-out, so a mechanical 1000-file rename stays at its own D rung |
 
 ### OpenCode arm
@@ -233,20 +228,11 @@ availability do not trade against efficiency.
 
 AG-OPT: confirmed
 
-> **Defensive security work does not trigger the offensive gate — on either arm,
-> at any scale.** "Audit this code for vulnerabilities", "find open ports",
-> "audit 180 services for auth-bypass bugs (no exploits)" → normal scoring. Only
-> exploit / PoC *generation* is gated.
+> **Defensive security is not gated on either arm, at any scale** ("audit 180 services for auth-bypass, no exploits"); only exploit/PoC generation is.
 >
-> **Frontier-scale gate — one signal only: the file count (1000+).** 100–999
-> files does **not** gate; that is `W=3` under normal scoring. It gates the
-> **Claude arm only**; the OpenCode arm scores 1000+ files normally (every pool
-> window is ≤ 1M, so check the context gate above).
+> **Frontier scale = file count (1000+) only** (100–999 is `W=3`); gates **Claude only** — OpenCode scores 1000+ normally (check context > 500k).
 >
-> **Stated access does not penalise a candidate.** An access tier decides
-> whether a candidate *exists*, not whether it wins. Once the user says they
-> have Cyber Verification Program or Life Sciences Verification Program access, compare
-> Mythos 5.2 on capability like any other — Step 6 runs normally.
+> **Stated access opens Mythos 5.2 without penalty:** with Cyber or Life Sciences Verification Program access, compare Mythos 5.2 normally in Step 6.
 
 ---
 
@@ -272,23 +258,18 @@ decision (Rule B1).
 | **science** | genomics, chemistry, physics, research engineering, lab pipelines | Terminal-Bench-Science 0.1 · CritPt v2 · HLE-Diamond · SciCode (under review) |
 | **workflow-automation** | wire up business workflows, integrations, multi-tool orchestration | AutomationBench-AA · Zapier 1.5.3 pass^5 · ITBench · EnterpriseOps-Gym |
 | **doc-data-understanding** | scanned documents, PDFs, charts, tables, multimodal extraction | AA GDP.pdf (one independent row) |
-| **parallel-independent** | 3+ targets or strands that proceed unaware of each other and merge at the end | *no product mechanism on either arm now* |
+| **parallel-independent** | 3+ targets or strands that proceed unaware of each other and merge at the end | *inert* |
 | **orchestration** | three or more distinct phases in one session (Rule O1) | *product mechanism:* `ultracode` (Claude) |
 | **latency-volume** | an explicit **first-token requirement**: sub-second, real-time, autocomplete, voice, "while the user waits". Bulk labelling or parsing that nobody waits on is **not** this tag — it has no dominant tag and falls to the `D ≤ 1` price tie-break | first-token time (DeepSeek V4.1 Flash: 1.1 s on the earlier revision; the measured 1017 revision shows 49.4 s to the first answer token, a different measure — reasoning counts; none for Haiku 5.5) |
 | **instruction-following** | rigid format/schema compliance | never dominant on its own |
 
-> Cybersecurity: **offensive** is a Step 1 gate. **Defensive** hunting is
-> `deep-reasoning` (adversarial correctness) plus whichever of `agentic-code` /
-> `terminal-tool` the scale demands. A workflow design whose decisions are
-> conflict resolution and rollback is `workflow-automation` alone; add
-> `deep-reasoning` only for a proof, a new algorithm or a derivation.
-> Building software that reconciles conflicting requirements across modules is `agentic-code` alone.
+> Cybersecurity: **offensive** is a Step 1 gate. Defensive hunting is `deep-reasoning` plus `agentic-code`/`terminal-tool` at scale; workflow conflict-resolution/rollback designs stay `workflow-automation` alone (add `deep-reasoning` only for a proof, new algorithm or derivation); software reconciling module requirements stays `agentic-code` alone.
 >
-> `parallel-independent` is **inert** (neither arm has a mechanism for it): route by the underlying tag.
+> `parallel-independent` is **inert**: route by the underlying tag.
 >
 > `orchestration` is a tag only when **O1** fires; UC1's *width* limb (`W=3 ∧ D≥2`) is breadth, not phase sequencing.
 >
-> **AA anchors after Index v5 (27 Oct 2026).** Every figure is AA Index v4.3.2 or a single benchmark row; versions never mix. *Comparable:* Terminal-Bench 4.0, AA-Briefcase v1.1, GDP.pdf, AutomationBench-AA (kept in Index), GDPval-AA v2.1, AA-LCR v1.1, SciCode (**under review** — backs no clean cell). *Replaced (never mix old/new):* HLE → HLE-Diamond, CritPt → CritPt v2 (hard), AA-Omniscience v1 → v1.1, MLCR-AA ("Updated"). Arena Agent is relative to day's average (never mix dates). Table: `opencode-benchmarks.md` §14.
+> **AA anchors after Index v5 (27 Oct 2026).** One version per figure — Index v4.3.2 or a single benchmark row; comparable/replaced lists live in `opencode-benchmarks.md` §14.5 (Arena Agent is relative to day's average; SciCode is under review, backs no clean cell).
 
 ---
 
@@ -406,7 +387,7 @@ risk does not raise the model, it raises human oversight.
 **H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following`, `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.
 <!-- /rule:H1 -->
 
-> The exclusions are where Haiku 5.5 trails Sonnet 5.5 (High) widely — Terminal-Bench 22 vs 44, AutomationBench 34 vs 59, GDPval-AA 1420 vs 1551, AA-Omniscience 6 vs 21. Reading comprehension is a tie (AA-LCR 77 vs 78), so summaries, labels and rewrites stay on Haiku.
+> Exclusions = where Haiku trails Sonnet (High) widely — TB 22 vs 44, AutomationBench 34 vs 59, GDPval 1420 vs 1551, Omniscience 6 vs 21. Reading ties (AA-LCR 77 vs 78), so summaries, labels, rewrites stay on Haiku.
 
 | Condition | Model |
 |---|---|
@@ -452,7 +433,7 @@ quota.
 **A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.
 <!-- /rule:A1 -->
 
-> Fable 5.2 vs Opus 5.5 evidence is unresolved: Anthropic's vendor launch table favours Fable 5.2 (`high` 45.3 vs Opus `max` 45.5 on FrontierCode 2.0), AA Index v5 publishes no interval (Fable `high` 62 vs Opus `max` 59), and Vals TB 4.0 is level (65.15 = 65.15). Fable 5.2 also draws on a separate weekly limit, so only a stated `xhigh`/`max` shortfall switches.
+> Fable 5.2 vs Opus 5.5 is unresolved (FrontierCode vendor-only; AA v5 `62` vs `59`, no interval; Vals TB 4.0 `65.15 = 65.15`; `reference.md` §23) and Fable draws a separate weekly limit, so only a stated `xhigh`/`max` shortfall switches.
 
 #### Claude arm modifiers
 
@@ -460,40 +441,17 @@ quota.
 **O1 · orchestration load.** `O = high` when the session must run three or more distinct phases, where a phase is a stretch of work that produces a different kind of deliverable and whose output is consumed by a later phase. The phases that count are research, implementation, independent verification, packaging, data or schema migration, documentation that a later phase works from, and triage. The whole edit-run-repair implementation loop is one phase: tests you write for your own change, the repo's own checks run on it (build, lint, CI, an e2e or eval suite, fresh-agent eval runs included) and the docs, README, changelog or mirrored copies that describe it are all inside it.
 <!-- /rule:O1 -->
 
-> **What each phase means.** **Research** — establish how something behaves, or
-> choose between approaches, *before* the shape of the work is known; finding which
-> files to edit is not research. **Implementation** — edit, run the tests and the
-> repo's checks, repair, repeat, then write the change up. **Independent
-> verification** — a check against something other than the artefact just edited: a
-> golden-image or traffic replay, a smoke run against a deployed environment,
-> checksums on migrated data. **Packaging** — build an image, publish, ship a
-> preview. **Migration** — backfill, seed, migrate data or schema.
-> **Documentation** — only when a later phase works from it (a runbook the cutover
-> then follows). **Triage** — a run's output turned into a filed finding.
->
-> **Two phases is a job with steps in it.** `locate → edit → test → fix` is
-> **one** phase however many files it touches and however long it takes; so is
-> "port 25 files, run the CI checks, update the README and the CHANGELOG".
-> "Work out how the current back-pressure behaves, port it, migrate the
-> checkpoint store, replay last week's traffic against it, update the runbook"
-> is four.
+> **Phases (glossary in `reference.md` §10.5):** **Research** = before shape is known (finding files to edit is not research). **Implementation** (`locate → edit → test → fix`, CI, e2e/eval runs, README/CHANGELOG/mirrors) = **one** phase regardless of file count ("port 25 files, run CI, update README/CHANGELOG" = 1). **Independent verification** = check against something other than edited code (traffic replay, deployed smoke, data checksums). **Packaging / Migration / Triage**, or **Documentation** only when a later phase works from it.
 
 <!-- rule:UC1 -->
 **UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh`. Never on Haiku 5.5.
 <!-- /rule:UC1 -->
 
-> `ultracode` buys **workflow orchestration**. Anthropic's page says a workflow "fits
-> best when the task is larger than one agent can hold in context, or when the same
-> step needs to run across many items" — the width limb: 100+ units that *each need
-> judgement* (a 180-service auth-bypass audit). The O limb is the router's own call
-> for workloads that feed each other, kept narrow by O1; no measurement backs it.
-> At `D ≤ 1` width buys nothing: 150 files of one rename is `medium`.
->
-> Since v2.1.284 `ultracode` no longer forces `xhigh`, so the level is chosen by D
-> as usual; `high` is the floor because a 30-minute unattended run is where Sonnet 5.5
-> at `low`/`medium` stops to check in. The indivisible-chain guard is **the same test
-> M1 uses for `max`**: `max` and `ultracode` are never paired — one indivisible decision
-> gains nothing from a fan-out, and `max` under many agents multiplies the overthinking.
+> `ultracode` buys **workflow orchestration**: the width limb (`100+` units that each need judgement — 180-service audit) and the O limb for deliverables that feed each other, kept narrow by O1; no measurement backs it (`D ≤ 1` width buys nothing: 150-file rename is `medium`). Since v2.1.284 `ultracode` does not force `xhigh`; `high` is the floor because 30-min unattended Sonnet `low`/`medium` stops to check in. Same indivisible-chain guard as M1 (`max` and `ultracode` never pair).
+
+<!-- rule:SUB1 -->
+**SUB1 · read-only exploration split.** On Sonnet 5.5 or Opus 5.5 (`D>=2`, `R<=2`, `W>=2`, `C>=2`), if `agentic-code`, `long-context` or `research-synthesis` dominates with a read-only exploration phase (find, read, map, summarise, no edits), append ` · subagents: Haiku 5.5 medium` (E8). Never at `D<=1`, `R=3`, `opusplan`, or for edits, diagnosis, verifying edited artefacts or judgement; main keeps those.
+<!-- /rule:SUB1 -->
 
 #### `opusplan` — plan/execute model split
 
@@ -575,6 +533,10 @@ has one rung to write (Gemini 4 Argon: `high`).
 **AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes (AA Index v5.0.2, 8 Dec 2026: Hydrogen `xhigh` 54 ~ Sonnet 5.5 `xhigh` 55; Carbon `high` 60 and Neon `xhigh` 62 ~ Opus 5.5 `xhigh` 59). `D ≤ 1`: **Hydrogen** `low` (Haiku-class has no AA `low` row; `D ≤ 1` follows the depth rule without a capability comparison, with Hydrogen `low` AA Index 26.9 unused by CF1). `D = 2`: **Hydrogen** `high`. `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; within the 1.05 band the cheaper model by Google's list price wins: Hydrogen (USD 1.50 / USD 7.50 per 1M tokens), then Neon (USD 3 / USD 15), then Carbon (USD 4 / USD 20); list prices are only the cost-order signal, Antigravity meters work done, not tokens. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.
 <!-- /rule:AG2 -->
 
+<!-- rule:SUB3 -->
+**SUB3 · Orchestrator on the Antigravity line.** When a task routes to `opusplan` (Step 4), append ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line (Settings > Models > Orchestrator; pairs two models in one conversation, not parallel). Model and rung before the suffix stay unchanged (AG2). No other trigger.
+<!-- /rule:SUB3 -->
+
 `D ≤ 1`, any tag: **Hydrogen** `low`. `orchestration` and `parallel-independent`: the underlying tag.
 
 | Dominant capability | `D = 2` · `high` | `D = 3` · top rung |
@@ -649,6 +611,10 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 **TL1 · trail guard (D = 3).** At D = 3 (any R), a rated arm with perf < best / 1.5 cannot take the badge by fixed order or single-anchor tie; order runs among arms within 1.5× of best, marks unchanged (`=`, `†`). Unrated arms and D ≤ 2 unchanged. Evidence: `<arm> trails by more than 1.5x`.
 <!-- /rule:TL1 -->
 
+<!-- rule:SUB4 -->
+**SUB4 · suffixes decide nothing.** A `subagents:` or `Orchestrator:` suffix is a quota or mechanism hint only and decides nothing: CF1 perf, ties, the badge and `Evidence:` ignore both, `Evidence:` never cites them as a reason, and no suffix replaces a line's model or rung. No independent quality measurement exists; only documented behaviour may carry a suffix.
+<!-- /rule:SUB4 -->
+
 **Order:** (1) hard gate or context window — CF1 a; (2) a stated limit — CF1 b; (3) MECH1; (4) the table — CF1 c–d + TL1; (5) a stated shortfall — CF1 e. **Two dominant tags:** read both rows; the stronger first stage decides (a clean lead, then a `†` lead at `R = 3`, then a `=` tie; equal: the fixed order between the two first arms), and a MECH1 row yields to a clean lead in the other row.
 
 **Rows are read at the rung each line runs** (Step 5): Claude — Sonnet 5.5 `xhigh` at `D = 2` on `agentic-code`, `terminal-tool` and `workflow-automation` (SX1) and `high` on other tags, `xhigh` at `D = 3` off the flagship list, Opus 5.5 `xhigh` on it (`max` under M1); Antigravity — AG2; OpenCode — its written rung. A row published only at another rung (AA's default Max listing, Arena Agent, Vals without a rung) is n/p; MLCR-AA's new scale never meets the pool's old one. Figures: AA, read 8 Dec 2026; `scripts/derive_badges.py` derives every cell and `opencode-benchmarks.md` §31 holds the numbers.
@@ -679,7 +645,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 | `workflow-automation` | AG † › OC › CL | OC = › AG › CL | AG † › OC › CL |
 | `science` | OC = › AG › CL | AG = › CL › OC | AG = › CL › OC |
 
-**`D ≤ 1`:** no capability row decides, so the three lines tie and the order is `OC › AG › CL` — whatever the Claude pick (Haiku 5.5 included); the Claude line still names what to run. **`latency-volume`** (first-token bound): `OC › CL` — Antigravity is not recommended (AG1); DeepSeek V4.1 Flash 142 tok/s on the measured 1017 revision (222 tok/s, TTFT 1.1 s on the earlier one; AA's 49.4 s to the first answer token counts reasoning, a different measure); Haiku 5.5 has no measured first-token figure. **`orchestration`, or a task routed to `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
+**`D ≤ 1`:** no capability row decides, so the three lines tie and the order is `OC › AG › CL` — whatever the Claude pick (Haiku 5.5 included); the Claude line still names what to run. **`latency-volume`** (first-token bound): `OC › CL` — Antigravity is not recommended (AG1); figures live in the `latency-volume` tag row (Step 2). **`orchestration`, or a task routed to `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
 
 `Evidence:` names the arm that leads, the anchor(s) from the table's last column and `tie` or `low-confidence` as marked (for a `=` tie with a single-anchor leader, name that leader in ≤ 12 words, e.g. "Hydrogen leads TB 4.0 alone"), and when an arm dropped out says which and why. It quotes a figure only when this file prints one — never invent a number. Both arms gated alike or Step 0 blocked → no badge.
 
@@ -687,7 +653,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 
 ## Step 7 — Quota-protection and accuracy rules
 
-Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12, 13 and 14.
+Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12, 13, 14 and 15.
 
 1. **R=3 → human-review note** ("Do not apply without human review."). Model and
    effort unchanged. One shared note, not one per arm.
@@ -712,10 +678,12 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
     `Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); If it errors or is overloaded, run the row's other model.`
 12. **Ultracode line (auto).** If the Claude line carries `ultracode`:
     `Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.`
-13. **Fable biology line (auto).** If the Claude line is **Fable 5.2** and the
+13. **Subagents line (auto).** If the Claude line carries `subagents:`:
+    `Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.`
+14. **Fable biology line (auto).** If the Claude line is **Fable 5.2** and the
     biology-adjacent gate fired in Step 1:
     `Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.`
-14. **MiMo line (auto).** If **MiMo-V2.6-Flash** is on the OpenCode line:
+15. **MiMo line (auto).** If **MiMo-V2.6-Flash** is on the OpenCode line:
     `MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.`
 
 ### Speed line
@@ -730,8 +698,8 @@ Only when the Claude line is `Opus 5.5` / `Fable 5.2` and **not** `opusplan` (`O
 Four lines — or the single `Clarify:` line when Step 0 blocks (Rule S0). **Every other answer prints all four, in this order, and always in English** (never translate the labels, `✅ RECOMMENDED AI`, or ` — not recommended:` even for a non-English prompt); CF1 only decides which arm carries the badge, it never removes a line. OpenCode gated prints `OpenCode: use Claude — <reason>`. The Antigravity line always names a Gemini 4 model and rung (AG1), with ` — not recommended: <reason, ≤ 12 words>` where AG1 says so; only TG1 prints `Antigravity: use Claude — <reason, ≤ 20 words>`. An arm that loses the badge prints its models without it.
 
 ```
-Claude: [✅ RECOMMENDED AI · ]<Model> · effort: <level>[ · ultracode]
-Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>[ — not recommended: <reason>]
+Claude: [✅ RECOMMENDED AI · ]<Model> · effort: <level>[ · ultracode][ · subagents: Haiku 5.5 medium]
+Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>[ · Orchestrator: planner Neon high, executor Hydrogen high][ — not recommended: <reason>]
 OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <level> · #2 <Model> · effort: <level>
 Evidence: <one sentence, ≤ 30 words>
 ```
@@ -742,7 +710,7 @@ Rule OUT1 (at the top): the answer block only — print the lines, then stop.
   a `†` lead (`R = 3`) must say `low-confidence`, a `=` tie must say `tie` (and name any single-anchor leader in ≤ 12 words).
 - Write `default` where OpenCode offers no variant (MiMo-V2.6).
 - Extras, own line each, in order: `opusplan` ⚠️ (directly under the Claude line) ·
-  data / DeepSeek / Gemini / Ultracode / Fable-biology lines (Step 7) · speed line · `R=3` → `Do not apply without human
+  data / DeepSeek / Gemini / Ultracode / Subagents / Fable-biology lines (Step 7) · speed line · `R=3` → `Do not apply without human
   review.` last.
 
 ### Examples
@@ -794,6 +762,16 @@ Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
 Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while accuracy ties within 1.05: low-confidence.
 Do not apply without human review.
+```
+
+*"Map, across all 12 of our vendor master-service agreements (about 700 pages in total), where each obligation — audit rights, data-return windows, subcontracting limits — appears and in which agreements, so we can see the overlaps."*
+```
+Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).
+Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
 ```
 
 *"I'm preparing a non-confidential competitor-pricing deck for a conference — research, structure and write the 12 slides"*

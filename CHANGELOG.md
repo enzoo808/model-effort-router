@@ -4,6 +4,25 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-58 (15 Dec 2026): subagent and Orchestrator suffixes (SUB1, SUB3, SUB4)
+
+- **Documented facts (15 Dec 2026, from `report.md`):**
+  - Claude Code subagent model selection (`code.claude.com/docs/en/sub-agents`, `/model-config`, `/costs`): per-invocation `model` param > frontmatter `model:` > `CLAUDE_CODE_SUBAGENT_MODEL` > parent model; built-in `Explore`, `Plan` and `general-purpose` subagents use the **parent** model (`CLAUDE_CODE_SUBAGENT_MODEL` alone does not move `Explore`/`Plan` without `_FORCE=1`, and forcing it overrides custom subagents including edits); subagent usage draws from the same session and weekly plan limits.
+  - Antigravity Orchestrator (`antigravity.google/docs/models`): pairs planner (default `Gemini 4 Neon High`) and executor (default `Gemini 4 Hydrogen High`) inside one conversation under **Settings** > **Models** > **Orchestrator Settings** — a single agent with no parallelism ("isn't a router").
+  - Independent evidence (`artificialanalysis.ai/agents/coding-agents`, `tbench.ai`, `opencode-benchmarks.md` §30.1): **none found** for any main+cheaper-subagent or Orchestrator pair. Partial independent reading data exists on `AA-LCR` (`Haiku 5.5` 77 vs `Sonnet 5.5` 78), while `Haiku 5.5` trails widely on agentic loops (`Terminal-Bench 4.0` 22 vs 44).
+- **Package implemented (no badge or pair change):**
+  - **SUB1 (410 B):** when Claude is `Sonnet 5.5` or `Opus 5.5` (`D>=2`, `R<=2`, `W>=2`, `C>=2`) with `agentic-code`, `long-context` or `research-synthesis` dominant and a read-only exploration phase, append ` · subagents: Haiku 5.5 medium` (E8 cap) and the auto `Subagents:` line (219 B, advising per-call `model: haiku`, warning against `CLAUDE_CODE_SUBAGENT_MODEL`); edits, diagnosis, verifying edited artefacts and judgement stay on the main model.
+  - **SUB3 (346 B, narrow):** when a task routes to `opusplan` (Step 4), append ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line (AG2 model/rung unchanged).
+  - **SUB4 (365 B):** suffixes are quota/mechanism hints only — CF1 perf, ties, the badge and `Evidence:` ignore both, and `Evidence:` never cites them.
+  - **Parked — SUB2:** Opus main + Sonnet mechanical fan-out under `ultracode` is parked for lack of independent evidence (`opencode-benchmarks.md` §34).
+- **Goldens & evals (`80 → 84`, `scripts/derive_goldens.py`):**
+  - 5 existing goldens gain a suffix (per-eval prompt classification): `lc1`, `lc1tr`, `ctx1`, `np5` (SUB1), `j1` (SUB3); `e1`, `x1`, `w3`, `z1`, `b1`, `o2`, `o3`, `p1`, `al1`, `tg6`, `ag1`, `ag2`, `c2`, `c3`, `da1`, `dg1`, `o1` excluded per rule conditions.
+  - 4 new evals added: `sub1` (SUB1 positive map-then-edit), `sub1r3` (SUB1 negative at `R = 3`), `sub1ed` (SUB1 negative edit-only), `sub3` (SUB3 positive `opusplan`). Cold-run queue in `evals/routing/results/iteration-58/coldrun-list.md`.
+- **Files updated:** `skill/SKILL.md` (policy marker `iteration-58`, SUB1/SUB3/SUB4, Step 7 rule 13, Output format, `lc1` example, trims T1–T5 + O1/Step 1/Principle notes: 78,820 → 78,225 B), `evals/policy/routing_policy.json`, `evals/routing/evals.json`, `evals/routing/grade_routing.py`, `scripts/derive_goldens.py`, `scripts/check_antigravity.py`, `scripts/check_examples.py`, `claude-ai/instructions.tr.md`, `skill/opencode-benchmarks.md` (§34), `skill/reference.md` (§10.5, §27), `README.md`, `README.tr.md`, `docs/index.md`, `docs/assets/hero.svg`, `docs/social-preview.html`, `docs/social-preview.png`.
+- **Cold run:** pending (batched by the user).
+
+---
+
 ## iteration-57 (15 Dec 2026): Go serves DeepSeek V4.1 Flash 1214, figures labelled 1017, revision watch
 
 - **Verified facts (15 Dec 2026).**
