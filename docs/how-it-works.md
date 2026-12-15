@@ -1,6 +1,13 @@
+---
+layout: default
+title: How it works
+description: "How model-effort-router scores a task, checks evidence and decides the RECOMMENDED AI badge — Step 0 to Step 7."
+permalink: /how-it-works.html
+---
+
 # How it works
 
-The long form of the README: why the router exists, how it treats evidence, and the steps it runs (Step 0 to Step 7). Only [`skill/SKILL.md`](../skill/SKILL.md) is read when routing; this page is for auditing.
+The long form of the README: why the router exists, how it treats evidence, and the steps it runs (Step 0 to Step 7). Only [`skill/SKILL.md`](https://github.com/enzoo808/model-effort-router/blob/main/skill/SKILL.md) is read when routing; this page is for auditing.
 
 ## Why this exists
 
@@ -38,7 +45,7 @@ prompt
 
 - **Benchmarks are bound to capabilities.** A pure maths prompt gives Terminal-Bench a weight of zero.
 - **Comparability is checked first.** Benchmark, version, harness, tool access, scaffold *and* effort must match.
-- **AA Intelligence Index v5 lives in its own column.** All v4.3.2 II / TB / USD-per-task figures stay frozen; the v5 column holds only what was re-read on 10 Nov 2026, and the two are never compared.
+- **AA Intelligence Index v5 lives in its own column (v5.0.2, 24 Nov 2026; read 1 Dec 2026; MLCR-AA re-read on the new scale 15 Dec 2026).** All v4.3.2 II / TB / USD-per-task figures stay frozen; the two versions are never compared.
 - **AA Elo intervals decide ties.** A gap inside AA's published Elo interval is not a direction, however large it looks.
   Traps in the record: Z.ai's launch table (vendor-reported, Terminal-Bench 2.1 88.2 — saturated); AA's Coding Agent
   Index is a harness × model aggregate that *contains* Terminal-Bench 4.0, so it is not a second measurement;

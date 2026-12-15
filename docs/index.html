@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>model-effort-router — best-fit model and effort on Claude, Antigravity and OpenCode Go</title>
+<meta name="description" content="Claude skill that routes a task to the best-fit model and effort on Claude, Antigravity and OpenCode Go — four lines, one capability-first RECOMMENDED AI badge. It never runs the task.">
+<link rel="canonical" href="https://enzoo808.github.io/model-effort-router/">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Crect x='7' y='8' width='18' height='3' rx='1.5' fill='%23d2a8ff'/%3E%3Crect x='7' y='14.5' width='18' height='3' rx='1.5' fill='%23e3b341'/%3E%3Crect x='7' y='21' width='18' height='3' rx='1.5' fill='%233fb950'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="model-effort-router">
+<meta property="og:title" content="model-effort-router — best-fit model and effort on three arms">
+<meta property="og:description" content="Paste a task. Get the best-fit model and effort for Claude, Antigravity and OpenCode Go — and one badge for the model that works best for that task.">
+<meta property="og:url" content="https://enzoo808.github.io/model-effort-router/">
+<meta property="og:image" content="https://enzoo808.github.io/model-effort-router/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="model-effort-router: paste a task, get the model and effort for Claude, Antigravity and OpenCode Go with one RECOMMENDED AI badge.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="model-effort-router — best-fit model and effort on three arms">
+<meta name="twitter:description" content="Paste a task. Get the best-fit model and effort for Claude, Antigravity and OpenCode Go — and one badge. It routes; it never runs the task.">
+<meta name="twitter:image" content="https://enzoo808.github.io/model-effort-router/social-preview.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "model-effort-router",
+  "description": "Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity and OpenCode Go, returning four lines and one capability-first RECOMMENDED AI badge; it never runs the task.",
+  "codeRepository": "https://github.com/enzoo808/model-effort-router",
+  "url": "https://enzoo808.github.io/model-effort-router/",
+  "programmingLanguage": "Markdown",
+  "license": "MIT",
+  "author": {
+    "@type": "Person",
+    "name": "enzoo808",
+    "url": "https://github.com/enzoo808"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-current="page">model<span>-</span>effort<span>-</span>router</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#arms">Arms</a></li>
+        <li><a href="#how">How it decides</a></li>
+        <li><a href="#examples">Examples</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://github.com/enzoo808/model-effort-router">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Claude Code · claude.ai skill · MIT</p>
+        <h1 id="hero-title">Paste a task. Get the model and effort for all three arms.</h1>
+        <p class="lede">Scores your task, checks independent benchmarks, and replies in four lines — a Claude model and effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, and one <code>Evidence:</code> sentence. One ecosystem gets the <strong>RECOMMENDED AI</strong> badge. It never runs the task.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Install</a>
+          <a class="btn" href="#demo">See the answer</a>
+          <a class="btn" href="https://github.com/enzoo808/model-effort-router">GitHub</a>
+        </div>
+        <div class="install-block" id="install">
+          <p class="install-label">Install for Claude Code — macOS / Linux, no clone needed:</p>
+<pre><code>mkdir -p ~/.claude/skills/model-secici &amp;&amp; curl -fsSL https://github.com/enzoo808/model-effort-router/archive/refs/heads/main.tar.gz \
+  | tar -xz --strip-components=2 -C ~/.claude/skills/model-secici model-effort-router-main/skill</code></pre>
+          <p class="install-note">Then start a <strong>new</strong> Claude Code session and ask <code>/model-secici &lt;your task&gt;</code>. Windows: clone the repo and run <code>powershell -ExecutionPolicy Bypass -File .\install.ps1</code>. claude.ai: turn on code execution, then upload <code>model-secici.zip</code> under Settings → Features → Custom Skills. Antigravity and OpenCode need no separate install.</p>
+        </div>
+      </div>
+      <div class="answer-card" aria-label="Example router answer for golden eval p1">
+        <div class="card-top">
+          <span class="tag">Golden eval p1 · current output</span>
+          <span class="tag">Policy iteration-59</span>
+        </div>
+        <p class="prompt">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass</p>
+<pre><code><span class="c-claude">Claude:</span> Sonnet 5.5 · effort: xhigh
+<span class="c-amber">Antigravity:</span> <span class="rec">✅ RECOMMENDED AI</span> · Gemini 4 Hydrogen · effort: high
+<span class="c-green">OpenCode:</span> #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max
+<span class="c-blue">Evidence:</span> The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).</code></pre>
+        <p class="foot">It routes. It doesn't run.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="demo-title">Two real answers, current output</h2>
+        <p>Every answer is one code block and nothing after it (Rule OUT1). The badge is capability-first: it goes to the line that works best for this prompt on the task's own benchmarks.</p>
+      </div>
+      <figure class="figure">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/demo.svg">
+          <img src="assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode (GLM-5.3-Flash max, MiMo-V2.6-Flash default); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short." width="1100" height="510">
+        </picture>
+        <figcaption>Golden evals x1 and p1 from <code>evals/routing/evals.json</code>, text verbatim.</figcaption>
+      </figure>
+      <figure class="figure">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/steps.svg">
+          <img src="assets/steps-light.svg" alt="Three steps: install in Claude Code with ./install.sh or .\install.ps1, or turn on code execution in claude.ai and upload model-secici.zip under Settings → Features → Custom Skills; then start a new session and ask /model-secici followed by your task." width="1100" height="250">
+        </picture>
+        <figcaption>Install in Claude Code or claude.ai, then ask <code>/model-secici</code> with your task.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="arms" aria-labelledby="arms-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="arms-title">Three arms, one answer</h2>
+        <p>Each arm line is the best-fit pick for that arm — a model <em>and</em> its effort — then Rule CF1 compares the three lines.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card arm-claude">
+          <div class="arm"><span class="dot claude"></span>Claude</div>
+          <p>One Claude model × effort, picked by depth and context; protects the Claude 5-hour window.</p>
+          <ul>
+            <li>Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2.</li>
+            <li>Qualifying read-only exploration can append <code>· subagents: Haiku 5.5 medium</code> and an auto <code>Subagents:</code> line (Rule SUB1).</li>
+          </ul>
+        </article>
+        <article class="card arm-amber">
+          <div class="arm"><span class="dot amber"></span>Antigravity</div>
+          <p>One Gemini 4 model and picker rung — Neon, Carbon or Hydrogen — always named as the arm's best pick.</p>
+          <ul>
+            <li>The router only recommends, so the line never reads as if the prompt cannot run there.</li>
+            <li><code>opusplan</code> tasks append <code>· Orchestrator: planner Neon high, executor Hydrogen high</code> (Rule SUB3).</li>
+          </ul>
+        </article>
+        <article class="card arm-green">
+          <div class="arm"><span class="dot green"></span>OpenCode Go</div>
+          <p>Two ordered picks, <code>#1</code> and <code>#2</code>, each with an effort OpenCode actually offers; paid models share one allowance.</p>
+          <ul>
+            <li>Use <code>#2</code> if <code>#1</code> errors or is overloaded; premium models are escalation only.</li>
+            <li>OpenCode has no skill mechanism: the router prints the line and you apply it.</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note"><strong>Confidential by default</strong> — models that log or train on prompts are out unless you say the work is non-confidential. <strong>Risk raises human oversight, not model tier.</strong> No API key, no Python or Node: the skill is a folder of text and JSON files.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-title">How it decides</h2>
+        <p>Every task is scored on four axes, each 0–3: <strong>R</strong> (Risk: how bad is a wrong answer?), <strong>D</strong> (Depth), <strong>W</strong> (Width) and <strong>C</strong> (Context). Then Rule CF1 compares the three arm lines on the task's own anchors at the rung each line runs.</p>
+      </div>
+      <figure class="figure">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/how-badge-decided.svg">
+          <img src="assets/how-badge-decided-light.svg" alt="Flow diagram: your task → score R, D, W, C each 0–3 → three arm lines (Claude, Antigravity, OpenCode) → Rule CF1 compares the three lines on the task's own anchors (clean lead ≥ 1.05× on at least two agreeing anchors, single anchor only at R = 3, else tie by fixed order OpenCode, Antigravity, Claude; TL1 bars D = 3 arms below best / 1.5) → badge or tie → Rule OUT1: one answer block only, four lines, one badge, extras only when they apply, nothing before or after." width="1100" height="600">
+        </picture>
+        <figcaption>The short version. Every gate and rule — Step 0 to Step 7 — is in <a href="how-it-works.html">How it works</a>.</figcaption>
+      </figure>
+      <p class="note"><strong>Clean lead needs agreement:</strong> performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at <code>R = 3</code> (<code>low-confidence</code>, <code>†</code>). Anything else is a tie that goes OpenCode, then Antigravity, then Claude — never by price. A limit you state (“my Antigravity quota is used up”) removes that arm from the comparison.</p>
+    </div>
+  </section>
+
+  <section class="section" id="answer" aria-labelledby="answer-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="answer-title">Reading the answer</h2>
+        <p>Four lines always print; suffixes and extras appear only when they apply. The badge sits on whichever line wins CF1, and the block stops there — no extra recommendation, comment, translation or question (Rule OUT1).</p>
+      </div>
+      <figure class="figure">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/answer-anatomy.svg">
+          <img src="assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines for DeepSeek pricing/retention and Subagents." width="1100" height="700">
+        </picture>
+        <figcaption>Anatomy of the answer. Golden eval lc1, with extras for DeepSeek pricing and Subagents.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="examples-title">Examples</h2>
+        <p>Real goldens from the deterministic regression set, text verbatim. The same answers are checked by <code>scripts/derive_goldens.py --check</code> in CI.</p>
+      </div>
+
+      <details>
+        <summary>eval x1 — tie on Omniscience, badge goes to OpenCode</summary>
+        <div class="details-body">
+          <p class="prompt">Prompt: Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side</p>
+<pre><code>Claude: Sonnet 5.5 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>eval p1 — an earlier OpenCode attempt fell short; Antigravity keeps the badge</summary>
+        <div class="details-body">
+          <p class="prompt">Prompt: The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass</p>
+<pre><code>Claude: Sonnet 5.5 · effort: xhigh
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>eval c1 — three phases that feed each other; Claude wins on the <code>ultracode</code> mechanism</summary>
+        <div class="details-body">
+          <p class="prompt">Prompt: Stand up the new staging environment from scratch: Terraform it, deploy the 12 services, seed the data, run the smoke suite, and fix whatever does not come up.</p>
+<pre><code>Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh · ultracode
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>eval sub1 — read-only exploration adds the <code>subagents:</code> suffix and <code>Subagents:</code> line</summary>
+        <div class="details-body">
+          <p class="prompt">Prompt: Across our 35-service monorepo (medium codebase, ~150k tokens), find and map every endpoint still reading the legacy session header, then migrate those 25 handlers to the new auth middleware and make the test suite pass.</p>
+<pre><code>Claude: Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
+Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.</code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>eval sub3 — <code>opusplan</code> adds the <code>Orchestrator:</code> suffix to the Antigravity line</summary>
+        <div class="details-body">
+          <p class="prompt">Prompt: Design from scratch a new event-sourced ledger architecture for our 40 financial microservices — the hard part is settling the event schema, idempotency guarantees and snapshot-compaction invariants; once designed, rolling the adapter out across the 40 services is the same mechanical boilerplate repeated service by service behind a feature flag.</p>
+<pre><code>Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
+⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
+Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high
+OpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.</code></pre>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="evidence-title">Evidence you can check</h2>
+        <p>Evidence sets the direction and the equivalence band; the capability profile decides which evidence applies; efficiency breaks ties capability leaves open. A leaderboard position on its own decides nothing.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card evidence-card">
+          <h3>Artificial Analysis — Intelligence Index v5.0.2</h3>
+          <span class="date">24 Nov 2026 · read 1 Dec 2026 · MLCR-AA new scale 15 Dec 2026</span>
+          <p>AA Intelligence Index v5 lives in its own column; v4.3.2 figures stay frozen and the two versions are never compared. TB stays 4.0, the version Vals rows share. Elo intervals decide ties, and the aggregate index never sets a direction.</p>
+        </article>
+        <article class="card evidence-card">
+          <h3>Vals — Terminal-Bench 4.0</h3>
+          <span class="date">TB 4.0 effort chart · GLM-5.4 / MiniMax M4 rows 15 Dec 2026</span>
+          <p>Vals' Terminal-Bench 4.0 effort chart separates DeepSeek's <code>max</code> from <code>high</code>; its TB 4.0 rows share the version the TB column uses.</p>
+        </article>
+        <article class="card evidence-card">
+          <h3>Official Terminal-Bench 4.1</h3>
+          <span class="date">within-arm sanity check only</span>
+          <p>Per-vendor agent harnesses differ per arm and Claude is listed at <code>max</code> only, so 4.1 serves only as a within-arm sanity check — never a second measurement of a TB 4.0 row.</p>
+        </article>
+        <article class="card evidence-card">
+          <h3>ARC Prize — ARC-AGI-2</h3>
+          <span class="date">read 15 Dec 2026</span>
+          <p>Router-rung rows are wired into <code>deep-reasoning</code> CF1 where all three arms have a row. Arena Agent stays non-decisive: its signed, non-ratio score is excluded from performance.</p>
+        </article>
+        <article class="card evidence-card">
+          <h3>Zapier AutomationBench 1.5.3</h3>
+          <span class="date">pass^5 · captured 9 Dec 2026</span>
+          <p>The second <code>workflow-automation</code> anchor. Sonnet 5.5 <code>pass^5</code>: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).</p>
+        </article>
+        <article class="card evidence-card">
+          <h3>Arena — Agent Arena</h3>
+          <span class="date">12 Dec 2026 · HF dataset · cost p50</span>
+          <p>One snapshot refreshes the informational <code>tasks/mo</code> column for the 23 rated models. No tier flipped; Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Revision watch:</strong> Go has served the <strong>1214</strong> build of DeepSeek V4.1 Flash since 14 Dec 2026 (<code>models.dev</code>; the Go console label still reads 1017). No AA, Vals or Arena row exists for 1214 yet, so every DeepSeek figure the router cites is the <strong>1017</strong> revision, kept as the nearest same-family measurement. <code>scripts/revision_watch.py</code> tracks 1214 measurements. Raw numbers: <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">opencode-benchmarks.md</a> and <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">opencode-evidence.json</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">FAQ</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What is model-effort-router?</summary>
+          <div class="details-body"><p>It is a Claude skill that scores a task, checks independent benchmarks, and returns one Claude model × effort, one Antigravity Gemini 4 model and rung, and two ordered OpenCode Go picks — then marks one ecosystem ✅ RECOMMENDED AI. It never runs the task.</p></div>
+        </details>
+        <details>
+          <summary>How do I install it in Claude Code or claude.ai?</summary>
+          <div class="details-body"><p>Claude Code: run the one-liner above, or clone the repo and run <code>./install.sh</code> (<code>install.ps1</code> on Windows). claude.ai: turn on code execution, then upload the latest <code>model-secici.zip</code> under Settings → Features → Custom Skills. Both routes, with a verify step, are in the <a href="https://github.com/enzoo808/model-effort-router#install">full install section</a>.</p></div>
+        </details>
+        <details>
+          <summary>Does it run my task?</summary>
+          <div class="details-body"><p>No. It only routes: it prints the model and effort to use, and you run the task yourself in Claude, Antigravity or OpenCode.</p></div>
+        </details>
+        <details>
+          <summary>Does it need an API key?</summary>
+          <div class="details-body"><p>No. The skill is a folder of text and JSON files — no Python, Node or API key. An OpenCode Go plan is optional and only needed if you want to act on the <code>OpenCode:</code> line.</p></div>
+        </details>
+        <details>
+          <summary>How is the ✅ RECOMMENDED AI badge decided?</summary>
+          <div class="details-body"><p>Rule CF1 compares the Claude line, the Antigravity line and OpenCode <code>#1</code> on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode, then Antigravity, then Claude — except at <code>D = 3</code> Rule TL1 bars any rated arm with <code>perf &lt; best / 1.5</code> from taking a tie or fixed-order badge. See <a href="how-it-works.html">How it works</a>.</p></div>
+        </details>
+        <details>
+          <summary>Which models does it cover?</summary>
+          <div class="details-body"><p>Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 23 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in the <a href="https://github.com/enzoo808/model-effort-router#the-model-pool">model pool</a>.</p></div>
+        </details>
+        <details>
+          <summary>Does it recommend subagents or the Orchestrator?</summary>
+          <div class="details-body"><p>Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.5 or Opus 5.5 (<code>D ≥ 2</code>, <code>R ≤ 2</code>, <code>W ≥ 2</code>, <code>C ≥ 2</code>) on <code>agentic-code</code>, <code>long-context</code> or <code>research-synthesis</code> with a read-only exploration phase, it appends <code>· subagents: Haiku 5.5 medium</code> and an auto <code>Subagents:</code> line. When a task routes to <code>opusplan</code>, the Antigravity line appends <code>· Orchestrator: planner Neon high, executor Hydrogen high</code> without changing the AG2 model or rung. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or <code>Evidence:</code>.</p></div>
+        </details>
+        <details>
+          <summary>How current is the benchmark data?</summary>
+          <div class="details-body"><p>The routing policy is <strong>iteration-59</strong> (15 Dec 2026), and the AA Intelligence Index column is <strong>v5.0.2</strong> (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row.</p></div>
+        </details>
+        <details>
+          <summary>My chat adds its own recommendation after the router's answer. What do I do?</summary>
+          <div class="details-body"><p>The badge is the router's recommendation, and chat models sometimes add a comment of their own. Add this sentence to your claude.ai <strong>Settings → Preferences</strong> (or Project instructions): <em>“After a model-secici answer, add no comment, advice or summary; reply with the code block only and never recommend a different model.”</em> If a contradiction repeats, report it as an issue with a screenshot.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <strong>model-effort-router</strong> · Routes three AI subscriptions by capability and protects each one's limits. MIT.
+    </div>
+    <ul class="footer-links">
+      <li><a href="https://github.com/enzoo808/model-effort-router">README</a></li>
+      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/README.tr.md">Türkçe</a></li>
+      <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">Benchmarks</a></li>
+      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">Evidence JSON</a></li>
+      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/LICENSE">License</a></li>
+      <li><a href="https://github.com/enzoo808/model-effort-router/discussions">Discussions</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

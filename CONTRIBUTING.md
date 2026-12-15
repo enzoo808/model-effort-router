@@ -44,7 +44,7 @@ procedure.
 1. State the rule change and the real prompt(s) that motivated it.
 2. Add or update the relevant eval in `evals/routing/evals.json`
    (`expected_claude` / `expected_opencode` — `#1 <model> · effort: <e> · #2 <model> · effort: <e>`,
-   or a decline — / `expected_recommended` (`claude` | `opencode`), plus
+   or a decline — / `expected_recommended` (`claude` | `antigravity` | `opencode`), plus
    `expected_low_confidence` where the row carries a dagger, `expected_notes` /
    `forbidden` for the auto-added lines, a `golden_output`, or `blocked: true`).
 3. Run it with **fresh/cold agents** (a subagent or a new conversation that

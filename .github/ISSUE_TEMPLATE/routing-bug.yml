@@ -1,0 +1,69 @@
+name: Wrong routing
+description: The skill recommended a model, effort or badge that looks wrong for a prompt.
+title: "routing: "
+labels: ["routing-bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a routing call. Please remove anything confidential and paste the exact prompt and router output. Questions and general routing results are welcome in [Discussions](https://github.com/enzoo808/model-effort-router/discussions).
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you ran
+      description: The prompt you routed, in a code block (remove anything confidential).
+      placeholder: |
+        ```text
+        /model-secici ...
+        ```
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: router-output
+    attributes:
+      label: The router output
+      description: Paste the complete answer block, in a code block.
+      placeholder: |
+        ```text
+        Claude: ...
+        Antigravity: ...
+        OpenCode: ...
+        Evidence: ...
+        ```
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options:
+        - Claude Code
+        - claude.ai
+        - OpenCode
+        - Antigravity
+    validations:
+      required: true
+  - type: input
+    id: policy-version
+    attributes:
+      label: Policy version
+      description: "The value from the marker in skill/SKILL.md (routing-policy-version), e.g. iteration-59."
+      placeholder: "iteration-59"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What you expected instead, and why (cite a source or rule if you can).
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Screenshots, host-chat comments after the block, or other context.
+    validations:
+      required: false

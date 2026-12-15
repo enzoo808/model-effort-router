@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="t d">
+  <title id="t">Two real golden answers: OpenCode badge and Antigravity badge</title>
+  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode (GLM-5.3-Flash max, MiMo-V2.6-Flash default); p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short.</desc>
+  <defs><style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .muted { fill: #57606a; }
+    .border { stroke: #6e7781; }
+    .claude { fill: #6e40c9; }
+    .amber { fill: #9a6700; }
+    .green { fill: #1a7f37; }
+    .blue { fill: #0969da; }
+    .badge-bg { fill: #0969da; }
+    .badge-text { fill: #ffffff; }
+    .surface { fill: #f6f8fa; }
+    .code { fill: #ffffff; }
+    .bg { fill: #ffffff; }
+    
+    .fade { animation: show .01s linear backwards; }
+    @keyframes show { from { opacity: 0; } }
+    .f1 { animation-delay: .2s; } .f2 { animation-delay: .7s; }
+    @media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
+    </style></defs>
+  <rect x="0.5" y="0.5" width="1099" height="509" rx="16" class="bg border" stroke-width="1.2"/>
+  <text x="40" y="44" font-size="22" font-weight="700">Two real goldens — current output, verbatim</text>
+  <text x="40" y="68" font-size="13.5" class="muted">From evals/routing/evals.json · every answer is one code block and nothing after it (Rule OUT1).</text>
+  <rect x="40" y="84" width="1020" height="193" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="60" y="108" font-size="13" font-weight="700" class="blue">eval x1</text>
+  <text x="120" y="108" font-size="13" class="muted">· OpenCode takes the badge</text>
+  <text x="60" y="128" font-size="13.5" class="muted">Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and</text>
+  <text x="60" y="148" font-size="13.5" class="muted">summarise each source's position side by side</text>
+  <rect x="60" y="168" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
+  <text x="74" y="188" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: high</text>
+  <text x="74" y="207" font-size="12.8" class="mono">Antigravity: Gemini 4 Hydrogen · effort: high</text>
+  <text x="74" y="226" font-size="12.8" class="mono">OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default</text>
+  <text x="74" y="245" font-size="12.8" class="mono">Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination</text>
+  <text x="74" y="264" font-size="12.8" class="mono">alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</text>
+  <rect x="40" y="293" width="1020" height="193" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="60" y="317" font-size="13" font-weight="700" class="blue">eval p1</text>
+  <text x="120" y="317" font-size="13" class="muted">· Antigravity takes the badge</text>
+  <text x="60" y="337" font-size="13.5" class="muted">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the</text>
+  <text x="60" y="357" font-size="13.5" class="muted">test suite pass</text>
+  <rect x="60" y="377" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
+  <text x="74" y="397" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: xhigh</text>
+  <text x="74" y="416" font-size="12.8" class="mono">Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high</text>
+  <text x="74" y="435" font-size="12.8" class="mono">OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max</text>
+  <text x="74" y="454" font-size="12.8" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude</text>
+  <text x="74" y="473" font-size="12.8" class="mono">tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).</text>
+</svg>
