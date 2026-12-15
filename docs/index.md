@@ -46,7 +46,7 @@ It picks the best-fit model for this prompt on each arm, compared on independent
 The badge is the router's recommendation, and chat models sometimes add a comment of their own. Add this sentence to your claude.ai **Settings → Preferences** (or Project instructions): *"After a model-secici answer, add no comment, advice or summary; reply with the code block only and never recommend a different model."* If a contradiction repeats, report it as an issue with a screenshot.
 
 ### How current is the benchmark data?
-The routing policy is **iteration-56** (10 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
+The routing policy is **iteration-57** (15 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Built on evidence, not vibes](https://github.com/enzoo808/model-effort-router#-built-on-evidence-not-vibes).
 
 ## Links
 

@@ -13,7 +13,7 @@ Very welcome. Requirements:
 - Update the number everywhere it is stated: `skill/opencode-evidence.json` (the
   machine-readable record the checks read), `skill/opencode-benchmarks.md` (the
   per-model write-up), `skill/reference.md` (Claude prices and limits) and anywhere
-  `skill/SKILL.md` restates it. Then run `python scripts/check_opencode_pool.py`: it
+  `skill/SKILL.md` restates it. Run `python scripts/revision_watch.py` before an OpenCode update check (networked, not in CI) to compare `models.dev`, the Go console label, `skill/opencode-evidence.json`, and watch URLs. Then run `python scripts/check_opencode_pool.py`: it
   recomputes tasks per month from the Arena costs and fails if a routing row leaves
   the top 4 of the independent-evidence consensus.
 - **Before adding a number, check whether it is actually a new measurement.** If

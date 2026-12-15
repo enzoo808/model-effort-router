@@ -1,4 +1,47 @@
 {
+  "iteration_57": {
+    "date": "2026-12-15 (plain GETs of models.dev/api.json, opencode.ai/console/go, artificialanalysis.ai/models/deepseek-v4-1-flash-1214)",
+    "scope": "iteration-57: Go models.dev deepseek-v4.1-flash moved to DeepSeek V4.1 Flash 1214 on 2026-12-14 (canonical deepseek/deepseek-v4.1-flash-1214, context 1M, output 384k, USD 0.15/0.60); Go console still labels the row 'DeepSeek V4.1 Flash 1017' (limits unchanged: USD 100 / 43,300 req per 5 h, Go Plus USD 200 / 86,700, all 30 models and limits identical to 8/10 Dec). Zen paid deepseek-v4.1-flash and deepseek-v4.1-flash-ultra-fast are still 1017; new deepseek-v4.1-flash-fast (2026-12-15, USD 0.6/2.4) is 1214; free twin deepseek-v4.1-flash-free is still 1017 (200k/32k). AA 1214 URL returns HTTP 404; no Vals, Arena or official TB row for 1214 exists. Only new Go id on models.dev: muse-ember-1.1-free (never selected). Every DeepSeek figure stays labelled 1017; no pair, badge or ranking change."
+  },
+  "pool_revisions": {
+    "MiMo-V2.6-Pro": {"go_id": "mimo-v2.6-pro", "console_label": "MiMo-V2.6-Pro", "served_revision": "xiaomi/mimo-v2.6-pro", "measured_revision": "xiaomi/mimo-v2.6-pro"},
+    "GLM-5.3": {"go_id": "glm-5.3", "console_label": "GLM-5.3", "served_revision": "zhipuai/glm-5.3", "measured_revision": "zhipuai/glm-5.3"},
+    "Kimi K3": {"go_id": "kimi-k3", "console_label": "Kimi K3", "served_revision": "moonshotai/kimi-k3", "measured_revision": "moonshotai/kimi-k3"},
+    "Grok 4.7": {"go_id": "grok-4.7", "console_label": "Grok 4.7", "served_revision": "xai/grok-4.7", "measured_revision": "xai/grok-4.7"},
+    "Muse Spark 1.3 Contributor": {"go_id": "muse-spark-1.3-contributor", "console_label": "Muse Spark 1.3 Contributor", "served_revision": "meta/muse-spark-1.3", "measured_revision": "meta/muse-spark-1.3"},
+    "GLM-5.3-Flash": {"go_id": "glm-5.3-flash", "console_label": "GLM-5.3-Flash", "served_revision": "zhipuai/glm-5.3-flash", "measured_revision": "zhipuai/glm-5.3-flash"},
+    "MiMo-V2.6-Flash": {"go_id": "mimo-v2.6-flash", "console_label": "MiMo-V2.6-Flash", "served_revision": "xiaomi/mimo-v2.6-flash", "measured_revision": "xiaomi/mimo-v2.6-flash"},
+    "DeepSeek V4.1 Flash": {
+      "go_id": "deepseek-v4.1-flash",
+      "console_label": "DeepSeek V4.1 Flash 1017",
+      "served_revision": "1214",
+      "served_since": "2026-12-14",
+      "measured_revision": "1017",
+      "measured_sources": {
+        "aa": "artificialanalysis.ai/models/deepseek-v4-1-flash-1017 (read 2026-11-11, re-checked 2026-12-08; 1214 URL 404 on 2026-12-15)",
+        "vals": "vals.ai Terminal-Bench 4.0 (Updated 2026-11-19; 1017 build)",
+        "arena": "arena.ai/leaderboard/agent snapshot 2026-11-13 ('DeepSeek-V4.1-Flash-20261017 (Max)')"
+      },
+      "watch": [
+        "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214",
+        "vals.ai",
+        "terminal-bench.ai"
+      ]
+    },
+    "GPT 6 Luna": {"go_id": "gpt-6-luna", "console_label": "GPT-6 Luna", "served_revision": "openai/gpt-6-luna", "measured_revision": "openai/gpt-6-luna"},
+    "Qwen3.8 Flash": {"go_id": "qwen3.8-flash", "console_label": "Qwen3.8 Flash", "served_revision": "alibaba/qwen3.8-flash", "measured_revision": null, "note": "unrated (AA/Arena 'Qwen3.8-Flash-Next' is a different model)"},
+    "Qwen3.8 Max": {"go_id": "qwen3.8-max", "console_label": "Qwen3.8 Max", "served_revision": "alibaba/qwen3.8-max", "measured_revision": null, "note": "AA tests 0902; Go's served build is unconfirmed"},
+    "DeepSeek V4 Pro": {"go_id": "deepseek-v4-pro", "console_label": "DeepSeek V4 Pro", "served_revision": "deepseek/deepseek-v4-pro", "measured_revision": "deepseek/deepseek-v4-pro"},
+    "MiniMax M3": {"go_id": "minimax-m3", "console_label": "MiniMax-M3", "served_revision": "minimax/MiniMax-M3", "measured_revision": "minimax/MiniMax-M3"},
+    "Qwen3.7 Plus": {"go_id": "qwen3.7-plus", "console_label": "Qwen3.7 Plus", "served_revision": "alibaba/qwen3.7-plus", "measured_revision": "alibaba/qwen3.7-plus"},
+    "Claude Haiku 5.5": {"go_id": "claude-haiku-5-5", "console_label": "Claude Haiku 5.5", "served_revision": "anthropic/claude-haiku-5-5", "measured_revision": "anthropic/claude-haiku-5-5"},
+    "Gemini 4 Argon": {"go_id": "gemini-4-argon", "console_label": "Gemini 4 Argon", "served_revision": "google/gemini-4-argon", "measured_revision": "google/gemini-4-argon"},
+    "Kimi K3.1 Pro": {"go_id": "kimi-k3.1-pro", "console_label": "Kimi K3.1 Pro", "served_revision": "moonshotai/kimi-k3.1-pro", "measured_revision": "moonshotai/kimi-k3.1-pro"},
+    "Qwen4 Max": {"go_id": "qwen4-max", "console_label": "Qwen4 Max", "served_revision": "alibaba/qwen4-max", "measured_revision": "alibaba/qwen4-max"},
+    "Hy4": {"go_id": "hy4", "console_label": "Hy4", "served_revision": "tencent/hy4", "measured_revision": "tencent/hy4"},
+    "GLM-5.4": {"go_id": "glm-5.4", "console_label": "GLM-5.4", "served_revision": "zhipuai/glm-5.4", "measured_revision": "zhipuai/glm-5.4"},
+    "MiniMax M4": {"go_id": "minimax-m4", "console_label": "MiniMax M4", "served_revision": "minimax/MiniMax-M4", "measured_revision": "minimax/MiniMax-M4"}
+  },
   "iteration_45": {
     "date": "2026-12-08 (date run: 8 Dec 2026 08:28; Go console PDF captured 8 Dec 2026 08:24; AA, models.dev and Zen read by plain GET on 8 Dec 2026)",
     "scope": "iteration-45: the OpenCode Go console of 8 Dec 2026 (30 models) absorbed; GLM-5.4 and MiniMax M4 added as rated tier-P rows (AA rows only, no Arena share yet); SubQ Savant 1.4 Free never selected; Step 5 cap moved (limited time), still never selected. Method: Invoke-WebRequest GETs of artificialanalysis.ai/models/<slug> (shortName blocks parsed), models.dev/api.json and opencode.ai/zen/v1/models; no Go console, Arena or Zen page read from the web (the console table is the user's PDF).",

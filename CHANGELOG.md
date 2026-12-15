@@ -4,6 +4,19 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-57 (15 Dec 2026): Go serves DeepSeek V4.1 Flash 1214, figures labelled 1017, revision watch
+
+- **Verified facts (15 Dec 2026).**
+  - `models.dev/api.json` (`opencode-go`, `deepseek-v4.1-flash`): name `"DeepSeek V4.1 Flash 1214"`, `release_date` / `last_updated` `2026-12-14`, canonical `deepseek/deepseek-v4.1-flash-1214`, context 1M, output 384k, Go price USD 0.15 / 0.60 (was 1017 on 8 Dec).
+  - `opencode.ai/console/go`: still labels the row `"DeepSeek V4.1 Flash 1017"`; limits unchanged (USD 100 / 43,300 req per 5 h; Go Plus USD 200 / 86,700); all 30 models and all other limits identical to 8 and 10 Dec.
+  - Zen (`opencode`): paid `deepseek-v4.1-flash` and `deepseek-v4.1-flash-ultra-fast` are still 1017; new `deepseek-v4.1-flash-fast` (2026-12-15, USD 0.6 / 2.4) is 1214; free twin `deepseek-v4.1-flash-free` is still 1017 (200k / 32k), so it is no longer the same build as Go's 1214 model.
+  - Artificial Analysis: `artificialanalysis.ai/models/deepseek-v4-1-flash-1214` returns HTTP 404 (only the 1017 page exists); no Vals, Arena or official Terminal-Bench row for 1214 is known. No other Go model changed name, build, price, context or limit since 8 Dec (only new id: free `muse-ember-1.1-free`, never selected).
+- **Decision.** Keep DeepSeek in the pairs with unchanged ranking, but state plainly that Go now serves **1214** and every DeepSeek figure in the repo measures the **1017** revision. No badge, pair or ranking change.
+- **Files updated.** `skill/SKILL.md` (pool row 8, Rule FR1, Step 7 rule 10, examples, §2/§6 phrasing, policy marker `iteration-57`, 78,332 → 78,820 B), `evals/policy/routing_policy.json`, `evals/routing/evals.json` (23 goldens line-wording only; `evals/routing/results/iteration-57/coldrun-list.md`), `claude-ai/instructions.tr.md`, `skill/opencode-evidence.json` (`pool_revisions` + `iteration_57`), `skill/opencode-benchmarks.md` (§29.3 + §33 Revision watch), `scripts/check_opencode_pool.py` (informational mismatch check), `scripts/revision_watch.py` (stdlib network watch script, not in CI), `CONTRIBUTING.md`, `README.md`, `README.tr.md`, `docs/index.md`.
+- Cold run: not applicable (line wording only).
+
+---
+
 ## iteration-56 (10 Dec 2026): answer block only (OUT1 first, preference tip)
 
 - **Problem addressed.** In claude.ai the router's answer was correct but the host chat model appended its own Turkish sentence after the code block (e.g. "Bu da kritik bir teşhis olduğu için Claude Opus 5.5 öneririm."), contradicting the badge (Antigravity / OpenCode). OUT1 sat in `Output format` and said "after the last line", so text after the code block read as allowed.

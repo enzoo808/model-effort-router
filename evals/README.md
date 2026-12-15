@@ -1,5 +1,7 @@
 # model-secici eval set
 
+> **iteration-57 (15 Dec 2026): Go serves DeepSeek V4.1 Flash 1214; figures labelled 1017.** Go (`models.dev`) moved `deepseek-v4.1-flash` to **1214** on 14 Dec 2026 (console label still reads 1017; Zen free twin `deepseek-v4.1-flash-free` stays on 1017; AA 1214 URL returns 404, no 1214 Vals/Arena row). No badge, pair, model, effort or flag changed; 23 goldens updated for line wording only (21 DeepSeek auto-line + `a4`/`np4` `served 1017` -> `measured 1017`; listed in `results/iteration-57/coldrun-list.md`, script-checked, no cold run needed).
+
 > **iteration-48 (8 Dec 2026): the arm lines are recommendations (Rule AG1) and AG2 tier-matching, 80 evals.**
 >
 > - **Antigravity grammar (AG1).** The line always names a Gemini 4 model and rung; where a gate fires (offensive security, biology, computer-use, latency-volume, context over 512k, AG-OPT `unconfirmed`) it ends ` — not recommended: <reason, ≤ 12 words>` and cannot carry the badge; only TG1 prints `use Claude`. `expected_antigravity` carries ` — not recommended` where the gates fire; the grader, `check_examples.py` and `check_antigravity.py` enforce it; `derive_goldens.py` derives it from the `cf1` spec (`d`, `rows`, `np`).
