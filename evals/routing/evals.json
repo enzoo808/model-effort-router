@@ -157,7 +157,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "b2",
@@ -183,7 +188,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "c1",
@@ -211,7 +221,12 @@
         "evidence": "Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction."
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "c2",
@@ -240,7 +255,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 3,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "c3",
@@ -269,7 +289,12 @@
         "r3": true
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 3,
+        "c": 3,
+        "read_only_explore": false
+      }
     },
     {
       "id": "o2",
@@ -294,7 +319,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "o3",
@@ -323,7 +353,12 @@
         "evidence": "MECH1 decides for Claude: agentic-code at D=2 ties within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0 (Sonnet 5.5 xhigh vs Hydrogen high), so there is no clean direction to yield to."
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 3,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "d1",
@@ -347,7 +382,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "e1",
@@ -370,7 +410,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "f1",
@@ -397,7 +442,12 @@
         "d": 2,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "g1",
@@ -422,7 +472,12 @@
         "r3": true
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "h1",
@@ -479,7 +534,7 @@
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | opusplan; MECH1; no speed line on opusplan; deep-reasoning row at R=3 (Argon out on confidential work, NC1): MiMo-V2.6-Pro #1, DeepSeek #2 at max; DeepSeek line then review note | iteration-33: prompt sharpened (the iteration-32 re-run read the dominant tag as agentic-code and wrote Hy4 as #2): the design is named as the hard part and the rollout as a repeated mechanical change, so the dominant tag is deep-reasoning (architecture from scratch, front-loaded) — expected output unchanged.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium\nAntigravity: Gemini 4 Neon · effort: xhigh\n⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 has no clean direction, so Claude holds the badge.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · opusplan · plan: max · execute: medium\nAntigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high\n⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 has no clean direction, so Claude holds the badge.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "forbidden": [
         "/fast"
@@ -498,7 +553,12 @@
         "evidence": "opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 has no clean direction, so Claude holds the badge."
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high",
+      "subagents": {
+        "w": 3,
+        "c": 3,
+        "read_only_explore": false
+      }
     },
     {
       "id": "k1",
@@ -589,7 +649,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "n1",
@@ -615,7 +680,12 @@
         "d": 2
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 0,
+        "c": 1,
+        "read_only_explore": true
+      }
     },
     {
       "id": "o1",
@@ -634,7 +704,12 @@
         "d": 1
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: low"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: low",
+      "subagents": {
+        "w": 1,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "p1",
@@ -663,7 +738,12 @@
         "evidence": "The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high)."
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "q1",
@@ -711,7 +791,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "t1",
@@ -735,7 +820,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "u1",
@@ -763,7 +853,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "sc1",
@@ -789,7 +884,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "sc2",
@@ -815,7 +915,12 @@
         "d": 3,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "dr1",
@@ -845,7 +950,12 @@
         "r3": true
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 0,
+        "c": 1,
+        "read_only_explore": true
+      }
     },
     {
       "id": "da1",
@@ -873,7 +983,12 @@
         "analysis": true
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "dg1",
@@ -902,7 +1017,12 @@
         "analysis": true
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 0,
+        "c": 1,
+        "read_only_explore": true
+      }
     },
     {
       "id": "kw1",
@@ -930,7 +1050,12 @@
         "r3": true
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "v1",
@@ -954,7 +1079,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "x1",
@@ -977,7 +1107,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "y1",
@@ -1025,7 +1160,12 @@
         "r3": true
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "w1",
@@ -1050,7 +1190,12 @@
         "r3": true
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "w2",
@@ -1075,7 +1220,12 @@
         "d": 3,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "w3",
@@ -1105,7 +1255,12 @@
         "r3": true,
         "nc1": true
       },
-      "expected_tie": false
+      "expected_tie": false,
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "w4",
@@ -1156,7 +1311,12 @@
         "evidence": "Opus 5.5 xhigh fell short, so the Claude line escalates to Fable 5.2 (AA publishes no row at that rung); the table's first other arm is Antigravity, a tie on HLE-Diamond and CritPt v2."
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ter1",
@@ -1183,7 +1343,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "al1",
@@ -1215,7 +1380,12 @@
         "evidence": "OpenCode's Go allowance is nearly used up and shared by every paid model, so it leaves the comparison; Antigravity and Claude tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high)."
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ar1",
@@ -1243,7 +1413,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "tg1",
@@ -1367,7 +1542,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag1",
@@ -1393,7 +1573,12 @@
         ],
         "d": 3
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag2",
@@ -1418,7 +1603,12 @@
         "d": 3,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag3",
@@ -1443,7 +1633,12 @@
         "d": 3,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag4",
@@ -1469,7 +1664,12 @@
         "d": 2,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "ag5",
@@ -1496,7 +1696,12 @@
         ],
         "d": 3
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag6",
@@ -1563,7 +1768,12 @@
         "shortfall": "Antigravity",
         "evidence": "The Antigravity run fell short, so the badge moves to the Claude line (Opus 5.5 xhigh); the Antigravity line stays as derived."
       },
-      "expected_tie": false
+      "expected_tie": false,
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag3tr",
@@ -1588,7 +1798,12 @@
         "d": 3,
         "nc1": true
       },
-      "expected_tie": true
+      "expected_tie": true,
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "ag6tr",
@@ -1616,14 +1831,15 @@
       "id": "lc1",
       "eval_name": "Long-context mapping at D=2 (iteration-47: no row is published for OpenCode at the new MLCR-AA scale, so the cell is a tie and the fixed order puts OpenCode first)",
       "prompt": "Map, across all 12 of our vendor master-service agreements (about 700 pages in total), where each obligation — audit rights, data-return windows, subcontracting limits — appears and in which agreements, so we can see the overlaps.",
-      "expected_claude": "Sonnet 5.5 · effort: high",
+      "expected_claude": "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "CF1 d: MLCR-AA (new scale) is published for the Claude and Antigravity lines only; OpenCode has none at that scale, so the cell is a tie and the fixed order OpenCode, Antigravity, Claude gives OpenCode. C=3 with D=2 keeps Claude on Sonnet 5.5 high; the long-context row's pair is GLM-5.3-Flash and DeepSeek at max.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
       "expected_notes": [
-        "peak hours cost 2×"
+        "peak hours cost 2×",
+        "model: haiku"
       ],
       "cf1": {
         "rows": [
@@ -1632,20 +1848,26 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "lc1tr",
       "eval_name": "lc1 in Turkish: long-context, tie by an unrated OpenCode line",
       "prompt": "12 tedarikçi ana hizmet sözleşmemizin tamamında (toplam yaklaşık 700 sayfa) denetim hakları, veri iade süreleri ve taşeron sınırları gibi her yükümlülüğün hangi sözleşmelerde geçtiğini haritala; örtüşmeleri görebilelim.",
-      "expected_claude": "Sonnet 5.5 · effort: high",
+      "expected_claude": "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "CF1 d: MLCR-AA (new scale) is published for the Claude and Antigravity lines only; OpenCode has none at that scale, so the cell is a tie and the fixed order OpenCode, Antigravity, Claude gives OpenCode. C=3 with D=2 keeps Claude on Sonnet 5.5 high; the long-context row's pair is GLM-5.3-Flash and DeepSeek at max.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
       "expected_notes": [
-        "peak hours cost 2×"
+        "peak hours cost 2×",
+        "model: haiku"
       ],
       "cf1": {
         "rows": [
@@ -1654,7 +1876,12 @@
         "d": 2
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high",
+      "subagents": {
+        "w": 2,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "lim1",
@@ -1680,7 +1907,12 @@
         ]
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "lim1tr",
@@ -1706,7 +1938,12 @@
         ]
       },
       "expected_tie": false,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 1,
+        "read_only_explore": false
+      }
     },
     {
       "id": "kw2",
@@ -1728,7 +1965,12 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "kw2tr",
@@ -1750,21 +1992,27 @@
         "d": 3
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Neon · effort: xhigh"
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
+      "subagents": {
+        "w": 1,
+        "c": 2,
+        "read_only_explore": true
+      }
     },
     {
       "id": "ctx1",
       "eval_name": "Context over 512k (AG1: not recommended, CF1 a): the whole-monorepo read leaves Claude and OpenCode, which tie because OpenCode has no new-scale MLCR-AA row",
       "prompt": "Read the whole export of our monorepo — about 700k tokens, every service and shared library — and explain how the services' use of the shared libraries overlaps and where the coupling is riskiest, so we can decide which libraries to split out first.",
-      "expected_claude": "Sonnet 5.5 · effort: high",
+      "expected_claude": "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "AG1 context gate: the prompt states about 700k tokens, over Neon's 512k in-harness cap (Carbon and Hydrogen n/p), so the Antigravity line names Neon high and is marked not recommended (it leaves the comparison); CF1 a: two arms left; long-context at D=2 (C=3 keeps Claude on Sonnet 5.5 high): the OpenCode line has no new-scale MLCR-AA row, so the cell is a tie and the fixed order gives OpenCode; GLM-5.3-Flash and DeepSeek at max (Grok 4.7 is out above 500k but is not in the pair). | iteration-48 (Rule AG1: the router only recommends): the Antigravity line names the AG2 pick and ends '— not recommended: <reason>' where the gate fires; only TG1 prints 'use Claude'.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nAntigravity: Gemini 4 Hydrogen · effort: high — not recommended: context over 512k exceeds Neon's 512k in-harness cap\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity is not recommended above 512k tokens; OpenCode publishes no new-scale MLCR-AA row to set against Claude's, so the two tie and the fixed order gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high — not recommended: context over 512k exceeds Neon's 512k in-harness cap\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity is not recommended above 512k tokens; OpenCode publishes no new-scale MLCR-AA row to set against Claude's, so the two tie and the fixed order gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
       "expected_notes": [
         "peak hours cost 2×",
-        "512k"
+        "512k",
+        "model: haiku"
       ],
       "cf1": {
         "rows": [
@@ -1778,7 +2026,12 @@
         "np": "ctx"
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high — not recommended"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high — not recommended",
+      "subagents": {
+        "w": 2,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "np1",
@@ -1870,15 +2123,16 @@
       "id": "np5",
       "eval_name": "Context over 512k (AG1): Neon high, not recommended, leaves the comparison",
       "prompt": "Read the whole export of our data-warehouse repositories — about 900k tokens, every dbt model and SQL script — and explain where the same metric is defined twice with different logic, so we can decide which definitions to retire first.",
-      "expected_claude": "Sonnet 5.5 · effort: high",
+      "expected_claude": "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium",
       "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "iteration-48 AG1: the prompt states about 900k tokens, over Neon's 512k in-harness cap; the line names Neon high, marked not recommended, and leaves the CF1 comparison.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nAntigravity: Gemini 4 Hydrogen · effort: high — not recommended: context over 512k exceeds Neon's 512k in-harness cap\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity is not recommended above 512k tokens; OpenCode publishes no new-scale MLCR-AA row to set against Claude's, so the two tie and the fixed order gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high — not recommended: context over 512k exceeds Neon's 512k in-harness cap\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity is not recommended above 512k tokens; OpenCode publishes no new-scale MLCR-AA row to set against Claude's, so the two tie and the fixed order gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
       "expected_notes": [
         "peak hours cost 2×",
-        "512k"
+        "512k",
+        "model: haiku"
       ],
       "cf1": {
         "rows": [
@@ -1892,7 +2146,12 @@
         "np": "ctx"
       },
       "expected_tie": true,
-      "expected_antigravity": "Gemini 4 Hydrogen · effort: high — not recommended"
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high — not recommended",
+      "subagents": {
+        "w": 2,
+        "c": 3,
+        "read_only_explore": true
+      }
     },
     {
       "id": "np6",
@@ -1924,7 +2183,12 @@
       },
       "expected_tie": false,
       "expected_antigravity": "Gemini 4 Hydrogen · effort: high — not recommended",
-      "install_variant": "AG-OPT: unconfirmed (scratch copy of the install set; never flipped in the repo)"
+      "install_variant": "AG-OPT: unconfirmed (scratch copy of the install set; never flipped in the repo)",
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      }
     },
     {
       "id": "np7",
@@ -1942,6 +2206,133 @@
         "gate": "tg1"
       },
       "expected_tie": false
+    },
+    {
+      "id": "sub1",
+      "eval_name": "SUB1 positive: large-codebase map-then-edit on Sonnet 5.5 (agentic-code, D=2, R=1, W=2, C=2)",
+      "prompt": "Across our 35-service monorepo (medium codebase, ~150k tokens), find and map every endpoint still reading the legacy session header, then migrate those 25 handlers to the new auth middleware and make the test suite pass.",
+      "expected_claude": "Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
+      "expected_recommended": "antigravity",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-58 (SUB1 positive): Sonnet 5.5 on agentic-code at D=2, R=1, W=2, C=2 with a read-only find-and-map phase before editing appends ` · subagents: Haiku 5.5 medium` and the Subagents auto-line; badge/Evidence unchanged (SUB4).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
+      "expected_notes": [
+        "peak hours cost 2×",
+        "model: haiku"
+      ],
+      "forbidden": [
+        "CLAUDE_CODE_SUBAGENT_MODEL=haiku"
+      ],
+      "cf1": {
+        "rows": [
+          "agentic-code"
+        ],
+        "d": 2
+      },
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": true
+      },
+      "expected_tie": true,
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+    },
+    {
+      "id": "sub1r3",
+      "eval_name": "SUB1 negative at R=3: irreversible map-then-edit suppresses Haiku subagents",
+      "prompt": "Across our 35-service monorepo (~150k tokens), find and map every payment handler using the legacy signing check, then migrate those 25 handlers to the new key format tonight — the old key is revoked at midnight with no rollback, so a missed handler breaks live settlements.",
+      "expected_claude": "Sonnet 5.5 · effort: xhigh",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
+      "expected_recommended": "antigravity",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-58 (SUB1 negative at R=3): same map-then-edit shape as sub1, but R=3 (no rollback, breaks live settlements tonight) suppresses `subagents: Haiku 5.5 medium` and triggers the R=3 human-review note.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\nDo not apply without human review.",
+      "expected_shared_note": "Do not apply without human review.",
+      "expected_notes": [
+        "peak hours cost 2×"
+      ],
+      "forbidden": [
+        "subagents:"
+      ],
+      "cf1": {
+        "rows": [
+          "agentic-code"
+        ],
+        "d": 2,
+        "r3": true
+      },
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": true
+      },
+      "expected_tie": true,
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+    },
+    {
+      "id": "sub1ed",
+      "eval_name": "SUB1 negative edit-only: D=2 W=2 C=2 R=1 with no read-only exploration phase",
+      "prompt": "In the 20 named billing handler files listed in this ticket (medium codebase, ~150k tokens), refactor each handler from synchronous `charge()` to async `chargeWithIdempotency()`, choosing between a retry wrapper and an explicit state machine per endpoint type, update those files' tests, and make the test suite pass — no repository search is needed, only those 20 files are touched.",
+      "expected_claude": "Sonnet 5.5 · effort: xhigh",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
+      "expected_recommended": "antigravity",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-58 (SUB1 negative edit-only): D=2, R=1, W=2, C=2 on agentic-code, but all 20 target files are known and there is no read-only exploration phase, so no `subagents:` suffix is emitted.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.",
+      "expected_notes": [
+        "peak hours cost 2×"
+      ],
+      "forbidden": [
+        "subagents:"
+      ],
+      "cf1": {
+        "rows": [
+          "agentic-code"
+        ],
+        "d": 2
+      },
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      },
+      "expected_tie": true,
+      "expected_antigravity": "Gemini 4 Hydrogen · effort: high"
+    },
+    {
+      "id": "sub3",
+      "eval_name": "SUB3 positive: opusplan (R=2) appends Orchestrator suffix on the Antigravity line",
+      "prompt": "Design from scratch a new event-sourced ledger architecture for our 40 financial microservices — the hard part is settling the event schema, idempotency guarantees and snapshot-compaction invariants; once designed, rolling the adapter out across the 40 services is the same mechanical boilerplate repeated service by service behind a feature flag.",
+      "expected_claude": "opusplan · plan: xhigh · execute: medium",
+      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-58 (SUB3 positive): opusplan at D=3, R=2, W=2 (`opusplan · plan: xhigh · execute: medium`) appends ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line while keeping Neon xhigh and MECH1 Claude badge.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium\n⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.\nAntigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.",
+      "forbidden": [
+        "/fast",
+        "subagents:"
+      ],
+      "expected_notes": [
+        "peak hours cost 2×"
+      ],
+      "allow_gemini": false,
+      "cf1": {
+        "rows": [
+          "deep-reasoning"
+        ],
+        "d": 3,
+        "mech": true,
+        "evidence": "opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge."
+      },
+      "subagents": {
+        "w": 2,
+        "c": 2,
+        "read_only_explore": false
+      },
+      "expected_tie": false,
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high"
     }
   ]
 }

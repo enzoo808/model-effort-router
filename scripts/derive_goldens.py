@@ -32,6 +32,39 @@ STRENGTH = {"": 0, "†": 1, "=": 2}                                            
 ARM_LINE = {"Claude": "Claude", "Antigravity": "Antigravity", "OpenCode": "OpenCode"}
 
 
+SUB1_TAGS = {"agentic-code", "long-context", "research-synthesis"}
+SUB1_MODELS = ("Sonnet 5.5", "Opus 5.5")
+SUB1_SUF = " · subagents: Haiku 5.5 medium"
+SUB1_LINE = (
+    "Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); "
+    "do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). "
+    "A quota choice, not a quality claim."
+)
+SUB3_SUF = " · Orchestrator: planner Neon high, executor Hydrogen high"
+
+
+def derive_suffixes(item: dict, spec: dict) -> tuple[bool, bool]:
+    """Derive (want_sub1, want_sub3) from the eval's tags, D, W, C, R and Claude pick."""
+    sub = item.get("subagents") or {}
+    base_claude = item["expected_claude"].split(" · subagents:")[0]
+    rows = spec.get("rows") or []
+    d = spec.get("d") or 0
+    r3 = bool(spec.get("r3"))
+    w = sub.get("w", 0)
+    c = sub.get("c", 0)
+    want_sub1 = (
+        any(base_claude.startswith(m) for m in SUB1_MODELS)
+        and d >= 2
+        and not r3
+        and w >= 2
+        and c >= 2
+        and any(t in SUB1_TAGS for t in rows)
+        and bool(sub.get("read_only_explore"))
+    )
+    want_sub3 = base_claude.startswith("opusplan") and d == 3 and "deep-reasoning" in rows and w >= 2
+    return want_sub1, want_sub3
+
+
 def cell(out, nc, ana, row, d, r3, nc1, analysis):
     col = (str(d), "3" if r3 else "le2")
     key = (row,) + col
@@ -157,16 +190,20 @@ def evidence(spec: dict, dec: dict) -> str | None:
     return pre + "%s leads on %s (%s), on agreeing anchors." % (arm, an, who)
 
 
-def rewrite_golden(item: dict, spec: dict, dec: dict) -> str:
-    lines = item["golden_output"].strip().splitlines()
+def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, want_sub3: bool = False) -> str:
+    lines = [ln for ln in item["golden_output"].strip().splitlines() if not ln.startswith("Subagents:")]
     heads = ("Claude:", "Antigravity:", "OpenCode:", "Evidence:")
     idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     for h in heads[:3]:
         lines[idx[h]] = lines[idx[h]].replace(BADGE, "")
+    lines[idx["Claude:"]] = lines[idx["Claude:"]].split(" · subagents:")[0] + (SUB1_SUF if want_sub1 else "")
     kind, val = dec["ag"]
     if kind == "model":
-        lines[idx["Antigravity:"]] = "Antigravity: Gemini 4 %s · effort: %s" % val + (
-            NP + ": " + NP_REASON[dec["np"]] if dec.get("np") else "")
+        lines[idx["Antigravity:"]] = (
+            "Antigravity: Gemini 4 %s · effort: %s" % val
+            + (SUB3_SUF if want_sub3 else "")
+            + (NP + ": " + NP_REASON[dec["np"]] if dec.get("np") else "")
+        )
     else:
         lines[idx["Antigravity:"]] = "Antigravity: " + TG1_AG
     first = dec["order"][0][0]
@@ -176,10 +213,17 @@ def rewrite_golden(item: dict, spec: dict, dec: dict) -> str:
     ev = evidence(spec, dec)
     if ev:
         lines[idx["Evidence:"]] = "Evidence: " + ev
+    if want_sub1:
+        insert_at = len(lines)
+        for pos, ln in enumerate(lines):
+            if ln.startswith(("Fable 5.2:", "⚡", "Do not apply without human review.")):
+                insert_at = pos
+                break
+        lines.insert(insert_at, SUB1_LINE)
     return chr(10).join(lines)
 
 
-def expectations(spec: dict, dec: dict) -> dict:
+def expectations(spec: dict, dec: dict, want_sub3: bool = False) -> dict:
     arm, mark = dec["order"][0]
     kind, val = dec["ag"]
     low, tie = mark == "†", mark == "="
@@ -190,7 +234,7 @@ def expectations(spec: dict, dec: dict) -> dict:
     if spec.get("expected_low") is not None:
         low = spec["expected_low"]
     return {"expected_recommended": arm.lower(), "expected_low_confidence": low, "expected_tie": tie,
-            "expected_antigravity": ("Gemini 4 %s · effort: %s" % val + (NP if dec.get("np") else "")) if kind == "model" else val}
+            "expected_antigravity": ("Gemini 4 %s · effort: %s" % val + (SUB3_SUF if want_sub3 else "") + (NP if dec.get("np") else "")) if kind == "model" else val}
 
 
 def build() -> tuple[dict, list[str]]:
@@ -205,10 +249,21 @@ def build() -> tuple[dict, list[str]]:
         if item.get("blocked") or spec is None:
             continue
         dec = decide(spec, bundle)
-        exp = expectations(spec, dec)
+        want_sub1, want_sub3 = derive_suffixes(item, spec)
+        base_claude = item["expected_claude"].split(" · subagents:")[0]
+        item["expected_claude"] = base_claude + (SUB1_SUF if want_sub1 else "")
+        notes = list(item.get("expected_notes") or [])
+        if want_sub1:
+            if "model: haiku" not in notes:
+                notes.append("model: haiku")
+            item["expected_notes"] = notes
+        elif "model: haiku" in notes:
+            notes.remove("model: haiku")
+            item["expected_notes"] = notes
+        exp = expectations(spec, dec, want_sub3=want_sub3)
         for k, v in exp.items():
             item[k] = v
-        item["golden_output"] = rewrite_golden(item, spec, dec)
+        item["golden_output"] = rewrite_golden(item, spec, dec, want_sub1=want_sub1, want_sub3=want_sub3)
         item.pop("ag_opt", None)
     return doc, problems
 

@@ -48,9 +48,15 @@ def line(block: str, label: str) -> str | None:
     return None
 
 
+def split_suffix(text: str, marker: str) -> tuple[str, str | None]:
+    m = re.search(r"\s*·\s*" + re.escape(marker) + r":\s*(.+)$", text, re.IGNORECASE)
+    return (text[:m.start()], m.group(1).strip()) if m else (text, None)
+
+
 def claude_model(text: str) -> str | None:
+    head, _ = split_suffix(text, "subagents")
     for m in CLAUDE_MODELS:
-        if m in text:
+        if m in head:
             return m
     return None
 
@@ -162,12 +168,16 @@ def main() -> int:
 
         # Claude side
         exp_c = golden["expected_claude"]
-        wm = claude_model(exp_c)
-        if wm and wm not in cl:
+        exp_ch, exp_cs = split_suffix(exp_c, "subagents")
+        act_ch, act_cs = split_suffix(cl, "subagents")
+        wm = claude_model(exp_ch)
+        if wm and wm not in act_ch:
             errors.append("%s claude: example says %r, golden expects %s" % (eid, cl, wm))
-        we, xe = effort_in(exp_c), effort_in(cl)
+        we, xe = effort_in(exp_ch), effort_in(act_ch)
         if we and we != xe:
             errors.append("%s claude: example effort %r, golden %r" % (eid, xe, we))
+        if (exp_cs or "").lower() != (act_cs or "").lower():
+            errors.append("%s claude: example subagents %r, golden %r" % (eid, act_cs, exp_cs))
 
         # OpenCode side
         exp_o = golden["expected_opencode"]
@@ -191,10 +201,14 @@ def main() -> int:
         else:
             core = exp_a[: -len(NP_MARK)] if exp_a.endswith(NP_MARK) else exp_a
             head, sep, reason = agb.partition(NP_MARK)
+            core_h, core_o = split_suffix(core, "Orchestrator")
+            head_h, head_o = split_suffix(head, "Orchestrator")
             if agb.lower().startswith("use "):
                 errors.append("%s antigravity: only TG1 may print `use ...`, example says %r" % (eid, ag))
-            elif core.split(" · ")[0] not in head or effort_in(core) != effort_in(head):
+            elif core_h.split(" · ")[0] not in head_h or effort_in(core_h) != effort_in(head_h):
                 errors.append("%s antigravity: example says %r, golden %r" % (eid, ag, exp_a))
+            if (core_o or "").lower() != (head_o or "").lower():
+                errors.append("%s antigravity: example Orchestrator %r, golden %r" % (eid, head_o, core_o))
             if exp_a.endswith(NP_MARK) != bool(sep and re.match(r": \S", reason) and len(reason[1:].split()) <= 12):
                 errors.append("%s antigravity: `not recommended: <reason, <= 12 words>` must appear exactly where the golden has it: %r" % (eid, ag))
             if sep and BADGE in ag.lower():

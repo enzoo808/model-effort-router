@@ -88,7 +88,7 @@ MIN_EVIDENCE_CHARS = 20
 # Rule OUT1 (iteration-55): allowed output line prefixes (derived from the goldens plus cold-run MODEL: header).
 ALLOWED_PREFIXES = (
     "Claude:", "Antigravity:", "OpenCode:", "Evidence:", "Clarify:", "Data:",
-    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Ultracode:", "Fable 5.2:", "MiMo-V2.6-Flash:",
+    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Ultracode:", "Subagents:", "Fable 5.2:", "MiMo-V2.6-Flash:",
     "⚠️ Effort does not carry over", "⚡ Claude /fast available", "Do not apply without human review.",
 )
 
@@ -139,16 +139,29 @@ def check_effort(expected: str, actual: str, side: str) -> tuple[bool, str]:
     return True, ""
 
 
+def split_subagents(text: str) -> tuple[str, str | None]:
+    """Split 'head · subagents: <spec>' into (head, spec_or_None)."""
+    m = re.search(r"\s*·\s*subagents:\s*(.+)$", text, re.IGNORECASE)
+    if not m:
+        return text, None
+    return text[:m.start()], m.group(1).strip()
+
+
 def grade_claude(expected: str, actual_line: str | None) -> tuple[bool, str]:
     side = "Claude"
     if actual_line is None:
         return False, "no 'Claude:' line in the output"
 
-    if "opusplan" in expected:
-        if "opusplan" not in actual_line:
+    exp_head, want_sub = split_subagents(expected)
+    act_head, got_sub = split_subagents(actual_line)
+
+    if "opusplan" in exp_head:
+        if "opusplan" not in act_head:
             return False, f"{side}: expected 'opusplan', got: '{actual_line}'"
-        m = re.search(r"plan:\s*(\w+).*?execute:\s*(\w+)", expected, re.IGNORECASE | re.DOTALL)
-        om = re.search(r"plan:\s*(\w+).*?execute:\s*(\w+)", actual_line, re.IGNORECASE | re.DOTALL)
+        if got_sub is not None or "subagents:" in actual_line.lower():
+            return False, f"{side}: unexpected 'subagents:' suffix with opusplan (Rule SUB1): '{actual_line}'"
+        m = re.search(r"plan:\s*(\w+).*?execute:\s*(\w+)", exp_head, re.IGNORECASE | re.DOTALL)
+        om = re.search(r"plan:\s*(\w+).*?execute:\s*(\w+)", act_head, re.IGNORECASE | re.DOTALL)
         if not m:
             return False, f"{side}: evals.json expected_claude format is broken (script bug)"
         if not om:
@@ -159,31 +172,39 @@ def grade_claude(expected: str, actual_line: str | None) -> tuple[bool, str]:
             return False, f"{side}: execute effort '{om.group(2)}', expected '{m.group(2)}'"
         return True, f"{side}: opusplan correct (plan={om.group(1)}, execute={om.group(2)})"
 
-    expected_model = first_model(expected, CLAUDE_MODELS)
+    expected_model = first_model(exp_head, CLAUDE_MODELS)
     if expected_model is None:
         return False, f"{side}: no recognised model name in expected_claude (script bug)"
-    if expected_model not in actual_line:
+    if expected_model not in act_head:
         return False, f"{side}: '{expected_model}' not in output (output: '{actual_line}')"
     for other in CLAUDE_MODELS:
         if other == expected_model or other in expected_model:
             continue
-        if other in actual_line:
+        if other in act_head:
             return False, f"{side}: unexpected model '{other}' appears in the output"
-    ok, msg = check_effort(expected, actual_line, side)
+    ok, msg = check_effort(exp_head, act_head, side)
     if not ok:
         return False, msg
     # iteration-25 (Claude Code v2.1.284): `ultracode` is a flag after the effort, not an effort
     # level. `effort: ultracode` therefore fails check_effort above (the level word is wrong); this
     # checks the flag itself, both ways.
-    want_uc = "ultracode" in expected.lower()
-    has_uc = bool(re.search(r"·\s*ultracode\b", actual_line, re.IGNORECASE))
+    want_uc = "ultracode" in exp_head.lower()
+    has_uc = bool(re.search(r"·\s*ultracode\b", act_head, re.IGNORECASE))
     if want_uc and not has_uc:
         return False, f"{side}: expected the '· ultracode' flag after the effort, got: '{actual_line}'"
     if has_uc and not want_uc:
         return False, f"{side}: unexpected '· ultracode' flag (UC1 does not hold here), got: '{actual_line}'"
-    eff = effort_of(expected)
+    if want_sub is not None:
+        if got_sub is None:
+            return False, f"{side}: expected '· subagents: {want_sub}' (Rule SUB1), got: '{actual_line}'"
+        if got_sub.lower() != want_sub.lower():
+            return False, f"{side}: subagents '{got_sub}', expected '{want_sub}'"
+    elif got_sub is not None or "subagents:" in actual_line.lower():
+        return False, f"{side}: unexpected 'subagents:' suffix (SUB1 does not hold here), got: '{actual_line}'"
+    eff = effort_of(exp_head)
     return True, (f"{side}: {expected_model} correct" + (f", effort={eff}" if eff else "")
-                  + (", ultracode" if want_uc else ""))
+                  + (", ultracode" if want_uc else "")
+                  + (f", subagents={want_sub}" if want_sub else ""))
 
 
 def split_picks(text: str) -> dict[str, str]:
@@ -241,11 +262,19 @@ NP_MAX_WORDS = 12
 TG1_MAX_WORDS = 20
 
 
+def split_orchestrator(text: str) -> tuple[str, str | None]:
+    """Split 'head · Orchestrator: <spec>' into (head, spec_or_None)."""
+    m = re.search(r"\s*·\s*Orchestrator:\s*(.+)$", text, re.IGNORECASE)
+    if not m:
+        return text, None
+    return text[:m.start()], m.group(1).strip()
+
+
 def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str]:
     """iteration-48 (Rule AG1): the Antigravity line always names a Gemini 4 model and a picker rung. expected is
-    '<Gemini 4 model> . effort: <rung>' (plain), the same plus ' -- not recommended' (the gates fired: the actual line
-    must carry ' -- not recommended: <reason, <= 12 words>' and no badge, and nothing else may carry it), or 'use Claude'
-    (TG1, the only decline: 'use Claude -- <reason, <= 20 words>', no model)."""
+    '<Gemini 4 model> . effort: <rung>' (plain), optionally with ' · Orchestrator: ...' (Rule SUB3), the same plus
+    ' -- not recommended' (the gates fired: the actual line must carry ' -- not recommended: <reason, <= 12 words>'
+    and no badge, and nothing else may carry it), or 'use Claude' (TG1, the only decline: 'use Claude -- <reason, <= 20 words>', no model)."""
     side = "Antigravity"
     if actual_line is None:
         return False, "no 'Antigravity:' line in the output"
@@ -263,21 +292,30 @@ def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str
         return True, f"{side}: TG1 use Claude (correct)"
     want_np = exp.endswith(NP_MARK)
     core = exp[: -len(NP_MARK)] if want_np else exp
-    want = first_model(core, ANTIGRAVITY_MODELS)
+    core_head, want_orch = split_orchestrator(core)
+    want = first_model(core_head, ANTIGRAVITY_MODELS)
     if want is None:
         return False, f"{side}: no Gemini 4 model in expected_antigravity (script bug)"
     if line.lower().startswith("use "):
         return False, f"{side}: only TG1 may print 'use ...'; this line must name {want}, got: '{actual_line}'"
     head, sep, reason = line.partition(NP_MARK)
-    named = first_model(head, ANTIGRAVITY_MODELS)
+    act_head, got_orch = split_orchestrator(head)
+    named = first_model(act_head, ANTIGRAVITY_MODELS)
     if named != want:
         return False, f"{side}: should be '{want}', got: '{actual_line}'"
-    ok, msg = check_effort(core, head, side)
+    ok, msg = check_effort(core_head, act_head, side)
     if not ok:
         return False, msg
-    got = effort_of(head)
+    got = effort_of(act_head)
     if got and got.lower() not in ANTIGRAVITY_RUNGS[want]:
         return False, f"{side}: '{got}' is not a picker rung of {want}"
+    if want_orch is not None:
+        if got_orch is None:
+            return False, f"{side}: expected '· Orchestrator: {want_orch}' (Rule SUB3), got: '{actual_line}'"
+        if got_orch.lower() != want_orch.lower():
+            return False, f"{side}: Orchestrator '{got_orch}', expected '{want_orch}'"
+    elif got_orch is not None or "orchestrator:" in head.lower():
+        return False, f"{side}: unexpected 'Orchestrator:' suffix (SUB3 does not hold here), got: '{actual_line}'"
     if want_np:
         if not sep or not re.match(r": \S", reason):
             return False, f"{side}: the gates fire, so the line must end '— not recommended: <reason>', got: '{actual_line}'"
@@ -288,7 +326,7 @@ def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str
         return True, f"{side}: {want} {got} not recommended (correct)"
     if sep or "not recommended" in line.lower():
         return False, f"{side}: no gate fires, so the line must not say 'not recommended': '{actual_line}'"
-    return True, f"{side}: {want} {got}"
+    return True, f"{side}: {want} {got}" + (f", Orchestrator={want_orch}" if want_orch else "")
 
 
 def selftest_antigravity() -> list[str]:
@@ -296,6 +334,7 @@ def selftest_antigravity() -> list[str]:
     ok_cases = [
         ("Gemini 4 Neon · effort: xhigh — not recommended", "Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security"),
         ("Gemini 4 Neon · effort: high", "✅ RECOMMENDED AI · Gemini 4 Neon · effort: high"),
+        ("Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high", "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high"),
         ("use Claude", "use Claude — the work needs Claude-only means (TG1)."),
     ]
     bad_cases = [
@@ -307,6 +346,8 @@ def selftest_antigravity() -> list[str]:
         ("Gemini 4 Neon · effort: high", "Gemini 4 Neon · effort: high — not recommended: no verified evidence"),
         ("Gemini 4 Neon · effort: high", "use OpenCode — latency-volume has no first-token row (Rule AG1)."),
         ("Gemini 4 Neon · effort: high", "Gemini 4 Carbon · effort: high"),
+        ("Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high", "Gemini 4 Neon · effort: xhigh"),
+        ("Gemini 4 Neon · effort: xhigh", "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high"),
         ("use Claude", "Gemini 4 Neon · effort: high"),
         ("use Claude", "use OpenCode — nothing"),
     ]
@@ -317,6 +358,12 @@ def selftest_antigravity() -> list[str]:
     for exp, act in bad_cases:
         if grade_antigravity(exp, act)[0]:
             fails.append(f"grade_antigravity accepted a wrong line: {exp!r} / {act!r}")
+    if not grade_claude("Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium", "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium")[0]:
+        fails.append("grade_claude rejected a valid SUB1 subagents suffix")
+    if grade_claude("Sonnet 5.5 · effort: high", "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium")[0]:
+        fails.append("grade_claude accepted an unexpected SUB1 subagents suffix")
+    if grade_claude("Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium", "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 high")[0]:
+        fails.append("grade_claude accepted Haiku 5.5 high in SUB1 suffix (Rule E8 cap is medium)")
     return fails
 
 
