@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="250" viewBox="0 0 1100 250" role="img" aria-labelledby="t d">
+  <title id="t">Three steps: install, claude.ai zip, ask /model-secici</title>
+  <desc id="d">Three steps: install in Claude Code with ./install.sh or .\install.ps1 (or the README one-liner); or turn on code execution in claude.ai and upload model-secici.zip under Settings → Features → Custom Skills; then start a new session and ask /model-secici followed by your task. The answer covers Claude, Antigravity and OpenCode Go.</desc>
+  <defs><style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .muted { fill: #57606a; }
+    .border { stroke: #6e7781; }
+    .claude { fill: #6e40c9; }
+    .amber { fill: #9a6700; }
+    .green { fill: #1a7f37; }
+    .blue { fill: #0969da; }
+    .badge-bg { fill: #0969da; }
+    .badge-text { fill: #ffffff; }
+    .surface { fill: #f6f8fa; }
+    .code { fill: #ffffff; }
+    .bg { fill: #ffffff; }
+    </style></defs>
+  <rect x="0.5" y="0.5" width="1099" height="249" rx="16" class="bg border" stroke-width="1.2"/>
+  <rect x="28" y="24" width="332" height="202" rx="12" class="surface border" stroke-width="1.2"/>
+  <circle cx="62" cy="58" r="15" class="badge-bg"/>
+  <text x="62" y="63.5" text-anchor="middle" font-size="15" font-weight="700" class="badge-text">1</text>
+  <text x="88" y="64" font-size="18" font-weight="700">Install in Claude Code</text>
+  <text x="48" y="98" font-size="13.5">Clone and run:</text>
+  <text x="48" y="120" font-size="11.3" class="mono blue">./install.sh            # macOS / Linux</text>
+  <text x="48" y="141" font-size="11.3" class="mono blue">.\install.ps1             # Windows PowerShell</text>
+  <text x="48" y="162" font-size="12.5" class="muted">Or paste the README one-liner. No clone needed.</text>
+  <text x="48" y="182" font-size="12.5" class="muted">Installs into ~/.claude/skills/model-secici.</text>
+  <rect x="384" y="24" width="332" height="202" rx="12" class="surface border" stroke-width="1.2"/>
+  <circle cx="418" cy="58" r="15" class="badge-bg"/>
+  <text x="418" y="63.5" text-anchor="middle" font-size="15" font-weight="700" class="badge-text">2</text>
+  <text x="444" y="64" font-size="18" font-weight="700">Or use claude.ai</text>
+  <text x="404" y="98" font-size="13.5">Turn on code execution, then:</text>
+  <text x="404" y="120" font-size="13.5">Settings → Features → Custom Skills → Upload</text>
+  <text x="404" y="142" font-size="11.3" class="mono blue">model-secici.zip   # from the latest release</text>
+  <text x="404" y="163" font-size="12.5" class="muted">No code execution? Use the Turkish plain-text fallback.</text>
+  <rect x="740" y="24" width="332" height="202" rx="12" class="surface border" stroke-width="1.2"/>
+  <circle cx="774" cy="58" r="15" class="badge-bg"/>
+  <text x="774" y="63.5" text-anchor="middle" font-size="15" font-weight="700" class="badge-text">3</text>
+  <text x="800" y="64" font-size="18" font-weight="700">Ask /model-secici</text>
+  <text x="760" y="98" font-size="11.3" class="mono blue">/model-secici  &lt;your task&gt;</text>
+  <text x="760" y="119" font-size="12.5" class="muted">Start a new session first — it covers all three arms.</text>
+  <text x="760" y="139" font-size="12.5" class="muted">Antigravity and OpenCode: no separate install.</text>
+  <text x="760" y="159" font-size="12.5" class="muted">Routes only — never runs your task.</text>
+</svg>

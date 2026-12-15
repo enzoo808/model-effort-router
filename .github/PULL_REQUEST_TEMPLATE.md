@@ -10,12 +10,11 @@
 
 ## Checklist
 
-- [ ] Primary source cited for every new number (or marked unverified)
-- [ ] `skill/opencode-evidence.json`, `skill/opencode-benchmarks.md`, `skill/reference.md` and `skill/SKILL.md` agree
-- [ ] Rule change: eval added/updated and mirrored in `evals/policy/routing_policy.json`
-- [ ] `README.md` and `README.tr.md` (and `claude-ai/instructions.tr.md`) in sync, or the lag is flagged below
-- [ ] CI commands pass locally:
-  `python evals/routing/grade_routing.py --selftest`, `python scripts/check_policy_sync.py`, `python scripts/check_opencode_pool.py`, `python scripts/check_examples.py`, `python scripts/check_readme_facts.py`, `python scripts/check_mirror_rules.py`
+- [ ] All checks in [`.github/workflows/checks.yml`](.github/workflows/checks.yml) pass locally (or CI is green).
+- [ ] Goldens were refreshed with the derive script (`python scripts/derive_goldens.py`), not hand-edited.
+- [ ] No hand-edited derived files (`evals/policy/routing_policy.json`, the badge table, `evals/routing/evals.json`) — they match the source of truth.
+- [ ] Primary source cited for every new number (or the gap is marked unverified).
+- [ ] `README.md` and `README.tr.md` (and the Turkish mirror) are in sync when visible facts changed.
 
 ## Notes
 

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="t d">
+  <title id="t">Anatomy of the answer: four lines, badge, suffixes and extras</title>
+  <desc id="d">Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines (DeepSeek pricing/retention and Subagents).</desc>
+  <defs><style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+    .muted { fill: #57606a; }
+    .border { stroke: #6e7781; }
+    .claude { fill: #6e40c9; }
+    .amber { fill: #9a6700; }
+    .green { fill: #1a7f37; }
+    .blue { fill: #0969da; }
+    .badge-bg { fill: #0969da; }
+    .badge-text { fill: #ffffff; }
+    .surface { fill: #f6f8fa; }
+    .code { fill: #ffffff; }
+    .bg { fill: #ffffff; }
+    </style></defs>
+  <rect x="0.5" y="0.5" width="1099" height="699" rx="16" class="bg border" stroke-width="1.2"/>
+  <text x="40" y="46" font-size="24" font-weight="700">Anatomy of the answer</text>
+  <text x="40" y="72" font-size="14" class="muted">Four lines, one badge; suffixes and extras appear only when they apply. Golden eval lc1, read top to bottom.</text>
+  <rect x="40" y="92" width="1020" height="302" rx="12" class="code border" stroke-width="1.2"/>
+  <text x="60" y="124" font-size="13.5" class="muted">①</text>
+  <text x="86" y="124" font-size="13.5" class="mono"><tspan class="claude" font-weight="700">Claude:</tspan> Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium</text>
+  <text x="60" y="145" font-size="13.5" class="muted">②</text>
+  <text x="86" y="145" font-size="13.5" class="mono"><tspan class="amber" font-weight="700">Antigravity:</tspan> Gemini 4 Hydrogen · effort: high</text>
+  <text x="60" y="166" font-size="13.5" class="muted">③</text>
+  <text x="86" y="166" font-size="13.5" class="mono"><tspan class="green" font-weight="700">OpenCode:</tspan> ✓ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max</text>
+  <text x="60" y="187" font-size="13.5" class="muted">④</text>
+  <text x="86" y="187" font-size="13.5" class="mono">Evidence: Tie within 1.05 on MLCR-AA: the fixed order OpenCode, Antigravity, Claude gives OpenCode (OpenCode</text>
+  <text x="86" y="208" font-size="13.5" class="mono">`#1`).</text>
+  <line x1="60" y1="221" x2="1040" y2="221" class="border" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="60" y="235" font-size="13.5" class="muted">⑤</text>
+  <text x="86" y="235" font-size="13.5" class="mono">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed</text>
+  <text x="86" y="256" font-size="13.5" class="mono">monthly (valid through 31 Dec 2026).</text>
+  <text x="60" y="277" font-size="13.5" class="muted">⑤</text>
+  <text x="86" y="277" font-size="13.5" class="mono">Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set</text>
+  <text x="86" y="298" font-size="13.5" class="mono">CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality</text>
+  <text x="86" y="319" font-size="13.5" class="mono">claim.</text>
+  <text x="40" y="432" font-size="14.5" font-weight="700"><tspan class="claude">①</tspan>  Claude line</text>
+  <text x="60" y="453" font-size="12.5" class="muted">One model × effort. On qualifying read-only exploration tasks</text>
+  <text x="60" y="470" font-size="12.5" class="muted">it appends · subagents: Haiku 5.5 medium and an auto</text>
+  <text x="60" y="487" font-size="12.5" class="muted">Subagents: line (Rule SUB1).</text>
+  <text x="40" y="522" font-size="14.5" font-weight="700"><tspan class="amber">②</tspan>  Antigravity line</text>
+  <text x="60" y="543" font-size="12.5" class="muted">One Gemini 4 model × picker rung. On opusplan tasks it</text>
+  <text x="60" y="560" font-size="12.5" class="muted">appends · Orchestrator: planner Neon high, executor Hydrogen</text>
+  <text x="60" y="577" font-size="12.5" class="muted">high (Rule SUB3).</text>
+  <text x="40" y="612" font-size="14.5" font-weight="700"><tspan class="green">③</tspan>  OpenCode line</text>
+  <text x="60" y="633" font-size="12.5" class="muted">Two ordered picks — #1 the pick, #2 the runner-up — each with</text>
+  <text x="60" y="650" font-size="12.5" class="muted">an effort OpenCode actually offers. The badge sits on</text>
+  <text x="60" y="667" font-size="12.5" class="muted">whichever line wins CF1.</text>
+  <text x="570" y="432" font-size="14.5" font-weight="700"><tspan class="blue">④</tspan>  Evidence line</text>
+  <text x="590" y="453" font-size="12.5" class="muted">One sentence naming the leading arm and benchmark(s), or the</text>
+  <text x="590" y="470" font-size="12.5" class="muted">tie and the fixed order. low-confidence = single unopposed</text>
+  <text x="590" y="487" font-size="12.5" class="muted">anchor at R = 3.</text>
+  <text x="570" y="522" font-size="14.5" font-weight="700"><tspan class="muted">⑤</tspan>  Extras lines</text>
+  <text x="590" y="543" font-size="12.5" class="muted">Added only when they matter: DeepSeek pricing/retention,</text>
+  <text x="590" y="560" font-size="12.5" class="muted">Subagents, Ultracode, /fast, human review, data-policy</text>
+  <text x="590" y="577" font-size="12.5" class="muted">warnings.</text>
+</svg>

@@ -1,5 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
+  - name: Questions and routing results (Discussions)
+    url: https://github.com/enzoo808/model-effort-router/discussions
+    about: Ask a question, share a routing result, or follow the roadmap.
+  - name: Documentation and how it works
+    url: https://enzoo808.github.io/model-effort-router/
+    about: Install, examples, evidence and the full decision flow.
   - name: Report a security problem privately
     url: https://github.com/enzoo808/model-effort-router/security/advisories/new
     about: Please do not open a public issue for vulnerabilities.

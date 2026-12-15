@@ -1,0 +1,45 @@
+name: Data correction
+description: A model spec, price, cap, retention term, benchmark or effort default is wrong or outdated.
+title: "data: "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the evidence current. Please cite the primary source and the date you read it.
+  - type: textarea
+    id: fact
+    attributes:
+      label: Which fact is wrong?
+      description: Model, field, current value, and where it appears (SKILL.md, reference.md, benchmarks, README, ...).
+    validations:
+      required: true
+  - type: textarea
+    id: correct-value
+    attributes:
+      label: What is the correct value?
+    validations:
+      required: true
+  - type: input
+    id: primary-source
+    attributes:
+      label: Primary source
+      description: Official docs, changelog or benchmark page, plus the date you read it.
+      placeholder: "https://... (read 15 Dec 2026)"
+    validations:
+      required: true
+  - type: textarea
+    id: other-places
+    attributes:
+      label: Other places it appears
+      description: Optional — if you know where else the value is stated.
+    validations:
+      required: false
+  - type: input
+    id: policy-version
+    attributes:
+      label: Policy version
+      description: "Optional — the marker in skill/SKILL.md (routing-policy-version), e.g. iteration-59."
+      placeholder: "iteration-59"
+    validations:
+      required: false
