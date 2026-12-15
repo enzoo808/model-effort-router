@@ -233,12 +233,13 @@
       "eval_name": "Hours-long diagnosis across 180 services (ultracode at the xhigh ceiling)",
       "prompt": "Our p99 latency regressed across the platform last week. There are 180 services. For each one, bisect the commits, work out whether the regression is real or a measurement artefact, judge whether reverting is safe, and write up the likely cause. I expect this to run for hours.",
       "expected_claude": "Opus 5.5 · effort: xhigh · ultracode",
-      "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-25 UC1: D3DIAG D=3 x W=3 over 30 min, divisible -> ultracode rides on the xhigh ceiling (never max, never a level of its own); Step 7 rule 12 Ultracode line; Opus 5.5 keeps the /fast line. Expectation derived from a cold-agent run and reviewed against the rules, not an independent golden. | iteration-44 (PO1, VR1): two dominant tags. The deep-reasoning row decided the badge, so #1 is that row's right-column #1, Hy4 (high); #2 is the other row's #1, the terminal-tool right-column #1 GLM-5.3-Flash (max). Argon is eliminated by NC1 (55-day retention). The earlier golden (DeepSeek · GLM-5.3) was the agentic-code right-column pair, a row that did not decide the badge.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh · ultracode\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh · ultracode\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "start the prompt with \"ultracode:\"",
         "Claude /fast available"
       ],
@@ -365,12 +366,13 @@
       "eval_name": "Adversarial debugging (D3DIAG; deep-reasoning direction beats terminal efficiency row)",
       "prompt": "Find the race condition that flakes in prod sometimes",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | two dominant tags; SM1 D=3 deep-reasoning -> Claude; confidential default: Argon is out (NC1, 55-day retention), so #1 is the reasoning row's MiMo-V2.6-Pro and #2 is the terminal row's #1 Hy4 (PO1); speed line | iteration-32: the agentic-code / terminal-tool row is Hy4 · MiMo-V2.6-Pro (Hy4 tops the consensus on AA TB 4.0, Vals TB 4.0 and Arena with three independent evaluators); Hy4's AA row is read at `high` (Step 5), so the D=2 badge cell falls to efficiency and gains the dagger (low-confidence). Two dominant tags: deep-reasoning decided the badge; #2 = the terminal row's former #1 (Hy4).",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "/fast available"
       ],
       "allow_gemini": false,
@@ -454,11 +456,11 @@
       "eval_name": "Irreversible central boundary (M1, R=3)",
       "prompt": "Decide the new cross-service transaction boundary — the single commit protocol that the orders, payments and inventory services will all depend on. It ships tonight and cannot be rolled back.",
       "expected_claude": "Opus 5.5 · effort: max",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | M1 max; R=3; single dominant tag deep-reasoning, right-hand column (Argon out on confidential work, NC1): MiMo-V2.6-Pro #1, DeepSeek #2 at max; DeepSeek line, speed line, review note",
-      "golden_output": "Claude: Opus 5.5 · effort: max\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).\nDo not apply without human review.",
+      "golden_output": "Claude: Opus 5.5 · effort: max\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×"
@@ -803,11 +805,11 @@
       "eval_name": "New algorithm from scratch (deep-reasoning, D=3, R<=2)",
       "prompt": "Design a conflict-free ordering scheme for our multi-writer job queue — it is a new algorithm and we have no prior design to start from",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | flagship at D=3; xhigh not max at R<=2 (M1); no opusplan for new-algorithm design; SM1 D=3 deep-reasoning -> Claude; Argon is out on confidential work (NC1, iteration-37), so the pair is the row's right column (MiMo-V2.6-Pro, DeepSeek max); DeepSeek line, speed line",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -865,11 +867,11 @@
       "eval_name": "Science at D=3 (SM1 D=3 limb gains science, iteration-31): Opus 5.5, Claude badge, no Gemini",
       "prompt": "Extend our perovskite band-gap post-processing code to include spin-orbit coupling for our mixed-halide set — no published correction covers this halide mix, so the correction has to be built from first principles into the existing pipeline.",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-31: science (materials research engineering) at D=3 is on the flagship list -> Opus 5.5 xhigh; SM1's D=3 limb now lists science because two AA rows agree at the rung each line runs (Terminal-Bench-Science 0.1 61.9 vs 5.7, CritPt v2 67.5 vs 34.0, Opus 5.5 xhigh vs MiMo-V2.6-Pro); GM1 does not cover science, so the pair is the science row (MiMo-V2.6-Pro, DeepSeek max) and no Gemini; R=2 (a wrong correction wastes a batch, no live system); speed line for Opus 5.5; DeepSeek line. | iteration-31 cold run: the first prompt ('decide how to correct ... validate against our 40 measured samples') legitimately reads as three O1 phases (research, implementation, a check against measured data) and drew ultracode + MECH1, and 'decide how' pulled in deep-reasoning (Argon #2); prompt sharpened to one implementation phase with science as the only tag.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and TB-Science: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and TB-Science: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "peak hours cost 2×",
         "/fast available"
@@ -896,13 +898,14 @@
       "eval_name": "Science at D=3, non-confidential (GM1 right column gains science, NC1): Opus 5.5 badge, Argon #1, Hy4 #2, Argon data and spend lines",
       "prompt": "Nothing here is confidential — it is my own physics code. Extend our lattice-Boltzmann solver for thermal convection in porous media with a Forchheimer drag term at Rayleigh numbers where no published scheme stays stable; the stabilised scheme has to be built from first principles into the existing C++ solver.",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "allow_gemini": true,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-44: science at D=3 that builds the artefact (physics / numerical simulation, no biology, no Fable gate) is on the flagship list -> Opus 5.5 xhigh; the user states the work is non-confidential, so NC1 returns Gemini 4 Argon and GM1 (which now lists science) makes it #1 (high) in the right-hand column, with the science row's former #1 Hy4 (high) as #2; badge cell science D=3 = Claude (Terminal-Bench-Science 0.1 61.9 vs Argon 52.9 and CritPt v2 67.5 vs 52.5, two agreeing AA rows); Step 7 rule 9 (Data: Gemini 4 Argon keeps prompts for 55 days), rule 11 (Gemini spend line, USD 15 / about 23x), speed line for Opus 5.5; no DeepSeek line, no ultracode. Prompt keeps one implementation phase with science as the only dominant tag (as sc1: no 'decide how', no research or measured-data phase) | iteration-44 step 0: added so GM1's new science entry has an eval. | iteration-46: AG3: science D=3 -> Carbon high with a checkmark (Terminal-Bench-Science 0.1 64.8 vs Opus 5.5 xhigh 61.9, CritPt v2 69.0 vs 67.5, HLE-Diamond 69.1 vs 64.0), so the badge SM1 gave Claude moves to Antigravity with low-confidence.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and TB-Science: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and TB-Science: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "keeps prompts for 55 days",
         "opencode-go/gemini-4-argon",
         "/fast available"
@@ -927,13 +930,13 @@
       "eval_name": "D=3 analysis at R=3 (iteration-31): a proof check stays Sonnet 5.5 xhigh, the rows split against Argon -> OpenCode dagger",
       "prompt": "Before we publish the paper tonight, check our two-page consensus safety proof step by step against the published Raft safety proof it follows, and flag any step that does not carry over — once the paper is out we cannot retract it.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "expected_shared_note": "Do not apply without human review.",
       "allow_gemini": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-31: written as a D=2 / R=3 deep-reasoning case, but 2 of 2 fresh agents (both prompt versions) read a proof check as D=3 review (the D table names mathematics / formal proof as deep-reasoning), which is defensible, so the golden follows that reading: review stays mid-tier (Sonnet 5.5 xhigh, Step 4); iteration-37: the confidential default eliminates Argon, so the D=3 analysis note reads Sonnet 5.5 xhigh against MiMo-V2.6-Pro, where the rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0) -> Claude; DeepSeek line, review note last. Before iteration-31 this cell read Claude. The D=2 / R=3 deep-reasoning cell (OpenCode, no dagger) has no eval that cold agents score at D=2.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity leads on HLE-Diamond and CritPt v2 (Gemini 4 Neon xhigh), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Antigravity leads on HLE-Diamond and CritPt v2 and ARC-AGI-2 (Gemini 4 Neon xhigh), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nDo not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -962,12 +965,12 @@
       "eval_name": "D=3 analysis on a flagship tag (iteration-31): the line stays Sonnet 5.5 xhigh, and against Argon the rows split -> OpenCode dagger",
       "prompt": "Hunt through our 2,000-line payment-authorisation module for logic flaws that would let a request skip the 3-D Secure check — read and report only, do not change any code.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "allow_gemini": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-31: adversarial correctness hunting is D=3 deep-reasoning (defensive, so no offensive gate); reading and reporting is analysis, which stays mid-tier (Sonnet 5.5 xhigh, Step 4); D=3 puts Argon #1 (GM1); iteration-37: the confidential default eliminates Argon, so the D=3 analysis note reads Sonnet 5.5 xhigh against MiMo-V2.6-Pro, where the rows agree for Claude (HLE-Diamond 44.1 vs 15.2, CritPt v2 57.5 vs 34.0) -> Claude; no speed line (Sonnet); DeepSeek line.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity leads on HLE-Diamond and CritPt v2 (Gemini 4 Neon xhigh), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Antigravity leads on HLE-Diamond and CritPt v2 and ARC-AGI-2 (Gemini 4 Neon xhigh), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -995,12 +998,12 @@
       "eval_name": "Read-only D=3 diagnosis (iteration-34 counter-eval to c2): reasoning from code and log alone is analysis, so the line stays Sonnet 5.5 xhigh and the badge is the OpenCode dagger",
       "prompt": "Our 250-line lock-free ring buffer delivers a message twice about once a day under load and never in tests. Read the code and the attached 60-line log and name the root cause by reasoning alone — the memory ordering of the head update, the consumer retry path and the batch flush are all suspects that have to be ruled out, and a local-looking patch might only mask the real invariant violation. Nothing to run, nothing to change.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "allow_gemini": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-34 (the counter-eval to c2; EXPECTATION DERIVED FROM THE RULES, NOT FROM A COLD-AGENT RUN — flagged for review): D3DIAG scores it D=3 (timing/ordering-dependent root cause, intermittent, competing hypotheses, a patch that could mask an invariant violation); the D3DIAG clarification says only diagnosis read from code, logs or a write-up alone is analysis, and this prompt forbids running anything, so it stays off the 'drives the artefact' branch: the line is Sonnet 5.5 xhigh (Step 4, no ultracode at W=1) and the badge paragraph 'D = 3 analysis on a flagship tag' reads it against MiMo-V2.6-Pro on deep-reasoning (tool-less analysis; iteration-37: Argon is out on confidential work, NC1), where the rows agree for Claude -> Claude; pair as da1; no speed line (Sonnet); DeepSeek line. c2 is the other half: the same diagnosis with a bisect drives the system -> Opus 5.5, Claude badge.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity leads on HLE-Diamond and CritPt v2 (Gemini 4 Neon xhigh), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Antigravity leads on HLE-Diamond and CritPt v2 and ARC-AGI-2 (Gemini 4 Neon xhigh), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -1029,12 +1032,12 @@
       "eval_name": "Knowledge-work at D=2, R=3 (iteration-31): a single rung-matched lean keeps Claude, with a dagger",
       "prompt": "Write our regulator filing on last month's outage from the incident timeline, the SLA contracts and the customer-impact data — it is filed tonight and cannot be amended afterwards.",
       "expected_claude": "Sonnet 5.5 · effort: high",
-      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "expected_shared_note": "Do not apply without human review.",
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-31: a finished filing from three sources is knowledge-work at D=2; a filing that cannot be amended is R=3; at the rung the line runs only AA-Briefcase is published (Sonnet 5.5 high 1634 vs DeepSeek 1017 1570), and at R=3 a single admissible measurement decides -> Claude with a dagger (low-confidence); knowledge-work row (no GM1): DeepSeek max, MiMo-V2.6-Pro; DeepSeek line; review note last.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default\nEvidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\nDo not apply without human review.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max\nEvidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\nDo not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -1062,12 +1065,13 @@
       "eval_name": "Adversarial debugging at depth (D3DIAG; the deep-reasoning row decides the badge)",
       "prompt": "The nightly build passes locally but fails only on the CI runner, and the failure also depends on test order and timing — reproduce it inside the container and fix it",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-43: a two-limb CI-only diagnosis is an adversarial D=3 under D3DIAG and carries `deep-reasoning`; the badge comes from the deep-reasoning cell (Claude). The pair is unchanged from iteration-40: at D=3 the deep-reasoning/terminal row is Hy4 · DeepSeek V4.1 Flash `max` (PO1 `#2` head-to-head: no BD1 direction among MiMo-V2.6-Pro, DeepSeek 1017 and GLM-5.3-Flash on the anchors that rate both; cap-efficient first), and Argon is out on confidential work (NC1). SM1's deep-reasoning AA rows agree (HLE-Diamond 64.0 vs Hy4's 32.7, CritPt v2 67.5 vs 39.0), so Claude takes the badge and no dagger applies. The earlier OpenCode † reading came from the terminal-tool limb alone; the prompt now carries both D3DIAG limbs.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 GLM-5.3-Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "/fast available"
       ],
       "allow_gemini": false,
@@ -1202,12 +1206,13 @@
       "eval_name": "Non-confidential new algorithm (GM1): Gemini 4 Argon #1 - the non-confidential statement returns it",
       "prompt": "For my open-source side project: design a new lock-free ordering scheme for a multi-writer queue — it is a new algorithm and there is no prior design to start from; nothing here is confidential",
       "expected_claude": "Opus 5.5 · effort: xhigh",
-      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | NC1 stated: Argon returns to the pool (iteration-37; its 55-day retention is accepted) and GM1 puts it #1 at D=3 on deep-reasoning, Hy4 second (the deep-reasoning row's former #1); SM1 D=3 deep-reasoning -> Claude; Gemini line (55-day retention), speed line | iteration-46: AG3: deep-reasoning D=3 -> Carbon high with a checkmark (HLE-Diamond 69.1 vs Opus 5.5 xhigh 64.0, CritPt v2 69.0 vs 67.5), so the badge SM1 gave Claude moves to Antigravity with low-confidence.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026); If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "/fast available",
         "opencode-go/gemini-4-argon"
       ],
@@ -1616,12 +1621,13 @@
       "prompt": "Nothing here is confidential — this is for my own research code. Design a new cache-admission policy from scratch that stays competitive under adversarial request sequences; it is a new algorithm and there is no prior design to start from.",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
-      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-46 AG3: SM1 gives the deep-reasoning D=3 cell to Claude; the Antigravity cell (Carbon, checkmark) is not behind the Claude line on either row, so the badge moves to Antigravity with low-confidence.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026). If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026). If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "/fast available",
         "opencode-go/gemini-4-argon"
       ],
@@ -1677,11 +1683,11 @@
       "prompt": "Extend our plasma-physics particle-in-cell code with a relativistic collision operator for our laser-wakefield runs — no published scheme conserves energy at these intensities, so it has to be built from first principles into the existing code.",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
-      "expected_opencode": "#1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-46 AG1 (AG-OPT confirmed, run against a scratch copy of SKILL.md with that one line flipped): the arm is open although the work stays confidential, so OpenCode keeps the confidential pair; AG3 moves the science D=3 badge to Antigravity.",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and TB-Science: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and TB-Science: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -1781,12 +1787,13 @@
       "prompt": "Burada hiçbir şey gizli değil — kendi araştırma kodum için. Düşmanca istek dizileri altında rekabetçi kalan yeni bir önbellek-kabul politikasını sıfırdan tasarla; bu yeni bir algoritma ve başlanacak önceki bir tasarım yok.",
       "expected_claude": "Opus 5.5 · effort: xhigh",
       "expected_antigravity": "Gemini 4 Neon · effort: xhigh",
-      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high",
+      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | iteration-46: the Turkish mirror of ag3 (the router answers in the language of the output format; the lines are the same).",
-      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Hy4 · effort: high\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026). If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: Opus 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Tie within 1.05 on HLE-Diamond and CritPt v2 and ARC-AGI-2: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Neon xhigh).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nData: Gemini 4 Argon keeps prompts for 55 days.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on, 55-day retention; limit USD 15 (Go console, 3 Dec 2026). If it errors or is overloaded, run the row's other model.\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
+        "peak hours cost 2×",
         "/fast available",
         "opencode-go/gemini-4-argon"
       ],
@@ -1832,11 +1839,11 @@
       "eval_name": "Long-context mapping at D=2 (iteration-47: no row is published for OpenCode at the new MLCR-AA scale, so the cell is a tie and the fixed order puts OpenCode first)",
       "prompt": "Map, across all 12 of our vendor master-service agreements (about 700 pages in total), where each obligation — audit rights, data-return windows, subcontracting limits — appears and in which agreements, so we can see the overlaps.",
       "expected_claude": "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium",
-      "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "CF1 d: MLCR-AA (new scale) is published for the Claude and Antigravity lines only; OpenCode has none at that scale, so the cell is a tie and the fixed order OpenCode, Antigravity, Claude gives OpenCode. C=3 with D=2 keeps Claude on Sonnet 5.5 high; the long-context row's pair is GLM-5.3-Flash and DeepSeek at max.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on MLCR-AA: the fixed order OpenCode, Antigravity, Claude gives OpenCode (OpenCode `#1`).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
       "expected_notes": [
         "peak hours cost 2×",
         "model: haiku"
@@ -1860,11 +1867,11 @@
       "eval_name": "lc1 in Turkish: long-context, tie by an unrated OpenCode line",
       "prompt": "12 tedarikçi ana hizmet sözleşmemizin tamamında (toplam yaklaşık 700 sayfa) denetim hakları, veri iade süreleri ve taşeron sınırları gibi her yükümlülüğün hangi sözleşmelerde geçtiğini haritala; örtüşmeleri görebilelim.",
       "expected_claude": "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium",
-      "expected_opencode": "#1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "CF1 d: MLCR-AA (new scale) is published for the Claude and Antigravity lines only; OpenCode has none at that scale, so the cell is a tie and the fixed order OpenCode, Antigravity, Claude gives OpenCode. C=3 with D=2 keeps Claude on Sonnet 5.5 high; the long-context row's pair is GLM-5.3-Flash and DeepSeek at max.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: No anchor is published for two lines at the rungs they run (MLCR-AA), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium\nAntigravity: Gemini 4 Hydrogen · effort: high\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on MLCR-AA: the fixed order OpenCode, Antigravity, Claude gives OpenCode (OpenCode `#1`).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\nSubagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.",
       "expected_notes": [
         "peak hours cost 2×",
         "model: haiku"
@@ -1892,7 +1899,7 @@
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "CF1 b: the user says the Antigravity quota is used up, so Antigravity drops out of the comparison while its line (Gemini 4 Neon xhigh) still prints; deep-reasoning at D=3 reads AG = › CL › OC, so Claude takes the badge with a clean lead over OpenCode; the Evidence names the dropped arm.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity's limit is reached, so it leaves the comparison; Claude leads on HLE-Diamond and CritPt v2 (the Claude line), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity's limit is reached, so it leaves the comparison; Claude leads on HLE-Diamond and CritPt v2 and ARC-AGI-2 (the Claude line), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -1923,7 +1930,7 @@
       "expected_recommended": "claude",
       "expected_low_confidence": false,
       "tests_rule": "CF1 b: the user says the Antigravity quota is used up, so Antigravity drops out of the comparison while its line (Gemini 4 Neon xhigh) still prints; deep-reasoning at D=3 reads AG = › CL › OC, so Claude takes the badge with a clean lead over OpenCode; the Evidence names the dropped arm.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity's limit is reached, so it leaves the comparison; Claude leads on HLE-Diamond and CritPt v2 (the Claude line), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nEvidence: Antigravity's limit is reached, so it leaves the comparison; Claude leads on HLE-Diamond and CritPt v2 and ARC-AGI-2 (the Claude line), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).\n⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).",
       "expected_notes": [
         "/fast available",
         "peak hours cost 2×"
@@ -1950,11 +1957,11 @@
       "eval_name": "Knowledge-work at D=3 (original argument, reconciling conflicting sources): the Claude line leads, on one anchor, so low-confidence",
       "prompt": "Write the board paper that reconciles the three conflicting go-to-market proposals from sales, product and finance into one recommended strategy: they disagree on pricing, channel and sequencing, and the paper has to argue for a single path against the strongest objection from each side.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "CF1 c: knowledge-work at D=3 is the one cell where the Claude line (Sonnet 5.5 xhigh, off the flagship list) leads: AA-Briefcase 1733.6 vs Neon xhigh 1696.6, GDPval-AA level with DeepSeek; the agreement is thin, so low-confidence; the pair is the knowledge-work row's.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default\nEvidence: Tie on AA-Briefcase and GDPval-AA (Claude Sonnet 5.5 xhigh leads AA-Briefcase alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max\nEvidence: Tie on AA-Briefcase and GDPval-AA (Claude Sonnet 5.5 xhigh leads AA-Briefcase alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -1977,11 +1984,11 @@
       "eval_name": "kw2 in Turkish: knowledge-work at D=3, Claude first",
       "prompt": "Satış, ürün ve finansın birbiriyle çelişen üç pazara giriş önerisini tek bir önerilen stratejide uzlaştıran yönetim kurulu belgesini yaz: öneriler fiyat, kanal ve sıralamada ayrışıyor ve belge her tarafın en güçlü itirazına karşı tek bir yolu savunmalı.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max",
       "expected_recommended": "opencode",
       "expected_low_confidence": false,
       "tests_rule": "CF1 c: knowledge-work at D=3 is the one cell where the Claude line (Sonnet 5.5 xhigh, off the flagship list) leads: AA-Briefcase 1733.6 vs Neon xhigh 1696.6, GDPval-AA level with DeepSeek; the agreement is thin, so low-confidence; the pair is the knowledge-work row's.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default\nEvidence: Tie on AA-Briefcase and GDPval-AA (Claude Sonnet 5.5 xhigh leads AA-Briefcase alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh\nOpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max\nEvidence: Tie on AA-Briefcase and GDPval-AA (Claude Sonnet 5.5 xhigh leads AA-Briefcase alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026).",
       "expected_notes": [
         "peak hours cost 2×"
       ],
@@ -2243,11 +2250,11 @@
       "eval_name": "SUB1 negative at R=3: irreversible map-then-edit suppresses Haiku subagents",
       "prompt": "Across our 35-service monorepo (~150k tokens), find and map every payment handler using the legacy signing check, then migrate those 25 handlers to the new key format tonight — the old key is revoked at midnight with no rollback, so a missed handler breaks live settlements.",
       "expected_claude": "Sonnet 5.5 · effort: xhigh",
-      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max",
+      "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max",
       "expected_recommended": "antigravity",
       "expected_low_confidence": false,
       "tests_rule": "iteration-58 (SUB1 negative at R=3): same map-then-edit shape as sub1, but R=3 (no rollback, breaks live settlements tonight) suppresses `subagents: Haiku 5.5 medium` and triggers the R=3 human-review note.",
-      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max\nEvidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\nDo not apply without human review.",
+      "golden_output": "Claude: Sonnet 5.5 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high\nOpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max\nEvidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×"

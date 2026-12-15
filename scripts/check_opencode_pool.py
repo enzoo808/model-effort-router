@@ -40,7 +40,7 @@ import derive_opencode_rows as dr  # noqa: E402
 # iteration-44 (Rule VR1): the pool tier is set by data -- a model is routable (tier B) when its
 # share of the shared monthly allowance (100 / tasks_mo) is at or below 2%; tier P (above the
 # ceiling or n/p share) is escalation-only through A1-OC. GLM-5.3 (share 0.65%) moved to tier B.
-PREMIUM_ABOVE_BOUND: dict[str, str] = {}
+PREMIUM_ABOVE_BOUND: dict[str, str] = {"Kimi K3.1 Pro": "12 Dec 2026 Arena p50 USD 1.51 on a USD 60 cap = 40 tasks, share 2.5%, above the 2% ceiling"}
 
 ROOT = Path(__file__).resolve().parent.parent
 POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
