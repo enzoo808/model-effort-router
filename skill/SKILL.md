@@ -12,7 +12,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-59 -->
+<!-- routing-policy-version: iteration-61 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
@@ -228,6 +228,8 @@ availability do not trade against efficiency.
 
 AG-OPT: confirmed
 
+> **Context > 512k tokens:** Antigravity marks the AG2 pick ` — not recommended` (Neon 512k cap, AG1).
+
 > **Defensive security is not gated on either arm, at any scale** ("audit 180 services for auth-bypass, no exploits"); only exploit/PoC generation is.
 >
 > **Frontier scale = file count (1000+) only** (100–999 is `W=3`); gates **Claude only** — OpenCode scores 1000+ normally (check context > 500k).
@@ -361,10 +363,10 @@ being made between?*
 > **The W=2 / W=3 threshold is numeric — 100.** "60 microservices" → W=2.
 > "Unaware of each other" phrasing doesn't change the count.
 >
-> **W counts what you act on, not what you read.** A large corpus you read to
-> produce one deliverable is **C**, not W: "read 900 pages of filings and write
-> one memo" is `C=3, W≤1` (one memo out), not `W=3`. W=3 needs 100+ files you
-> change, or 100+ units each needing their own judgement (a 180-service audit).
+> **W counts units examined or acted on, not raw token/page volume.** A large
+> corpus read for one deliverable (e.g. 900 pages across 3 filings) is **C**,
+> not W: `C=3, W≤1`. `W=2` needs 6–99 units individually mapped or changed;
+> `W=3` needs 100+ changed or each needing judgement (a 180-service audit).
 
 ### C — Context synthesis
 

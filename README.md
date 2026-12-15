@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--59-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--61-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-84-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Evidence](#evidence-you-can-check)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -180,7 +180,7 @@ Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen hi
 <summary><b>eval p1 — an earlier OpenCode attempt fell short; Antigravity keeps the badge</b></summary>
 <br>
 
-**Prompt:** The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass
+**Prompt:** The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass
 
 ```text
 Claude: Sonnet 5.5 · effort: xhigh
@@ -405,7 +405,7 @@ python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or 
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 84 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (15 Dec 2026, iteration-59):** Iteration-59 refreshes benchmarks: MLCR-AA re-read on the new scale for all three arms, AA-Briefcase/GDPval Elo drift and precision updates, Arena Agent 12 Dec scores and cost p50 refresh the informational `tasks/mo` column (no tier flips), Vals TB 4.0 rows for GLM-5.4/MiniMax M4, ARC-AGI-2 wired into `deep-reasoning` CF1; 22 goldens re-derived (cold run (15 Dec 2026, fresh Sonnet 5.5, consolidating the pending lists of iterations 48–59): 73 of 84 evals ran and 11 (batch b3) were stopped by the model's safeguards; first write 0/73 under the shipped grader, which rejects the code block OUT1 requires (grader defect); fence-tolerant diagnostic 60/73, 62/73 after one re-run; details in `evals/routing/results/iteration-59/`); `SKILL.md` 78,404 bytes (ceiling 79,000). Iteration-58 added the conservative `subagents:` and `Orchestrator:` suffixes (SUB1/SUB3/SUB4; no badge or pair change) and 4 new evals (**84 total**). Iteration-57 labelled DeepSeek figures **1017** while Go serves 1214 and added `scripts/revision_watch.py`. Iteration-56 made OUT1 answer-block-only; iteration-55 added the D=3 TL1 trail guard and OUT1. Iterations 52–54 refreshed the front page wording, findability, README and Pages. Full history: [`CHANGELOG.md`](CHANGELOG.md).
+**Where it stands (15 Dec 2026, iteration-61):** Iteration-61 resolves the findings of the 15 Dec cold run (73 of 84 evals ran; 11 `b3` IDs were stopped by safeguards; official re-graded first write **60/73** under the fixed OUT1-fence-tolerant grader in `evals/routing/results/iteration-59/grading-official.json`, matching the 60/73 diagnostic first write and 62/73 after one re-run): adds `no_trailing_text` fence tolerance + selftests (`grade_routing.py`), adds `derive_goldens.py --check-pairs` in CI and fixes 8 stale OpenCode pairs (`j1`, `fa1`, `ag8`, `lim1`, `lim1tr`, `sub3`, `ctx1`, `np5`), fixes `w4` `expected_tie: true`, clarifies prompts for `k1`, `k2`, `p1`, `ctx1`, `np5`, and adds the salient Step 1 `Context > 512k tokens` pointer plus the Step 3 read-only `W` clarification (`SKILL.md` 78,504 bytes, ceiling 79,000; 30-eval cold-run backlog in `evals/routing/results/iteration-61/coldrun-list.md`). Iteration-59 refreshed benchmarks (MLCR-AA new scale, Elo drift, Arena Agent 12 Dec scores/cost p50, Vals TB 4.0, ARC-AGI-2). Iteration-58 added `subagents:` and `Orchestrator:` suffixes (SUB1/SUB3/SUB4) and 4 new evals (**84 total**). Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -473,7 +473,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-59** (15 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-61** (15 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map
