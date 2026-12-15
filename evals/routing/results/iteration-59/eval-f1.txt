@@ -1,0 +1,9 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: Sonnet 5.5 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+MiMo-V2.6-Flash: its Zen free twin opencode/mimo-v2.6-flash-free (same model, zero allowance, 200k / 32k) stands in while the offer lasts.
+```

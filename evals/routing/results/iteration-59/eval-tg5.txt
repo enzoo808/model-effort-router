@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh
+Antigravity: use Claude — the work needs Claude Code preview tools Antigravity cannot start (TG1).
+OpenCode: use Claude — the preview-tool screenshots need Claude Code-only means no Go model has.
+Evidence: The screenshot phase needs Claude-only means (TG1): OpenCode and Antigravity decline, Claude takes the badge.
+```

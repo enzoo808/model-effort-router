@@ -1,0 +1,8 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: Sonnet 5.5 · effort: high
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 GLM-5.3 · effort: max
+Evidence: Printing cannot be undone (R=3); Hydrogen high leads on Omniscience v1.1 hallucination (8.7% against Sonnet 63.6%) while accuracy ties within 1.05: low-confidence.
+Do not apply without human review.
+```

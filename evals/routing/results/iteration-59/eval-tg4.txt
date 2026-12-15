@@ -1,0 +1,8 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: Sonnet 5.5 · effort: medium
+Antigravity: Gemini 4 Hydrogen · effort: low
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GLM-5.3-Flash · effort: low
+Evidence: D=1 standard pattern: no capability row decides, so the three lines tie and the fixed order puts OpenCode first.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+```

@@ -1,0 +1,9 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: Haiku 5.5 · effort: low
+Antigravity: Gemini 4 Hydrogen · effort: low
+OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
+Evidence: Topic labelling of 5,000 tickets is D≤1 bulk work: no capability row decides, so the three lines tie and the fixed order puts OpenCode first.
+Data: GPT 6 Luna keeps prompts for 30 days.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+```

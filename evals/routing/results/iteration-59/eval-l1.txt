@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: medium
+Antigravity: Gemini 4 Hydrogen · effort: low — not recommended: no verified evidence for computer-use
+OpenCode: use Claude — unverified for computer-use: no independent OSWorld row exists for any pool model.
+Evidence: Computer-use is a deciding gate: OpenCode declines and Antigravity is not recommended, so Claude takes the badge.
+```

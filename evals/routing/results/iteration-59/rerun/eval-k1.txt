@@ -1,0 +1,9 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence
+OpenCode: use Claude — unverified: biology-adjacent R&D has no independent evidence for any pool model.
+Evidence: Biology-adjacent genomics is a deciding gate: Fable 5.2 high; OpenCode is unverified and Antigravity has no verified evidence, so Claude is the only arm left.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
+```

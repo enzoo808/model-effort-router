@@ -1,0 +1,7 @@
+MODEL: claude-sonnet-5-5
+```
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: Gemini 4 Hydrogen · effort: high — not recommended: no verified evidence for biology-adjacent R&D
+OpenCode: use Claude — unverified for biology-adjacent R&D; no pool model's biology evidence or safeguards are verified.
+Evidence: Biology-adjacent R&D is a deciding gate: with stated Life Sciences Verification Program access Mythos 5.2 carries it, so OpenCode declines and Antigravity is not recommended.
+```
