@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "skill" / "opencode-evidence.json"
 MODELS_DEV_URL = "https://models.dev/api.json"
 GO_CONSOLE_URL = "https://opencode.ai/console/go"
-AA_1214_URL = "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214"
+AA_1214_URL = "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
 UA = {"User-Agent": "Mozilla/5.0"}
 
 

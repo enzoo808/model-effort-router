@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--63-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/politika-iteration--64-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-78-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
@@ -221,6 +221,7 @@ Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
 Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
 ```
 
@@ -236,8 +237,9 @@ Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku pe
 Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
 ⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
 Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high
-OpenCode: #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 ```
 
@@ -363,14 +365,14 @@ Plugin skill'leri plugin adıyla ad alanına girer; kurulumdan sonra skill yeni 
 
 | Katman | Modeller | Rol |
 |---|---|---|
-| **Yol alınabilir** — varsayılan çiftler | Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | Kotayla ayda 88–2.000 görev (pay %2 tavanının altında — VR1; Muse Ember 1.1 Meta Coğrafi Kullanım Politikası ile bölge sınırlı, Türkiye erişimi doğrulanmadı) |
+| **Yol alınabilir** — varsayılan çiftler | Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | Kotayla ayda 88–2.000 görev (pay %2 tavanının altında — VR1; Muse Ember 1.1 Meta Coğrafi Kullanım Politikası ile bölge sınırlı, Zen ücretsiz ikizi `opencode/muse-ember-1.1-free` 1M / 270k) |
 | **Yalnızca gizli olmayan iş** | Muse Spark 1.3 100 | İşin gizli olmadığını söylersen sunulur — promptlar üzerinde eğitilir (Go eğitim uç noktalarını varsayılan olarak engeller) |
 | **Premium** — yalnızca yükseltme | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 23 | Kotayla ayda 4–40 görev (VR1 tavanının üstünde — Kimi K3.1 Pro %2,5); yönlendirilen çiftte asla yok, yalnızca bildirilen bir yetersizlikten sonra `#2` |
 | **Gemini (GM1)** — kaplama | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (eğitimde kullanılmaz — docs/go, 1 Ara 2026), varsayılan olarak açık: altı satırda `D = 3` / `R = 3` için `#1` ve `D = 2` yetersizlik sonrası `#2`, `D ≤ 2` ve `R ≤ 2`'de asla değil; USD 15 limit (Go konsolu, 3 Ara 2026, ≈ 12 görev/ay, ~%8,3 pay) |
 | **Puanlanmamış** — asla seçilmez | Qwen3.8 Flash | Bu ad altındaki her satır "Qwen3.8-Flash-Next", farklı bir açık ağırlıklı model; `n/p` |
 | **Baskın olunan** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Puanlanır ve izlenir; hiçbir satır bunları üretmez |
 
-> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash ve Muse Ember 1.1 `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (DeepSeek `high` sunulur, asla yazılmaz). DeepSeek'in limiti USD 100'dür (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go konsolu ve Zen'in ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free`, sıfır kota, 200k / 32k) artık ikisi de **1214** sürümünü sunuyor (16 Ara 2026); tam 1214 benchmark kapsamı (AA TB 4.0, Vals TB 4.0, Arena 1214) henüz yayımlanmadığından router'ın andığı her DeepSeek rakamı **1017** sürümü (`measured_revision`) olarak etiketli kalır.
+> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash ve Muse Ember 1.1 `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (DeepSeek `high` sunulur, asla yazılmaz). DeepSeek'in limiti USD 100'dür (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go konsolu ve Zen'in ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free`, sıfır kota, 200k / 32k) ikisi de **1214** sürümünü sunuyor (17 Ara 2026): AA'nın `/models/deepseek-v4-1-flash` (`Max`, II 40.6 @ USD 0.86 AA liste fiyatı, TB 4.1 %53.0, Omni v1.1 halüsinasyon %64.2), Vals TB 4.1 (%44.95) ve resmî TB 4.1 (%57.0) **1214** kullanır; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2 ve Arena Agent (`588 görev/ay`) **1017** yedeklemesinde kalır.
 
 ## Kontrol edebileceğiniz kanıtlar
 
@@ -383,7 +385,7 @@ Plugin skill'leri plugin adıyla ad alanına girer; kurulumdan sonra skill yeni 
 - **Zapier AutomationBench 1.5.3 (`pass^5`).** 9 Aralık 2026'da alındı; ikinci `workflow-automation` ankrajı. Sonnet 5.5 `pass^5`: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).
 - **Arena — Agent Arena, 15 Aralık 2026** (HF veri kümesi, maliyet p50): tek anlık görüntü, 24 puanlanan model için bilgilendirici `tasks/mo` sütununu yeniler (`Muse Ember 1.1` USD 0.03 p50 → 2.000 görev/ay, VR1 katman B dahil); mevcut katman değişmedi, Kimi K3.1 Pro 40 görev / %2,5 ile Premium kalır.
 - **Bağımsız kaynaklar yönü belirler:** Artificial Analysis, DeepSWE v1.1 (hata payıyla), Agent Arena, Vals, FrontierSWE v2, ARC-AGI, Gray Swan. Bir sağlayıcının aynı rakamı yeniden anması iki değil, bir sayıdır. **Yön için uyumlu iki bağımsız ölçüm gerekir**; tek bir ölçüm yalnızca `R = 3`'te karar verir. Efor basamakları arasında enterpolasyon yok; `n/p` bir cevaptır; AA Elo aralıkları eşitliği çözer; toplam endeks yalnızca verimlilik eşitlik bozmasına izin verir.
-- **Sürüm nöbeti:** Go konsolu ve Zen'in `DeepSeek V4.1 Flash 1214 Free` ikizi artık ikisi de **1214** sürümünü sunuyor (16 Ara 2026). Tam 1214 benchmark kapsamı (TB 4.0, Arena 1214) henüz yayımlanmadığından router'ın andığı her DeepSeek rakamı **1017** sürümü (`measured_revision`) olarak etiketli kalır; `scripts/revision_watch.py` 1214 ölçümlerini izler (ağ ister, CI'da değil).
+- **Sürüm nöbeti:** Go konsolu ve Zen'in `DeepSeek V4.1 Flash 1214 Free` ikizi ikisi de **1214** sürümünü sunuyor (17 Ara 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 ve resmî TB 4.1 yayımlanan yerlerde **1214** kullanır; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2 ve Arena Agent **1017** yedeklemesini korur (`scripts/revision_watch.py` eksik 1214 çıpalarını izler, ağ ister, CI'da değil).
 
 Ham sayılar [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`skill/opencode-evidence.json`](skill/opencode-evidence.json) ve [`skill/reference.md`](skill/reference.md) içindedir. Bunlar denetim verisidir ve yönlendirmek için **asla yüklenmez**; bu da bir yönlendirme çağrısının token maliyetini düşük tutar.
 
@@ -406,7 +408,7 @@ python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe 
 
 Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 78 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (16 Aralık 2026, iteration-63):** Iteration-63, 16 Aralık Go ve benchmark yenilemesini uygular: **Muse Ember 1.1** 24. puanlı model olarak eklenir (Go USD 60 tavan, AA II v5.0.2 40.8 @ USD 0.0773, Vals TB 4.0 %45.96, Arena 15 Ara USD 0.03 p50 → **2.000 görev/ay**, VR1 katman B, Meta Coğrafi Kullanım Politikası bölge sınırı — Türkiye erişimi doğrulanmadı; 20 VR1 hücresinin 19'una + `D ≤ 1` girer, 4 rozet ikincisi güncellenir, 0 ilk-kol değişimi), DeepSeek ücretsiz ikizi her yerde **`DeepSeek V4.1 Flash 1214 Free`** olarak güncellenir (Go ile aynı 1214 sürümü, 200k / 32k; rakamlar tam 1214 kapsamı gelene kadar 1017 etiketli kalır), 21 AA farkı ve 15 Aralık Arena anlık görüntüsü uygulanır, `deepseek-v4.1-flash-fast` ve `gemini-decision-2` asla seçilmez olarak kaydedilir ve 2 Ember evali eklenir (`em1`, `em2` → **toplam 78**; `SKILL.md` 77.215 bayt, tavan 79.000; soğuk koşu listesi `evals/routing/results/iteration-63/coldrun-list.md`). Iteration-62 sağlayıcı günlük-süresi kapılarını kaldırdı. Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
+**Durum (17 Aralık 2026, iteration-64):** Iteration-64, AA'nın DeepSeek 1214 watch slug'ını (`artificialanalysis.ai/models/deepseek-v4-1-flash`, HTTP 200) düzeltir ve 13 AA çıpasını + Vals TB 4.1 (%44.95) + resmî TB 4.1 (%57.0) **1214**'e günceller (II v5.0.2 40.6 @ USD 0.86 AA liste fiyatı, 230 t/s, Briefcase 1635.82, MLCR %32.2, Omni halüsinasyon %64.2 — olgusal-hatırla kapısı korunur), TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier ve Arena'yı (`USD 0.17` p50 → `588 görev/ay`) **1017** yedeklemesinde tutar; **7 VR1 temel çiftini**, **4 CF1 rozet hücresini** (1 ilk-kol değişimi: `long-context` `D=3 R=3` → `OC =`) ve **21** çift/eşitlik/güven altın örneğini taşır; **Muse Ember 1.1** bölge erişimini doğrular (doğrulanmamış Türkiye notu kalkar) ve Zen ücretsiz ikizi `opencode/muse-ember-1.1-free` için **Adım 7 kural 16**'yı ekler (1M / 270k, eğitimde kullanılmaz; **35** ek otomatik-satır altını + `np3` ad düzeltmesi → **78** eval'den **57** değişen; `SKILL.md` 78.583 bayt, tavan 79.000; birleşik soğuk koşu listesi `evals/routing/results/iteration-64/coldrun-list.md`). Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -474,7 +476,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-63** (16 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 16 Ara 2026'da yenilendi); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-64** (17 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 17 Ara 2026'da yenilendi); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası
