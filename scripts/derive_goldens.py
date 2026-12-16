@@ -103,8 +103,13 @@ A1_OC_PREM = {
     "knowledge-work": "Qwen3.8 Max",
 }
 STEP1_OC_GATES = ("high-volume", "bulk-gate", "bulk gate", "latency row", "factual-recall")
-DS_LINE = "DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri)."
+DS_LINE = ("DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); "
+           "its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, "
+           "same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.")
 DS_NOTE = "peak hours cost 2×"
+EMBER_LINE = ("Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free "
+              "(same model, zero allowance, 1M / 270k) stands in while the offer lasts.")
+EMBER_NOTE = "opencode/muse-ember-1.1-free"
 GM1_LINE = ("Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; "
             "limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.")
 GM1_NOTE = "opencode-go/gemini-4-argon"
@@ -275,13 +280,23 @@ def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, w
             lines = [ln for ln in lines if not ln.startswith("DeepSeek V4.1 Flash:")]
         has_gm = any(ln.startswith("Gemini 4 Argon:") for ln in lines)
         if "Gemini 4 Argon" in item["expected_opencode"] and not has_gm:
-            # insert after DeepSeek line (if present) else after Evidence:
+            # insert after DeepSeek/Ember line (if present) else after Evidence:
             ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
                        next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:")))
             lines.insert(ins, GM1_LINE)
         elif "Gemini 4 Argon" not in item["expected_opencode"] and has_gm:
             lines = [ln for ln in lines if not ln.startswith("Gemini 4 Argon:")]
         idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
+    # Step 7 rule 16: sync Muse Ember 1.1 Zen free-twin auto line on every matching golden
+    has_em = any(ln.startswith("Muse Ember 1.1:") for ln in lines)
+    if "Muse Ember 1.1" in item["expected_opencode"]:
+        if not has_em:
+            ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
+                       next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:")))
+            lines.insert(ins, EMBER_LINE)
+    elif has_em:
+        lines = [ln for ln in lines if not ln.startswith("Muse Ember 1.1:")]
+    idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     lines[idx["Claude:"]] = lines[idx["Claude:"]].split(" · subagents:")[0] + (SUB1_SUF if want_sub1 else "")
     kind, val = dec["ag"]
     if kind == "model":
@@ -360,6 +375,13 @@ def build() -> tuple[dict, list[str]]:
                 notes.append(GM1_NOTE)
             elif "Gemini 4 Argon" not in oc and GM1_NOTE in notes:
                 notes.remove(GM1_NOTE)
+            item["expected_notes"] = notes
+        notes = list(item.get("expected_notes") or [])
+        if "Muse Ember 1.1" in item["expected_opencode"] and EMBER_NOTE not in notes:
+            notes.append(EMBER_NOTE)
+            item["expected_notes"] = notes
+        elif "Muse Ember 1.1" not in item["expected_opencode"] and EMBER_NOTE in notes:
+            notes.remove(EMBER_NOTE)
             item["expected_notes"] = notes
         for k, v in exp.items():
             item[k] = v

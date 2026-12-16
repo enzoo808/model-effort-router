@@ -55,18 +55,48 @@
       "console_label": "DeepSeek V4.1 Flash 1214",
       "served_revision": "1214",
       "served_since": "2026-12-14",
-      "measured_revision": "1017",
+      "measured_revision": "1214 (partial; 1017 fallback)",
       "measured_sources": {
-        "aa": "artificialanalysis.ai/models/deepseek-v4-1-flash-1017 (read 2026-11-11, re-checked 2026-12-16; 1214 slug 404; AA published 1214 Max at /models/deepseek-v4-1-flash on 2026-12-14 without TB 4.0/GDPval/LCR/MMMU-Pro; STOP-RULE: kept at 1017 until TB 4.0 + Arena 1214 publish)",
-        "vals": "vals.ai Terminal-Bench 4.0 (Updated 2026-11-19; 1017 build)",
-        "arena": "lmarena-ai/leaderboard-dataset agent snapshot 2026-12-15 ('DeepSeek-V4.1-Flash-20261017 (Max)', USD 0.17 p50)"
+        "aa": "artificialanalysis.ai/models/deepseek-v4-1-flash ('DeepSeek V4.1 Flash 1214 (Max)', rel 2026-12-14, v5.0.2, read 2026-12-17: II 40.64 @ USD 0.8575/task [AA list price 0.30/1.20, 208k out toks/task], 229.6 tok/s, TTFT 0.81s, first-answer-token 27.39s, TB 4.1 53.0%, FC 2.0 28.4%, HLE-D 33.1%, CritPt2 42.0%, TB-Sci 30.5%, Omni v1.1 -0.5 / 38.8% / 64.2%, AutoB 73.4%, Briefcase 1635.82 [1625.16, 1646.74], MLCR 32.2%, GDP.pdf 22.8%); 1017 fallback (nearest same-family measurement) on /models/deepseek-v4-1-flash-1017 (deprecated): TB 4.0 33.8%, GDPval-AA 1745.77 [1724.98, 1766.56], LCR 82.7%, MMMU-Pro 80.6%, SciCode 55.9%, HLE 43.3%, CritPt 24.0%",
+        "vals": "vals.ai/benchmarks/terminal-bench-4-1 (Updated 2026-12-14, read 2026-12-17: 1214 at 44.95% @ USD 0.68); vals.ai/benchmarks/terminal-bench-4 (Updated 2026-12-09, read 2026-12-17: no 1214 row, 1017 fallback 31.82% @ USD 0.54)",
+        "arena": "lmarena-ai/leaderboard-dataset agent snapshot 2026-12-15 (read 2026-12-17: no 1214 row; 1017 fallback 'DeepSeek-V4.1-Flash-20261017 (Max)', -0.44%, USD 0.1661 p50 -> 588 tasks/mo)",
+        "arc_agi_2": "arcprize.org/leaderboard v2_Semi_Private (read 2026-12-17: no 1214 row; 1017 fallback 78.06%)",
+        "zapier": "zapier.com/benchmarks AutomationBench 1.5.3 pass^5 (read 2026-12-17: 14.0%, 1017 fallback)",
+        "official_tb_4_1": "terminal-bench.ai (read 2026-12-17: DeepSeek V4.1 Flash 1214 Max 57.0% +-3.6, n=330)"
       },
       "watch": [
-        "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214",
-        "vals.ai",
-        "terminal-bench.ai"
+        "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+        "https://www.vals.ai/benchmarks/terminal-bench-4",
+        "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "https://arcprize.org/leaderboard"
       ],
-      "zen_free_twin": "opencode/deepseek-v4.1-flash-free ('DeepSeek V4.1 Flash 1214 Free', canonical deepseek/deepseek-v4.1-flash-1214, USD 0/0, 200k ctx / 32k out; verified 2026-12-16 on opencode.ai/zen/v1/models and models.dev/api.json)"
+      "zen_free_twin": "opencode/deepseek-v4.1-flash-free ('DeepSeek V4.1 Flash 1214 Free', canonical deepseek/deepseek-v4.1-flash-1214, USD 0/0, 200k ctx / 32k out; verified 2026-12-17 on opencode.ai/zen/v1/models and models.dev/api.json)",
+      "anchor_revisions": {
+        "AA Intelligence Index v5.0.2": "1214 (Max, AA live 2026-12-17: 40.64 @ USD 0.8575 AA list price)",
+        "AA Terminal-Bench 4.1": "1214 (Max, AA live 2026-12-17: 53.0%)",
+        "AA FrontierCode-AA 2.0": "1214 (Max, AA live 2026-12-17: 28.4%)",
+        "AA-HLE-Diamond": "1214 (Max, AA live 2026-12-17: 33.1%)",
+        "AA-CritPt v2 (Hard)": "1214 (Max, AA live 2026-12-17: 42.0%)",
+        "AA-Terminal-Bench-Science 0.1": "1214 (Max, AA live 2026-12-17: 30.5%)",
+        "AA-Omniscience v1.1 index": "1214 (Max, AA live 2026-12-17: -0.5)",
+        "AA-Omniscience v1.1 accuracy": "1214 (Max, AA live 2026-12-17: 38.8%)",
+        "AA-Omniscience v1.1 hallucination rate (lower better)": "1214 (Max, AA live 2026-12-17: 64.2%)",
+        "AA AutomationBench": "1214 (Max, AA live 2026-12-17: 73.4%)",
+        "AA-Briefcase": "1214 (Max, AA live 2026-12-17: 1635.82 [1625.16, 1646.74])",
+        "MLCR-AA": "1214 (Max, AA live 2026-12-17: 32.2%)",
+        "GDP.pdf": "1214 (Max, AA live 2026-12-17: 22.8%)",
+        "AA Terminal-Bench 4.0": "1017 (fallback: nearest same-family measurement; terminalBench40 n/p on 1214)",
+        "Terminal-Bench 4.0 (Vals)": "1017 (fallback: nearest same-family measurement; no 1214 row on vals.ai 2026-12-17)",
+        "Arena Agent Arena (net outcome vs avg model, %)": "1017 (fallback: nearest same-family measurement; HF 2026-12-15 lists 20261017 only)",
+        "ARC-AGI-2": "1017 (fallback: nearest same-family measurement; no 1214 row on arcprize.org 2026-12-17)",
+        "GDPval-AA (Elo)": "1017 (fallback: nearest same-family measurement; gdpval n/p on 1214)",
+        "AA-LCR": "1017 (fallback: nearest same-family measurement; lcr n/p on 1214)",
+        "AA-MMMU-Pro (multimodal)": "1017 (fallback: nearest same-family measurement; mmmuPro n/p on 1214)",
+        "AA-SciCode": "1017 (fallback: nearest same-family measurement; scicode n/p on 1214)",
+        "AA-HLE": "1017 (fallback: nearest same-family measurement; hle n/p on 1214)",
+        "CritPt": "1017 (fallback: nearest same-family measurement; critpt n/p on 1214)",
+        "Zapier AutomationBench 1.5.3 (pass^5)": "1017 (fallback: nearest same-family measurement; unchanged on zapier.com 2026-12-17)"
+      }
     },
     "GPT 6 Luna": {
       "go_id": "gpt-6-luna",
@@ -157,7 +187,8 @@
         "vals": "vals.ai/benchmarks/terminal-bench-4 (Updated 2026-12-09: 45.96% @ USD 0.12) and terminal-bench-4-1 (44.95%)",
         "arena": "lmarena-ai/leaderboard-dataset agent snapshot 2026-12-15 ('Muse Ember 1.1 (Max)', +1.81% ±3.08, p50 USD 0.0300, 9,434 sessions)"
       },
-      "note": "Meta proprietary; Go cap USD 60 / 41,200 reqs per 5h (Go Plus USD 240 / 165,000; Teams USD 65); USD 0.07/0.35 per 1M, cache read 0.002; 1,048,576 ctx / 270,000 out; text+image+video+pdf; efforts minimal|low|medium|high|xhigh|max; training: false; Limited regions per Meta's Geographic Use Policy (Türkiye availability unverified)."
+      "note": "Meta proprietary; Go cap USD 60 / 41,200 reqs per 5h (Go Plus USD 240 / 165,000; Teams USD 65); USD 0.07/0.35 per 1M, cache read 0.002; 1,048,576 ctx / 270,000 out; text+image+video+pdf; efforts minimal|low|medium|high|xhigh|max; training: false; Limited regions per Meta's Geographic Use Policy.",
+      "zen_free_twin": "opencode/muse-ember-1.1-free ('Muse Ember 1.1 Free', canonical meta/muse-ember-1.1, USD 0/0, 1,048,576 ctx / 270,000 out, not used for model training per opencode.ai/docs/zen; verified 2026-12-17 on opencode.ai/zen/v1/models and models.dev/api.json)"
     }
   },
   "iteration_45": {
@@ -390,7 +421,7 @@
         "MiniMax M4": 43.7,
         "Hy4": 32.7,
         "MiMo-V2.6-Pro": 15.2,
-        "DeepSeek V4.1 Flash": 25.3,
+        "DeepSeek V4.1 Flash": 33.1,
         "GLM-5.3-Flash": 18.2,
         "Gemini 4 Argon": 56.7,
         "GLM-5.3": 17.9,
@@ -398,6 +429,9 @@
         "Claude Sonnet 5.5": 33.8,
         "Gemini 3.8 Flash": 33.1,
         "Muse Ember 1.1": 29.0
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA-CritPt v2 (Hard)": {
@@ -416,7 +450,7 @@
         "MiniMax M4": 49.0,
         "Hy4": 39.0,
         "MiMo-V2.6-Pro": 34.0,
-        "DeepSeek V4.1 Flash": 25.0,
+        "DeepSeek V4.1 Flash": 42.0,
         "GLM-5.3-Flash": 24.5,
         "Gemini 4 Argon": 52.5,
         "GLM-5.3": 33.5,
@@ -424,6 +458,9 @@
         "Claude Sonnet 5.5": 51.5,
         "Gemini 3.8 Flash": 46.5,
         "Muse Ember 1.1": 46.5
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA-Terminal-Bench-Science 0.1": {
@@ -441,7 +478,7 @@
         "MiniMax M4": 43.3,
         "Hy4": 12.9,
         "MiMo-V2.6-Pro": 5.7,
-        "DeepSeek V4.1 Flash": 12.9,
+        "DeepSeek V4.1 Flash": 30.5,
         "GLM-5.3-Flash": 4.8,
         "MiMo-V2.6-Flash": 4.3,
         "Gemini 4 Argon": 52.9,
@@ -449,6 +486,9 @@
         "Claude Opus 5.5": 61.9,
         "Claude Sonnet 5.5": 34.3,
         "Muse Ember 1.1": 27.1
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA Intelligence Index v5.0.2": {
@@ -464,7 +504,7 @@
         "MiniMax M4": 46.7,
         "Hy4": 34.6,
         "MiMo-V2.6-Pro": 29.9,
-        "DeepSeek V4.1 Flash": 32.4,
+        "DeepSeek V4.1 Flash": 40.6,
         "GLM-5.3-Flash": 27.7,
         "MiMo-V2.6-Flash": 26.8,
         "Gemini 4 Argon": 50.5,
@@ -473,6 +513,9 @@
         "Claude Sonnet 5.5 xhigh": 49.9,
         "Claude Opus 5.5 xhigh": 57.5,
         "Muse Ember 1.1": 40.8
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA Terminal-Bench 4.1": {
@@ -490,12 +533,15 @@
         "MiniMax M4": 56.1,
         "Hy4": 37.9,
         "MiMo-V2.6-Pro": 35.4,
-        "DeepSeek V4.1 Flash": 32.3,
+        "DeepSeek V4.1 Flash": 53.0,
         "GLM-5.3-Flash": 32.8,
         "Gemini 4 Argon": 58.1,
         "Claude Sonnet 5.5 xhigh": 56.6,
         "Claude Opus 5.5 xhigh": 59.6,
         "Muse Ember 1.1": 54.0
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA FrontierCode-AA 2.0": {
@@ -513,7 +559,7 @@
         "MiniMax M4": 32.9,
         "Hy4": 31.2,
         "MiMo-V2.6-Pro": 24.0,
-        "DeepSeek V4.1 Flash": 28.2,
+        "DeepSeek V4.1 Flash": 28.4,
         "GLM-5.3-Flash": 17.2,
         "Gemini 4 Argon": 25.7,
         "GLM-5.3": 21.6,
@@ -521,6 +567,9 @@
         "Claude Sonnet 5.5 xhigh": 35.6,
         "Claude Opus 5.5 xhigh": 44.2,
         "Muse Ember 1.1": 29.7
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA-Omniscience v1.1 index": {
@@ -538,7 +587,7 @@
         "MiniMax M4": 16.4,
         "Hy4": 5.4,
         "MiMo-V2.6-Pro": -4.5,
-        "DeepSeek V4.1 Flash": 0.9,
+        "DeepSeek V4.1 Flash": -0.5,
         "GLM-5.3-Flash": 0.7,
         "Gemini 4 Argon": 46.1,
         "GLM-5.3": 6.0,
@@ -547,6 +596,9 @@
         "Claude Sonnet 5.5 xhigh": 20.6,
         "Claude Opus 5.5 xhigh": 43.1,
         "Muse Ember 1.1": 6.8
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA-Omniscience v1.1 accuracy": {
@@ -566,10 +618,13 @@
         "GLM-5.3": 32.3,
         "GLM-5.3-Flash": 28.2,
         "MiMo-V2.6-Flash": 27.2,
-        "DeepSeek V4.1 Flash": 39.6,
+        "DeepSeek V4.1 Flash": 38.8,
         "Gemini 4 Argon": 48.3,
         "Hy4": 50.0,
         "Muse Ember 1.1": 25.0
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA-Omniscience v1.1 hallucination rate (lower better)": {
@@ -587,7 +642,7 @@
         "MiniMax M4": 41.6,
         "Hy4": 89.1,
         "MiMo-V2.6-Pro": 60.2,
-        "DeepSeek V4.1 Flash": 64.1,
+        "DeepSeek V4.1 Flash": 64.2,
         "GLM-5.3-Flash": 38.3,
         "Gemini 4 Argon": 4.3,
         "GLM-5.3": 38.9,
@@ -596,6 +651,9 @@
         "Claude Sonnet 5.5 xhigh": 61.7,
         "Claude Opus 5.5 xhigh": 65.0,
         "Muse Ember 1.1": 24.2
+      },
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
       }
     },
     "AA Terminal-Bench 4.0": {
@@ -639,7 +697,7 @@
         "DeepSeek V4.1 Flash": 26.8
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)",
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       }
@@ -781,7 +839,7 @@
         "Muse Ember 1.1": 3.08
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "Arena row 'DeepSeek-V4.1-Flash-20261017 (Max)' = the 1017 build",
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)",
         "Claude Opus 5.5": "Max rung ($7.93); High rung is separate ($2.38, 18.12%); XHigh n/p",
         "Claude Sonnet 5.5": "Max rung ($4.91); High rung is separate ($1.01, 11.09%); XHigh n/p",
         "Claude Haiku 5.5": "High rung ($0.15)",
@@ -1011,7 +1069,7 @@
         "DeepSeek V4.1 Flash": 39.2
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)"
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
     "CritPt": {
@@ -1051,7 +1109,7 @@
         "DeepSeek V4.1 Flash": 14.3
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)"
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
     "ARC-AGI-2": {
@@ -1081,7 +1139,8 @@
         "max": 91.67
       },
       "revision_notes": {
-        "Claude Opus 5.5": "arcprize.org/leaderboard (verified 2026-12-09): card headline 93.33% is High; XHigh is 92.50% (router D=3 Opus rung); Max is 91.67% (M1 rung; old 91.7 figure). Anchor points at xhigh (92.5)."
+        "Claude Opus 5.5": "arcprize.org/leaderboard (verified 2026-12-09): card headline 93.33% is High; XHigh is 92.50% (router D=3 Opus rung); Max is 91.67% (M1 rung; old 91.7 figure). Anchor points at xhigh (92.5).",
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
     "GDPval-AA (Elo)": {
@@ -1116,7 +1175,7 @@
         "DeepSeek V4.1 Flash": 1600
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)",
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)",
         "_dates": "1017 and MiMo-V2.6-Pro re-read 2026-11-11 (the 11 Nov MiMo value is 1692.05 against the stored 1686: Elo drift); other rows are the 6 Oct / 10 Nov reads"
       },
       "ci_95": {
@@ -1158,7 +1217,7 @@
         "Claude Opus 5.5": 1790.4,
         "Claude Sonnet 5.5": 1804.35,
         "Claude Haiku 5.5": 1567.27,
-        "DeepSeek V4.1 Flash": 1570.42,
+        "DeepSeek V4.1 Flash": 1635.82,
         "Qwen4 Max": 1678.79,
         "Hy4": 1442.8,
         "Muse Ember 1.1": 1568.3
@@ -1168,15 +1227,15 @@
         "DeepSeek V4.1 Flash": 1420
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)",
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)",
         "_dates": "1017 and MiMo-V2.6-Pro re-read 2026-11-11 (MiMo 1511.68 against the stored 1516); other rows are earlier reads; Elo drifts a few points as models are added",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       },
       "ci_95": {
         "DeepSeek V4.1 Flash": [
-          1560.41,
-          1580.42
+          1625.16,
+          1646.74
         ],
         "MiMo-V2.6-Pro": [
           1503.15,
@@ -1298,7 +1357,7 @@
         "Claude Sonnet 5.5": 71.8,
         "Claude Haiku 5.5": 35.4,
         "Kimi K3.1 Pro": 73.3,
-        "DeepSeek V4.1 Flash": 66.6,
+        "DeepSeek V4.1 Flash": 73.4,
         "Qwen4 Max": 72.6,
         "Hy4": 65.6,
         "Muse Ember 1.1": 71.6
@@ -1311,7 +1370,7 @@
         "DeepSeek V4.1 Flash": 68.9
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)",
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       }
@@ -1402,7 +1461,7 @@
         "DeepSeek V4.1 Flash": 84.0
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)"
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
     "MLCR-AA": {
@@ -1421,7 +1480,7 @@
         "Muse Spark 1.3": 13.9,
         "GLM-5.3-Flash": 11.7,
         "MiMo-V2.6-Flash": 11.7,
-        "DeepSeek V4.1 Flash": 26.7,
+        "DeepSeek V4.1 Flash": 32.2,
         "GPT 6 Luna": 26.1,
         "Qwen3.8 Max": 20.0,
         "MiniMax M3": 4.4,
@@ -1458,7 +1517,10 @@
           "DeepSeek V4.1 Flash": 22.8
         }
       },
-      "note": "New MLCR-AA scale (re-read 2026-12-15 across all three arms; Qwen3.8 Flash and DeepSeek V4 Pro are n/p). Old-scale rows moved to `retired`."
+      "note": "New MLCR-AA scale (re-read 2026-12-15 across all three arms; Qwen3.8 Flash and DeepSeek V4 Pro are n/p). Old-scale rows moved to `retired`.",
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+      }
     },
     "AA-Omniscience Index": {
       "tags": [
@@ -1563,7 +1625,7 @@
         "DeepSeek V4.1 Flash": 51.9
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)"
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
     "GDP.pdf": {
@@ -1593,7 +1655,7 @@
         "Claude Sonnet 5.5": 25.8,
         "Claude Haiku 5.5": 20.8,
         "Kimi K3.1 Pro": 31.4,
-        "DeepSeek V4.1 Flash": 17.2,
+        "DeepSeek V4.1 Flash": 22.8,
         "Qwen4 Max": 26.2,
         "Hy4": 21.6,
         "Muse Ember 1.1": 27.4
@@ -1606,7 +1668,7 @@
         "DeepSeek V4.1 Flash": 12.8
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)",
+        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       }
@@ -1636,7 +1698,7 @@
         "DeepSeek V4.1 Flash": 77.0
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1017 revision, AA live data 2026-11-11 (Max rung)"
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
     "Gray Swan IPI (prompt-injection attack success, 15 attempts; lower better)": {
@@ -1692,7 +1754,7 @@
         "DeepSeek V4.1 Flash": 19.7
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "Vals row 'DeepSeek V4.1 Flash 1017'",
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)",
         "Qwen3.8 Max": "row 'Qwen 3.8 Max'; the separate '0902' row reads 38.89",
         "Qwen4 Max": "row 'Qwen 4 Max' (48.48); single revision, launched 2026-11-16",
         "Hy4": "row 'Hy4' (39.39); rung n/p (Vals states no rung); single revision"
@@ -1724,7 +1786,10 @@
         "Hy4",
         "MiMo-V2.6-Pro",
         "MiMo-V2.6-Flash"
-      ]
+      ],
+      "revision_notes": {
+        "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
+      }
     }
   },
   "usage": {
@@ -5850,6 +5915,34 @@
           "evaluator": "Laude Institute / Stanford / Harbor",
           "harness": "vendor-agent",
           "agent_harness": "mini-swe-agent"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "DeepSeek V4.1 Flash 1214",
+          "rung_as_written": "max",
+          "score": 57.0,
+          "interval": "+-3.6",
+          "source_date": "2026-12-14",
+          "fetch_date": "2026-12-17",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Claude Code"
+        },
+        {
+          "source_url": "https://terminal-bench.ai/",
+          "benchmark": "Terminal-Bench",
+          "version": "4.1",
+          "model_as_written": "Muse Ember 1.1",
+          "rung_as_written": "xhigh",
+          "score": 47.3,
+          "interval": "+-3.6",
+          "source_date": "2026-12-07",
+          "fetch_date": "2026-12-17",
+          "evaluator": "Laude Institute / Stanford / Harbor",
+          "harness": "vendor-agent",
+          "agent_harness": "Muse Code"
         }
       ]
     },
@@ -7252,5 +7345,54 @@
       "Hy4 flash (AA II 24.3, TB 4.0 17.2%, Omni hall 92.4%, Vals 15.15%, new Arena 15 Dec -4.44% @ $0.0269 -> 3,718 tasks/mo) & MiniMax M3.1 Flash (AA II 29.1, TB 4.0 25.8%, Omni hall 93.7%, Arena -5.52% @ $0.2625 -> 76 tasks/mo): strictly dominated Tier D models already in NEVER_ON_LINE; left outside the 24-model pool",
       "muse-spark-1.2-contributor & muse-spark-1.3-contributor absent from /go/v1/models on 2026-12-16 while still listed on console/go and docs/go/: keep Muse Spark 1.3 Contributor in pool until console removes it"
     ]
+  },
+  "iteration_64": {
+    "date": "2026-12-17",
+    "scope": "DeepSeek V4.1 Flash 1214 partial refresh (AA /models/deepseek-v4-1-flash HTTP 200; fixed wrong -1214 watch slug), 13 AA anchors updated to 1214 + Vals TB 4.1 1214 (44.95%) + official TB 4.1 1214 (57.0%); 11 anchors stay labelled 1017 fallback (nearest same-family measurement). Ember region verified working (dropped 'Türkiye availability unverified'), added Step 7 rule 16 for Zen free twin opencode/muse-ember-1.1-free (1M/270k, not trained on).",
+    "deepseek_1214_aa": {
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "read_date": "2026-12-17",
+      "rung": "max",
+      "ii_v5_0_2": 40.6424,
+      "aa_cost_per_task_usd_list_price": 0.8575,
+      "aa_list_price_per_1m": [
+        0.3,
+        1.2
+      ],
+      "output_tokens_per_index_task": "208k (vs 139k on 1017)",
+      "tok_per_s": 229.6,
+      "ttft_s": 0.81,
+      "first_answer_token_s": 27.39,
+      "vals_tb_4_1": 44.95,
+      "vals_tb_4_1_cost_usd": 0.68,
+      "official_tb_4_1": 56.97
+    },
+    "deepseek_tasks_mo_sensitivity": {
+      "arena_1017_p50_usd": 0.1661,
+      "tasks_mo_at_1017": 588,
+      "threshold_for_share_eff_0_40": "tasks/mo >= 250 (p50 cost <= USD 0.40 on USD 100 cap)",
+      "at_plus_50pct": "USD 0.249 (or 0.255 from rounded 0.17) -> ~400 tasks/mo, share 0.25% -> stays at share_eff 0.40",
+      "at_plus_100pct": "USD 0.332 (or 0.34 from rounded 0.17) -> ~301 tasks/mo, share 0.33% -> stays at share_eff 0.40"
+    },
+    "factual_recall_gate": "kept: DeepSeek 1214 hallucinates 64.2% at max (AA Omniscience v1.1, vs GLM-5.3-Flash 38.3% and Ember 24.2%)",
+    "ember_zen_free_twin": {
+      "id": "opencode/muse-ember-1.1-free",
+      "canonical": "meta/muse-ember-1.1",
+      "context_output": [
+        1048576,
+        270000
+      ],
+      "cost": [
+        0,
+        0
+      ],
+      "training": false,
+      "verified_date": "2026-12-17",
+      "sources": [
+        "https://opencode.ai/zen/v1/models",
+        "https://models.dev/api.json",
+        "https://opencode.ai/docs/zen"
+      ]
+    }
   }
 }

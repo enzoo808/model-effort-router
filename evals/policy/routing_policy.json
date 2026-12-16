@@ -1,7 +1,7 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-63",
-  "compiled": "2026-12-16",
+  "policy_version": "iteration-64",
+  "compiled": "2026-12-17",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
   "pool": {
@@ -474,12 +474,12 @@
     },
     "deep-reasoning": {
       "r_le_2": [
-        "Muse Ember 1.1",
-        "DeepSeek V4.1 Flash"
+        "DeepSeek V4.1 Flash",
+        "Muse Ember 1.1"
       ],
       "r_eq_3": [
-        "Muse Ember 1.1",
-        "DeepSeek V4.1 Flash"
+        "DeepSeek V4.1 Flash",
+        "Muse Ember 1.1"
       ]
     },
     "knowledge-work": {
@@ -495,11 +495,11 @@
     "workflow-automation": {
       "r_le_2": [
         "GLM-5.3-Flash",
-        "Muse Ember 1.1"
+        "DeepSeek V4.1 Flash"
       ],
       "r_eq_3": [
         "GLM-5.3-Flash",
-        "Muse Ember 1.1"
+        "DeepSeek V4.1 Flash"
       ]
     },
     "long-context": {
@@ -524,12 +524,12 @@
     },
     "science": {
       "r_le_2": [
-        "Muse Ember 1.1",
-        "DeepSeek V4.1 Flash"
+        "DeepSeek V4.1 Flash",
+        "Muse Ember 1.1"
       ],
       "r_eq_3": [
-        "Muse Ember 1.1",
-        "Hy4"
+        "DeepSeek V4.1 Flash",
+        "Muse Ember 1.1"
       ]
     },
     "doc-data-understanding": {
@@ -538,7 +538,7 @@
         "Muse Ember 1.1"
       ],
       "r_eq_3": [
-        "GPT 6 Luna",
+        "DeepSeek V4.1 Flash",
         "Muse Ember 1.1"
       ]
     },
@@ -582,7 +582,7 @@
       "A1-OC": "**A1-OC · escalation rung.** When the user states that an earlier OpenCode run fell short, `#2` becomes the premium model with the best consensus for the dominant capability — **GLM-5.3** for `agentic-code`, `terminal-tool`, `workflow-automation` and `research-synthesis` (on the `agentic-code` and `research-synthesis` right-hand columns where Argon is already `#1`, `#2` stays the row's former `#1` or GLM-5.3; no other premium model is named for that family); **Kimi K3.1 Pro** for `deep-reasoning`, `science`, `long-context` and `doc-data-understanding` (Kimi K3 has no AA v5 row, so there is no same-version comparison and `Evidence:` says `low-confidence`); **Qwen3.8 Max** for `knowledge-work` — except that **Gemini 4 Argon** takes `#2` on the six GM1 rows at `D = 2` with `R ≤ 2` (at `D = 3` or `R = 3` it is already `#1`), and **Grok 4.7** comes in elsewhere — and `Evidence:` names its cost (share of the monthly allowance per real agent task: about 10% for Kimi K3 and Qwen3.8 Max, Grok about 25%, Argon about 8.3%; Kimi K3.1 Pro about 2.5%). After a shortfall at `D ≥ 2` on `agentic-code`, `terminal-tool`, `deep-reasoning` or `knowledge-work` a cell whose first arm is OpenCode moves its badge to Claude — whatever the task's own depth; where Antigravity or Claude already leads, the shortfall changes nothing — and `Evidence:` carries no `low-confidence`, because the earlier run already showed the task is harder than the OpenCode pair handles; at `D = 3` also say the Claude line is stronger.",
       "H1": "**H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following`, `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.",
       "H2": "**H2 · Haiku escalation.** When the user says an earlier Haiku 5.5 run fell short, or asks for more care on work H1 would give Haiku, the Claude line becomes Sonnet 5.5 at its own `D` rung. Haiku's effort is never raised instead.",
-      "FR1": "**FR1 · free lane.** A free twin never gets its own pair slot: where its paid twin is already in the pair, one auto line (Step 7 rules 10 and 15) says to use the free twin while the offer lasts — zero allowance, does not train on prompts, free for a limited time with no end date published, context 200k / output 32k — and the paid model when the task exceeds those limits or the offer ends. Zen's proven twins: `opencode/deepseek-v4.1-flash-free` is `DeepSeek V4.1 Flash 1214 Free` (the same build Go serves; figures stay labelled 1017 until AA/Vals/Arena publish 1214) and `opencode/mimo-v2.6-flash-free` is MiMo-V2.6-Flash (same canonical id; the user states free models do not draw from the monthly limit). Every other free model is never selected: unmeasured (Hy4 flash Free, its only paid twin unrated; Flint 40B Free; SubQ Savant 1.4 Free, no paid twin), trains on prompts (Beam Contributor, Iceman Contributor Free, Big Pickle, Iceman Free, Seaglass, Tidepool), or NVIDIA trial terms (Nemotron 3.5 free endpoints); Jev 1.13 Free is a decision endpoint. `glm-5.3-flash-free`, `minimax-m3.1-flash-free` and `qwen4-max-free` left Zen (17–18 Nov), and MiniMax M3.1 Flash Free left Go (Go now lists the paid MiniMax M3.1 Flash, USD 20 cap — never selected, no independent row).",
+      "FR1": "**FR1 · free lane.** A free twin never gets its own pair slot: where its paid twin is already in the pair, one auto line (Step 7 rules 10, 15 and 16) says to use the free twin while the offer lasts — zero allowance, does not train on prompts, free for a limited time with no end date published, context 200k / output 32k (Ember 1M / 270k) — and the paid model when the task exceeds those limits or the offer ends. Zen's proven twins: `opencode/deepseek-v4.1-flash-free` is `DeepSeek V4.1 Flash 1214 Free` (the same build Go serves; 1214 where AA/Vals publish it, 1017 fallback elsewhere), `opencode/mimo-v2.6-flash-free` is MiMo-V2.6-Flash (same canonical id; the user states free models do not draw from the monthly limit), and `opencode/muse-ember-1.1-free` is Muse Ember 1.1 (same canonical id, 1M / 270k, not trained on). Every other free model is never selected: unmeasured (Hy4 flash Free, its only paid twin unrated; Flint 40B Free; SubQ Savant 1.4 Free, no paid twin), trains on prompts (Beam Contributor, Iceman Contributor Free, Big Pickle, Iceman Free, Seaglass, Tidepool), or NVIDIA trial terms (Nemotron 3.5 free endpoints); Jev 1.13 Free is a decision endpoint. `glm-5.3-flash-free`, `minimax-m3.1-flash-free` and `qwen4-max-free` left Zen (17–18 Nov), and MiniMax M3.1 Flash Free left Go (Go now lists the paid MiniMax M3.1 Flash, USD 20 cap — never selected, no independent row).",
       "GM1": "**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1): a request draws about 23× a MiMo-V2.6-Pro one and the whole allowance spent on Argon buys about 12 real agent tasks (~8.3% share), so it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.",
       "VR1": "**VR1 · value-ratio selection.** Candidates are the rated Go models that pass the Step 1 gates and whose share of the shared monthly allowance — `100 ÷ tasks_mo` — is at or below the 2% ceiling; a model above the ceiling or with no `tasks_mo` is never `#1` or `#2` and keeps only its A1-OC escalation role (Argon keeps GM1). `share_eff = max(share, 0.40)` (a model buying 250+ tasks a month is not allowance-bound). `perf` = the mean, over the row's anchors that rate the model, of its score ÷ the best candidate's on that anchor (Elo rows GDPval-AA / AA-Briefcase: `2 ÷ (1 + 10^((best−m)/400))`; lower-better rows best ÷ score; Arena Agent and the Omniscience INDEX, v1 and v1.1, never feed perf; versions never mix). `E = perf ÷ share_eff`; a candidate is eligible only at `F`% of the best candidate's perf — `F = 50` in the left column (`D ≤ 2 ∧ R ≤ 2`), `70` in the right (`D = 3` or `R = 3`) — and takes `#1` only if rated on at least `min(N_row, 2)` of the row's anchors (it may still take `#2`). Sorted by E, the top two are tied when `E1 ÷ E2 < 1.5`: the right column takes the higher perf, the left the lower `share_eff` (equal `share_eff`: the higher E stays first); otherwise the higher E wins; `#2` = the same test among the rest. Today that makes tier **B** (routable): Muse Ember 1.1 (share 0.05%), MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4, GLM-5.3 (share 0.63%) and GPT 6 Luna (share 0.67%); tier **P** (above the ceiling — A1-OC only): Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max, Qwen4 Max, GLM-5.4, MiniMax M4; Gemini 4 Argon where Rule GM1 allows it, and, under NC1, Muse Spark 1.3 Contributor. Qwen3.8 Flash is unrated — no independent row for the served model — so it is never `#1` or `#2` either.",
       "AG1": "**AG1 · Antigravity line.** The router only recommends, so the Antigravity line never reads as if the prompt cannot run there: it always names the arm's best model and rung — the AG2 pick for the prompt's row, depth and rung rules (no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline prints the pick plus ` — not recommended: <true reason, ≤ 12 words>`: offensive security, biology-adjacent R&D, computer-use and `AG-OPT` `unconfirmed` say `no verified evidence`; `latency-volume` (no first-token row) and a context over 512k name the limit (Neon's 512k in-harness cap; Carbon's and Hydrogen's are n/p). Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so confidential work — the default — is not recommended **while `AG-OPT` is `unconfirmed`**; `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. A line marked not recommended cannot take the badge and leaves the CF1 comparison like a declining arm.",
@@ -711,7 +711,11 @@
     "(same 1017 model, zero allowance",
     "only Rule NC1 returns it to the pool",
     "valid through 31 Dec 2026",
-    "| NC1, Argon `#1` |"
+    "| NC1, Argon `#1` |",
+    "availability in Türkiye unverified",
+    "Türkiye availability unverified",
+    "figures stay labelled 1017",
+    "Full 1214 coverage (TB 4.0, Arena) is pending, so every figure here stays the **1017 revision**"
   ],
   "haiku_5_5": {
     "claude_pick_rule": "H1",
@@ -754,10 +758,11 @@
   "free_lane": {
     "go_free_models": "none gets its own pair slot (FR1): Beam Contributor, Iceman Contributor Free, Big Pickle, Iceman Free, Seaglass Alpha Free and Tidepool Alpha Free are unmeasured and train on prompts; the Nemotron 3.5 Lightning / Super VL free endpoints are NVIDIA trial terms; Hy4 flash Free, Flint 40B Free and SubQ Savant 1.4 Free (no paid twin) are unmeasured; Jev 1.13 Free is a decision endpoint",
     "twins": {
-      "deepseek-v4.1-flash-free": "DeepSeek V4.1 Flash 1214 Free (same build Go serves, canonical deepseek/deepseek-v4.1-flash-1214; zero allowance, 200k context / 32k output; figures stay labelled 1017 until AA/Vals/Arena publish 1214)",
-      "mimo-v2.6-flash-free": "xiaomi/mimo-v2.6-flash (same canonical id as the paid Go listing; 200k context / 32k output per the live models endpoint)"
+      "deepseek-v4.1-flash-free": "DeepSeek V4.1 Flash 1214 Free (same build Go serves, canonical deepseek/deepseek-v4.1-flash-1214; zero allowance, 200k context / 32k output; 1214 where AA/Vals publish it, 1017 fallback elsewhere)",
+      "mimo-v2.6-flash-free": "xiaomi/mimo-v2.6-flash (same canonical id as the paid Go listing; 200k context / 32k output per the live models endpoint)",
+      "muse-ember-1.1-free": "Muse Ember 1.1 Free (canonical meta/muse-ember-1.1; zero allowance, 1,048,576 context / 270,000 output, not used for model training per opencode.ai/docs/zen, free for a limited time)"
     },
-    "twins_note": "Zen: free for a limited time, no training; live twins carry 200k context / 32k output per the live models endpoint; glm-5.3-flash-free left Zen (deprecated 2026-11-18, absent from the live endpoint); minimax-m3.1-flash-free left Zen (deprecated 2026-11-17); qwen4-max-free left Zen; mimo-v2.6-flash-free is not used for training",
+    "twins_note": "Zen: free for a limited time, no training; deepseek-v4.1-flash-free and mimo-v2.6-flash-free carry 200k context / 32k output, muse-ember-1.1-free carries 1M context / 270k output per the live models endpoint; glm-5.3-flash-free left Zen (deprecated 2026-11-18, absent from the live endpoint); minimax-m3.1-flash-free left Zen (deprecated 2026-11-17); qwen4-max-free left Zen; mimo-v2.6-flash-free and muse-ember-1.1-free are not used for training",
     "factual_gate": [
       "DeepSeek V4.1 Flash",
       "Hy4"
@@ -785,7 +790,7 @@
       "MLCR-AA (Updated)"
     ],
     "note": "Arena Agent Arena is relative to the day's average model: rows of different dates are not compared",
-    "deepseek_revision": "Go has served DeepSeek V4.1 Flash 1214 since 2026-12-14 (models.dev; Go console still reads 1017). Every DeepSeek figure in SKILL.md is the 1017 revision (no AA, Vals or Arena row exists for 1214 yet); previous-revision figures (II 39, TB 27, GDPval 1600, DeepSWE 71.7, Agent Arena 4.02, Vals TB 2.1 74.5, Omniscience 96.5%) back no routing row or badge cell."
+    "deepseek_revision": "Go has served DeepSeek V4.1 Flash 1214 since 2026-12-14 (models.dev and Go console). AA publishes 1214 Max at artificialanalysis.ai/models/deepseek-v4-1-flash (II 40.64 @ USD 0.8575 AA list price, TB 4.1 53.0%, FC 2.0 28.4%, HLE-D 33.1%, CritPt2 42.0%, TB-Sci 30.5%, Omni -0.5/38.8%/64.2%, AutoB 73.4%, Briefcase 1635.82, MLCR 32.2%, GDP.pdf 22.8%), Vals TB 4.1 has 44.95%, official TB 4.1 has 57.0%; 1017 fallback (nearest same-family measurement) stays on AA TB 4.0 (33.8), Vals TB 4.0 (31.82), GDPval-AA (1745.77), AA-LCR (82.7), MMMU-Pro (80.6), ARC-AGI-2 (78.06), Zapier (14) and Arena Agent (-0.44%, USD 0.17 p50 -> 588 tasks/mo)."
   },
   "claude_gates": {
     "offensive_security": {
@@ -998,7 +1003,7 @@
     }
   },
   "badge_cells": {
-    "note": "Derived by scripts/derive_badges.py (Rule CF1 + TL1, iteration-62; GM1 Argon merged into default table). Do not hand-edit.",
+    "note": "Derived by scripts/derive_badges.py (Rule CF1 + TL1, iteration-64; GM1 Argon merged into default table). Do not hand-edit.",
     "rows": {
       "agentic-code": {
         "d2_r_le_2": [
@@ -1123,11 +1128,11 @@
             ""
           ],
           [
-            "Claude",
-            ""
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
+            "Claude",
             ""
           ]
         ],
@@ -1192,7 +1197,7 @@
         "d2_r3": [
           [
             "OpenCode",
-            "="
+            "†"
           ],
           [
             "Claude",
@@ -1308,7 +1313,7 @@
         "d2_r3": [
           [
             "OpenCode",
-            "="
+            "†"
           ],
           [
             "Antigravity",
@@ -1335,11 +1340,11 @@
         ],
         "d3_r3": [
           [
-            "Antigravity",
-            "†"
+            "OpenCode",
+            "="
           ],
           [
-            "OpenCode",
+            "Antigravity",
             "†"
           ],
           [
@@ -1582,5 +1587,5 @@
       }
     }
   },
-  "date": "2026-12-16"
+  "date": "2026-12-17"
 }
