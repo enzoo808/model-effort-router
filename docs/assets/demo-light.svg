@@ -43,7 +43,7 @@
   <rect x="60" y="377" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
   <text x="74" y="397" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: xhigh</text>
   <text x="74" y="416" font-size="12.8" class="mono">Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high</text>
-  <text x="74" y="435" font-size="12.8" class="mono">OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max</text>
-  <text x="74" y="454" font-size="12.8" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude</text>
-  <text x="74" y="473" font-size="12.8" class="mono">tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).</text>
+  <text x="74" y="435" font-size="12.8" class="mono">OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Gemini 4 Argon · effort: high</text>
+  <text x="74" y="454" font-size="12.8" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (~8.3% share); the badge does not move:</text>
+  <text x="74" y="473" font-size="12.8" class="mono">Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so fixed order gives Antigravity.</text>
 </svg>

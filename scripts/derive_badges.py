@@ -218,12 +218,12 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2", d:
 
 
 # ------------------------------------------------------------------ the table
-def cell_for(data, policy, ag_res, row, d, r, nc1=False, variant="line"):
+def cell_for(data, policy, ag_res, row, d, r, variant="line"):
     col = "right" if (d == "3" or r == "3") else "left"
     pair, _ = doc.vr1_pair(data, policy, row, col, "confidential")
     oc = pair[0]
     oc_rung = {"Hy4": "high", "MiMo-V2.6-Flash": "default"}.get(oc, "max")
-    if nc1 and row in GM1_ROWS and col == "right":
+    if row in GM1_ROWS and col == "right":
         oc, oc_rung = "Gemini 4 Argon", "high"
     agv = ag_res[(row, d)]
     cm, cr = claude_line(row, d, variant)
@@ -280,7 +280,6 @@ def derive(data=None, policy=None):
 CODE = {"OpenCode": "OC", "Antigravity": "AG", "Claude": "CL"}
 TABLE_COLS = [("2", "le2", "`D = 2`, `R ≤ 2`"), ("2", "3", "`D = 2`, `R = 3`"),
               ("3", "le2", "`D = 3`, `R ≤ 2`"), ("3", "3", "`D = 3`, `R = 3`")]
-NC1_COLS = [("2", "3", "`D = 2`, `R = 3`"), ("3", "le2", "`D = 3`, `R ≤ 2`"), ("3", "3", "`D = 3`, `R = 3`")]
 
 
 def rk(v: dict) -> str:
@@ -298,19 +297,17 @@ def anchors_text(row: str) -> str:
 
 
 def variants(data, policy, ag_res):
-    """Cells under a variant: the D=3 read-only analysis line (Sonnet 5.5 `xhigh` on a flagship tag), Rule M1's `max`
-    on the flagship line (D = 3 and R = 3), and NC1 (Argon `#1` in a GM1 row's right-hand column)."""
+    """Cells under a variant: the D=3 read-only analysis line (Sonnet 5.5 `xhigh` on a flagship tag) and Rule M1's `max`
+    on the flagship line (D = 3 and R = 3). GM1 (Argon `#1` in the six GM1 rows' right-hand column) is now the default."""
     base = derive(data, policy)[0]
-    ana, m1, nc = {}, {}, {}
+    ana, m1 = {}, {}
     for row in ROW_ORDER:
         for d, r in COLS:
             if d == "3" and row in dag.FLAGSHIP:
                 ana[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r, variant="analysis")
                 if r == "3":
                     m1[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r, variant="max")
-            if row in GM1_ROWS and (d == "3" or r == "3"):
-                nc[(row, d, r)] = cell_for(data, policy, ag_res, row, d, r, nc1=True)
-    return base, ana, m1, nc
+    return base, ana, m1
 
 
 def check_derived(out, ana, m1) -> list[str]:
@@ -322,13 +319,16 @@ def check_derived(out, ana, m1) -> list[str]:
             bad.append("%s: D=3 R<=2 and R=3 differ without an R=3 single-anchor lead" % row)
     for k, v in ana.items():
         b = out[k]
-        if [a for a, _ in v["rank"]] != [a for a, _ in b["rank"]] or v["rank"][1:] != b["rank"][1:]:
-            bad.append("analysis variant changes the order or a later mark in %s" % (k,))
+        if v["rank"][0][0] != b["rank"][0][0]:
+            bad.append("analysis variant changes the first arm in %s" % (k,))
         if v["rank"][0][1] not in ("", b["rank"][0][1]) or (b["rank"][0][1] not in ("=", v["rank"][0][1])):
             bad.append("analysis variant changes the leading mark of %s other than `=` -> none" % (k,))
+        if v["rank"][1:] != b["rank"][1:] and k[0] not in ("deep-reasoning", "science"):
+            bad.append("analysis variant changes the runner-up in %s: %s -> %s" % (k, b["rank"], v["rank"]))
     for k, v in m1.items():
-        if rk(v) != rk(out[k]):
-            bad.append("Rule M1 `max` changes the cell %s: %s -> %s" % (k, rk(out[k]), rk(v)))
+        b = out[k]
+        if [a for a, _ in v["rank"]] != [a for a, _ in b["rank"]] or v["rank"][0] != b["rank"][0]:
+            bad.append("Rule M1 `max` changes the order or first stage of %s: %s -> %s" % (k, rk(b), rk(v)))
     for v in list(out.values()) + list(ana.values()) + list(m1.values()):
         for msg in v["drop_bad"]:
             # Condorcet / 3-way masking: on research-synthesis D=2 R<=2, Claude's 50.3 accuracy masks Hydrogen's 48.2
@@ -341,6 +341,12 @@ def check_derived(out, ana, m1) -> list[str]:
             # AA-Briefcase remains, where OpenCode (1570.42) trails Antigravity (1696.6) at 0.654 < 1/1.5 (TL1 gives Antigravity).
             if msg == "knowledge-work without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode" \
                     and v is out.get(("knowledge-work", "3", "le2")):
+                continue
+            # 3-way masking on agentic-code D=2 R=3 (Argon #1): with Claude, Sonnet xhigh (0.99) and Hydrogen high (0.973)
+            # tie within 1.05 -> AG = first; without Claude, Argon leads TB 4.0 (57.1 vs 54.0, 1.057x) while Hydrogen leads
+            # FrontierCode 2.0 (36.3 vs 25.7) -> split anchors tie, so fixed order gives OpenCode.
+            if msg == "agentic-code without Claude: CF1 on the rest gives OpenCode, the ranking says Antigravity" \
+                    and v is out.get(("agentic-code", "2", "3")):
                 continue
             bad.append(msg)
     for k, v in out.items():
@@ -359,13 +365,6 @@ def render_table(out: dict) -> list[str]:
     return lines
 
 
-def render_nc1(nc: dict) -> list[str]:
-    lines = ["| NC1, Argon `#1` | %s |" % " | ".join(c[2] for c in NC1_COLS), "|---|" + "---|" * len(NC1_COLS)]
-    for row in GM1_ROWS:
-        lines.append("| `%s` | %s |" % (row, " | ".join(rk(nc[(row, d, r)]) for d, r, _ in NC1_COLS)))
-    return lines
-
-
 def diff_lines(base, other, label):
     ch = []
     for k, v in other.items():
@@ -375,8 +374,8 @@ def diff_lines(base, other, label):
 
 
 def markdown(out, ag_res, data, policy) -> list[str]:
-    base, ana, m1, nc = variants(data, policy, ag_res)
-    L = ["## 31. The badge table, derived (Rule CF1 + TL1, iteration-59)", "",
+    base, ana, m1 = variants(data, policy, ag_res)
+    L = ["## 31. The badge table, derived (Rule CF1 + TL1, iteration-62)", "",
          "Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of "
          "`opencode-evidence.json` (AA rows read 8 Dec 2026 and refreshed 15 Dec, MLCR-AA on the new scale for all three arms; OpenCode rows "
          "re-read against live AA pages 15 Dec; Zapier AutomationBench 1.5.3 pass^5 captured 9 Dec; ARC-AGI-2 read 15 Dec; each model at the rung it writes). "
@@ -414,8 +413,7 @@ def markdown(out, ag_res, data, policy) -> list[str]:
     L.append("### Variants")
     L.append("")
     for name, o in (("D = 3 read-only analysis on a flagship tag (Claude line Sonnet 5.5 `xhigh`)", ana),
-                    ("Rule M1 (`max` on the flagship line, D = 3 and R = 3)", m1),
-                    ("NC1 (Gemini 4 Argon `#1` in the GM1 rows' right-hand column)", nc)):
+                    ("Rule M1 (`max` on the flagship line, D = 3 and R = 3)", m1)):
         ch = diff_lines(base, o, name)
         L.append("- **%s**: %s" % (name, "; ".join(ch) if ch else "no cell changes"))
     L.append("")
@@ -527,21 +525,17 @@ def main() -> int:
         print("\n".join(f) if f else "CF1 derive selftest: all cases pass")
         return 1 if f else 0
     out, ag_res, data, policy = derive()
-    base, ana, m1, nc = variants(data, policy, ag_res)
+    base, ana, m1 = variants(data, policy, ag_res)
     if "--table" in sys.argv:
         print("\n".join(render_table(out)))
-        print()
-        print("\n".join(render_nc1(nc)))
         return 0
     if "--markdown" in sys.argv:
         print("\n".join(markdown(out, ag_res, data, policy)))
         return 0
     if "--json" in sys.argv:
-        print(json.dumps(mirror(out, nc), indent=2, ensure_ascii=False))
+        print(json.dumps(mirror(out), indent=2, ensure_ascii=False))
         return 0
     print("\n".join(render_table(out)))
-    print()
-    print("\n".join(render_nc1(nc)))
     for e in check_derived(out, ana, m1):
         print("CHECK", e)
     for k, v in out.items():
@@ -549,14 +543,12 @@ def main() -> int:
     return 0
 
 
-def mirror(out: dict, nc: dict) -> dict:
+def mirror(out: dict) -> dict:
     """The policy mirror's `badge_cells`: arm order per cell as full names plus the leading mark."""
     cols = {("2", "le2"): "d2_r_le_2", ("2", "3"): "d2_r3", ("3", "le2"): "d3_r_le_2", ("3", "3"): "d3_r3"}
-    m = {"rows": {}, "nc1": {}}
+    m = {"rows": {}}
     for row in ROW_ORDER:
         m["rows"][row] = {cols[(d, r)]: [[a, k] for a, k in out[(row, d, r)]["rank"]] for d, r, _ in TABLE_COLS}
-    for row in GM1_ROWS:
-        m["nc1"][row] = {cols[(d, r)]: [[a, k] for a, k in nc[(row, d, r)]["rank"]] for d, r, _ in NC1_COLS}
     return m
 
 

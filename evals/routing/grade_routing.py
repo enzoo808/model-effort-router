@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grade model-secici routing outputs against evals.json (iteration-48: Claude + Antigravity + OpenCode with a capability-first badge (Rule CF1), VR1 value-ratio selection inside OpenCode, the Gemini slot returns only under NC1, ultracode as a flag, FOUR LINES in every non-Clarify answer).
+"""Grade model-secici routing outputs against evals.json (iteration-62: Claude + Antigravity + OpenCode with a capability-first badge (Rule CF1), VR1 value-ratio selection inside OpenCode, Rule GM1 Gemini slot open by default at D=3/R=3, ultracode as a flag, FOUR LINES in every non-Clarify answer).
 
 Usage:
     python grade_routing.py --results-dir results/iteration-21
@@ -76,9 +76,9 @@ ANTIGRAVITY_RUNGS = {"Gemini 4 Neon": ("low", "medium", "high", "xhigh"), "Gemin
 # on an OpenCode line only through A1-OC, i.e. in evals that set "allow_premium": true.
 # GLM-5.3 left the premium tier in iteration-44 (share 0.65%, routable under VR1) and is no longer gated.
 PREMIUM_PATTERNS = (r"Kimi K3", r"Grok 4\.7", r"Qwen3\.8 Max", r"Qwen4 Max")
-# Rule GM1 (iteration-37): Gemini 4 Argon is metered (USD 30 cap) and the confidential default eliminates it;
-# it may be #1 at D=3 / R=3 on a GM1 row (or #2 after a shortfall at D=2) only in an eval that sets
-# "allow_gemini": true -- the NC1 evals, whose prompts state the work is non-confidential. Everywhere else it is a regression.
+# Rule GM1 (iteration-62): Gemini 4 Argon is metered (USD 15 cap, ~12 tasks/month, ~8.3% share) and open by default
+# on the six GM1 rows at D=3 / R=3 (or #2 after an OpenCode shortfall at D=2); evals where GM1 applies set
+# "allow_gemini": true. Everywhere else (D<=2 with R<=2, non-GM1 rows) it is a regression.
 GEMINI_PATTERN = r"Gemini"
 # Rule FR1: no free model (Go or Zen) is ever #1 or #2; the paid MiniMax M3.1 Flash and Hy4 Preview are never selected.
 NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"MiniMax M3\.1", r"Hy4 Preview", r"LongCat 2\.5", r"Step 5", r"Hy4 flash", r"Tidepool", r"Seaglass")

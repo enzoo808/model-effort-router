@@ -4,6 +4,19 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-62 (16 Dec 2026): remove provider prompt-storage gates; prompt-training-only privacy gate
+
+- **Policy decision (no benchmark refresh):** removed all provider prompt-storage duration gates, notes, auto lines and eval expectations across the skill, scripts, policy mirror, evals, docs and Turkish mirror. Only the **prompt-training gate** (`NC1`: `Muse Spark 1.3 Contributor` and training-enabled free/Contributor endpoints; Go blocks training endpoints by default) and the **Antigravity Google data-use note** (`AG-OPT` / `AG1`) remain.
+- **Default behaviour opened for everyone:**
+  - **Gemini 4 Argon (`GM1` + `A1-OC`):** `#1` at `high` on the six GM1 rows in the right-hand column (`D = 3` or `R = 3`) for everyone, never taking a slot at `D ≤ 2` with `R ≤ 2`, and `#2` via `A1-OC` after a shortfall at `D = 2` on a GM1 row. Allowance impact: USD 15 cap, ~12 real agent tasks/month at Arena p50 USD 1.23 (~8.3% of the shared monthly allowance per task). The former NC1 Argon badge table is merged into Step 6's single badge table.
+  - **GPT 6 Luna (`VR1` Tier B + `latency-volume`):** moves from NC1-only to Tier B routable (`cap USD 15`, `150 tasks/month`, `share 0.67%`); takes `#2` at `low` on `latency-volume` and enters four Step 4-OC right-hand pairs (`deep-reasoning`, `long-context`, `research-synthesis` at `#2`; `doc-data-understanding` at `#1` with `MiMo-V2.6-Flash` `#2`).
+  - **Grok 4.7 and Claude Haiku 5.5:** no longer eliminated at Step 1; `VR1`'s share ceiling (`Grok 4.7`: 4 tasks/month, Tier P) and `E9` (`Haiku 5.5` Go cap pressure) keep both out of OpenCode pairs.
+- **Derived badge-table changes (14 cells):** 13 GM1 right-column cells merged from the former NC1 Argon table (`agentic-code` `D=2 R=3`, `D=3 R≤2`, `D=3 R=3`; `terminal-tool` `D=2 R=3`, `D=3 R≤2`, `D=3 R=3`; `deep-reasoning` `D=2 R=3`; `workflow-automation` `D=2 R=3`, `D=3 R=3`; `research-synthesis` `D=2 R=3`, `D=3 R≤2`, `D=3 R=3`; `science` `D=2 R=3`) plus `doc-data-understanding` `D=3 R≤2` (`AG = › OC = › CL` → `OC = › AG = › CL`, `GPT 6 Luna` GDP.pdf 22.8 clears TL1).
+- **Eval suite (84 → 76):** removed 8 redundant evals (`ag2`, `ag3`, `ag4`, `f1`, `q1`, `sc2`, `w2`, `w3`); 58 evals updated (4 badge flips `c2`, `d1`, `v1`, `z1` → `opencode`; 27 OpenCode pair changes; 31 auto-line/note updates). `grade_routing.py --selftest`: **76/76**. Cold-run list (not run) written to `evals/routing/results/iteration-62/coldrun-list.md`.
+- **Size & mirrors:** `skill/SKILL.md` 78,504 → **76,811 B** (−1,693 B, ceiling 79,000 B). Synced `evals/policy/routing_policy.json`, `skill/opencode-benchmarks.md` (§31 + §36), `skill/opencode-evidence.json`, `skill/reference.md`, `claude-ai/instructions.tr.md`, `README.md`, `README.tr.md`, `docs/`, `llms.txt`, `dist/model-secici.zip`.
+
+---
+
 ## iteration-61 (15 Dec 2026): grader OUT1 fence tolerance, OpenCode pair guard, and iteration-59 cold-run findings
 
 - **Iteration-59 cold run (corrected official result):** re-grading the 73 first-write outputs in `evals/routing/results/iteration-59/` with the fixed OUT1-fence-tolerant grader gives **60/73** (`evals/routing/results/iteration-59/grading-official.json`; earlier diagnostic copy was **60/73** first write and **62/73** after one re-run; 11 `b3` IDs were not run because Sonnet 5.5's `[cyber]` safeguards stopped that agent).

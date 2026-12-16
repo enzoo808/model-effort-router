@@ -24,7 +24,7 @@
 - [CHANGELOG](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/CHANGELOG.md): every routing-policy iteration, newest first.
 - [OpenCode benchmarks](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-benchmarks.md): evidence per model, with sources.
 - [Evidence JSON](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-evidence.json): machine-readable rows the checks derive from.
-- [Validation](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): 84 deterministic regression prompts and the CI checks.
+- [Validation](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): 76 deterministic regression prompts and the CI checks.
 - [Design system](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/docs/assets/DESIGN.md): colour, type, spacing tokens and WCAG contrast table.
 
 ## Turkish

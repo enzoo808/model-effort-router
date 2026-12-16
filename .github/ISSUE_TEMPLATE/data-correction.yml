@@ -1,5 +1,5 @@
 name: Data correction
-description: A model spec, price, cap, retention term, benchmark or effort default is wrong or outdated.
+description: A model spec, price, cap, training term, benchmark or effort default is wrong or outdated.
 title: "data: "
 labels: ["data-correction"]
 body:

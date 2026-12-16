@@ -12,8 +12,8 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--61-8b949e?style=flat-square)](CHANGELOG.md)
-[![Regression evals](https://img.shields.io/badge/regresyon_eval-84-8b949e?style=flat-square)](#doğrulama)
+[![Policy](https://img.shields.io/badge/politika-iteration--62-8b949e?style=flat-square)](CHANGELOG.md)
+[![Regression evals](https://img.shields.io/badge/regresyon_eval-76-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
 
@@ -64,7 +64,7 @@ Sonra **yeni** bir Claude Code oturumu aç ve sor:
 |---|---|---|
 | **Bir model × efor**, Claude'un 5 saatlik penceresi içinde. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Uygun salt-okuma keşif görevlerinde `· subagents: Haiku 5.5 medium` ekler (Kural SUB1). | **Bir Gemini 4 modeli ve seçici basamağı** (Neon, Carbon veya Hydrogen); her zaman kolun en iyi seçimi. `opusplan` görevlerinde `· Orchestrator: planner Neon high, executor Hydrogen high` ekler (Kural SUB3). Kapılar satırı `— not recommended: <reason>` ile bitirir. | **Sıralı iki seçim** `#1` ve `#2`; her biri OpenCode'un gerçekten sunduğu bir eforla. Ücretli modeller **tek** kotayı paylaşır; premium modeller yalnızca yükseltmedir. `#1` hata verir veya yüklenirse `#2`'yi kullan. |
 
-**Rozet hesaplanır, tahmin edilmez.** Claude satırı, Antigravity satırı ve OpenCode `#1`, görevin kendi benchmark'larında her satırın çalıştığı basamakta karşılaştırılır (Kural CF1): temiz bir öncülük için her rakibe karşı performans ≥ 1.05× ve en az iki uyuşan ankraj (hiçbiri karşıt değil) gerekir; tek başına karşısız bir ankraj yalnızca `R = 3`'te karar verir (`low-confidence`); diğer her eşitlik sabit sırayı izler: OpenCode, Antigravity, Claude — asla fiyata göre değil. **Varsayılan gizlilik**: promptları kaydeden veya üzerinde eğitim yapan modeller, işin gizli olmadığını *sen* söylemedikçe devre dışıdır. **Risk, insan denetimini yükseltir, model katmanını değil.** API anahtarı, Python veya Node gerekmez — skill bir metin ve JSON dosyaları klasörüdür.
+**Rozet hesaplanır, tahmin edilmez.** Claude satırı, Antigravity satırı ve OpenCode `#1`, görevin kendi benchmark'larında her satırın çalıştığı basamakta karşılaştırılır (Kural CF1): temiz bir öncülük için her rakibe karşı performans ≥ 1.05× ve en az iki uyuşan ankraj (hiçbiri karşıt değil) gerekir; tek başına karşısız bir ankraj yalnızca `R = 3`'te karar verir (`low-confidence`); diğer her eşitlik sabit sırayı izler: OpenCode, Antigravity, Claude — asla fiyata göre değil. **Varsayılan olarak prompt eğitimi yok**: yönlendirici promptlar üzerinde eğitim yapan modelleri asla üretmez (Go eğitim uç noktalarını varsayılan olarak engeller) ve Antigravity veri-kullanımı çıkış notunu korur. **Risk, insan denetimini yükseltir, model katmanını değil.** API anahtarı, Python veya Node gerekmez — skill bir metin ve JSON dosyaları klasörüdür.
 
 <details>
 <summary><b>Tipik bir "model seçici"den farkı</b></summary>
@@ -77,7 +77,7 @@ Sonra **yeni** bir Claude Code oturumu aç ve sor:
 | **Temel** | His, liderlik tablosu sırası | **Göreve bağlı kanıt**, önce karşılaştırılabilirlik kontrolü |
 | **Maliyet modeli** | "Ucuz olan iyidir" | 5 saatlik pencere ve **Go'nun ortak kotası** |
 | **Risk** | Korkutucu işe daha büyük model | **Risk, insan denetimini yükseltir, model katmanını değil** — daha pahalı model değil, inceleme notu alırsın |
-| **Gizlilik** | Dikkate alınmaz | **Varsayılan gizli** |
+| **Gizlilik** | Dikkate alınmaz | **Promptlar üzerinde eğitim yapan modelleri asla üretmez** (Go eğitim uç noktalarını varsayılan olarak engeller; Antigravity veri-kullanımı çıkış notunu korur) |
 | **Dürüstlük** | Her zaman emin görünür | `low-confidence` satırlarını işaretler, tahmin etmek yerine `n/p` (yayımlanmamış) der, efor basamakları arasında enterpolasyon yapmaz |
 
 </details>
@@ -123,7 +123,7 @@ Adım adım ayrıntı, tüm kapılar ve kurallarla — Adım 0'dan Adım 7'ye: *
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/answer-anatomy.svg">
-  <img src="docs/assets/answer-anatomy-light.svg" alt="lc1 altın örneğiyle cevabın anatomisi: isteğe bağlı subagents son ekiyle Claude satırı, isteğe bağlı Orchestrator son ekiyle Antigravity satırı, RECOMMENDED AI rozeti ve sıralı iki seçimle OpenCode satırı, Evidence satırı ve DeepSeek fiyat/saklama ile Subagents ekstra satırları." width="100%">
+  <img src="docs/assets/answer-anatomy-light.svg" alt="lc1 altın örneğiyle cevabın anatomisi: isteğe bağlı subagents son ekiyle Claude satırı, isteğe bağlı Orchestrator son ekiyle Antigravity satırı, RECOMMENDED AI rozeti ve sıralı iki seçimle OpenCode satırı, Evidence satırı ve DeepSeek fiyatlandırma ile Subagents ekstra satırları." width="100%">
 </picture>
 
 ```text
@@ -146,7 +146,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 
 > **Claude satırı `· ultracode` ile bitiyorsa** router bir `Ultracode:` satırı ekler. Sonra Claude Code'da çalıştıracağın prompta `ultracode:` ile başla ki *yalnızca o görev* iş akışı olarak koşsun; `/effort ultracode` ise oturum boyunca açık kalır ve limitlerini daha hızlı harcar. Yalnızca 30 dakikayı aşan ve her biri 100+ birimin yargı gerektirdiği işlerde ya da üç iş yükü birbirini beslediğinde görünür.
 
-**İyi prompt yazmak:** router **R**isk, **D**epth, **W**idth ve **C**ontext'i kelimelerinden puanlar; bu yüzden **neyi ve ne kadar büyük** ("40 dosya", "400 sayfa"), **bitmiş halin nasıl göründüğünü** ("test paketini geçir") ve **riski** ("bu akşam prod'a gidiyor") söyle. Cevabı değiştiren kelimeler: *"bu gizli değil"* GPT 6 Luna, Muse Spark 1.3 ve Gemini 4 Argon'u açar (tonundan asla varsayılmaz); *"önceki bir OpenCode denemesi yetersiz kaldı"* `#2`'yi premium bir OpenCode modeline yükseltir; *"Go kotam doldu"* hâlâ neyin yardımcı olacağını söyler (Zen ücretsiz ikizi, Extra Usage veya Claude satırı).
+**İyi prompt yazmak:** router **R**isk, **D**epth, **W**idth ve **C**ontext'i kelimelerinden puanlar; bu yüzden **neyi ve ne kadar büyük** ("40 dosya", "400 sayfa"), **bitmiş halin nasıl göründüğünü** ("test paketini geçir") ve **riski** ("bu akşam prod'a gidiyor") söyle. Cevabı değiştiren kelimeler: *"bu gizli değil"* promptlar üzerinde eğitim yapan modelleri — Muse Spark 1.3 Contributor — açar (tonundan asla varsayılmaz); *"önceki bir OpenCode denemesi yetersiz kaldı"* `#2`'yi premium bir OpenCode modeline (veya GM1 satırlarında Gemini 4 Argon'a) yükseltir; *"Go kotam doldu"* hâlâ neyin yardımcı olacağını söyler (Zen ücretsiz ikizi, Extra Usage veya Claude satırı).
 
 <details>
 <summary><b>İsteğe bağlı son ekler ve ekstralar ayrıntılı</b></summary>
@@ -186,8 +186,10 @@ Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen hi
 ```text
 Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max
-Evidence: The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Gemini 4 Argon · effort: high
+Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 ```
 
 </details>
@@ -203,7 +205,7 @@ Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh · ultracode
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
 Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
 ```
 
@@ -220,7 +222,7 @@ Claude: Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
 Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
 Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
 ```
 
@@ -236,9 +238,10 @@ Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku pe
 Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
 ⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
 Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high
-OpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 ```
 
 </details>
@@ -363,14 +366,14 @@ Plugin skill'leri plugin adıyla ad alanına girer; kurulumdan sonra skill yeni 
 
 | Katman | Modeller | Rol |
 |---|---|---|
-| **Yol alınabilir** — varsayılan çiftler | MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3 156 · GLM-5.3-Flash 316 · Hy4 105 · MiMo-V2.6-Pro 88 | Kotayla ayda 88–857 görev (pay %2 tavanının altında — VR1) |
-| **Yalnızca gizli olmayan iş** | GPT 6 Luna 150 · Muse Spark 1.3 95 | İşin gizli olmadığını söylersen sunulur — bazıları istemlerle eğitilir |
+| **Yol alınabilir** — varsayılan çiftler | MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3 156 · GLM-5.3-Flash 316 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | Kotayla ayda 88–857 görev (pay %2 tavanının altında — VR1) |
+| **Yalnızca gizli olmayan iş** | Muse Spark 1.3 95 | İşin gizli olmadığını söylersen sunulur — promptlar üzerinde eğitilir (Go eğitim uç noktalarını varsayılan olarak engeller) |
 | **Premium** — yalnızca yükseltme | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 22 | Kotayla ayda 4–40 görev (VR1 tavanının üstünde — Kimi K3.1 Pro %2,5); yönlendirilen çiftte asla yok, yalnızca bildirilen bir yetersizlikten sonra `#2` |
-| **Gemini (GM1)** — kaplama | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (Not used / 55 gün — docs/go, 1 Ara 2026): gizli-varsayılan eler, NC1 döndürür; yalnızca altı satırda `D = 3` / `R = 3` için `#1`, USD 15 limit (Go konsolu, 3 Ara 2026) — varsayılan çift değil |
+| **Gemini (GM1)** — kaplama | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (eğitimde kullanılmaz — docs/go, 1 Ara 2026), varsayılan olarak açık: altı satırda `D = 3` / `R = 3` için `#1` ve `D = 2` yetersizlik sonrası `#2`, `D ≤ 2` ve `R ≤ 2`'de asla değil; USD 15 limit (Go konsolu, 3 Ara 2026, ≈ 12 görev/ay, ~%8,3 pay) |
 | **Puanlanmamış** — asla seçilmez | Qwen3.8 Flash | Bu ad altındaki her satır "Qwen3.8-Flash-Next", farklı bir açık ağırlıklı model; `n/p` |
 | **Baskın olunan** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Puanlanır ve izlenir; hiçbir satır bunları üretmez |
 
-> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (`high` sunulur, asla yazılmaz: AA-Briefcase ve Vals Terminal-Bench 4.0 etkinlik grafiği onu `max`'tan ayırır; iteration-26'nın üç kademeli kuralı geri alındı). DeepSeek'in limiti USD 100 ve sıfır-saklama anlaşması 31 Aralık 2026'ya kadar geçerli (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go 14 Aralık 2026'dan beri DeepSeek V4.1 Flash'ın **1214** sürümünü sunuyor (`models.dev`; Go konsol etiketi hâlâ 1017); 1214 için henüz AA, Vals veya Arena satırı yok, bu yüzden router'ın andığı her DeepSeek rakamı en yakın aynı-aile ölçümü olan **1017** sürümüdür (eski sürüm rakamları hiçbir satırı veya rozeti desteklemez; Zen'in `deepseek-v4.1-flash-free` ikizi hâlâ 1017 sürümüdür).
+> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (`high` sunulur, asla yazılmaz: AA-Briefcase ve Vals Terminal-Bench 4.0 etkinlik grafiği onu `max`'tan ayırır; iteration-26'nın üç kademeli kuralı geri alındı). DeepSeek'in limiti USD 100'dür (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go 14 Aralık 2026'dan beri DeepSeek V4.1 Flash'ın **1214** sürümünü sunuyor (`models.dev`; Go konsol etiketi hâlâ 1017); 1214 için henüz AA, Vals veya Arena satırı yok, bu yüzden router'ın andığı her DeepSeek rakamı en yakın aynı-aile ölçümü olan **1017** sürümüdür (eski sürüm rakamları hiçbir satırı veya rozeti desteklemez; Zen'in `deepseek-v4.1-flash-free` ikizi hâlâ 1017 sürümüdür).
 
 ## Kontrol edebileceğiniz kanıtlar
 
@@ -389,7 +392,7 @@ Ham sayılar [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`s
 
 ## Doğrulama
 
-`evals/routing/evals.json` deterministik bir regresyon kümesidir — **84 prompt** — saf regex'li bir değerlendiriciyle notlanır (döngüde LLM yok). Claude modelini ve eforunu, **iki OpenCode seçimini de** (model, efor, sıra), rozetin hangi tarafta olduğunu, anlamlı bir `Evidence:` satırını, gizlilik varsayılanı için istenen / yasak metni ve Kural OUT1'in blok sonu korumasını kontrol eder.
+`evals/routing/evals.json` deterministik bir regresyon kümesidir — **76 prompt** — saf regex'li bir değerlendiriciyle notlanır (döngüde LLM yok). Claude modelini ve eforunu, **iki OpenCode seçimini de** (model, efor, sıra), rozetin hangi tarafta olduğunu, anlamlı bir `Evidence:` satırını, prompt-eğitimi kapısı için istenen / yasak metni ve Kural OUT1'in blok sonu korumasını kontrol eder.
 
 ```bash
 python evals/routing/grade_routing.py --selftest --results-dir /tmp/x   # altın örnekler vs değerlendirici
@@ -404,9 +407,9 @@ python scripts/check_readme_facts.py     # sayılar, havuz boyutu, iteration, ka
 python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe aynada (claude-ai/) taşınır veya beyan edilir
 ```
 
-Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 84 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
+Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 76 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (15 Aralık 2026, iteration-61):** Iteration-61, 15 Aralık soğuk koşusunun bulgularını giderir (84 evalin 73'ü çalıştı, 11 `b3` kimliği güvenlik filtresince durduruldu; düzeltilmiş OUT1 kod bloğu toleranslı puanlayıcıyla ilk yazım resmi sonucu `evals/routing/results/iteration-59/grading-official.json` dosyasında **60/73**, tanılama 60/73 ve bir yeniden deneme sonrası 62/73 ile eşleşir): `grade_routing.py` içine tek kod bloğu toleransı ve öz-testler eklendi, CI'a `derive_goldens.py --check-pairs` koruyucusu eklenip 8 bayat OpenCode çifti (`j1`, `fa1`, `ag8`, `lim1`, `lim1tr`, `sub3`, `ctx1`, `np5`) yenilendi, `w4` `expected_tie: true` olarak düzeltildi, `k1`, `k2`, `p1`, `ctx1`, `np5` prompt'ları netleştirildi, Adım 1 `Context > 512k tokens` uyarısı ve Adım 3 salt-okuma `W` açıklaması eklendi (`SKILL.md` 78.504 bayt, tavan 79.000; 30 eval'lik bekleyen soğuk koşu listesi `evals/routing/results/iteration-61/coldrun-list.md`). Iteration-59 benchmark'ları yeniledi; iteration-58 `subagents:` ve `Orchestrator:` eklerini ve 4 yeni eval'i (**toplam 84**) ekledi. Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
+**Durum (16 Aralık 2026, iteration-62):** Iteration-62 sağlayıcı günlük-süresi kapılarını yönlendiriciden tamamen kaldırır (yalnızca politika; benchmark sayısı değişmedi). Adım 1 ve Kural NC1 artık yalnızca promptlar üzerinde eğitim yapan modelleri (`Muse Spark 1.3 Contributor` ve eğitim yapan ücretsiz/Contributor uç noktaları) kapılar; Antigravity veri-kullanımı çıkış notunu (`AG-OPT` / `AG1`) korur. Gemini 4 Argon (GM1 altı satırda sağ sütun + A1-OC `#2`; USD 15 limit, ~12 görev/ay, ~%8,3 pay) ve GPT 6 Luna (VR1 katman B + `latency-volume` `#2` `low`) herkes için varsayılan olur; ayrı NC1 Argon rozet tablosu Adım 6'daki tek tabloyla birleştirilir; 8 gereksiz eval çıkarılır (**toplam 76**; `SKILL.md` 76.811 bayt, tavan 79.000; soğuk koşu listesi `evals/routing/results/iteration-62/coldrun-list.md`). Iteration-61, 15 Aralık soğuk koşu bulgularını giderdi; iteration-59 benchmark'ları yeniledi; iteration-58 `subagents:` ve `Orchestrator:` eklerini ekledi. Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -415,7 +418,7 @@ Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her 
 - **Tetikleme değerlendirmesi bir vekildir.** Gerçek sayı için `evals/trigger/run_trigger.py` betiğini oturum açmış bir terminalden çalıştır.
 - **Biyoloji kapısı `high` efora sabittir.** Sınıflandırıcıları araştırma görevlerini engelleyebilir; ilk işaretlenen istekte Claude Code oturumu Opus 5'e taşır, sonraki biyoloji işaretli istekler reddedilir.
 - **1000+ dosya kapısı normal D basamağını kullanır.** Fable 5.2'yi sabitler, eforu değil.
-- **Fiyatlar, limitler ve saklama şartları tarihlidir.** Bir anlık görüntüdür ve OpenCode Go bunları değiştirebilir — birincil kaynaklı düzeltmeler en değerli katkıdır.
+- **Fiyatlar, limitler ve eğitim koşulları tarihlidir.** Bir anlık görüntüdür ve OpenCode Go bunları değiştirebilir — birincil kaynaklı düzeltmeler en değerli katkıdır.
 - **Rozet hangi modelin en iyi olduğunu söyler, hangi kotayı harcayacağını değil.** Antigravity veya Claude satırı temiz önde gidiyorsa, OpenCode kotan daha dolu olsa bile rozet oraya gider; limitin dolduğunu söyle, o kol karşılaştırmadan çıkar.
 - **Yönlendirme için yalnızca `SKILL.md` doğruluk kaynağıdır**; `claude-ai/` yedeği elle eşitlenen bir türevdir.
 
@@ -474,7 +477,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-61** (15 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 1 Ara 2026'da okundu); fiyatlar, limitler ve saklama şartları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-62** (16 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 1 Ara 2026'da okundu); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası
@@ -496,7 +499,7 @@ CHANGELOG.md                 Her politika iteration'ı, en yenisi başta
 
 ## Katkı
 
-Model özellikleri, fiyatlar, limitler, saklama şartları, efor varsayılanları veya **benchmark kayıtları** için düzeltmeler çok değerlidir — birincil kaynağı göster ve sayının yanına harness, efor ve tarihi yaz. Kural değişiklikleri yukarıdaki kontrolleri yeşil tutmalıdır. Bkz. **[CONTRIBUTING.md](CONTRIBUTING.md)**. Hata bildirimleri ve veri düzeltmeleri issue formlarını kullanır; sorular ve yönlendirme sonuçları [Discussions](https://github.com/enzoo808/model-effort-router/discussions) bölümüne bekleriz.
+Model özellikleri, fiyatlar, limitler, eğitim koşulları, efor varsayılanları veya **benchmark kayıtları** için düzeltmeler çok değerlidir — birincil kaynağı göster ve sayının yanına harness, efor ve tarihi yaz. Kural değişiklikleri yukarıdaki kontrolleri yeşil tutmalıdır. Bkz. **[CONTRIBUTING.md](CONTRIBUTING.md)**. Hata bildirimleri ve veri düzeltmeleri issue formlarını kullanır; sorular ve yönlendirme sonuçları [Discussions](https://github.com/enzoo808/model-effort-router/discussions) bölümüne bekleriz.
 
 ## Lisans
 

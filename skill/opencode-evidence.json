@@ -179,7 +179,7 @@
           4.4
         ],
         "open_weights": false,
-        "privacy": "n/p - models.dev carries no privacy, retention or training field; the Go privacy table was not read (user rule: no Go web reads); treated as non-confidential-unknown, never #1 or #2"
+        "privacy": "n/p - models.dev carries no privacy or training field; the Go privacy table was not read (user rule: no Go web reads in iteration-45)"
       },
       "minimax-m4": {
         "id": "opencode-go/minimax-m4",
@@ -296,7 +296,7 @@
     },
     "rating": "both rated (the AA rows are for the served model and rung, nine AA evaluations each) but tasks_mo n/p -> tier P: never #1 or #2, A1-OC does not name them; the derive script's pairs are unchanged",
     "arena_rows_needed": "Agent Arena page (cost p50 per task and score) rows for GLM-5.4 and MiniMax M4; a Vals Terminal-Bench 4.0 row if listed",
-    "not_verified": "privacy / retention / training of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (models.dev has no field and the Go privacy table was not read); Kimi K3.1 Pro Go Plus cell (text extraction only); Step 5 'limited time' end date"
+    "not_verified": "privacy / training of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (models.dev has no field and the Go privacy table was not read); Kimi K3.1 Pro Go Plus cell (text extraction only); Step 5 'limited time' end date"
   },
   "iteration_44": {
     "date": "2026-12-03 (date run: 3 Dec 2026 09:10)",
@@ -1700,14 +1700,14 @@
       "MiMo-V2.6-Pro": {
         "tokens": "1.1T",
         "users": "60K",
-        "weekly_retention_pct": 59.3,
-        "rank": 15
+        "rank": 15,
+        "weekly_return_pct": 59.3
       },
       "GLM-5.3": {
         "tokens": "1.5T",
         "users": "341K",
-        "weekly_retention_pct": 52.3,
-        "rank": 21
+        "rank": 21,
+        "weekly_return_pct": 52.3
       }
     },
     "note": "Kimi K3, Grok 4.7 and Qwen3.8 are not in the top 18. Usage tracks price and caps as much as quality."
@@ -1763,7 +1763,7 @@
     "benchlm.ai/models/<slug> (per-model benchmark tables with Independent / Self-reported provenance)",
     "benchlm.ai/benchmarks/mercordeepswe11 (DeepSWE v1.1, 47 configs, published error margins)",
     "arena.ai/leaderboard/{agent,code,text} (Agent Arena, Code Arena WebDev, Text Arena)",
-    "opencode.ai/data (usage and retention)",
+    "opencode.ai/data (usage and repeat users)",
     "artificialanalysis.ai same-page comparisons (earlier pass; see opencode-benchmarks.md)",
     "anthropic.com/claude-haiku-5-5 and platform.claude.com/docs/en/models/haiku-5-5/overview (2026-10-08)",
     "artificialanalysis.ai/models/comparisons/claude-haiku-5-5-vs-{claude-sonnet-5-5,deepseek-v4-1-flash,gpt-6-luna}, ...-high-vs-... (2026-10-08)",
@@ -1928,7 +1928,6 @@
     "go_page": {
       "cap_usd": 15,
       "go_plus_cap_usd": 60,
-      "retention": "30 days",
       "pricing": "two token brackets (100K)",
       "models_dev_variants": [
         "low",
@@ -1941,9 +1940,9 @@
       "source": "opencode.ai/docs/go (2026-10-08); models.dev providers/opencode-go/models/claude-haiku-5-5.toml"
     },
     "dominance_on_go": {
-      "high_vs_MiMo-V2.6-Flash": "38 @ USD 0.08 (cap 15, 30-day retention) vs 38 @ USD 0.06 (cap 60, 0-day)",
+      "high_vs_MiMo-V2.6-Flash": "38 @ USD 0.08 (cap 15) vs 38 @ USD 0.06 (cap 60)",
       "max_vs_GLM-5.3-Flash": "43 @ USD 0.21 (cap 15) vs 42 @ USD 0.25 (cap 60): cost/task / cap = 0.014 vs 0.0042, three times the cap pressure",
-      "verdict": "dominated on the OpenCode line by Go cap pressure then retention (Rule E9); kept on the Claude line, where there is no dollar cap"
+      "verdict": "dominated on the OpenCode line by Go cap pressure (Rule E9); kept on the Claude line, where there is no dollar cap"
     }
   },
   "tiering_iteration_23": {
@@ -1996,8 +1995,7 @@
       "go_page": {
         "id": "opencode-go/minimax-m3.1-flash-free",
         "cap": "Unlimited / Unlimited (Go and Go Plus)",
-        "retention": "0 days",
-        "note": "Limited time. Same model on Zen as opencode/minimax-m3.1-flash-free (zero-retention, not used for training)."
+        "note": "Limited time. Same model on Zen as opencode/minimax-m3.1-flash-free (not used for training)."
       },
       "models_dev": {
         "base_model": "minimax/MiniMax-M3.1-Flash",
@@ -2076,12 +2074,12 @@
           240
         ],
         "promo": "2x limit, limited time",
-        "retention": "Not ZDR; prompts may be used to train Google models",
         "effort_variants": [
           "low",
           "medium",
           "high"
-        ]
+        ],
+        "training": "prompts may be used to train Google models"
       },
       "aa_v4_3_2_high": {
         "II": 53,
@@ -2222,12 +2220,6 @@
     },
     "free_models": {
       "zen_free_list": "opencode.ai/docs/zen (read 2026-10-20), all 'limited time', no end dates, no published rate limits",
-      "zero_retention_no_training": [
-        "GLM-5.3-Flash Free (base zhipuai/glm-5.3-flash)",
-        "DeepSeek V4.1 Flash Free (base deepseek/deepseek-v4.1-flash, 200k context, 32k output)",
-        "MiniMax M3.1 Flash Free",
-        "LongCat 2.5 Preview Free"
-      ],
       "trains_or_collects": [
         "MiMo-V2.6-Flash Free (base xiaomi/mimo-v2.6-flash)",
         "MiMo-V2.5 Free",
@@ -2241,7 +2233,7 @@
         "Nemotron 3.5 Super VL Free"
       ],
       "other": {
-        "Beam Free": "30-day retention, region-restricted, no benchmark found",
+        "Beam Free": "region-restricted, no benchmark found",
         "Jev 1.13 Free": "structured-decision endpoint (/v1/systemone), not a general text model"
       },
       "unmeasured": [
@@ -2251,7 +2243,13 @@
         "LL Alpha Free",
         "Jev 1.13"
       ],
-      "third_party_probe": "digithings-ai/digithings PR 5494 (12 Oct 2026): 4 auto-graded probes, one run per cell, 12 concurrent calls with no 429; mimo-v2.6-flash-free 4/4, nemotron-3.5-lightning-free 4/4, longcat-2.5-preview-free 3/4. Low weight: n=1 per cell, harness bugs documented by the author."
+      "third_party_probe": "digithings-ai/digithings PR 5494 (12 Oct 2026): 4 auto-graded probes, one run per cell, 12 concurrent calls with no 429; mimo-v2.6-flash-free 4/4, nemotron-3.5-lightning-free 4/4, longcat-2.5-preview-free 3/4. Low weight: n=1 per cell, harness bugs documented by the author.",
+      "no_training": [
+        "GLM-5.3-Flash Free (base zhipuai/glm-5.3-flash)",
+        "DeepSeek V4.1 Flash Free (base deepseek/deepseek-v4.1-flash, 200k context, 32k output)",
+        "MiniMax M3.1 Flash Free",
+        "LongCat 2.5 Preview Free"
+      ]
     },
     "go_page_2026_10_20": {
       "models_listed": 29,
@@ -2347,12 +2345,12 @@
           "Claude Haiku 5.5",
           "Beam Free"
         ],
-        "trains_not_zdr": [
+        "trains_on_prompts": [
           "Muse Spark 1.3 Contributor",
           "Muse Spark 1.2 Contributor",
           "Iceman Contributor Free"
         ],
-        "deepseek": "0 days*, ZDR agreement renewed monthly, 'valid through November 30, 2026'; needs Global region"
+        "deepseek_region": "needs Global region"
       },
       "peak_hours_deepseek": "Peak hours are 01:00-04:00 and 06:00-10:00 UTC, Monday through Friday (2x price) - unchanged",
       "gemini_4_argon": {
@@ -2364,14 +2362,14 @@
           0.1
         ],
         "price_note": "page header 'Gemini 4 Argon (50% off)', list USD 4/20/0.20; 'The 50% discount applies through November 30, 2026'; catalogue multiplier factor 2 from 2026-12-01",
-        "training_retention": "Not used / 0 days (Go privacy table)",
         "contributor_route": "gemini-4-argon-contributor is absent from Go's /v1/models and is status 'deprecated' in models.dev; return of a Contributor route: not stated",
         "cap_after_2026_11_30": "not stated (n/p)",
         "tasks_per_month": {
           "at_promo_price": 38,
           "at_list_price_derived": 19,
           "basis": "cap 30 / Arena p50 0.78 (Arena price column USD 2/10); list price assumed to double the cost per task"
-        }
+        },
+        "training": "Not used (Go privacy table)"
       },
       "minimax": {
         "free_on_go": "no longer listed; models.dev minimax-m3.1-flash-free status deprecated; paid 'MiniMax M3.1 Flash' (Go list price from 2026-10-22 per models.dev comment) cap USD 20, 0 days, not trained on",
@@ -2399,8 +2397,8 @@
           "max"
         ],
         "default_effort": "max",
-        "retention": "Not used / 0 days",
-        "tasks_per_month": 12
+        "tasks_per_month": 12,
+        "training": "Not used"
       },
       "deepseek_v4_1_flash": {
         "cap_usd": 100,
@@ -2413,7 +2411,7 @@
         "deepseek-v4.1-flash-free",
         "minimax-m3.1-flash-free"
       ],
-      "zen_free_twins_note": "opencode.ai/docs/zen: 'free on OpenCode for a limited time ... zero-retention policy and does not use your data for model training' for these three; mimo-v2.6-flash-free: 'data may be used to improve the model'",
+      "zen_free_twins_note": "opencode.ai/docs/zen: 'free on OpenCode for a limited time ... does not use your data for model training'",
       "catalogue_discrepancy": "RESOLVED (iteration-27 Stage 2): qwen3.8-flash context in Go's /v1/models is 1,000,000 (models.dev opencode-go agrees) - the 256k figure belongs to 'Qwen3.8-Flash-Next', a different model; the Step 1 gate 'Context > 256k -> Qwen3.8 Flash removed' is deleted (Grok 4.7's 500k gate stays)."
     },
     "aa_index_v5": {
@@ -2925,10 +2923,9 @@
       "updated": "11/9/2026",
       "note": "see the anchor 'Terminal-Bench 4.0 (Vals)'"
     },
-    "go_unchanged_2026_11_11": "caps, prices, retention, effort variants and contexts of the 19 pool models are identical to the 10 Nov reading; Go Teams USD 20/member; 32 models on the page, 30 ids in the catalogue",
+    "go_unchanged_2026_11_11": "caps, prices, training flags, effort variants and contexts of the 19 pool models are identical to the 10 Nov reading; Go Teams USD 20/member; 32 models on the page, 30 ids in the catalogue",
     "time_boxed_status": {
       "argon_half_price": "Go and Zen pages: 'The 50% discount applies through November 30, 2026'; catalogue multiplier date >= 2026-12-01 factor 2; cap USD 30; cap after 30 Nov not stated",
-      "deepseek_zdr": "Go privacy table: 'ZDR agreement is renewed monthly. The current agreement is valid through November 30, 2026.'",
       "opus_4_8_fast": "code.claude.com/docs/en/fast-mode: deprecated 2026-10-30, removed 2026-11-30, the API rejects requests after that date"
     },
     "notes_only": {
@@ -2936,7 +2933,7 @@
       "gemini_4_carbon": "AA v5 60; Zen only (50% off through 30 Nov), not on Go",
       "hy4": "AA v5 34.6; Vals TB 4.0 39.39; Arena Agent 5.08 +-1.31 (Preliminary) at USD 0.60; never selected",
       "qwen3_8_max_context": "Go catalogue 1,000,000 (AA 984k); Go's served build vs AA '0902': not stated",
-      "zen_free": "LongCat 2.5 Free has a 100 requests/day limit on Zen (the Go page says Unlimited); Zen also lists Flint 40B Free, Inkling 2 Small Free (retains data, may train), Iceman Free; Crouton Alpha Free was added 2026-11-06 and deprecated 2026-11-09; the Zen deepseek-v4.1-flash-free twin now also serves 1017",
+      "zen_free": "LongCat 2.5 Free has a 100 requests/day limit on Zen (the Go page says Unlimited); Zen also lists Flint 40B Free, Inkling 2 Small Free (may train), Iceman Free; Crouton Alpha Free was added 2026-11-06 and deprecated 2026-11-09; the Zen deepseek-v4.1-flash-free twin now also serves 1017",
       "opencode_tool": "v2.2.5 (30 Oct), v2.2.6 (6 Nov), v2.2.7 (10 Nov): no variant, model-id or variant_cycle change; variant_cycle is still ctrl+t; new documented model syntax provider/model#variant for --model, agents and commands; the root model setting keeps no variant"
     }
   },
@@ -3315,11 +3312,11 @@
   },
   "iteration_32": {
     "date": "2026-11-17",
-    "scope": "OpenCode-side refresh: Go catalogue and models.dev opencode-go re-read 2026-11-17; two new models on Go (Qwen4 Max, Hy4 flash Free); Qwen4 Max and Hy4 rated from independent rows at the served revision; Arena whole-column refresh to the 13 Nov snapshot; Argon Medium and DeepSeek V4 Pro High AA rows noted. 30 Nov 2026 time-boxed facts (Argon half price and cap, DeepSeek ZDR renewal, Opus 4.8 /fast) untouched - that refresh is for 1 Dec.",
+    "scope": "OpenCode-side refresh: Go catalogue and models.dev opencode-go re-read 2026-11-17; two new models on Go (Qwen4 Max, Hy4 flash Free); Qwen4 Max and Hy4 rated from independent rows at the served revision; Arena whole-column refresh to the 13 Nov snapshot; Argon Medium and DeepSeek V4 Pro High AA rows noted. 30 Nov 2026 time-boxed facts (Argon half price and cap, Opus 4.8 /fast) untouched - that refresh is for 1 Dec.",
     "new_models_2026_11_16": {
       "Qwen4 Max": {
         "served": "opencode-go/qwen4-max, canonical alibaba/qwen4-max, release 2026-11-16; Go /v1/models and models.dev agree; single revision",
-        "go_facts": "cap USD 15 (go:15/60/20); 1.50/4.50, cached read 0.075, cached write 5m 1.875/1h 3; context 1M (Go/models.dev; AA lists 984k), output 262144; text+image+video in, text out; not trained on, 0-day (Go privacy table); efforts low/high/xhigh + toggle + token budget (max 262144)",
+        "go_facts": "cap USD 15 (go:15/60/20); 1.50/4.50, cached read 0.075, cached write 5m 1.875/1h 3; context 1M (Go/models.dev; AA lists 984k), output 262144; text+image+video in, text out; not trained on (Go privacy table); efforts low/high/xhigh + toggle + token budget (max 262144)",
         "vals_tb40": "48.48 (vals.ai row 'Qwen 4 Max', read 2026-11-17; avg@3 Mini-SWE-agent)",
         "arena_2026_11_13": "7.46 +-1.34 net improvement at USD 1.46 p50, '(xHigh)' row, Preliminary (14,727 sessions)",
         "note": "AA's X-post deltas vs Qwen3.8 Max (xhigh, 34) are not transcribed as absolutes - only values AA states outright are recorded",
@@ -3346,7 +3343,7 @@
       },
       "Hy4": {
         "served": "opencode-go/hy4, canonical tencent/hy4, release 2026-11-04 (AA FAQ says Nov 3); open_weights false (proprietary); single revision",
-        "go_facts": "cap USD 60 (go:60/240/65); 0.834/2.501, cached read 0.042; context 1M (input 983010, output 65536); text+image in; not trained on, 0-day; efforts none/high",
+        "go_facts": "cap USD 60 (go:60/240/65); 0.834/2.501, cached read 0.042; context 1M (input 983010, output 65536); text+image in; not trained on; efforts none/high",
         "aa_v5_2026_11_17": {
           "source": "artificialanalysis.ai/models/tencent-hy4 and the qwen4-max-vs-tencent-hy4 comparison, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)",
           "rows": {
@@ -3377,7 +3374,7 @@
     },
     "arena_snapshot_2026_11_13": "whole column refreshed (values, +-ci, p50 costs) - see the Arena anchor; tasks/mo recomputed by scripts/check_opencode_pool.py",
     "go_catalogue_changes": "Removed from Go since 11 Nov: Grok 4.6, Kimi K2.6, MiniMax M2.7, Big Pickle, LL Alpha Free, Exo Free, Jev 1.13, Nemotron 3 Ultra / 3.5 Lightning / 3.5 Super VL Free (the Nemotron, Big Pickle and Jev entries live on Console/Zen, not Go; Grok 4.6, Kimi K2.6, MiniMax M2.7 remain on Console). MiniMax M3 gains context-tiered pricing (>512K doubles). Qwen3.7 Plus context is 1M per the Go catalogue (the 256k figure is the price-tier boundary). MiMo-V2.5 / MiMo-V2.5-Pro left Go: absent from the Console Go model table, the catalogue and the Go privacy table (mimo-v2.5-free is absent from Zen's free list and live endpoint too). New: Go Teams plan (USD 20/member/month, +USD 5 per model vs Go) - the routed plan stays Go, USD 10/month, 5-hour 20%, weekly 50% (unchanged).",
-    "free_lane_2026_11_17": "Go adds Hy4 flash Free (tencent/hy4-flash, 2026-11-16, unlimited, zero retention, no training, 1M context 983040/65536, efforts none/high). Console/Zen adds Inkling 2 Small Free (retains and may train; no EU/IS/LI/NO/CU/IR/KP/RU/UA/VE) and Flint 40B Free (may improve the model, 30-day retention); Crouton Alpha Free deprecated 2026-11-09, Pulse Alpha Free 2026-11-06. Live models endpoint (opencode.ai/inference/v1/models, read 2026-11-17): glm-5.3-flash-free and deepseek-v4.1-flash-free are 200k context / 32k output (the paid Flash is 1M) - the twins' context windows are no longer n/p; minimax-m3.1-flash-free is absent from that endpoint AND sits in Zen's deprecation table dated 2026-11-17 - it is no longer a live twin. LongCat 2.5 Free carries a 100 requests/day limit and zero retention (the 11 Nov read already had it). MiMo-V2.6-Flash Free: Zen's free list says the free time is \"to collect feedback\" and the privacy exceptions no longer name it as retaining or training - the old FR1 \"trains on prompts\" clause is stale (page change, 17 Nov read).",
+    "free_lane_2026_11_17": "Go adds Hy4 flash Free (tencent/hy4-flash, 2026-11-16, unlimited, no training, 1M context 983040/65536, efforts none/high). Console/Zen adds Inkling 2 Small Free (may train; no EU/IS/LI/NO/CU/IR/KP/RU/UA/VE) and Flint 40B Free (may improve the model); Crouton Alpha Free deprecated 2026-11-09, Pulse Alpha Free 2026-11-06. Live models endpoint (opencode.ai/inference/v1/models, read 2026-11-17): glm-5.3-flash-free and deepseek-v4.1-flash-free are 200k context / 32k output (the paid Flash is 1M) - the twins' context windows are no longer n/p; minimax-m3.1-flash-free is absent from that endpoint AND sits in Zen's deprecation table dated 2026-11-17 - it is no longer a live twin. LongCat 2.5 Free carries a 100 requests/day limit (the 11 Nov read already had it). MiMo-V2.6-Flash Free: Zen's free list says the free time is \"to collect feedback\" and the privacy exceptions no longer name it as training - the old FR1 \"trains on prompts\" clause is stale (page change, 17 Nov read).",
     "product_claims_2026_11_17": "opencode.ai/docs/agents read 2026-11-17: subagents (primary/subagent/all), per-agent models with #variant, built-ins build/plan/general/explore - and v2.3.0 (2026-11-13) made subagents run in the background by default. No workflow runtime (no scripted many-agent workflow like Claude Code's ultracode); MECH1's premise holds. No OpenCode release after v2.3.0 (13 Nov) except process-daemon v0.6.0 (16 Nov, not the agent). Effort variants and variant_cycle unchanged (Go /v1/models re-read 17 Nov).",
     "cap_model_2026_11_17": {
       "shared_allowance": "VERIFIED FACT (opencode.ai/docs/go Usage limits, read 2026-11-17, verbatim): \"The paid models you use on Go share one allowance.\" / \"The 5-hour limit is 20% of your monthly allowance. The window starts when you first use your allowance and lasts five hours.\" / \"The weekly limit is 50% of your monthly allowance. It resets on Monday at 00:00 UTC.\" / \"Switching models draws from the same allowance.\" / \"Each model's monthly limit shows how much usage your plan covers if you use only that model over the month. For example, $1.50 of usage on a model with a $15 limit uses 10% of your monthly allowance.\" Corroborated by go.monthly_usage in /inference/go/v1/models (same date). A model's \"cap\" is a weight on ONE shared monthly allowance; the 5-hour and weekly windows sit on it too.",
@@ -3696,20 +3693,13 @@
       "dissent": "models.dev opencode provider still lists it - stale snapshot (also lists deprecated glm-4.6/4.7/5)",
       "edits": "FR1 twin list (SKILL.md + policy rule_blocks + TR mirror); policy free_lane.twins entry removed, twins_note extended"
     },
-    "unchanged_2026_11_19": "GLM-5.3-Flash paid row (6,320/18,900; USD 60/180), GLM-5.2 (792; USD 60/180, efforts high/max), variants low/high/max, prices (1.40/4.40/0.26 and 0.15/0.50/0.03), 0-day privacy, text-only GLM-5.3; no new or removed GLM on Go (console, catalogue, models.dev); deepseek-v4.1-flash-free still free and listed",
+    "unchanged_2026_11_19": "GLM-5.3-Flash paid row (6,320/18,900; USD 60/180), GLM-5.2 (792; USD 60/180, efforts high/max), variants low/high/max, prices (1.40/4.40/0.26 and 0.15/0.50/0.03), text-only GLM-5.3; no new or removed GLM on Go (console, catalogue, models.dev); deepseek-v4.1-flash-free still free and listed",
     "unverified": [
       "GLM-5.3-Flash video input: catalogue + live endpoint + models.dev list video modalities (mp4/matroska/quicktime) today; the pool note says 'text + image'; whether video was listed on 17 Nov is not recorded - whether-changed UNVERIFIED; no router rule names video, no effect either way",
       "Out of GLM scope, single source: docs/go privacy table now says 'Gemini 4 Argon | 55 days' (17 Nov record: 0 days, Argon included, benchmarks 17.1); GM1-relevant if confirmed - flag for its own iteration"
     ],
     "out_of_scope_page_changes": "Go table adds Beam Free, Iceman Contributor Free, LongCat-2.0, Hy3, Step 5 Preview, GPT-5.6 Luna (never-selected/unmeasured lane); changelog 18 Nov (v2.3.2/v2.3.1) has no GLM or Go-limits entry; opencode.ai/blog does not exist (404)",
-    "router_effect_glm_note": "ITEM 4 correction (same day): the dated x5 note stays in benchmarks 21 + this record only, out of the rules; the A1-OC one-liner first added was removed. GLM-5.3 limits window otherwise unchanged.",
-    "gemini_4_argon_retention_55d": {
-      "old": "0 days (Go privacy table, read 2026-11-17, benchmarks 14.2/17.1: Not used / 0 days)",
-      "new": "55 days, not trained on (Go route opencode-go/gemini-4-argon; no Contributor route exists)",
-      "sources": "opencode.ai/docs/go privacy table, verbatim row + footnote (read 2026-11-19T05:46Z): \"Gemini 4 Argon | 55 days\" / \"Requests are retained for up to 55 days for abuse monitoring in accordance with Google's Gemini API Terms.\"; opencode.ai/docs/zen Privacy section (read 2026-11-19T05:49Z): \"Google APIs: Requests are retained for up to 55 days for abuse monitoring in accordance with Google's Gemini API Terms.\" (Argon Zen endpoint = /inference/google/v1beta/models/gemini-4-argon); machine confirmation: /inference/go/v1/models go block (05:47:36Z) reads training:false, zdr:false; models.dev has no retention field",
-      "training": false,
-      "policy_change": "iteration-37 continued: confidential default eliminates Argon like the 30-day models; only Rule NC1 returns it (GM1, NC1, A1-OC, Step 1 gate, Step 7 rules 9/11, pool row 17, badge cells, 15 goldens re-derived). benchmarks 22."
-    }
+    "router_effect_glm_note": "ITEM 4 correction (same day): the dated x5 note stays in benchmarks 21 + this record only, out of the rules; the A1-OC one-liner first added was removed. GLM-5.3 limits window otherwise unchanged."
   },
   "iteration_38": {
     "scope": "Tool gate fact-check (19 Nov 2026): which Claude models OpenCode Go serves, and how an OpenCode subagent gets its model. Backs rule TG1. Pool table, tiers, Step 4-OC rows and tasks/mo unchanged.",
@@ -3816,12 +3806,6 @@
   },
   "iteration_41": {
     "scope": "1 Dec 2026 refresh (read 2026-12-01). Facts only. OpenCode half; the Claude half is under `claude`. No rule logic touched.",
-    "deepseek_zdr": {
-      "old": "valid through November 30, 2026",
-      "new": "valid through December 31, 2026 (renewed monthly)",
-      "source": "opencode.ai/docs/go privacy footnote, read 2026-12-01",
-      "region": "docs/go: 'DeepSeek V4.1 Flash and V4 Pro: select Global under Regions'; default allowed regions Europe & United States. Not added to Step 7 rule 10 (README note instead)."
-    },
     "gemini_4_argon": {
       "discount": "ended 2026-11-30",
       "go_catalogue": {
@@ -7142,5 +7126,14 @@
         }
       ]
     }
+  },
+  "iteration_62": {
+    "date": "2026-12-16",
+    "change": "Removed prompt-storage duration gates from the router entirely. Only prompt-training (Rule NC1: Muse Spark 1.3 Contributor and training-enabled free/Contributor models) and Antigravity data-use (AG-OPT / AG1) remain.",
+    "default_behaviour_opened": [
+      "Gemini 4 Argon (GM1 right-hand column on 6 rows + A1-OC #2 after shortfall; USD 15 cap, ~12 tasks/mo at Arena cost, ~8.3% share)",
+      "GPT 6 Luna (VR1 tier B routable + latency-volume #2 at low; USD 15 cap, 150 tasks/mo)",
+      "Grok 4.7 and Claude Haiku 5.5 (no longer eliminated at Step 1; still kept out of pairs by VR1 share ceiling / E9 cap pressure)"
+    ]
   }
 }
