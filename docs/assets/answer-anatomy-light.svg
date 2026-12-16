@@ -25,7 +25,7 @@
   <text x="60" y="145" font-size="13.5" class="muted">②</text>
   <text x="86" y="145" font-size="13.5" class="mono"><tspan class="amber" font-weight="700">Antigravity:</tspan> Gemini 4 Hydrogen · effort: high</text>
   <text x="60" y="166" font-size="13.5" class="muted">③</text>
-  <text x="86" y="166" font-size="13.5" class="mono"><tspan class="green" font-weight="700">OpenCode:</tspan> ✓ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max</text>
+  <text x="86" y="166" font-size="13.5" class="mono"><tspan class="green" font-weight="700">OpenCode:</tspan> ✓ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max</text>
   <text x="60" y="187" font-size="13.5" class="muted">④</text>
   <text x="86" y="187" font-size="13.5" class="mono">Evidence: Tie within 1.05 on MLCR-AA: the fixed order OpenCode, Antigravity, Claude gives OpenCode (OpenCode</text>
   <text x="86" y="208" font-size="13.5" class="mono">`#1`).</text>

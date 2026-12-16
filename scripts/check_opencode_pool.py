@@ -16,7 +16,7 @@ Checks (all mechanical, all fail loudly):
   4. Every OpenCode line in a worked example names only routable pool models, an
      effort that OpenCode actually offers for that model (policy `opencode_variants`), never `GLM-5.3 · low` / `Kimi K3 · low`, and never a
      USD 15-cap model at `low` (only the latency row's GPT 6 Luna is exempt).
-  5. No model outside the 23 appears in a Step 4-OC row or an example.
+  5. No model outside the 24 appears in a Step 4-OC row or an example.
   6. Rule GM1: Gemini 4 Argon is an overlay (open by default, not gated on NC1) -- it appears in no Step 4-OC
      table cell, the rule text names every policy `gm1_rows` row and says it never takes a slot at `D ≤ 2` with `R ≤ 2`;
      an example that names it carries the auto-added Gemini line (Step 7 rule 11).
@@ -94,7 +94,7 @@ def main() -> int:
     errors: list[str] = []
 
     # 1 -- roster -----------------------------------------------------------------
-    roster = table_after(skill, "**OpenCode pool — the 23 rated models**")
+    roster = table_after(skill, "**OpenCode pool — the 24 rated models**")
     roster_caps = {}
     roster_rows = {}
     for r in roster:
