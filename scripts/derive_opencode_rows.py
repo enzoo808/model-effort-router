@@ -52,7 +52,7 @@ POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 CANDIDATES = [
     "MiMo-V2.6-Pro", "GLM-5.3", "Kimi K3", "Grok 4.7", "Muse Spark 1.3 Contributor",
     "GLM-5.3-Flash", "MiMo-V2.6-Flash", "DeepSeek V4.1 Flash", "GPT 6 Luna",
-    "Qwen3.8 Max", "Gemini 4 Argon", "Qwen4 Max", "Hy4",
+    "Qwen3.8 Max", "Gemini 4 Argon", "Qwen4 Max", "Hy4", "Muse Ember 1.1",
 ]
 EVIDENCE_ALIAS = {"Muse Spark 1.3 Contributor": "Muse Spark 1.3"}
 # Step 1 gates per case: default removes models that train on prompts (Muse Spark 1.3 Contributor);

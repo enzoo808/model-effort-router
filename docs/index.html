@@ -83,12 +83,12 @@
       <div class="answer-card" aria-label="Example router answer for golden eval p1">
         <div class="card-top">
           <span class="tag">Golden eval p1 · current output</span>
-          <span class="tag">Policy iteration-62</span>
+          <span class="tag">Policy iteration-63</span>
         </div>
         <p class="prompt">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass</p>
 <pre><code><span class="c-claude">Claude:</span> Sonnet 5.5 · effort: xhigh
 <span class="c-amber">Antigravity:</span> <span class="rec">✅ RECOMMENDED AI</span> · Gemini 4 Hydrogen · effort: high
-<span class="c-green">OpenCode:</span> #1 DeepSeek V4.1 Flash · effort: max · #2 Gemini 4 Argon · effort: high
+<span class="c-green">OpenCode:</span> #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
 <span class="c-blue">Evidence:</span> The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (~8.3% share); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).</code></pre>
         <p class="foot">It routes. It doesn't run.</p>
       </div>
@@ -104,7 +104,7 @@
       <figure class="figure">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/demo.svg">
-          <img src="assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode (GLM-5.3-Flash max, MiMo-V2.6-Flash default); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short." width="1100" height="510">
+          <img src="assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short." width="1100" height="510">
         </picture>
         <figcaption>Golden evals x1 and p1 from <code>evals/routing/evals.json</code>, text verbatim.</figcaption>
       </figure>
@@ -200,7 +200,7 @@
           <p class="prompt">Prompt: Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side</p>
 <pre><code>Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default
+OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
 Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</code></pre>
         </div>
       </details>
@@ -211,9 +211,8 @@ Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen hi
           <p class="prompt">Prompt: The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass</p>
 <pre><code>Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Gemini 4 Argon · effort: high
+OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
 Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.</code></pre>
         </div>
       </details>
@@ -224,9 +223,8 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
           <p class="prompt">Prompt: Stand up the new staging environment from scratch: Terraform it, deploy the 12 services, seed the data, run the smoke suite, and fix whatever does not come up.</p>
 <pre><code>Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh · ultracode
 Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Muse Ember 1.1 · effort: max
 Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
 Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.</code></pre>
         </div>
       </details>
@@ -237,9 +235,9 @@ Ultracode: start the prompt with "ultracode:" to run only this task as a workflo
           <p class="prompt">Prompt: Across our 35-service monorepo (medium codebase, ~150k tokens), find and map every endpoint still reading the legacy session header, then migrate those 25 handlers to the new auth middleware and make the test suite pass.</p>
 <pre><code>Claude: Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
+OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
 Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.</code></pre>
         </div>
       </details>
@@ -251,9 +249,8 @@ Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku pe
 <pre><code>Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
 ⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
 Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high
-OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
 Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.</code></pre>
         </div>
       </details>
@@ -294,11 +291,11 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
         </article>
         <article class="card evidence-card">
           <h3>Arena — Agent Arena</h3>
-          <span class="date">12 Dec 2026 · HF dataset · cost p50</span>
-          <p>One snapshot refreshes the informational <code>tasks/mo</code> column for the 23 rated models. No tier flipped; Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.</p>
+          <span class="date">15 Dec 2026 · HF dataset · cost p50</span>
+          <p>One snapshot refreshes the informational <code>tasks/mo</code> column for the 24 rated models (including Muse Ember 1.1 at 2,000 tasks/month, VR1 Tier B). No existing tier flipped; Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.</p>
         </article>
       </div>
-      <p class="note"><strong>Revision watch:</strong> Go has served the <strong>1214</strong> build of DeepSeek V4.1 Flash since 14 Dec 2026 (<code>models.dev</code>; the Go console label still reads 1017). No AA, Vals or Arena row exists for 1214 yet, so every DeepSeek figure the router cites is the <strong>1017</strong> revision, kept as the nearest same-family measurement. <code>scripts/revision_watch.py</code> tracks 1214 measurements. Raw numbers: <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">opencode-benchmarks.md</a> and <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">opencode-evidence.json</a>.</p>
+      <p class="note"><strong>Revision watch:</strong> Go console and Zen's <code>DeepSeek V4.1 Flash 1214 Free</code> twin both serve the <strong>1214</strong> build (verified 16 Dec 2026). Full 1214 benchmark coverage (TB 4.0, Arena 1214) is still pending, so every DeepSeek figure the router cites stays labelled <strong>1017</strong> (<code>measured_revision</code>). <code>scripts/revision_watch.py</code> tracks 1214 measurements. Raw numbers: <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">opencode-benchmarks.md</a> and <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">opencode-evidence.json</a>.</p>
     </div>
   </section>
 
@@ -330,7 +327,7 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
         </details>
         <details>
           <summary>Which models does it cover?</summary>
-          <div class="details-body"><p>Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 23 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in the <a href="https://github.com/enzoo808/model-effort-router#the-model-pool">model pool</a>.</p></div>
+          <div class="details-body"><p>Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 24 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in the <a href="https://github.com/enzoo808/model-effort-router#the-model-pool">model pool</a>.</p></div>
         </details>
         <details>
           <summary>Does it recommend subagents or the Orchestrator?</summary>
@@ -338,7 +335,7 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
         </details>
         <details>
           <summary>How current is the benchmark data?</summary>
-          <div class="details-body"><p>The routing policy is <strong>iteration-62</strong> (16 Dec 2026), and the AA Intelligence Index column is <strong>v5.0.2</strong> (24 Nov 2026, read 1 Dec 2026); prices, caps and training terms are dated per row.</p></div>
+          <div class="details-body"><p>The routing policy is <strong>iteration-63</strong> (16 Dec 2026), and the AA Intelligence Index column is <strong>v5.0.2</strong> (24 Nov 2026, refreshed 16 Dec 2026); prices, caps and training terms are dated per row.</p></div>
         </details>
         <details>
           <summary>My chat adds its own recommendation after the router's answer. What do I do?</summary>

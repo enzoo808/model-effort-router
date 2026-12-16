@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="t d">
   <title id="t">Two real golden answers: OpenCode badge and Antigravity badge</title>
-  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode (GLM-5.3-Flash max, MiMo-V2.6-Flash default); p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short.</desc>
+  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -32,7 +32,7 @@
   <rect x="60" y="168" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
   <text x="74" y="188" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: high</text>
   <text x="74" y="207" font-size="12.8" class="mono">Antigravity: Gemini 4 Hydrogen · effort: high</text>
-  <text x="74" y="226" font-size="12.8" class="mono">OpenCode: ✅ RECOMMENDED AI · #1 GLM-5.3-Flash · effort: max · #2 MiMo-V2.6-Flash · effort: default</text>
+  <text x="74" y="226" font-size="12.8" class="mono">OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max</text>
   <text x="74" y="245" font-size="12.8" class="mono">Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination</text>
   <text x="74" y="264" font-size="12.8" class="mono">alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</text>
   <rect x="40" y="293" width="1020" height="193" rx="12" class="surface border" stroke-width="1.2"/>
@@ -43,7 +43,7 @@
   <rect x="60" y="377" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
   <text x="74" y="397" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: xhigh</text>
   <text x="74" y="416" font-size="12.8" class="mono">Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high</text>
-  <text x="74" y="435" font-size="12.8" class="mono">OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Gemini 4 Argon · effort: high</text>
+  <text x="74" y="435" font-size="12.8" class="mono">OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high</text>
   <text x="74" y="454" font-size="12.8" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (~8.3% share); the badge does not move:</text>
   <text x="74" y="473" font-size="12.8" class="mono">Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so fixed order gives Antigravity.</text>
 </svg>

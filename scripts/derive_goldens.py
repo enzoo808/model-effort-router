@@ -93,6 +93,7 @@ def ag_pick(ag_res, spec: dict, row: str | None = None):
 
 OC_EFFORT = {"DeepSeek V4.1 Flash": "max", "GLM-5.3-Flash": "max", "GLM-5.3": "max", "Hy4": "high",
              "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high", "GPT 6 Luna": "max",
+             "Muse Ember 1.1": "max",
              "Kimi K3.1 Pro": "max", "Qwen3.8 Max": "xhigh", "Grok 4.7": "xhigh"}  # D >= 2 rungs (Step 4-OC)
 A1_OC_PREM = {
     "agentic-code": "GLM-5.3", "terminal-tool": "GLM-5.3",

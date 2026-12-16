@@ -52,20 +52,21 @@
     },
     "DeepSeek V4.1 Flash": {
       "go_id": "deepseek-v4.1-flash",
-      "console_label": "DeepSeek V4.1 Flash 1017",
+      "console_label": "DeepSeek V4.1 Flash 1214",
       "served_revision": "1214",
       "served_since": "2026-12-14",
       "measured_revision": "1017",
       "measured_sources": {
-        "aa": "artificialanalysis.ai/models/deepseek-v4-1-flash-1017 (read 2026-11-11, re-checked 2026-12-08; 1214 URL 404 on 2026-12-15)",
+        "aa": "artificialanalysis.ai/models/deepseek-v4-1-flash-1017 (read 2026-11-11, re-checked 2026-12-16; 1214 slug 404; AA published 1214 Max at /models/deepseek-v4-1-flash on 2026-12-14 without TB 4.0/GDPval/LCR/MMMU-Pro; STOP-RULE: kept at 1017 until TB 4.0 + Arena 1214 publish)",
         "vals": "vals.ai Terminal-Bench 4.0 (Updated 2026-11-19; 1017 build)",
-        "arena": "arena.ai/leaderboard/agent snapshot 2026-11-13 ('DeepSeek-V4.1-Flash-20261017 (Max)')"
+        "arena": "lmarena-ai/leaderboard-dataset agent snapshot 2026-12-15 ('DeepSeek-V4.1-Flash-20261017 (Max)', USD 0.17 p50)"
       },
       "watch": [
         "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1214",
         "vals.ai",
         "terminal-bench.ai"
-      ]
+      ],
+      "zen_free_twin": "opencode/deepseek-v4.1-flash-free ('DeepSeek V4.1 Flash 1214 Free', canonical deepseek/deepseek-v4.1-flash-1214, USD 0/0, 200k ctx / 32k out; verified 2026-12-16 on opencode.ai/zen/v1/models and models.dev/api.json)"
     },
     "GPT 6 Luna": {
       "go_id": "gpt-6-luna",
@@ -146,6 +147,17 @@
       "console_label": "MiniMax M4",
       "served_revision": "minimax/MiniMax-M4",
       "measured_revision": "minimax/MiniMax-M4"
+    },
+    "Muse Ember 1.1": {
+      "go_id": "muse-ember-1.1",
+      "console_label": "Muse Ember 1.1",
+      "measured_revision": "meta/muse-ember-1.1",
+      "measured_sources": {
+        "aa": "artificialanalysis.ai/models/muse-ember-1-1 ('Muse Ember 1.1 (Max)', rel 2026-12-08, v5.0.2, read 2026-12-16; II 40.8 @ USD 0.0773/task, 159.5 tok/s, TTFT 22.5s)",
+        "vals": "vals.ai/benchmarks/terminal-bench-4 (Updated 2026-12-09: 45.96% @ USD 0.12) and terminal-bench-4-1 (44.95%)",
+        "arena": "lmarena-ai/leaderboard-dataset agent snapshot 2026-12-15 ('Muse Ember 1.1 (Max)', +1.81% ±3.08, p50 USD 0.0300, 9,434 sessions)"
+      },
+      "note": "Meta proprietary; Go cap USD 60 / 41,200 reqs per 5h (Go Plus USD 240 / 165,000; Teams USD 65); USD 0.07/0.35 per 1M, cache read 0.002; 1,048,576 ctx / 270,000 out; text+image+video+pdf; efforts minimal|low|medium|high|xhigh|max; training: false; Limited regions per Meta's Geographic Use Policy (Türkiye availability unverified)."
     }
   },
   "iteration_45": {
@@ -384,7 +396,8 @@
         "GLM-5.3": 17.9,
         "Claude Opus 5.5": 64.0,
         "Claude Sonnet 5.5": 33.8,
-        "Gemini 3.8 Flash": 47.8
+        "Gemini 3.8 Flash": 33.1,
+        "Muse Ember 1.1": 29.0
       }
     },
     "AA-CritPt v2 (Hard)": {
@@ -409,7 +422,8 @@
         "GLM-5.3": 33.5,
         "Claude Opus 5.5": 67.5,
         "Claude Sonnet 5.5": 51.5,
-        "Gemini 3.8 Flash": 18.3
+        "Gemini 3.8 Flash": 46.5,
+        "Muse Ember 1.1": 46.5
       }
     },
     "AA-Terminal-Bench-Science 0.1": {
@@ -433,7 +447,8 @@
         "Gemini 4 Argon": 52.9,
         "GLM-5.3": 9.5,
         "Claude Opus 5.5": 61.9,
-        "Claude Sonnet 5.5": 34.3
+        "Claude Sonnet 5.5": 34.3,
+        "Muse Ember 1.1": 27.1
       }
     },
     "AA Intelligence Index v5.0.2": {
@@ -456,7 +471,8 @@
         "GLM-5.3": 31.6,
         "Claude Sonnet 5.5 high": 41.5,
         "Claude Sonnet 5.5 xhigh": 49.9,
-        "Claude Opus 5.5 xhigh": 57.5
+        "Claude Opus 5.5 xhigh": 57.5,
+        "Muse Ember 1.1": 40.8
       }
     },
     "AA Terminal-Bench 4.1": {
@@ -478,7 +494,8 @@
         "GLM-5.3-Flash": 32.8,
         "Gemini 4 Argon": 58.1,
         "Claude Sonnet 5.5 xhigh": 56.6,
-        "Claude Opus 5.5 xhigh": 59.6
+        "Claude Opus 5.5 xhigh": 59.6,
+        "Muse Ember 1.1": 54.0
       }
     },
     "AA FrontierCode-AA 2.0": {
@@ -502,7 +519,8 @@
         "GLM-5.3": 21.6,
         "Claude Sonnet 5.5 high": 25.5,
         "Claude Sonnet 5.5 xhigh": 35.6,
-        "Claude Opus 5.5 xhigh": 44.2
+        "Claude Opus 5.5 xhigh": 44.2,
+        "Muse Ember 1.1": 29.7
       }
     },
     "AA-Omniscience v1.1 index": {
@@ -527,7 +545,8 @@
         "MiMo-V2.6-Flash": -10.8,
         "Claude Sonnet 5.5 high": 18.7,
         "Claude Sonnet 5.5 xhigh": 20.6,
-        "Claude Opus 5.5 xhigh": 43.1
+        "Claude Opus 5.5 xhigh": 43.1,
+        "Muse Ember 1.1": 6.8
       }
     },
     "AA-Omniscience v1.1 accuracy": {
@@ -549,7 +568,8 @@
         "MiMo-V2.6-Flash": 27.2,
         "DeepSeek V4.1 Flash": 39.6,
         "Gemini 4 Argon": 48.3,
-        "Hy4": 50.0
+        "Hy4": 50.0,
+        "Muse Ember 1.1": 25.0
       }
     },
     "AA-Omniscience v1.1 hallucination rate (lower better)": {
@@ -574,7 +594,8 @@
         "MiMo-V2.6-Flash": 52.2,
         "Claude Sonnet 5.5 high": 63.6,
         "Claude Sonnet 5.5 xhigh": 61.7,
-        "Claude Opus 5.5 xhigh": 65.0
+        "Claude Opus 5.5 xhigh": 65.0,
+        "Muse Ember 1.1": 24.2
       }
     },
     "AA Terminal-Bench 4.0": {
@@ -681,51 +702,54 @@
       "values": {
         "Claude Opus 5.5": 25.97,
         "Claude Sonnet 5.5": 17.48,
-        "Gemini 4 Argon": 12.57,
-        "MiniMax M3": -13.75,
-        "Qwen4 Max": 5.38,
-        "Hy4": 5.55,
-        "Kimi K3.1 Pro": 5.33,
-        "GLM-5.3-Flash": -4.59,
-        "Grok 4.7": 2.04,
-        "MiMo-V2.6-Pro": -0.03,
-        "Gemini 3.8 Flash": 2.31,
-        "Muse Spark 1.3": 1.07,
+        "Gemini 4 Argon": 12.83,
+        "MiniMax M3": -13.56,
+        "Qwen4 Max": 5.64,
+        "Hy4": 5.84,
+        "Kimi K3.1 Pro": 5.51,
+        "GLM-5.3-Flash": -4.58,
+        "Grok 4.7": 1.88,
+        "MiMo-V2.6-Pro": -0.04,
+        "Gemini 3.8 Flash": 2.64,
+        "Muse Spark 1.3": 1.49,
         "DeepSeek V4.1 Flash": -0.44,
-        "Qwen3.8 Max": -1.02,
-        "GPT 6 Luna": -0.56,
-        "MiMo-V2.6-Flash": -2.15,
-        "Claude Haiku 5.5": -0.41,
-        "Kimi K3": 0.45,
-        "GLM-5.3": -0.4,
-        "GLM-5.4": 0.54,
-        "MiniMax M4": 8.51
+        "Qwen3.8 Max": -0.91,
+        "GPT 6 Luna": -0.36,
+        "MiMo-V2.6-Flash": -2.23,
+        "Claude Haiku 5.5": -0.79,
+        "Kimi K3": 0.68,
+        "GLM-5.3": -0.06,
+        "GLM-5.4": 0.52,
+        "MiniMax M4": 8.32,
+        "Qwen3.7 Plus": -11.95,
+        "Muse Ember 1.1": 1.81
       },
       "cost_per_task_p50_usd": {
         "Claude Opus 5.5": 7.93,
         "Claude Sonnet 5.5": 4.91,
-        "Gemini 4 Argon": 1.23,
-        "MiniMax M3": 0.39,
+        "Gemini 4 Argon": 1.2,
+        "MiniMax M3": 0.43,
         "Qwen4 Max": 1.91,
         "Hy4": 0.57,
         "Kimi K3.1 Pro": 1.51,
         "GLM-5.3-Flash": 0.19,
-        "Grok 4.7": 3.44,
+        "Grok 4.7": 3.53,
         "MiMo-V2.6-Pro": 0.17,
-        "Gemini 3.8 Flash": 0.87,
-        "Muse Spark 1.3": 0.63,
+        "Gemini 3.8 Flash": 0.86,
+        "Muse Spark 1.3": 0.6,
         "DeepSeek V4.1 Flash": 0.17,
-        "Qwen3.8 Max": 1.62,
+        "Qwen3.8 Max": 1.65,
         "GPT 6 Luna": 0.1,
         "MiMo-V2.6-Flash": 0.07,
-        "Claude Haiku 5.5": 0.15,
-        "Kimi K3": 1.36,
-        "GLM-5.3": 1.28,
-        "GLM-5.4": 1.0,
-        "MiniMax M4": 0.67,
-        "Qwen3.7 Plus": 0.18
+        "Claude Haiku 5.5": 0.14,
+        "Kimi K3": 1.34,
+        "GLM-5.3": 1.26,
+        "GLM-5.4": 0.99,
+        "MiniMax M4": 0.66,
+        "Qwen3.7 Plus": 0.18,
+        "Muse Ember 1.1": 0.03
       },
-      "note": "ONE single-date snapshot for every row (iteration-59, 2026-12-15): HF dataset lmarena-ai/leaderboard-dataset config agent split latest, published 2026-12-12 (net-outcome fraction with 95% CI and cost_per_task_p50). Supersedes both 13 Nov scores and 22 Nov cost p50; Kimi K3.1 Pro, GLM-5.4 and MiniMax M4 now carry Arena rows. Non-ratio signed score: never feeds perf; cost p50 feeds VR1 tasks/mo.",
+      "note": "Single-date snapshot: lmarena-ai/leaderboard-dataset (config=agent, split=latest), leaderboard_publish_date 2026-12-15 (read 2026-12-16; live arena.ai/leaderboard/agent HTTP 403). Scores are net outcome vs average model in % (signed, non-ratio: excluded from VR1/CF1 perf). cost_per_task_p50_usd drives pool tasks_per_month = round(cap_usd / cost_p50).",
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
         "DeepSeek V4.1 Flash": 4.02,
@@ -734,25 +758,27 @@
       "ci_pm": {
         "Claude Opus 5.5": 2.78,
         "Claude Sonnet 5.5": 4.06,
-        "Gemini 4 Argon": 1.29,
-        "MiniMax M3": 1.66,
+        "Gemini 4 Argon": 1.32,
+        "MiniMax M3": 1.71,
         "Qwen4 Max": 1.71,
-        "Hy4": 1.18,
+        "Hy4": 1.19,
         "Kimi K3.1 Pro": 1.4,
-        "GLM-5.3-Flash": 1.14,
-        "Grok 4.7": 2.11,
-        "MiMo-V2.6-Pro": 0.83,
-        "Gemini 3.8 Flash": 1.23,
-        "Muse Spark 1.3": 1.34,
-        "DeepSeek V4.1 Flash": 0.52,
-        "Qwen3.8 Max": 1.06,
-        "GPT 6 Luna": 0.5,
-        "MiMo-V2.6-Flash": 0.74,
+        "GLM-5.3-Flash": 1.18,
+        "Grok 4.7": 2.12,
+        "MiMo-V2.6-Pro": 0.78,
+        "Gemini 3.8 Flash": 1.24,
+        "Muse Spark 1.3": 1.38,
+        "DeepSeek V4.1 Flash": 0.5,
+        "Qwen3.8 Max": 1.07,
+        "GPT 6 Luna": 0.47,
+        "MiMo-V2.6-Flash": 0.67,
         "Claude Haiku 5.5": 1.38,
-        "Kimi K3": 1.0,
-        "GLM-5.3": 1.43,
-        "GLM-5.4": 2.76,
-        "MiniMax M4": 2.96
+        "Kimi K3": 1.02,
+        "GLM-5.3": 1.47,
+        "GLM-5.4": 2.74,
+        "MiniMax M4": 2.86,
+        "Qwen3.7 Plus": 2.26,
+        "Muse Ember 1.1": 3.08
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "Arena row 'DeepSeek-V4.1-Flash-20261017 (Max)' = the 1017 build",
@@ -959,7 +985,7 @@
       "ci": null,
       "values": {
         "Gemini 4 Argon": 57.1,
-        "Gemini 3.8 Flash": 48.0,
+        "Gemini 3.8 Flash": 47.8,
         "MiniMax M3.1 Flash": 48.0,
         "MiMo-V2.6-Pro": 49.4,
         "Muse Spark 1.3": 48.7,
@@ -999,7 +1025,7 @@
       "ci": null,
       "values": {
         "Gemini 4 Argon": 27.1,
-        "Gemini 3.8 Flash": 18.0,
+        "Gemini 3.8 Flash": 18.3,
         "MiniMax M3.1 Flash": 22.3,
         "MiMo-V2.6-Pro": 26.6,
         "Muse Spark 1.3": 24.9,
@@ -1114,12 +1140,12 @@
       "ci": null,
       "read_2026_12_08": "GLM-5.4 and MiniMax M4 (Max): AA model pages read 8 Dec 2026, same version",
       "values": {
-        "GLM-5.4": 1653,
-        "MiniMax M4": 1627.05,
-        "Gemini 4 Argon": 1480.86,
+        "GLM-5.4": 1652.29,
+        "MiniMax M4": 1626.61,
+        "Gemini 4 Argon": 1481.06,
         "Gemini 3.8 Flash": 1205.15,
-        "MiniMax M3.1 Flash": 1471.8,
-        "Grok 4.7": 1629.73,
+        "MiniMax M3.1 Flash": 1472.16,
+        "Grok 4.7": 1630.02,
         "Qwen3.8 Max": 1594.22,
         "Muse Spark 1.3": 1581.34,
         "MiMo-V2.6-Pro": 1508.5,
@@ -1130,11 +1156,12 @@
         "GPT 6 Luna": 1334.81,
         "MiniMax M3": 1088.59,
         "Claude Opus 5.5": 1790.4,
-        "Claude Sonnet 5.5": 1804.66,
-        "Claude Haiku 5.5": 1567.52,
+        "Claude Sonnet 5.5": 1804.35,
+        "Claude Haiku 5.5": 1567.27,
         "DeepSeek V4.1 Flash": 1570.42,
-        "Qwen4 Max": 1679.3,
-        "Hy4": 1442.8
+        "Qwen4 Max": 1678.79,
+        "Hy4": 1442.8,
+        "Muse Ember 1.1": 1568.3
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -1154,6 +1181,42 @@
         "MiMo-V2.6-Pro": [
           1503.15,
           1521.02
+        ],
+        "GLM-5.4": [
+          1642.3,
+          1663.98
+        ],
+        "MiniMax M4": [
+          1615.91,
+          1637.72
+        ],
+        "Gemini 4 Argon": [
+          1472.01,
+          1490.18
+        ],
+        "MiniMax M3.1 Flash": [
+          1463.88,
+          1480.95
+        ],
+        "Grok 4.7": [
+          1622.27,
+          1637.76
+        ],
+        "Claude Sonnet 5.5": [
+          1795.91,
+          1813.85
+        ],
+        "Claude Haiku 5.5": [
+          1559.15,
+          1576.55
+        ],
+        "Qwen4 Max": [
+          1668.92,
+          1689.4
+        ],
+        "Muse Ember 1.1": [
+          1558.01,
+          1578.91
         ]
       }
     },
@@ -1237,7 +1300,8 @@
         "Kimi K3.1 Pro": 73.3,
         "DeepSeek V4.1 Flash": 66.6,
         "Qwen4 Max": 72.6,
-        "Hy4": 65.6
+        "Hy4": 65.6,
+        "Muse Ember 1.1": 71.6
       },
       "iteration_27_note": {
         "Kimi K3.1 Pro": "AA live data 2026-11-10, same benchmark version as the other rows"
@@ -1363,7 +1427,7 @@
         "MiniMax M3": 4.4,
         "Claude Opus 5.5": 27.8,
         "Claude Sonnet 5.5": 41.7,
-        "Claude Haiku 5.5": 15.0,
+        "Claude Haiku 5.5": 35.0,
         "MiniMax M3.1 Flash": 16.7,
         "Gemini 4 Argon": 13.9,
         "Gemini 3.8 Flash": 10.6,
@@ -1371,7 +1435,8 @@
         "Qwen4 Max": 19.4,
         "Hy4": 32.8,
         "GLM-5.4": 20.6,
-        "MiniMax M4": 33.9
+        "MiniMax M4": 33.9,
+        "Muse Ember 1.1": 22.8
       },
       "retired": {
         "date": "2026-12-15",
@@ -1530,7 +1595,8 @@
         "Kimi K3.1 Pro": 31.4,
         "DeepSeek V4.1 Flash": 17.2,
         "Qwen4 Max": 26.2,
-        "Hy4": 21.6
+        "Hy4": 21.6,
+        "Muse Ember 1.1": 27.4
       },
       "iteration_27_note": {
         "Kimi K3.1 Pro": "AA live data 2026-11-10, same benchmark version as the other rows"
@@ -1618,7 +1684,8 @@
         "Qwen4 Max": 48.48,
         "Hy4": 39.39,
         "MiniMax M4": 44.95,
-        "GLM-5.4": 41.92
+        "GLM-5.4": 41.92,
+        "Muse Ember 1.1": 45.96
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -4290,24 +4357,24 @@
         "values": {
           "Gemini 4 Neon": {
             "xhigh": [
-              1691.95,
-              1682.47,
-              1702.49
+              1691.39,
+              1680.84,
+              1701.41
             ],
             "high": [
-              1627.62,
-              1617.3,
-              1638.11
+              1626.81,
+              1617.0,
+              1637.2
             ],
             "medium": [
-              1516.87,
-              1506.84,
-              1527.02
+              1517.27,
+              1508.27,
+              1526.46
             ],
             "low": [
-              1291.48,
-              1282.43,
-              1300.87
+              1291.7,
+              1281.75,
+              1301.51
             ]
           },
           "Gemini 4 Carbon": {
@@ -4329,9 +4396,9 @@
           },
           "Gemini 4 Hydrogen": {
             "xhigh": [
-              1561.99,
-              1552.19,
-              1572.18
+              1562.77,
+              1553.15,
+              1572.97
             ],
             "high": [
               1495.93,
@@ -4671,9 +4738,9 @@
       "AA-Briefcase": {
         "Claude Opus 5.5": {
           "high": [
-            1675.32,
-            1667.57,
-            1683.9
+            1674.94,
+            1667.21,
+            1683.11
           ],
           "xhigh": [
             1753.01,
@@ -4688,14 +4755,14 @@
         },
         "Claude Sonnet 5.5": {
           "high": [
-            1627.87,
-            1619.42,
-            1635.94
+            1628.11,
+            1620.29,
+            1636.49
           ],
           "xhigh": [
-            1729.5,
-            1720.92,
-            1739.7
+            1729.84,
+            1721.37,
+            1739.14
           ]
         }
       },
@@ -7134,6 +7201,56 @@
       "Gemini 4 Argon (GM1 right-hand column on 6 rows + A1-OC #2 after shortfall; USD 15 cap, ~12 tasks/mo at Arena cost, ~8.3% share)",
       "GPT 6 Luna (VR1 tier B routable + latency-volume #2 at low; USD 15 cap, 150 tasks/mo)",
       "Grok 4.7 and Claude Haiku 5.5 (no longer eliminated at Step 1; still kept out of pairs by VR1 share ceiling / E9 cap pressure)"
+    ]
+  },
+  "iteration_63": {
+    "date": "2026-12-16",
+    "scope": "Pool-wide Go + benchmark refresh (AA v5.0.2 still current; Arena Agent HF 2026-12-15; Vals/ARC/Zapier/official TB 4.1 checked); added Muse Ember 1.1 as rated row 24; updated DeepSeek V4.1 Flash 1214 Free twin wording; recorded deepseek-v4.1-flash-fast and gemini-decision-2 as never selected.",
+    "aa_diffs_applied": 21,
+    "arena_publish_date": "2026-12-15",
+    "muse_ember_1_1_go": {
+      "go_id": "muse-ember-1.1",
+      "cap_usd": 60,
+      "go_plus_cap_usd": 240,
+      "go_teams_cap_usd": 65,
+      "reqs_5h_go": 41200,
+      "reqs_5h_go_plus": 165000,
+      "price_1m_in_out_cache": [
+        0.07,
+        0.35,
+        0.002
+      ],
+      "context_output": [
+        1048576,
+        270000
+      ],
+      "efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "training": false,
+      "limited_regions": "Meta's Geographic Use Policy (Türkiye availability unverified)",
+      "aa_cost_per_task_usd": 0.0773,
+      "aa_tok_s": 159.5,
+      "aa_ttft_s": 22.5,
+      "vals_tb_4_1": 44.95,
+      "official_tb_4_1_xhigh": 47.27,
+      "arena_tasks_per_month": 2000
+    },
+    "never_selected_added": {
+      "deepseek-v4.1-flash-fast": "DeepSeek V4.1 Flash 1214 Fast (Go /v1/models only, not on console; canonical deepseek/deepseek-v4.1-flash-1214; cap USD 20, USD 0.30/1.20, 1M/384k, peak 2x, no separate AA/Arena row)",
+      "gemini-decision-2": "Gemini Decision 2 (Go + Zen; type: decision, canonical google/gemini-decision-2; cap USD 10, 262k ctx, multimodal calibrated probability decision/classification model, not a chat model)"
+    },
+    "proposed_not_applied": [
+      "DeepSeek V4.1 Flash 1214 AA/Vals numbers (AA /models/deepseek-v4-1-flash rel 2026-12-14: II 40.64 @ USD 0.8575/task, TB 4.1 53.0%, FC 2.0 28.4%, HLE-D 33.1%, CritPt2 42.0%, TB-Sci 30.5%, Omni -0.5/38.8%/64.2%, AutoB 73.4%, Briefcase 1635.82 [1625.16-1646.74], MLCR 32.2%, GDP.pdf 22.8%; Vals TB 4.1 44.95% @ $0.68): missing AA TB 4.0, Vals TB 4.0, Arena Agent 1214 cost p50, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2 — STOP-RULE keeps measured_revision 1017",
+      "opencode/muse-ember-1.1-free on Zen (canonical meta/muse-ember-1.1, 1M/270k, free, docs/zen: not used for model training; removed from /go/v1/models): adding a new Step 7 auto-line requires a new rule — STOP-RULE",
+      "Step 5 (AA II 40.4, TB 4.1 44.4%, HLE-D 43.5%, CritPt2 47.0%, Omni +32.1/50.1%/36.1%): Arena and Vals only test Step 5 Preview (2026-09-16), no verified tasks_per_month for Step 5",
+      "Hy4 flash (AA II 24.3, TB 4.0 17.2%, Omni hall 92.4%, Vals 15.15%, new Arena 15 Dec -4.44% @ $0.0269 -> 3,718 tasks/mo) & MiniMax M3.1 Flash (AA II 29.1, TB 4.0 25.8%, Omni hall 93.7%, Arena -5.52% @ $0.2625 -> 76 tasks/mo): strictly dominated Tier D models already in NEVER_ON_LINE; left outside the 24-model pool",
+      "muse-spark-1.2-contributor & muse-spark-1.3-contributor absent from /go/v1/models on 2026-12-16 while still listed on console/go and docs/go/: keep Muse Spark 1.3 Contributor in pool until console removes it"
     ]
   }
 }

@@ -54,15 +54,15 @@ OPENCODE_MODELS = sorted([
     "GLM-5.3-Flash", "GLM-5.3", "GLM-5.2",
     "Kimi K3", "Kimi K2.7 Code", "Kimi K2.6",
     "Grok 4.7", "Grok 4.6",
-    "Muse Spark 1.3 Contributor", "Muse Spark 1.2 Contributor", "Muse Spark",
-    "DeepSeek V4.1 Flash", "DeepSeek V4 Pro", "DeepSeek V4 Flash Vision", "DeepSeek V4 Flash",
+    "Muse Spark 1.3 Contributor", "Muse Spark 1.2 Contributor", "Muse Spark", "Muse Ember 1.1",
+    "DeepSeek V4.1 Flash 1214 Fast", "DeepSeek V4.1 Flash", "DeepSeek V4 Pro", "DeepSeek V4 Flash Vision", "DeepSeek V4 Flash",
     "GPT 6 Luna", "GPT 5.6 Luna",
     "Qwen3.8 Flash", "Qwen3.8 Max", "Qwen3.7 Plus", "Qwen4 Max",
     "Claude Haiku 5.5",
     "MiniMax M3", "MiniMax M2.7",
     "LongCat 2.5 Preview", "LongCat-2.0", "Hy4 Preview", "Hy3", "Space Bunny",
     "MiniMax M3.1 Flash Free", "MiniMax M3.1 Flash", "Kimi K3.1 Pro", "Hy4", "Iceman Contributor Free", "LongCat 2.5 Free",
-    "Gemini 4 Argon Contributor", "Gemini 4 Argon", "Gemini 3.8 Flash",
+    "Gemini 4 Argon Contributor", "Gemini 4 Argon", "Gemini 3.8 Flash", "Gemini Decision 2",
     "Step 5 Preview", "Step 5", "Hy4 flash", "Tidepool Alpha Free", "Seaglass Alpha Free", "Iceman Free", "Beam Free", "Big Pickle", "LL Alpha Free", "Exo Free", "Jev 1.13",
     "Nemotron 3 Ultra", "Nemotron 3.5 Lightning", "Nemotron 3.5 Super VL",
 ], key=len, reverse=True)
@@ -81,7 +81,7 @@ PREMIUM_PATTERNS = (r"Kimi K3", r"Grok 4\.7", r"Qwen3\.8 Max", r"Qwen4 Max")
 # "allow_gemini": true. Everywhere else (D<=2 with R<=2, non-GM1 rows) it is a regression.
 GEMINI_PATTERN = r"Gemini"
 # Rule FR1: no free model (Go or Zen) is ever #1 or #2; the paid MiniMax M3.1 Flash and Hy4 Preview are never selected.
-NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"MiniMax M3\.1", r"Hy4 Preview", r"LongCat 2\.5", r"Step 5", r"Hy4 flash", r"Tidepool", r"Seaglass")
+NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"MiniMax M3\.1", r"Hy4 Preview", r"LongCat 2\.5", r"Step 5", r"Hy4 flash", r"Tidepool", r"Seaglass", r"Decision 2", r"Flash 1214 Fast")
 BADGE_TEXT = "recommended ai"
 MIN_EVIDENCE_CHARS = 20
 
