@@ -13,7 +13,7 @@ Rule VR1 (iteration-44; replaces the by-name budget tier of BUD1 and the
 PO1/second_slot ordering that used to sit here):
 
   1. Candidates are the rated Go models that pass the Step 1 gates (the case:
-     confidential default, NC1 or image) and whose share of the monthly
+     default, NC1 or image) and whose share of the monthly
      allowance, share = 100 / tasks_mo, is at or below the ceiling S = 2%.
      A model above the ceiling, or with no tasks_mo, is never #1 or #2 -- it
      keeps its A1-OC escalation role (Gemini 4 Argon keeps Rule GM1).
@@ -55,8 +55,9 @@ CANDIDATES = [
     "Qwen3.8 Max", "Gemini 4 Argon", "Qwen4 Max", "Hy4",
 ]
 EVIDENCE_ALIAS = {"Muse Spark 1.3 Contributor": "Muse Spark 1.3"}
-# Step 1 gates per case (image also removes GLM-5.3; long-context removes Grok 4.7).
-CONF_REMOVE = {"Muse Spark 1.3 Contributor", "Grok 4.7", "GPT 6 Luna", "Gemini 4 Argon"}
+# Step 1 gates per case: default removes models that train on prompts (Muse Spark 1.3 Contributor);
+# image also removes GLM-5.3; long-context removes Grok 4.7.
+CONF_REMOVE = {"Muse Spark 1.3 Contributor"}
 CASES = {
     "confidential": [m for m in CANDIDATES if m not in CONF_REMOVE],
     "nc1": list(CANDIDATES),

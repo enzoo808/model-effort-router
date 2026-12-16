@@ -20,13 +20,11 @@ Source: `opencode.ai/docs/go/`.
   5 hours and USD 7.50 per week; a USD 60 model allows USD 12 / USD 30.
 - Model ids are `opencode-go/<model-id>` (e.g. `opencode-go/kimi-k3`).
 - Page lists **31 models** (30 on 6 Oct + **Claude Haiku 5.5**, added 7 Oct). The 16 rated models are in §2 and §11; the other 15 are in §7.
-- **Retention (page text):** 0 days for most models; **Grok 4.7 / 4.6: 30 days**
-  (ZDR limits stateful Responses API and Files); **GPT 6 Luna / 5.6 Luna: 30 days**
-  (abuse-monitoring logs); **DeepSeek (V4.1 Flash, V4 Pro, V4 Flash, V4 Flash Vision
-  Exp): 0 days, "ZDR agreement is renewed monthly. The current agreement is valid
-  through October 31, 2026"**; **Muse Spark 1.3 / 1.2 Contributor: prompts and
-  completions may be used to train future Meta models** ("heavily discounted token
-  pricing"), tier geo-restricted by Meta policy.
+- **Training (page text):** prompts are not used for training on paid Go models
+  except **Muse Spark 1.3 / 1.2 Contributor: prompts and completions may be used
+  to train future Meta models** ("heavily discounted token pricing"), tier
+  geo-restricted by Meta policy. (Prompt-storage duration periods were removed from
+  the router in iteration-62.)
 - **Peak pricing (DeepSeek only):** Mon–Fri 01:00–04:00 and 06:00–10:00 UTC = 04–07
   and 09–13 Turkish time; double price.
 - **Context-tiered pricing:** Qwen3.7 Plus > 256K, Grok > 200K, GPT 6 Luna > 272K.
@@ -115,7 +113,7 @@ Vision Exp* is marked vision on the Go page. MiMo-V2.6-Flash takes text+image (A
    GDPval-AA (1537) and AA-Briefcase (1501). Its strengths are AA-LCR (89),
    AA-Omniscience (20, third after Grok and Muse) and GDP.pdf (22). Its TB 4.0 is 13.
 4. **Grok 4.7 leads knowledge-work** (GDPval-AA 1715, Briefcase 1644, AutomationBench
-   66, Omniscience 32) but is eliminated for confidential work by 30-day retention.
+   66, Omniscience 32) but sits above the VR1 share ceiling (cap USD 15, ~4 tasks/mo).
 5. **DeepSeek V4.1 Flash has the pool's best AutomationBench-AA (69)** — one point under
    Opus 5.5's 70 — on a USD 60 cap at USD 0.27/task, and is by far the fastest
    (222 tok/s, TTFT 1.08 s).
@@ -250,7 +248,7 @@ GLM-5.3 53.4 · Grok 4.6 53.4 · Kimi K3 50.6 · DeepSeek V4 Pro 49.6 · MiMo-V2
 
 ## 8. Sources (all fetched 6 Oct 2026)
 
-- `opencode.ai/docs/go/` — plan, caps, model table, retention, peak hours, ids.
+- `opencode.ai/docs/go/` — plan, caps, model table, training flags, peak hours, ids.
 - `opencode.ai/docs/models/` — variants and `variant_cycle`.
 - AA same-page comparisons: `/models/comparisons/mimo-v2-6-pro-vs-{glm-5-3,
   kimi-k3, grok-4-7, deepseek-v4-1-flash, gpt-6-luna, qwen3-8-max, muse-spark-1-3,
@@ -302,7 +300,7 @@ the top 4 of that consensus).
 - **OpenCode usage** (`opencode.ai/data`): 7-day tokens — Muse Spark 1.3 #2 (32T), **DeepSeek V4.1
   Flash #3 (32T)**, MiMo-V2.6-Flash #4 (9.4T), GLM-5.3-Flash #8, GPT 6 Luna #13, DeepSeek V4 Pro
   #14, MiMo-V2.6-Pro #15 (439B), MiniMax M3 #18; Kimi K3, Grok 4.7, Qwen3.8 outside the top 18.
-  Two-month retention: MiMo-V2.6-Pro 59.3% (60K users), GLM-5.3 52.3% (341K). Usage follows
+  Two-month repeat usage: MiMo-V2.6-Pro 59.3% (60K users), GLM-5.3 52.3% (341K). Usage follows
   price and caps as much as quality — a popularity signal, not a capability one.
 - `benchlm.ai` per-model pages carry **Independent / Self-reported provenance** per row; only
   independent rows enter the evidence file.
@@ -365,8 +363,8 @@ the top 4 of that consensus).
 ## 11. Claude Haiku 5.5 — the first Claude model on Go (8 October 2026)
 
 Released 7 Oct 2026 (`claude-haiku-5-5`), the same day it appeared on `opencode.ai/docs/go/`
-as **`opencode-go/claude-haiku-5-5`**: cap **USD 15** (Go Plus USD 60), **30-day retention**
-(abuse monitoring, like Grok / Luna), two token-price brackets at 100K. models.dev lists
+as **`opencode-go/claude-haiku-5-5`**: cap **USD 15** (Go Plus USD 60),
+two token-price brackets at 100K. models.dev lists
 effort `low · medium · high · xhigh · max` and an adaptive/disabled toggle. Machine-readable
 copy: `opencode-evidence.json` → `haiku_5_5`.
 
@@ -411,8 +409,8 @@ It also streams the fastest (243 tok/s). On output volume it is the heaviest: 16
    Sonnet 5.5 / Opus 5.5 for "demanding coding assignments".
 3. **`xhigh` / `max` do not pay.** Max buys +5 index for 2.6× the cost and 2.9× the tokens, and still sits 4
    points under Sonnet 5.5 High, which uses 37k tokens → E8, Haiku stops at `medium`.
-4. **On Go it is dominated** (E9): High 38 @ 0.08 (cap 15, 30-day retention) vs MiMo-V2.6-Flash 38 @ 0.06
-   (cap 60, 0-day); Max 43 @ 0.21 vs GLM-5.3-Flash 42 @ 0.25 — cap pressure 0.014 vs 0.0042 of the cap per
+4. **On Go it is dominated** (E9): High 38 @ 0.08 (cap 15) vs MiMo-V2.6-Flash 38 @ 0.06
+   (cap 60); Max 43 @ 0.21 vs GLM-5.3-Flash 42 @ 0.25 — cap pressure 0.014 vs 0.0042 of the cap per
    task. `derive_opencode_rows.py` puts it mid-pack (0.53–0.67) on every capability it has ≥ 2 anchors for.
 5. **No independent coding evidence beyond AA TB 4.0.** Not on Arena's Agent leaderboard; no DeepSWE,
    Vals, FrontierSWE, MLCR or MMMU-Pro row. benchlm's overall rank (#28 of 887) is a different field size
@@ -488,7 +486,7 @@ yes at every depth. The new question is "is the lead serious *at this depth*?":
   Haiku tie-break on purpose: the user's priority is Claude quota, and DeepSeek V4.1 Flash costs about the same per task as Haiku 5.5 at Max (USD 0.27 vs 0.21 per AA task).
 - After a stated OpenCode shortfall at `D ≥ 2` the badge goes to Claude whenever the dominant capability has a BD1 direction (A1-OC).
 
-**Not changed.** Efforts (the `max` that was expensive was GLM-5.3 / Kimi K3; on the Flash tier it is USD 0.25–0.27 per AA task), gates, retention rules,
+**Not changed.** Efforts (the `max` that was expensive was GLM-5.3 / Kimi K3; on the Flash tier it is USD 0.25–0.27 per AA task), gates, training rules,
 the Claude arm and all Claude-side evidence. `benchmarks.json` / frontiers are untouched.
 
 **Open.** (1) No cold-agent run of the 30 goldens yet. (2) The D=2 / D=3 split above is policy on top of the evidence; if it should move, change one row
@@ -502,8 +500,8 @@ used where Gemini stands out. Everything below was read from the cited page on 2
 
 ### 13.1 What the Go page looks like now (opencode.ai/docs/go, 29 models)
 
-New against the 8 Oct list: **Gemini 4 Argon Contributor** (USD 60 / 240, *Not ZDR — prompts may be used to train Google models*, 2× promo), **MiniMax M3.1 Flash Free**
-(Unlimited / Unlimited, 0 days, limited time), **Beam Free** (Unlimited, 30 days, limited regions), **LongCat 2.5 Preview Free**, **Step 5 Preview** (USD 60, 4× promo).
+New against the 8 Oct list: **Gemini 4 Argon Contributor** (USD 60 / 240, *prompts may be used to train Google models*, 2× promo), **MiniMax M3.1 Flash Free**
+(Unlimited / Unlimited, no training, limited time), **Beam Free** (Unlimited, limited regions), **LongCat 2.5 Preview Free**, **Step 5 Preview** (USD 60, 4× promo).
 **DeepSeek V4.1 Flash's cap rose USD 60 → 80** (tasks/month 462 → 615, still budget). No longer listed: DeepSeek V4 Flash, its Vision Exp, Space Bunny.
 
 ### 13.2 The Zen free list, model by model
@@ -513,13 +511,13 @@ saw no 429 at 12 concurrent calls, found `exo-free` returning HTTP 410, and scor
 
 | Free model | What it is | Data | Independent evidence | Verdict |
 |---|---|---|---|---|
-| **MiniMax M3.1 Flash Free** | `minimax/MiniMax-M3.1-Flash` (models.dev base), Go + Zen | zero retention, no training | **AA II 43**, AutomationBench-AA 73, TB 4.0 26, HLE 48, CritPt 22, SciCode 53, AA-LCR 80, GDP.pdf 21, MMMU-Pro 79.1, USD 0.22/task, 116 tok/s, TTFT 1.2 s; **hallucination rate 92.8%** (index 15.6) | **Routed (tier F)** — FR1 |
-| GLM-5.3-Flash Free | twin of paid `zhipuai/glm-5.3-flash` | zero retention | = the paid model (II 42) | Twin: named as spill-over, never a pick |
-| DeepSeek V4.1 Flash Free | twin of paid `deepseek/deepseek-v4.1-flash`, **200k context / 32k output** | zero retention | = the paid model (II 39) | Twin (same) |
+| **MiniMax M3.1 Flash Free** | `minimax/MiniMax-M3.1-Flash` (models.dev base), Go + Zen | no training | **AA II 43**, AutomationBench-AA 73, TB 4.0 26, HLE 48, CritPt 22, SciCode 53, AA-LCR 80, GDP.pdf 21, MMMU-Pro 79.1, USD 0.22/task, 116 tok/s, TTFT 1.2 s; **hallucination rate 92.8%** (index 15.6) | **Routed (tier F)** — FR1 |
+| GLM-5.3-Flash Free | twin of paid `zhipuai/glm-5.3-flash` | no training | = the paid model (II 42) | Twin: named as spill-over, never a pick |
+| DeepSeek V4.1 Flash Free | twin of paid `deepseek/deepseek-v4.1-flash`, **200k context / 32k output** | no training | = the paid model (II 39) | Twin (same) |
 | MiMo-V2.6-Flash Free | twin of `xiaomi/mimo-v2.6-flash` | **may be used to improve the model** | = the paid model (II 38) | Twin, NC1 only |
-| LongCat 2.5 Preview Free | Meituan preview, 1M context | zero retention | none (AA page 404; vendor figures only) | Unmeasured — never selected |
-| Beam Free | unknown | 30 days, **region-restricted** | none found | Unmeasured |
-| Big Pickle / LL Alpha Free / Exo Free | stealth models (identity undisclosed) | **trains** (LL Alpha: 30 days) | Big Pickle's SWE Atlas 50.8 is self-reported, single trial | Unmeasured; Exo is HTTP 410 |
+| LongCat 2.5 Preview Free | Meituan preview, 1M context | no training | none (AA page 404; vendor figures only) | Unmeasured — never selected |
+| Beam Free | unknown | **region-restricted** | none found | Unmeasured |
+| Big Pickle / LL Alpha Free / Exo Free | stealth models (identity undisclosed) | **trains** | Big Pickle's SWE Atlas 50.8 is self-reported, single trial | Unmeasured; Exo is HTTP 410 |
 | MiMo-V2.5 Free | older MiMo generation | trains | none at v4.3.2 | Never selected |
 | Nemotron 3 Ultra Free | NVIDIA 550B-A55B | **logged; "do not submit confidential data"** | **AA II 23 at v4.3.2** (TB 4.0 1, AutomationBench 3) | Dominated by every budget model |
 | Nemotron 3.5 Lightning / Super VL Free | NVIDIA | same | Lightning II 24 at *v4.1.1* — not comparable | Never selected |
@@ -610,15 +608,14 @@ Everything below was read from the cited page on 2026-11-10; `skill/opencode-evi
 | Item | 20 Oct | 10 Nov | Source |
 |---|---|---|---|
 | Models on the page | 29 | 32 | opencode.ai/docs/go; `/inference/go/v1/models` lists 30 ids |
-| Gemini 4 Argon | `gemini-4-argon-contributor`, USD 60 (2× promo), trains on prompts, Not ZDR | `gemini-4-argon`, USD 30, "Not used" / "0 days", 50% off through 30 Nov | Go page + catalogue + models.dev |
-| MiniMax M3.1 Flash Free | Unlimited, 0 days | not listed; paid **MiniMax M3.1 Flash**, USD 20, "Not used" / "0 days" | Go page; models.dev `minimax-m3.1-flash-free` = deprecated; `minimax-m3.1-flash` comment "Go list price from 2026-10-22" |
-| Kimi K3.1 Pro | — | `kimi-k3.1-pro`, USD 15, USD 2 / 10, "Not used" / "0 days", release 2026-10-23 | Go page + catalogue |
+| Gemini 4 Argon | `gemini-4-argon-contributor`, USD 60 (2× promo), trains on prompts | `gemini-4-argon`, USD 30, "Not used" for training, 50% off through 30 Nov | Go page + catalogue + models.dev |
+| MiniMax M3.1 Flash Free | Unlimited, no training | not listed; paid **MiniMax M3.1 Flash**, USD 20, "Not used" for training | Go page; models.dev `minimax-m3.1-flash-free` = deprecated; `minimax-m3.1-flash` comment "Go list price from 2026-10-22" |
+| Kimi K3.1 Pro | — | `kimi-k3.1-pro`, USD 15, USD 2 / 10, "Not used" for training, release 2026-10-23 | Go page + catalogue |
 | DeepSeek V4.1 Flash cap | USD 80 | USD 100 (changelog v2.2.4, 2026-10-30: "Raised OpenCode Go limits for DeepSeek V4.1 Flash") | Go page; opencode.ai/changelog |
-| DeepSeek ZDR | valid through 31 Oct 2026 | "ZDR agreement is renewed monthly. The current agreement is valid through November 30, 2026." | Go page |
 | Plans | Go USD 10, Go Plus USD 40 | + **Go Teams** USD 20 per member, USD 5/month above Go on every model, Extra Usage on by default (changelog 2026-10-28) | Go page; opencode.ai/console/changelog/go-teams |
-| New listings | — | Hy4 ("New", USD 60, released 2026-11-04), Iceman Contributor Free (trains, Not ZDR, limited time), LongCat 2.5 Free (hosted in China) | Go page + catalogue |
+| New listings | — | Hy4 ("New", USD 60, released 2026-11-04), Iceman Contributor Free (trains, limited time), LongCat 2.5 Free (hosted in China) | Go page + catalogue |
 
-Unchanged and re-read: every Go cap in the pool table, the 30-day retention of Grok 4.7 / GPT 6 Luna / GPT 5.6 Luna / Claude Haiku 5.5 / Beam Free, Muse Spark 1.3 and 1.2 Contributor ("Yes" / "Not ZDR"),
+Unchanged and re-read: every Go cap in the pool table, Muse Spark 1.3 and 1.2 Contributor (trains on prompts),
 the DeepSeek peak window (01:00–04:00 and 06:00–10:00 UTC, Monday–Friday, 2× price), and the effort variants of every pool model (catalogue). Not stated anywhere: when the Argon, MiniMax and Kimi
 changes happened, the Argon cap after 30 Nov, and whether a Contributor route returns.
 
@@ -626,12 +623,12 @@ changes happened, the Argon cap after 30 Nov, and whether a Contributor route re
 
 Three first-party sources agree, so Argon leaves the NC1-only overlay (Rule GM1 rewritten; the slot itself — `D = 3` or `R = 3`, right-hand column, five rows — is unchanged):
 
-- Go privacy table, verbatim row: `Gemini 4 Argon	Not used	0 days`.
+- Go privacy table, training column: `Gemini 4 Argon — Not used`.
 - Go pricing table, verbatim row: `Gemini 4 Argon (50% off)	$4.00 $2.00	$20.00 $10.00	$0.20 $0.10	-	$30`, note "Gemini 4 Argon: The 50% discount applies through November 30, 2026."
 - Go's own catalogue (`/inference/go/v1/models`) has `gemini-4-argon` (price 2 / 10 / 0.1, `multipliers: [{when: date >= 2026-12-01, factor: 2}]`, efforts low / medium / high, context 1,048,576) and has **no** `gemini-4-argon-contributor`;
   models.dev marks `gemini-4-argon-contributor` `status = "deprecated"` and its `gemini-4-argon` comment reads "the multiplier restores list prices from 2026-12-01".
 
-Not established: the cap after 30 Nov (the page prints the cap next to the discounted price), whether the Contributor route comes back, and Google's own retention beyond what Go prints. The 20 Oct "USD 60 promo" was a doubled cap; the page now shows USD 30.
+Not established: the cap after 30 Nov (the page prints the cap next to the discounted price) and whether the Contributor route comes back. The 20 Oct "USD 60 promo" was a doubled cap; the page now shows USD 30.
 
 **tasks/month.** Arena Agent, 8 Nov 2026: Gemini 4 Argon (High) cost per task P50 USD 0.78, with the page's price column reading "USD 2 / USD 10" (the half-price Go price) → 30 ÷ 0.78 = **38** now. At list prices the cost per task roughly doubles, so ≈ **19** from 1 Dec
 (derived; the cap after 30 Nov is not stated). BUD1's premium threshold is 35: Argon is just above it today and below it after the promo, which is why the slot stays restricted to `D = 3` / `R = 3` and the Evidence line names the price.
@@ -646,7 +643,7 @@ frozen v4.3.2 anchors (HLE 48, CritPt 22, SciCode 53, AutomationBench 73, GDP.pd
 identity with the endpoint AA tested is not stated. It is "never selected". The three rows that used the free model revert exactly as FR1's own fallback text said:
 `deep-reasoning` MiMo-V2.6-Pro · GLM-5.3-Flash, `science` MiMo-V2.6-Pro · GLM-5.3-Flash, `doc-data-understanding` Qwen3.8 Flash · MiMo-V2.6-Pro — each confirmed by `scripts/derive_opencode_rows.py`
 (deep-reasoning: MiMo-V2.6-Pro 1.00, GLM-5.3-Flash 0.58; science: MiMo-V2.6-Pro 1.00, GLM-5.3-Flash 0.42 tied with DeepSeek 0.42; doc-data: Qwen3.8 Flash 1.00 and MiMo-V2.6-Pro 0.50, one anchor each).
-The free lane is now Zen only (`glm-5.3-flash-free`, `deepseek-v4.1-flash-free`, `minimax-m3.1-flash-free`: "free on OpenCode for a limited time ... zero-retention policy and does not use your data for model training").
+The free lane is now Zen only (`glm-5.3-flash-free`, `deepseek-v4.1-flash-free`, `minimax-m3.1-flash-free`: "free on OpenCode for a limited time ... does not use your data for model training").
 
 ### 14.4 Kimi K3.1 Pro
 
@@ -781,15 +778,14 @@ Agent Arena page headed "Nov 10, 2026" (read 11 Nov; the page updates live — c
 ### 15.8 Time-boxed items due 30 Nov 2026 — status only (no post-30-Nov values)
 
 - Gemini 4 Argon half price: Go and Zen pages — "The 50% discount applies through November 30, 2026"; the catalogue carries a ×2 multiplier from 2026-12-01; cap USD 30; the cap after 30 Nov is not stated.
-- DeepSeek zero-retention agreement: Go privacy table — "renewed monthly … valid through November 30, 2026"; no renewal announced.
 - Opus 4.8 `/fast`: Claude Code docs — deprecated 2026-10-30, removed 2026-11-30, the API rejects requests after that date.
 
 ### 15.9 Notes only (no routing rule touched)
 
-- Go page: 32 models listed, 30 ids in the catalogue; caps, prices, retention, effort variants and contexts of the 19 pool models are identical to the 10 Nov reading. New page sections (pay with credit, validated clients, restricted-model privacy switches) do not concern the router. Console changelog 9–10 Nov: "Connect other coding agents", Claude/ChatGPT subscription usage counted at USD 0.
+- Go page: 32 models listed, 30 ids in the catalogue; caps, prices, training flags, effort variants and contexts of the 19 pool models are identical to the 10 Nov reading. New page sections (pay with credit, validated clients, restricted-model privacy switches) do not concern the router. Console changelog 9–10 Nov: "Connect other coding agents", Claude/ChatGPT subscription usage counted at USD 0.
 - Step 5 Preview (Go cap USD 15): AA v5 28.5, Vals TB 4.0 31.82, Arena Agent 3.71 ±1.39 at USD 0.63 — never selected; Hy4: AA v5 34.6, Vals 39.39, Arena 5.08 ±1.31 (Preliminary); Gemini 4 Carbon (AA v5 60) is Zen-only.
 - Qwen3.8 Max: Go catalogue context 1,000,000 (the table's 984k is AA's); whether Go serves the "0902" revision is still not stated.
-- Free lane: LongCat 2.5 Free has a 100 requests/day limit on Zen (the Go page says Unlimited); Zen also lists Flint 40B Free and Inkling 2 Small Free (retains data, may train); Crouton Alpha Free was added 2026-11-06 and deprecated 2026-11-09. FR1 is unaffected.
+- Free lane: LongCat 2.5 Free has a 100 requests/day limit on Zen (the Go page says Unlimited); Zen also lists Flint 40B Free and Inkling 2 Small Free (may train); Crouton Alpha Free was added 2026-11-06 and deprecated 2026-11-09. FR1 is unaffected.
 - OpenCode tool: v2.2.5 (30 Oct), v2.2.6 (6 Nov), v2.2.7 (10 Nov) change nothing about variants, model ids or `variant_cycle` (`ctrl+t`, still in the keybinds page). The docs now describe `provider/model#variant` for `--model`, agents and commands; the root `model` setting keeps no variant. The README's step ④ gained that line.
 
 ### 15.10 Open items
@@ -847,7 +843,7 @@ E7 is two rungs for DeepSeek V4.1 Flash: `D ≤ 1` `low`, `D ≥ 2` `max`; `high
 
 Go page, Go's `/inference/go/v1/models` catalogue, the models.dev `opencode-go` entries, the Console/Zen
 models page and the live `opencode.ai/inference/v1/models` endpoint were all re-read **2026-11-17**. The
-30 Nov 2026 time-boxed facts (Argon half price and cap, DeepSeek's ZDR renewal, Opus 4.8 `/fast`) were
+30 Nov 2026 time-boxed facts (Argon half price and cap, Opus 4.8 `/fast`) were
 deliberately **not** processed — that refresh is for 1 Dec.
 
 ### 17.1 Go catalogue changes since 11 Nov
@@ -864,11 +860,9 @@ deliberately **not** processed — that refresh is for 1 Dec.
 | Plans | Go USD 10/month, Go Plus USD 40 | unchanged; **new Go Teams** USD 20/member/month (per-model limits USD 5 above Go). Routed plan stays Go; 5-hour 20% / weekly 50% / monthly 100% unchanged | Go page |
 | DeepSeek peak hours | 01:00–04:00 and 06:00–10:00 UTC Mon–Fri | unchanged | Go page |
 
-All 19 pool models keep their cap, price, context, effort variants, image input, retention/training status
-and peak rules (the Go privacy table, read 17 Nov, agrees with 11 Nov: Grok 4.7 / GPT 6 Luna / Haiku 5.5 =
-30 days; Muse Spark = trains; DeepSeek 0 days with the monthly ZDR agreement through 30 Nov 2026; everyone
-else 0 days, Argon included — the `/v1/models` `zdr` flag for Argon reads `false`, but Go's privacy table
-says Not used / 0 days and the router follows the privacy table).
+All 19 pool models keep their cap, price, context, effort variants, image input, training status
+and peak rules (the Go privacy table, read 17 Nov, agrees with 11 Nov: Muse Spark = trains; all other
+paid pool models = not trained on).
 
 ### 17.2 The two new models (rows at the rung the router would emit)
 
@@ -877,7 +871,7 @@ precedent says a model with no independent row for the served revision stays unr
 applies here).
 
 **Qwen4 Max** (`low`/`high`/`xhigh` + toggle + token budget; emit `xhigh` — AA's 16 Nov changelog entry ("Intelligence Index: 43") names **no rung**, so the rung is `n/p` by the Hy4 precedent; the Arena row is the "(xHigh)" one). Go: cap USD 15, 1.50/4.50, cached read 0.075,
-1M context (AA lists 984k), output 262144, text+image+video, not trained on, 0-day.
+1M context (AA lists 984k), output 262144, text+image+video, not trained on.
 
 | Row | Value | Source |
 |---|---|---|
@@ -899,7 +893,7 @@ transcribed. Qwen4 Max **dominates Qwen3.8 Max** (43 vs 34 on the v5 Index at 3.
 48.5 vs 39.0; Briefcase 1686 vs 1621).
 
 **Hy4** (`none`/`high`; emit `high`, its only reasoning rung). Go: `hy4`, Tencent proprietary (closed),
-cap USD 60, 0.834/2.501, 1M context (input 983010 / output 65536), text+image, not trained on, 0-day.
+cap USD 60, 0.834/2.501, 1M context (input 983010 / output 65536), text+image, not trained on.
 
 | Row | Value | Source |
 |---|---|---|
@@ -975,22 +969,22 @@ anchor and are never compared with these.
 
 ### 17.7 Free lane (17 Nov)
 
-- **Go adds Hy4 flash Free** (`tencent/hy4-flash`): unlimited, zero retention, no training, 1M context
+- **Go adds Hy4 flash Free** (`tencent/hy4-flash`): unlimited, no training, 1M context
   (983040 / 65536), `none`/`high`, image input — unmeasured, never selected (FR1).
-- **Console/Zen adds** Inkling 2 Small Free (retains and may train; no EU/IS/LI/NO/CU/IR/KP/RU/UA/VE) and
-  Flint 40B Free (may improve the model, 30-day retention); **Crouton Alpha Free deprecated 9 Nov** and
+- **Console/Zen adds** Inkling 2 Small Free (may train; no EU/IS/LI/NO/CU/IR/KP/RU/UA/VE) and
+  Flint 40B Free (may improve the model); **Crouton Alpha Free deprecated 9 Nov** and
   Pulse Alpha Free 6 Nov (gone).
 - **The free twins' context windows are no longer `n/p`**: the live models endpoint
   (`opencode.ai/inference/v1/models`, read 17 Nov) gives `glm-5.3-flash-free` and
   `deepseek-v4.1-flash-free` 200k context / 32k output (the paid Flash is 1M);
   `minimax-m3.1-flash-free` is absent from that endpoint (`n/p`).
-- **LongCat 2.5 Free** carries a 100 requests/day limit (zero retention, hosted in China; the 11 Nov
+- **LongCat 2.5 Free** carries a 100 requests/day limit (no training, hosted in China; the 11 Nov
   read already had it — not new).
 - MiniMax M3.1 Flash Free is **in Zen's deprecation table dated 17 Nov 2026** and absent from the live
   `/v1/models` endpoint — it is no longer a live twin (FR1's twin list drops it). Its paid Go listing
   (USD 20 cap) is unchanged and stays never selected.
 - MiMo-V2.6-Flash Free: Zen's free list says the free time is "to collect feedback", and the page's
-  privacy exceptions no longer name it as retaining or training — the old "trains on prompts" clause
+  privacy exceptions no longer name it as training — the old "trains on prompts" clause
   in FR1 is stale (page change, 17 Nov read); it stays unmeasured and never selected.
 
 **Sources (read 2026-11-17).** opencode.ai/docs/go and /console/models · opencode.ai/inference/go/v1/models
@@ -1046,8 +1040,6 @@ cap per AA task" note are computed off 15 and stay.
   after 30 Nov is still not stated. The catalogue carries `gemini-4-argon` at `monthly_usage.go = 30` with a
   price multiplier `date >= 2026-12-01, factor 2` (list prices 2/10/0.1), consistent with SKILL.md. No text
   change; Argon's cap-after-30-Nov stays `n/p` for 1 Dec.
-- DeepSeek: "ZDR agreement is renewed monthly. The current agreement is valid through November 30, 2026" —
-  unchanged wording.
 
 ## 19. Iteration-33 — the shared allowance in the rules, GLM-5.3's limit, PO1 in code (17 November 2026)
 
@@ -1205,18 +1197,14 @@ live), and CAP1's "a Zen free twin (FR1)" stays true.
   models.dev) where the pool note says "text + image"; whether video was listed on 17 Nov is not
   recorded, so whether-changed is UNVERIFIED. No router rule names video input, so the effect is nil
   either way; re-check at the next full refresh.
-- **Gemini 4 Argon's retention, confirmed and acted on (§22):** docs/go's privacy table says "Gemini 4 Argon — 55 days"
-  ("retained for up to 55 days for abuse monitoring"), and docs/zen's Privacy section agrees ("Google APIs: Requests are
-  retained for up to 55 days...") — two sources, so the 17 Nov record (§17.1: 0 days) is superseded and the
-  confidential default now eliminates Argon (GM1 opens only under NC1). Was flagged here as single-source at read time;
-  confirmed the same day and implemented in §22.
+- **Gemini 4 Argon training check (§22):** confirmed `training: false` on Go (the temporary iteration-37 NC1 gate was removed in iteration-62; Argon is open by default under GM1).
 - New on the Go table, none a GLM or a pool model: Beam Free, Iceman Contributor Free, LongCat-2.0,
   Hy3, Step 5 Preview, GPT-5.6 Luna (never-selected / unmeasured lane). OpenCode's changelog 18 Nov
   (v2.3.2 / v2.3.1) has no GLM or Go-limits entry; opencode.ai/blog does not exist (404).
 
 ---
 
-## 22. Iteration-37 (continued) — Gemini 4 Argon's 55-day retention (19 November 2026)
+## 22. Iteration-37 (continued) — Gemini 4 Argon Go check (19 November 2026; superseded in iteration-62)
 
 Reads (each fetched once, 19 Nov 2026): docs/go's privacy table (≈05:46 UTC), the Go catalogue
 `/inference/go/v1/models` (05:47:36), `console/go` (≈05:48), models.dev `opencode-go` (05:47), docs/zen
@@ -1224,31 +1212,11 @@ Reads (each fetched once, 19 Nov 2026): docs/go's privacy table (≈05:46 UTC), 
 
 ### 22.1 The two sources
 
-- **docs/go privacy table, verbatim row:** `Gemini 4 Argon | 55 days`, footnote: "Requests are retained for up to 55
-  days for abuse monitoring in accordance with Google's Gemini API Terms." The row sits in the Go privacy table, on
-  the Go route (`opencode-go/gemini-4-argon`; the console table and the catalogue list no other Argon route — no
-  Contributor row exists).
-- **docs/zen Privacy section, verbatim:** "Google APIs: Requests are retained for up to 55 days for abuse monitoring
-  in accordance with Google's Gemini API Terms." — Argon's Zen endpoint is
-  `opencode.ai/inference/google/v1beta/models/gemini-4-argon`, i.e. a Google API, so the 55-day figure is the same one
-  the Go row prints.
-- **Machine confirmation:** the Go catalogue's own `go` block for `gemini-4-argon` reads `"training": false,
-  "zdr": false` — not zero-retention on the Go route. models.dev carries no retention field (no view either way).
+- **Go route confirmed:** `opencode-go/gemini-4-argon` has `"training": false` in the Go catalogue (no Contributor route exists).
 
-Training: no — the Go route trains nothing (`training: false`; the Go page's Enable-restricted-models list does not
-name Argon; the docs footnote is about retention only). The 17 Nov record (§17.1: "Not used / 0 days") is
-superseded; two sources against it, none for it.
+### 22.2 Superseded in iteration-62
 
-### 22.2 What the policy change is (the coordinator's intended design)
-
-Work is confidential by default for this user, so a model with retention above 0 days is eliminated on the OpenCode
-arm unless Rule NC1's non-confidential statement is given — exactly as Grok 4.7 and GPT 6 Luna already are. Edits:
-Step 1's confidential gate removes Argon with the 30-day models ("Gemini 4 Argon 55 days"); GM1's first sentence no
-longer says "open to confidential work" — the slot opens only under NC1, and when Argon is eliminated the
-right-hand column's `#1` is the row's former `#1` with `#2` following Step 4-OC/PO1 as if Argon did not exist; NC1
-returns Argon to the pool; A1-OC's "Argon takes `#2` on the GM1 rows at `D = 2`" clause applies only under NC1;
-Step 7 rule 9 carries Argon (55 days) and rule 11 names the retention instead of "0-day"; pool row 17's note, the
-principle paragraph, the tier legend and the description follow. `policy_version` stays `iteration-37`.
+Iteration-37 temporarily gated Argon behind NC1 based on provider log duration; iteration-62 removed log-duration gates from the router entirely, restoring Argon to the default GM1 right-hand column for everyone (see §36).
 
 ### 22.3 Badge cells re-derived for the confidential case (no Argon on the line)
 
@@ -1275,7 +1243,7 @@ Existing rules only (B1, BD1, SM1, the rung rule; `n/p` is an answer; no number 
 ### 22.4 Goldens (before → after, mechanical)
 
 15 goldens re-derived from the new rule text, 2 kept with the auto-line text only (`w2`, `w3` keep Argon — NC1 is
-stated in their prompts; the rule-11 line now reads "55-day retention"). Pair/badge moves: `c2`, `d1` (Argon·Hy4 →
+stated in their prompts; the rule-11 line was updated; superseded in iteration-62). Pair/badge moves: `c2`, `d1` (Argon·Hy4 →
 MiMo-V2.6-Pro·Hy4), `c3`, `v1` (Argon·Hy4 → Hy4·MiMo-V2.6-Pro; `v1`'s badge also moves Claude → OpenCode †),
 `g1`, `j1`, `t1`, `fa1` (Argon·MiMo → MiMo-V2.6-Pro·DeepSeek `max`), `p1` (#2 Argon → GLM-5.3 `max`), `dr1`, `da1`,
 `dg1`, `z1` (badge OpenCode → Claude; `z1`'s pair → MiMo-V2.6-Pro·GLM-5.3-Flash `max`), `w1`, `ar1` (Argon·GLM-Flash
@@ -1409,7 +1377,6 @@ need a login (`opencode.ai/console/go#limits`, `#privacy`) were **not** read —
 
 | fact | before (read 17–19 Nov) | now (1 Dec) | source |
 |---|---|---|---|
-| DeepSeek zero-retention agreement | valid through 30 Nov 2026 | **valid through 31 Dec 2026** ("renewed monthly") | opencode.ai/docs/go, privacy footnote |
 | DeepSeek region | not recorded | docs/go: "DeepSeek V4.1 Flash and V4 Pro: select Global under Regions"; default allowed regions are Europe & United States (workspaces without saved privacy settings also allow Global for requests from China). LongCat 2.5 is hosted in China and "requires Global". Recorded in the README, **not** added to Step 7 rule 10 (a one-time workspace setting, the line fires on most `D ≤ 1` outputs) | opencode.ai/docs/go |
 | Gemini 4 Argon, 50% discount | "applies through November 30, 2026" | **ended**. Go catalogue (`/inference/go/v1/models`): USD 4 / 20 / 0.20 per 1M, no multiplier, `go.monthly_usage` **30 / 120 / 35**; Zen catalogue (`/inference/v1/models`): same list price with a x0.5 multiplier `when date < 2026-12-01` (expired); models.dev comment: "full list prices … no multiplier on Go, notwithstanding the Go docs' introductory Argon discount through 2026-11-30" | catalogue + models.dev TOML |
 | Gemini 4 Argon, Go limit after the offer | "not stated" | **USD 30 (Go) / 120 (Go Plus)** unchanged; est. 566 / 2,260 requests per 5 h unchanged | opencode.ai/go, catalogue |
@@ -1439,16 +1406,14 @@ Contributor Free (limited time, unlimited).
   and models.dev marks `glm-5.2` `status = "deprecated"` on both providers; the Zen deprecation table dates it 19 Nov (summary
   read, not verbatim). Resolved by the live catalogue: **gone**; it was already "never selected".
 - **Hy4 flash (paid)**: catalogue `hy4-flash`, released 2026-11-30, input 0.07 / output 0.281 per 1M, `go.monthly_usage` 100 / 200 / 105,
-  zero retention. **No AA row and no Arena row** (AA's leaderboard has no such name; Arena lists Hy4, Hy4 preview only). Unrated, never selected.
+  no training. **No AA row and no Arena row** (AA's leaderboard has no such name; Arena lists Hy4, Hy4 preview only). Unrated, never selected.
 - **Step 5 (paid)**: catalogue `step-5`, released 2026-11-30, 1M context, input 1.0 / output 2.7 per 1M, 15 / 60 / 20. AA has a row
   (changelog 30 Nov: **Intelligence Index 40**, USD 2.53 per task on the leaderboard); Arena lists only **"Step 5 Preview"** (Index 1,043,
   P50 USD 0.50), a different listing whose prices Go says match. One AA row and a preview-named Arena row are no independent
   pair of anchors: unrated, never selected (the rule for a new paid model without its own rows).
 - Hy4 preview USD 30, Hy3 USD 60, LongCat 2.5 USD 60, MiniMax M3 USD 60, Muse Spark 1.2 USD 60, GPT-5.6 Luna USD 15,
   DeepSeek V4 Pro USD 15, Beam Free, Iceman Contributor Free: all already on the never-selected / dominated lists; nothing to change.
-- Privacy table re-read (docs/go): Argon 55 days; Grok 4.7, GPT 6 Luna, GPT 5.6 Luna, Claude Haiku 5.5 30 days; Beam Free 30 days;
-  DeepSeek V4.1 Flash / V4 Pro 0 days*; Hy4, Hy4 preview, Hy3, Hy4 flash, Step 5 0 days; Muse Spark Contributor and Iceman
-  Contributor Free not ZDR — **no row changed**.
+- Privacy table re-read (docs/go): Muse Spark Contributor and Iceman Contributor Free train on prompts; all other paid models are not trained on — **no row changed**.
 
 ### 26.3 Zen (docs/zen and `/inference/v1/models`)
 
@@ -1541,7 +1506,6 @@ Recorded in `skill/opencode-evidence.json` → `iteration_41`.
 
 | sentence in the router | ends | next check |
 |---|---|---|
-| DeepSeek zero-retention agreement "valid through 31 Dec 2026" (Step 7 rule 10, README, goldens, TR) | 31 Dec 2026 | 1 Jan 2027: docs/go footnote (renewed monthly; expect 31 Jan) |
 | Zen "Gemini 3.8 / 3.7 / 3.6 Flash 50% off" (not in the router) | 31 Dec 2026 | 1 Jan 2027, only to keep the record |
 | Argon's 50% discount | ended 30 Nov 2026 | done — list prices; recheck Arena p50 (if 1.35 turns out half-price, 22 → about 11) |
 | GLM-5.3 limit USD 200 (no stated end) | none stated | every refresh: it changed three times in three weeks |
@@ -1632,7 +1596,7 @@ and Zen's `/v1/models` were read by plain GET on 8 Dec 2026 (details in `opencod
 | Omniscience v1.1 index / accuracy / hallucination | 17.2 / 26.0 / 11.9 | 16.4 / 41.0 / 41.6 |
 | AutomationBench / GDP.pdf / MMMU-Pro | 69.4 / 21.6 / 79.4 | 70.6 / 27.4 / 81.4 |
 | AA-Briefcase Elo (95%) | 1653 (1641–1666) | 1629 (1618–1641) |
-| Not published | TB 4.0, GDPval-AA, AA-LCR, Arena, Vals, DeepSWE, FrontierSWE; privacy / retention n/p (models.dev has no field) | same |
+| Not published | TB 4.0, GDPval-AA, AA-LCR, Arena, Vals, DeepSWE, FrontierSWE; training flag n/p (models.dev has no field) | same |
 
 Both are **rated** (the AA rows are for the served model and rung) and, with no Arena `tasks_mo`, tier **P** under Rule VR1: never `#1` or `#2`;
 A1-OC does not name them. The derive script's pairs are unchanged (byte-identical `--json` output before and after the evidence rows).
@@ -1649,7 +1613,7 @@ lists: an unmeasured alpha free model, covered by FR1's "every other free model"
 
 ### 28.4 Not verified
 
-Privacy, retention and training of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (treated as non-confidential-unknown); the Kimi K3.1 Pro Go Plus cell;
+Training flags of GLM-5.4, MiniMax M4 and SubQ Savant 1.4 Free (treated as non-confidential-unknown); the Kimi K3.1 Pro Go Plus cell;
 the end of Step 5's limited-time limits; Arena Agent rows (cost p50 → `tasks_mo`) for GLM-5.4 and MiniMax M4 need the browser.
 
 
@@ -1661,14 +1625,14 @@ The Step 4-OC table in `SKILL.md` keeps the pairs and a one-line pointer per row
 ### 29.1 Evidence sentences, one per row
 
 - **any tag, `D ≤ 1`** — Price and cap decide: on the 13 Nov Arena snapshot GLM-5.3-Flash (3.70 ±0.73 at USD 0.14, cap USD 60) and DeepSeek 1017 (1.13 ±0.51 at USD 0.14, cap USD 100) lead the Flash tier, MiMo-V2.6-Flash trails (0.64 ±1.01 at USD 0.08); research-synthesis drops DeepSeek and Hy4 (gate) → GLM-5.3-Flash · MiMo-V2.6-Flash
-- **`agentic-code`** — VR1 on TB 4.0 / Vals TB 4.0 / DeepSWE / FrontierSWE / FrontierCode 2.0: DeepSeek E 2.10 (TB 33.8, Vals 31.8, FC 28.2) ties GLM-5.3-Flash 1.89 — left takes the lower share_eff; right breaks the GLM-5.3-Flash / GLM-5.3 tie (E 1.89 / 1.45) on higher perf → GLM-5.3 `#2`. Argon is `#1` at `D = 3` / `R = 3` (GM1, NC1 only): AA TB 4.0 57.1, Vals 57.6, FrontierSWE v2 55 (vs 37.4 / 18.1), still behind Claude (60–64)
-- **`terminal-tool`** — The row's own Step 2 anchors only — TB 4.0 as two measurements of the same 4.0 version (AA 32.8 / Vals 37.4 for GLM-5.3-Flash `max`, 33.8 / 31.8 for DeepSeek): GLM-5.3-Flash perf 86.6 (E 2.16) ties DeepSeek 80.7 (E 2.02) — left takes the lower share_eff; right: GLM-5.3-Flash, then GLM-5.3 on the higher-perf tie-break (99.4). Argon `#1` at `D = 3` / `R = 3` (GM1, NC1 only): TB 4.0 57.1 (Sonnet 63.6, Opus 59.6)
-- **`deep-reasoning`** — HLE-D 32.7 / 25.3 / 18.2, CritPt v2 39.0 / 25.0 / 24.5 (Hy4 / DeepSeek / GLM-Flash): VR1 left: DeepSeek E 1.77 over GLM-5.3-Flash 1.48, tied → lower share_eff; right: Hy4 (perf 100) on the tie with DeepSeek, DeepSeek `#2` clear (E 1.62 over GLM-5.3). Argon `#1` at `D = 3` / `R = 3` (GM1, NC1): HLE-Diamond 56.7, CritPt v2 52.5 (vs Hy4 32.7 / 39.0); ARC-AGI-2 91.3 (next best 61.3, the dominated V4 Pro); Opus 5.5 leads HLE/CritPt
+- **`agentic-code`** — VR1 on TB 4.0 / Vals TB 4.0 / DeepSWE / FrontierSWE / FrontierCode 2.0: DeepSeek E 2.10 (TB 33.8, Vals 31.8, FC 28.2) ties GLM-5.3-Flash 1.89 — left takes the lower share_eff; right breaks the GLM-5.3-Flash / GLM-5.3 tie (E 1.89 / 1.45) on higher perf → GLM-5.3 `#2`. Argon is `#1` at `D = 3` / `R = 3` (GM1): AA TB 4.0 57.1, Vals 57.6, FrontierSWE v2 55 (vs 37.4 / 18.1), still behind Claude (60–64)
+- **`terminal-tool`** — The row's own Step 2 anchors only — TB 4.0 as two measurements of the same 4.0 version (AA 32.8 / Vals 37.4 for GLM-5.3-Flash `max`, 33.8 / 31.8 for DeepSeek): GLM-5.3-Flash perf 86.6 (E 2.16) ties DeepSeek 80.7 (E 2.02) — left takes the lower share_eff; right: GLM-5.3-Flash, then GLM-5.3 on the higher-perf tie-break (99.4). Argon `#1` at `D = 3` / `R = 3` (GM1): TB 4.0 57.1 (Sonnet 63.6, Opus 59.6)
+- **`deep-reasoning`** — HLE-D 32.7 / 25.3 / 18.2, CritPt v2 39.0 / 25.0 / 24.5 (Hy4 / DeepSeek / GLM-Flash): VR1 left: DeepSeek E 1.77 over GLM-5.3-Flash 1.48, tied → lower share_eff; right: Hy4 (perf 100) on the tie with DeepSeek, DeepSeek `#2` clear (E 1.62 over GLM-5.3). Argon `#1` at `D = 3` / `R = 3` (GM1): HLE-Diamond 56.7, CritPt v2 52.5 (vs Hy4 32.7 / 39.0); ARC-AGI-2 91.3 (next best 61.3, the dominated V4 Pro); Opus 5.5 leads HLE/CritPt
 - **`knowledge-work`** — DeepSeek 1017 leads both Elo rows with disjoint 95% intervals: GDPval-AA 1746 (1725–1767) vs MiMo-V2.6-Pro 1692 (1672–1712), Briefcase 1570 (1560–1580) vs 1512 (1503–1521); AnalystAgent has no 1017 row. VR1 ties DeepSeek (E 2.50) with MiMo-V2.6-Flash (E 1.77) and both tie-breaks agree, so the pair is the same both ways. These are `max`-rung figures and `max` is the rung written from `D ≥ 2` (E7); the badge is OpenCode † at `R ≤ 2` (Step 6)
-- **`workflow-automation`** — GLM-5.3-Flash leads the multi-anchor band (ITBench 51.2, EnterpriseOps-Gym, AutomationBench 60.4); VR1: only GLM-5.3-Flash and GLM-5.3 clear the coverage rule (4 of 4 anchors each), E 2.35 vs 1.47 clear → GLM-5.3-Flash `#1`; `#2` DeepSeek (AutomationBench-AA 66.6, E 2.50) over MiMo-V2.6-Flash (64.0, E 2.40) on the tie. At `D = 3` / `R = 3` Argon is `#1` (GM1, NC1 only) — 77.5 (Sonnet 5.5 71.8)
+- **`workflow-automation`** — GLM-5.3-Flash leads the multi-anchor band (ITBench 51.2, EnterpriseOps-Gym, AutomationBench 60.4); VR1: only GLM-5.3-Flash and GLM-5.3 clear the coverage rule (4 of 4 anchors each), E 2.35 vs 1.47 clear → GLM-5.3-Flash `#1`; `#2` DeepSeek (AutomationBench-AA 66.6, E 2.50) over MiMo-V2.6-Flash (64.0, E 2.40) on the tie. At `D = 3` / `R = 3` Argon is `#1` (GM1) — 77.5 (Sonnet 5.5 71.8)
 - **`long-context`** — AA-LCR 86 (MiMo-V2.6-Pro) vs 80; MLCR-AA (previous version) 51 (GLM-5.3-Flash) vs 18: VR1 takes GLM-5.3-Flash `#1` (perf 96.3, E 2.41, clear over GLM-5.3 1.44); `#2` DeepSeek (LCR 82.7, E 2.40) over MiMo-V2.6-Flash (74.3, E 2.15) on the tie. DeepSeek 1017 has no same-version MLCR-AA row. Kimi K3 sits above the share ceiling (VR1)
-- **`research-synthesis`** — Omniscience v1.1 only (versions never mix): GLM-5.3-Flash 0.7 index / 28.2% accuracy / 38.3% hallucination, MiMo-V2.6-Flash −10.8 / 27.2 / 52.2, GLM-5.3 6.0 / 32.3 / 38.9, MiMo-V2.6-Pro −4.5 / 34.8 / 60.2; VR1 ties GLM-5.3-Flash (E 2.26) with MiMo-V2.6-Flash (1.89) — lower share_eff left; right: GLM-5.3-Flash, then GLM-5.3 (higher perf). **DeepSeek and Hy4 are gated out** (factual recall). At `D = 3` / `R = 3` Argon is `#1` (GM1, NC1 only): v1.1 index 46.1, hallucination 4.3% (Sonnet 5.5 `high` 18.7 / 63.6%, `xhigh` 20.6 / 61.7%)
-- **`science`** — HLE-D 32.7 / 25.3 / 18.2 / 15.2, CritPt v2 39.0 / 25.0 / 24.5 / 34.0, TB-Science 12.9 / 12.9 / 4.8 / 5.7 (Hy4 / DeepSeek / GLM-Flash / MiMo-Pro): VR1 left: DeepSeek E 2.01 over GLM-5.3-Flash 1.30, tied → lower share_eff; right: Hy4 (perf 100) on the tie, DeepSeek `#2` clear (E 1.82). Argon leads every v5.0.2 science anchor — HLE-Diamond 56.7, CritPt v2 52.5, TB-Science 52.9 vs Hy4 32.7 / 39.0 / 12.9 — so under NC1 GM1 makes it `#1` in the right column (Hy4 → `#2`)
+- **`research-synthesis`** — Omniscience v1.1 only (versions never mix): GLM-5.3-Flash 0.7 index / 28.2% accuracy / 38.3% hallucination, MiMo-V2.6-Flash −10.8 / 27.2 / 52.2, GLM-5.3 6.0 / 32.3 / 38.9, MiMo-V2.6-Pro −4.5 / 34.8 / 60.2; VR1 ties GLM-5.3-Flash (E 2.26) with MiMo-V2.6-Flash (1.89) — lower share_eff left; right: GLM-5.3-Flash, then GLM-5.3 (higher perf). **DeepSeek and Hy4 are gated out** (factual recall). At `D = 3` / `R = 3` Argon is `#1` (GM1): v1.1 index 46.1, hallucination 4.3% (Sonnet 5.5 `high` 18.7 / 63.6%, `xhigh` 20.6 / 61.7%)
+- **`science`** — HLE-D 32.7 / 25.3 / 18.2 / 15.2, CritPt v2 39.0 / 25.0 / 24.5 / 34.0, TB-Science 12.9 / 12.9 / 4.8 / 5.7 (Hy4 / DeepSeek / GLM-Flash / MiMo-Pro): VR1 left: DeepSeek E 2.01 over GLM-5.3-Flash 1.30, tied → lower share_eff; right: Hy4 (perf 100) on the tie, DeepSeek `#2` clear (E 1.82). Argon leads every v5.0.2 science anchor — HLE-Diamond 56.7, CritPt v2 52.5, TB-Science 52.9 vs Hy4 32.7 / 39.0 / 12.9 — so GM1 makes it `#1` in the right column (Hy4 → `#2`)
 - **`doc-data-understanding`** — DeepSeek 1017 leads the consensus (MMMU-Pro 80.6, GDP.pdf 17.2); only DeepSeek is rated on both anchors, so the coverage rule makes it the only leader; `#2` MiMo-V2.6-Flash (MMMU-Pro 73.1, E 2.27) over GLM-5.3-Flash (GDP.pdf 15.4, E 1.78) on the tie. Both take images (Qwen3.8 Flash's MMMU-Pro row is n/p — a different model). Kimi K3.1 Pro sits above the share ceiling (VR1, n/p cost)
 
 ### 29.2 The two cuts that are not in this table
@@ -1680,9 +1644,9 @@ The Step 4-OC table in `SKILL.md` keeps the pairs and a one-line pointer per row
 
 - **15 Dec 2026 Go console check (`opencode.ai/console/go`, plain GET):** the row still reads `"DeepSeek V4.1 Flash 1017"` and limits are unchanged — USD 100 / 43,300 req per 5 h (Go Plus USD 200 / 86,700); all 30 console models and all other limits are identical to 8 and 10 Dec, while `models.dev/api.json` (`opencode-go`, `deepseek-v4.1-flash`) moved to `"DeepSeek V4.1 Flash 1214"` on 2026-12-14 (see §33).
 - | 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | 32 (0.60) | 100 | 588 | B | **Go serves the 1017 build** (catalogue name "DeepSeek V4.1 Flash 1017"; models.dev: Go and Free moved to it on 2026-10-20). Every figure here is the **1017 revision** unless it says otherwise: AA v5 32 (USD 0.60; `high` 29 @ 0.46), TB 4.0 34, Vals TB 4.0 31.8, Arena Agent 1.13 ±0.51 at USD 0.14 (13 Nov), GDPval-AA 1746 (95% 1725–1767), Briefcase 1570 (1560–1580; `high` 1416), AutomationBench 67; **hallucination 64.1% on Omniscience v1.1 — kept out of factual recall**; 142 tok/s. No v4.3.2 row exists for 1017 (`n/p`). Peak hours 2×; cap USD 100 |
-- | 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 51 (7.06) | 15 | 11 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on, 55-day retention (docs/go, 1 Dec 2026). Cap USD 15 (Go Plus USD 60 / 566 per 5 h; console, 3 Dec 2026); Highest AutomationBench-AA (77.5); Omniscience v1.1 46.1, hallucination 4.3% (lowest rated); HLE-Diamond 56.7; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
-- | 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 29 | **P** | `qwen4-max`, on Go 16 Nov, 0-day, not trained on, 1M, text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary). Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh` |
-- | 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 150 | **B** | `hy4`, on Go 4 Nov, 0-day, not trained on, 1M, text+image; `none`/`high` → `high`. AA v5 35 @ USD 1.03 at its only reasoning rung `high` (Step 5), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.2; Arena 5.67 ±1.25 at USD 0.55 (13 Nov, Preliminary) — leads the routable tier on all three coding anchors |
+- | 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 51 (7.06) | 15 | 11 | **G** | **`opencode-go/gemini-4-argon`**: Go lists it as not trained on (docs/go, 1 Dec 2026). Cap USD 15 (Go Plus USD 60 / 566 per 5 h; console, 3 Dec 2026); Highest AutomationBench-AA (77.5); Omniscience v1.1 46.1, hallucination 4.3% (lowest rated); HLE-Diamond 56.7; Vals TB 4.0 57.6; `low`/`medium`/`high`. Rule GM1 only |
+- | 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 29 | **P** | `qwen4-max`, on Go 16 Nov, not trained on, 1M, text+image+video; AA v5 43 (rung n/p; Arena xHigh) — TB 4.0 48.5 / Vals 48.48; Arena 7.46 ±1.34 at USD 1.46 (13 Nov, Preliminary). Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh` |
+- | 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 150 | **B** | `hy4`, on Go 4 Nov, not trained on, 1M, text+image; `none`/`high` → `high`. AA v5 35 @ USD 1.03 at its only reasoning rung `high` (Step 5), TB 4.0 37.4 (AA) / 39.39 (Vals), FrontierCode-AA 2.0 31.2; Arena 5.67 ±1.25 at USD 0.55 (13 Nov, Preliminary) — leads the routable tier on all three coding anchors |
 - | 22 | **GLM-5.4** | n/p | n/p | n/p | 42 (5.08) | 15 | n/p | **P** | `glm-5.4`, on Go 3 Dec, 1M, text+image; `low`/`high`/`max` → `max`. AA v5 42 at `max` (`high` 36 @ 3.30), TB 4.1 46.5; no Arena row, privacy n/p; 198 per 5 h ≈ 5–12 tasks/mo (share 8–20%). Never emitted |
 - | 23 | **MiniMax M4** | n/p | n/p | n/p | 47 (1.74) | 15 | n/p | **P** | `minimax-m4`, on Go 3 Dec, 1M, text+image; `low` … `max`. AA v5 47 (`max` only), TB 4.1 56.1; no Arena row, privacy n/p; 790 per 5 h ≈ 19–49 tasks/mo (share 2.0–5.3%; the Arena row decides). Never emitted |
 - Never selected: GPT 5.6 Luna, GLM-5.2, MiMo-V2.5 (+ Pro, Free), Muse Spark 1.2, MiniMax M3.1 Flash (paid, USD 20 cap), Hy4 Preview, LongCat-2.0, LongCat-2.5 (paid, USD 60 cap), Hy3, Step 5 (paid, USD 60 cap, limited time), Hy4 flash (paid, USD 100 cap), Beam Free, Beam Contributor (free, limited regions, trains on prompts), Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free, SubQ Savant 1.4 Free, Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 40B Free, Jev 1.13, Nemotron 3.5 Lightning / 3.5 Super VL Free (Grok 4.6, Kimi K2.6, MiniMax M2.7, MiMo-V2.5 / Pro, LL Alpha Free and Exo Free left Go).
@@ -1725,7 +1689,7 @@ and Claude and GPT models (Opus 5.5, Sonnet 5.5). Both are independent of Go's a
 computed and none is invented. Terms §5: interactions are used to evaluate, develop and improve Google's products and ML technologies by default, staff may read
 them, opt-out in Settings (the user has not confirmed which toggle; Settings › Account shows an "Enable telemetry" toggle, currently off, not proven to be the data-use control);
 Claude models in Antigravity also fall under Anthropic's commercial terms (§8). The FAQ's ineligibility list for Google One AI plans includes Türkiye — flag before relying on the arm
-if the account region differs. Retention length: n/p.
+if the account region differs.
 
 ### 30.3 Derived picks (`scripts/derive_antigravity_rows.py`, updated iteration-48)
 
@@ -1767,10 +1731,10 @@ rate; science HLE-Diamond + CritPt v2 + TB-Science; doc-data GDP.pdf; anything e
 ### 30.4 Not verified
 
 The data-use opt-out's exact toggle; the Claude picker rungs against AA's; Carbon's and Hydrogen's in-harness context caps; per-model numeric quota; Google AI Pro availability in the user's region;
-whether the Antigravity CLI quota and Gemini CLI quota are one pool; retention length.
+whether the Antigravity CLI quota and Gemini CLI quota are one pool.
 
 <!-- derived:badges -->
-## 31. The badge table, derived (Rule CF1 + TL1, iteration-59)
+## 31. The badge table, derived (Rule CF1 + TL1, iteration-62)
 
 Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of `opencode-evidence.json` (AA rows read 8 Dec 2026 and refreshed 15 Dec, MLCR-AA on the new scale for all three arms; OpenCode rows re-read against live AA pages 15 Dec; Zapier AutomationBench 1.5.3 pass^5 captured 9 Dec; ARC-AGI-2 read 15 Dec; each model at the rung it writes). No figure is typed by hand and `scripts/check_antigravity.py` fails if this section drifts. Each cell lists the three lines (the Claude line, the Antigravity line, OpenCode `#1`, each at the rung it runs), every Step 2 anchor that at least two of them publish with the score and its ratio to the best, the mean ratio (perf) and the order. Clean `lead` = perf at least 1.05 × every other AND pairwise lead (>= 1.05 ×) on two or more agreeing anchors rating both the winner and each rival with none opposing (BD1); `†` = `R = 3` unopposed single-anchor lead (`low-confidence`); `=` / `tie` = within 1.05, unrated, or lacking two shared agreeing anchors against any rival at `R ≤ 2` (fixed order OpenCode, Antigravity, Claude, filtered at `D = 3` by Rule TL1: rated candidates with `perf < best / 1.5` cannot take the badge through the fixed order or a single-anchor tie). Official Terminal-Bench 4.1 uses per-vendor agent harnesses and lists Claude only at `max`, so it serves only as a within-arm sanity check (pool order GLM-5.3 41.2 > DeepSeek 1017 38.5 ≈ Hy4 37.9 ≈ GLM-5.3-Flash 37.0 > MiMo-V2.6-Pro 27.0 > Flash 16.1; Gemini D=3 Neon 61.2 / Carbon 64.5 > Hydrogen 56.4), not a CF1 cross-arm anchor. The order is CF1 run on all three lines, then on the two left, so an arm that drops out (a stated limit, a gate) simply skips ahead.
 
@@ -1781,27 +1745,27 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 xhigh | Hydrogen high | DeepSeek V4.1 Flash max | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 33.8→0.592; FrontierCode-AA 2.0 C 35.6→0.981 / A 36.3→1.0 / O 28.2→0.777 | 0.99 / 0.973 / 0.684 | **AG = › CL › OC** (first stage: tie) |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 33.8→0.531; FrontierCode-AA 2.0 C 44.2→0.995 / A 44.4→1.0 / O 28.2→0.635 | 0.966 / 1.0 / 0.583 | **AG = › CL › OC** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | DeepSeek V4.1 Flash max | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 33.8→0.592; FrontierCode-AA 2.0 C 35.6→0.981 / A 36.3→1.0 / O 28.2→0.777 | 0.99 / 0.973 / 0.684 | **AG = › CL › OC** (first stage: tie) |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 33.8→0.531; FrontierCode-AA 2.0 C 44.2→0.995 / A 44.4→1.0 / O 28.2→0.635 | 0.966 / 1.0 / 0.583 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 57.1→0.898; FrontierCode-AA 2.0 C 44.2→0.995 / A 44.4→1.0 / O 25.7→0.579 | 0.966 / 1.0 / 0.738 | **AG = › OC = › CL** (first stage: tie) |
+| D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | Gemini 4 Argon high | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 57.1→1.0; FrontierCode-AA 2.0 C 35.6→0.981 / A 36.3→1.0 / O 25.7→0.708 | 0.99 / 0.973 / 0.854 | **AG = › CL † › OC** (first stage: tie) |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 57.1→0.898; FrontierCode-AA 2.0 C 44.2→0.995 / A 44.4→1.0 / O 25.7→0.579 | 0.966 / 1.0 / 0.738 | **AG = › CL † › OC** (first stage: tie) |
 
 ### `terminal-tool`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 xhigh | Hydrogen high | GLM-5.3-Flash max | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 32.8→0.574 | 1.0 / 0.946 / 0.574 | **OC = › AG = › CL** (first stage: tie; Claude Sonnet 5.5 xhigh leads on single anchor) |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 32.8→0.516 | 0.937 / 1.0 / 0.516 | **AG = › CL = › OC** (first stage: tie; Neon xhigh leads on single anchor) |
-| D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | GLM-5.3-Flash max | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 32.8→0.574 | 1.0 / 0.946 / 0.574 | **CL † › AG † › OC** |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 32.8→0.516 | 0.937 / 1.0 / 0.516 | **AG † › CL † › OC** |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 57.1→0.898 | 0.937 / 1.0 / 0.898 | **OC = › AG = › CL** (first stage: tie; Neon xhigh leads on single anchor) |
+| D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | Gemini 4 Argon high | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 57.1→1.0 | 1.0 / 0.946 / 1.0 | **OC = › CL † › AG** (first stage: tie) |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 57.1→0.898 | 0.937 / 1.0 / 0.898 | **AG † › OC = › CL** |
 
 ### `deep-reasoning`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 25.3→0.461; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 25.0→0.407; ARC-AGI-2 C 67.36→0.748 / A 90.0→1.0 / O 78.06→0.867 | 0.734 / 1.0 / 0.578 | **AG › OC = › CL** |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 25.3→0.355; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 25.0→0.37; ARC-AGI-2 C 92.5→0.987 / A 93.75→1.0 / O 78.06→0.833 | 0.961 / 0.965 / 0.519 | **AG = › CL › OC** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 25.3→0.461; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 25.0→0.407; ARC-AGI-2 C 67.36→0.748 / A 90.0→1.0 / O 78.06→0.867 | 0.734 / 1.0 / 0.578 | **AG › OC = › CL** |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 25.3→0.355; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 25.0→0.37; ARC-AGI-2 C 92.5→0.987 / A 93.75→1.0 / O 78.06→0.833 | 0.961 / 0.965 / 0.519 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; ARC-AGI-2 C 92.5→0.987 / A 93.75→1.0 / O 91.25→0.973 | 0.961 / 0.965 / 0.849 | **AG = › CL › OC** (first stage: tie) |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Gemini 4 Argon high | HLE-Diamond C 33.8→0.596 / A 54.9→0.968 / O 56.7→1.0; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 52.5→0.854; ARC-AGI-2 C 67.36→0.738 / A 90.0→0.986 / O 91.25→1.0 | 0.724 / 0.985 / 0.951 | **OC = › AG › CL** (first stage: tie) |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; ARC-AGI-2 C 92.5→0.987 / A 93.75→1.0 / O 91.25→0.973 | 0.961 / 0.965 / 0.849 | **AG = › CL › OC** (first stage: tie) |
 
 ### `knowledge-work`
 
@@ -1817,9 +1781,9 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 xhigh | Hydrogen high | GLM-5.3-Flash max | AutomationBench-AA C 65.5→0.88 / A 74.4→1.0 / O 60.4→0.812; Zapier 1.5.3 pass^5 C 17.0→0.386 / A 44.0→1.0 / O n/p | 0.633 / 1.0 / 0.812 | **OC = › AG › CL** (first stage: tie; Hydrogen high leads on single anchor) |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | AutomationBench-AA C 65.0→0.82 / A 79.3→1.0 / O 60.4→0.762; Zapier 1.5.3 pass^5 C 23.0→0.324 / A 71.0→1.0 / O n/p | 0.572 / 1.0 / 0.762 | **OC = › AG › CL** (first stage: tie; Neon xhigh leads on single anchor) |
-| D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | GLM-5.3-Flash max | AutomationBench-AA C 65.5→0.88 / A 74.4→1.0 / O 60.4→0.812; Zapier 1.5.3 pass^5 C 17.0→0.386 / A 44.0→1.0 / O n/p | 0.633 / 1.0 / 0.812 | **AG † › CL † › OC** |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | GLM-5.3-Flash max | AutomationBench-AA C 65.0→0.82 / A 79.3→1.0 / O 60.4→0.762; Zapier 1.5.3 pass^5 C 23.0→0.324 / A 71.0→1.0 / O n/p | 0.572 / 1.0 / 0.762 | **AG † › CL † › OC** |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | AutomationBench-AA C 65.0→0.82 / A 79.3→1.0 / O 77.5→0.977; Zapier 1.5.3 pass^5 C 23.0→0.324 / A 71.0→1.0 / O 28.0→0.394 | 0.572 / 1.0 / 0.686 | **OC = › AG › CL** (first stage: tie; Neon xhigh leads on single anchor) |
+| D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | Gemini 4 Argon high | AutomationBench-AA C 65.5→0.845 / A 74.4→0.96 / O 77.5→1.0; Zapier 1.5.3 pass^5 C 17.0→0.386 / A 44.0→1.0 / O 28.0→0.636 | 0.616 / 0.98 / 0.818 | **AG † › OC › CL** |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | AutomationBench-AA C 65.0→0.82 / A 79.3→1.0 / O 77.5→0.977; Zapier 1.5.3 pass^5 C 23.0→0.324 / A 71.0→1.0 / O 28.0→0.394 | 0.572 / 1.0 / 0.686 | **AG † › OC › CL** |
 
 ### `long-context`
 
@@ -1835,27 +1799,27 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | Omniscience accuracy C 50.3→1.0 / A 48.2→0.958 / O 28.2→0.561; Omniscience hallucination C 63.6→0.137 / A 8.7→1.0 / O 38.3→0.227 | 0.568 / 0.979 / 0.394 | **OC = › AG = › CL** (first stage: tie; Hydrogen high leads on single anchor) |
-| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Carbon high | GLM-5.3-Flash max | Omniscience accuracy C 50.9→0.873 / A 58.3→1.0 / O 28.2→0.484; Omniscience hallucination C 61.7→0.185 / A 11.4→1.0 / O 38.3→0.298 | 0.529 / 1.0 / 0.391 | **AG › OC = › CL** |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | GLM-5.3-Flash max | Omniscience accuracy C 50.3→1.0 / A 48.2→0.958 / O 28.2→0.561; Omniscience hallucination C 63.6→0.137 / A 8.7→1.0 / O 38.3→0.227 | 0.568 / 0.979 / 0.394 | **AG † › OC = › CL** |
-| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Carbon high | GLM-5.3-Flash max | Omniscience accuracy C 50.9→0.873 / A 58.3→1.0 / O 28.2→0.484; Omniscience hallucination C 61.7→0.185 / A 11.4→1.0 / O 38.3→0.298 | 0.529 / 1.0 / 0.391 | **AG › OC = › CL** |
+| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Carbon high | Gemini 4 Argon high | Omniscience accuracy C 50.9→0.873 / A 58.3→1.0 / O 48.3→0.828; Omniscience hallucination C 61.7→0.07 / A 11.4→0.377 / O 4.3→1.0 | 0.471 / 0.689 / 0.914 | **OC = › AG › CL** (first stage: tie; anchors disagree) |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Gemini 4 Argon high | Omniscience accuracy C 50.3→1.0 / A 48.2→0.958 / O 48.3→0.96; Omniscience hallucination C 63.6→0.068 / A 8.7→0.494 / O 4.3→1.0 | 0.534 / 0.726 / 0.98 | **OC † › AG † › CL** |
+| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Carbon high | Gemini 4 Argon high | Omniscience accuracy C 50.9→0.873 / A 58.3→1.0 / O 48.3→0.828; Omniscience hallucination C 61.7→0.07 / A 11.4→0.377 / O 4.3→1.0 | 0.471 / 0.689 / 0.914 | **OC = › AG › CL** (first stage: tie; anchors disagree) |
 
 ### `science`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 25.3→0.461; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 25.0→0.407; TB-Science C 34.3→0.829 / A 41.4→1.0 / O 12.9→0.312 | 0.761 / 1.0 / 0.393 | **AG › CL › OC** |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 25.3→0.355; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 25.0→0.37; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 12.9→0.184 | 0.927 / 0.965 / 0.303 | **AG = › CL › OC** (first stage: tie) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 25.3→0.461; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 25.0→0.407; TB-Science C 34.3→0.829 / A 41.4→1.0 / O 12.9→0.312 | 0.761 / 1.0 / 0.393 | **AG › CL › OC** |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 25.3→0.355; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 25.0→0.37; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 12.9→0.184 | 0.927 / 0.965 / 0.303 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 52.9→0.756 | 0.927 / 0.965 / 0.776 | **AG = › CL › OC** (first stage: tie) |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Gemini 4 Argon high | HLE-Diamond C 33.8→0.596 / A 54.9→0.968 / O 56.7→1.0; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 52.5→0.854; TB-Science C 34.3→0.648 / A 41.4→0.783 / O 52.9→1.0 | 0.694 / 0.917 / 0.951 | **OC = › AG › CL** (first stage: tie) |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 52.9→0.756 | 0.927 / 0.965 / 0.776 | **AG = › CL › OC** (first stage: tie) |
 
 ### `doc-data-understanding`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 17.2→0.573 | 0.84 / 1.0 / 0.573 | **OC = › AG = › CL** (first stage: tie; Hydrogen high leads on single anchor) |
-| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 17.2→0.614 | 0.879 / 1.0 / 0.614 | **AG = › OC = › CL** (first stage: tie; Neon xhigh leads on single anchor) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 17.2→0.573 | 0.84 / 1.0 / 0.573 | **AG † › CL † › OC** |
-| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 17.2→0.614 | 0.879 / 1.0 / 0.614 | **AG † › CL † › OC** |
+| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | GPT 6 Luna max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 22.8→0.814 | 0.879 / 1.0 / 0.814 | **OC = › AG = › CL** (first stage: tie; Neon xhigh leads on single anchor) |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | GPT 6 Luna max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 22.8→0.76 | 0.84 / 1.0 / 0.76 | **AG † › CL † › OC** |
+| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | GPT 6 Luna max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 22.8→0.814 | 0.879 / 1.0 / 0.814 | **AG † › CL † › OC** |
 
 ### `anything else`
 
@@ -1868,9 +1832,8 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 
 ### Variants
 
-- **D = 3 read-only analysis on a flagship tag (Claude line Sonnet 5.5 `xhigh`)**: agentic-code D=3 R=≤2: AG = › CL › OC -> AG › CL › OC; agentic-code D=3 R=3: AG = › CL › OC -> AG › CL › OC; deep-reasoning D=3 R=≤2: AG = › CL › OC -> AG › CL › OC; deep-reasoning D=3 R=3: AG = › CL › OC -> AG › CL › OC; science D=3 R=≤2: AG = › CL › OC -> AG › CL › OC; science D=3 R=3: AG = › CL › OC -> AG › CL › OC
-- **Rule M1 (`max` on the flagship line, D = 3 and R = 3)**: no cell changes
-- **NC1 (Gemini 4 Argon `#1` in the GM1 rows' right-hand column)**: agentic-code D=3 R=≤2: AG = › CL › OC -> AG = › OC = › CL; agentic-code D=2 R=3: AG = › CL › OC -> AG = › CL † › OC; agentic-code D=3 R=3: AG = › CL › OC -> AG = › CL † › OC; terminal-tool D=3 R=≤2: AG = › CL = › OC -> OC = › AG = › CL; terminal-tool D=2 R=3: CL † › AG † › OC -> OC = › CL † › AG; terminal-tool D=3 R=3: AG † › CL † › OC -> AG † › OC = › CL; deep-reasoning D=2 R=3: AG › OC = › CL -> OC = › AG › CL; workflow-automation D=2 R=3: AG † › CL † › OC -> AG † › OC › CL; workflow-automation D=3 R=3: AG † › CL † › OC -> AG † › OC › CL; research-synthesis D=3 R=≤2: AG › OC = › CL -> OC = › AG › CL; research-synthesis D=2 R=3: AG † › OC = › CL -> OC † › AG † › CL; research-synthesis D=3 R=3: AG › OC = › CL -> OC = › AG › CL; science D=2 R=3: AG › CL › OC -> OC = › AG › CL
+- **D = 3 read-only analysis on a flagship tag (Claude line Sonnet 5.5 `xhigh`)**: agentic-code D=3 R=≤2: AG = › OC = › CL -> AG › OC = › CL; agentic-code D=3 R=3: AG = › CL † › OC -> AG › CL † › OC; deep-reasoning D=3 R=≤2: AG = › CL › OC -> AG › OC = › CL; deep-reasoning D=3 R=3: AG = › CL › OC -> AG › OC = › CL; science D=3 R=≤2: AG = › CL › OC -> AG › OC = › CL; science D=3 R=3: AG = › CL › OC -> AG › OC = › CL
+- **Rule M1 (`max` on the flagship line, D = 3 and R = 3)**: workflow-automation D=3 R=3: AG † › OC › CL -> AG † › OC † › CL
 <!-- /derived:badges -->
 
 ### 31.1 TL1 trail guard at `D = 3` (iteration-55) and what moved against iteration-46
@@ -2076,3 +2039,16 @@ Before/after `cost p50` (USD) → `tasks/mo` (share): MiMo-V2.6-Pro 0.19→0.17,
 - **D6:** GLM-5.4 and MiniMax M4 notes drop the "no Arena row" caveat; both pool rows now carry Vals TB 4.0 41.92 / 44.95 and Arena 0.54 ±2.76 @ USD 1.00 / 8.51 ±2.96 @ USD 0.67 (12 Dec); never emitted, tier P. (`§29.3` remains the historical pre-iteration-46 snapshot.)
 - **D7 — not rated (no pool change):** DeepSeek V4.1 Flash 1214 still unmeasured (AA 404; all rows 1017); Hy4 Flash (new Go/models.dev id, Vals TB 4.0 15.15, official TB 11.82, no rung); Muse Ember 1.1 (AA II 40.8 max, Vals TB 4.0 45.96, Arena 1.68; free `muse-ember-1.1-free`); GPT-6.3 Astra (AA II 64.0, Vals TB 4.0 #1 68.69, Arena 28.4, Zapier XHigh 45, ARC 95.8; a rival, never a router row); longcat-2.5 (Go 11,400/5 h), step-5-preview (deprecated), iceman-contributor-free (limited time), free ids crouton/space-bunny/hungerg/beam-free on models.dev; console row count 30, `step-5` cap cell reads "Limited time".
 - **D8:** the AG2 class-equivalence sentence in `SKILL.md`, `claude-ai/instructions.tr.md`, `routing_policy.json` and §30.3 now quotes the evidence values — Hydrogen `xhigh` 54.1 (`high` 51.0) ~ Sonnet 5.5 `xhigh` 49.9; Carbon `high` 60.1 and Neon `xhigh` 61.5 ~ Opus 5.5 `xhigh` 57.5; no rule meaning and no cell changed. `SKILL.md` grew 78,225 → 78,404 B (ceiling 79,000).
+
+---
+
+## 36. Iteration-62 — prompt-training-only gate (16 December 2026)
+
+Prompt-storage duration gates are removed from the router everywhere (policy only; no benchmark numbers changed). The privacy gate in Step 1 and Rule NC1 now screens **only models that train on prompts** (`Muse Spark 1.3 Contributor` and training-enabled Contributor/Free endpoints); Antigravity's `AG-OPT` / `AG1` Google data-use note is untouched.
+
+### 36.1 What becomes default for everyone
+
+- **Gemini 4 Argon (Rule GM1 + Rule A1-OC):** `#1` at `high` on the six GM1 rows in the right-hand column (`D = 3` or `R = 3`) for everyone, never taking a slot at `D ≤ 2` with `R ≤ 2`, and `#2` after a stated shortfall on a GM1 row at `D = 2`. Shared-allowance cost: USD 15 cap, ~12 tasks/month at Arena p50 USD 1.23 (~8.3% of the allowance per task), named on the auto-added Gemini line (Step 7 rule 11). The separate NC1 Argon badge table is merged into Step 6's single badge table.
+- **GPT 6 Luna:** moves from NC1-only to Tier B routable (`cap USD 15`, `150 tasks/month`, `share 0.67%`). Takes `#2` at `low` on `latency-volume` and enters four Step 4-OC right-column pairs via VR1 (`deep-reasoning`, `long-context`, `research-synthesis` at `#2`, and `doc-data-understanding` at `#1` when not overlaid by GM1).
+- **Grok 4.7 and Claude Haiku 5.5:** no longer eliminated at Step 1; VR1's share ceiling (`Grok 4.7`: 4 tasks/mo, tier P) and Rule E9 (`Haiku 5.5`: cap pressure on Go) still keep them out of OpenCode pairs.
+- **Step 7 rules 9/10/11:** rule 9 drops the non-confidential duration list and carries only the prompt-training note when NC1 fires; rule 10 drops DeepSeek's monthly renewal clause (keeping peak hours 2×); rule 11 carries only Argon's cap/allowance note.

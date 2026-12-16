@@ -2925,7 +2925,7 @@ migration pages, the models overview, the deprecations table, Claude Code's mode
 | **H2** (new) | — | A Haiku shortfall → Sonnet 5.5 at its own D rung, never a higher Haiku rung | Mirrors the Sonnet → Opus rule; also overrides the Step 1 Haiku gate |
 | `latency-volume` | sub-second **or** bulk | **First-token requirement only**; bulk labelling/parsing has no dominant tag | Bulk work nobody waits on is a price question, not a latency one |
 | `D ≤ 1` badge tie-break | always OpenCode | **Claude when the Claude pick is Haiku 5.5**, OpenCode when it is Sonnet 5.5 | The old premise ("Haiku is USD 1/USD 5, the Flash tier is a tenth of that") no longer holds: Haiku is USD 0.10/USD 0.50 |
-| **E9** (new) | — | Claude Haiku 5.5 is **dominated on Go** | USD 15 cap + 30-day retention vs the USD 60 / 0-day Flash tier at equal index and cost |
+| **E9** (new) | — | Claude Haiku 5.5 is **dominated on Go** | USD 15 cap vs the USD 60 Flash tier at equal index and cost |
 | E1 numbers | Sonnet 5.5 Max USD 7.60 | USD 5.46 | Sonnet 5.5 cache reads halved on 7 Oct (§19.4); dominance unchanged |
 | Single-fact lookup (eval y1) | Haiku 4.5 | **Sonnet 5.5 · low** | Factual recall is `research-synthesis`; AA-Omniscience Haiku 5.5 11 (Max) / 6 (High) vs Sonnet 5.5 32 / 21 |
 
@@ -2992,7 +2992,7 @@ Two user requests, one rule each (full rationale, tables and the open items: `op
 
 **Superseded here:** the iteration-22 `D ≤ 1` tie-break that gave the badge to Claude when the pick was Haiku 5.5 (§19.1); the iteration-21 coding / knowledge-work
 Claude badge at every depth; A1-OC's `Kimi K3` default for coding (now GLM-5.3, since GLM-5.3 is no longer in the default pair); NC1's re-admission of Grok 4.7.
-**Unchanged:** the Claude arm, gates, retention and NC1 for Luna / Muse Spark, effort rules (`max` on the Flash tier is USD 0.25–0.27 per AA task).
+**Unchanged:** the Claude arm, gates, NC1 for training models (Muse Spark), effort rules (`max` on the Flash tier is USD 0.25–0.27 per AA task).
 
 **Verification:** `grade_routing.py --selftest` 30/30; policy sync (36 blocks); pool check (mutation-tested: swapping GLM-5.3 into a row or flipping a badge cell fails
 it); example check. **Not done:** the cold-agent routing run and the trigger eval.

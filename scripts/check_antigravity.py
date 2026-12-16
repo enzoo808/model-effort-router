@@ -19,7 +19,7 @@ Checks (all mechanical):
      `Antigravity:` line is a Gemini 4 model at a listed rung (optionally ` - not recommended: ...`), or TG1's `use Claude - ...`.
   5. SKILL.md is at most 79,000 bytes (the ceiling is not raised; room is made by moving text into
      opencode-benchmarks.md).
-  6. Rule CF1: the badge table and the NC1 table in SKILL.md, the mirror's `badge_cells` and the derived block of
+  6. Rule CF1: the badge table in SKILL.md, the mirror's `badge_cells` and the derived block of
      opencode-benchmarks.md section 31 equal what derive_badges.py computes; its selftest and its structural
      assertions (D=3 column, analysis variant, Rule M1, dropping an arm) pass; SM1 and AG3 are gone.
 
@@ -217,9 +217,9 @@ def main() -> int:
     # 6 -- Rule CF1 -----------------------------------------------------------------------------
     errors.extend(dbg.selftest())
     out, ag_res, data, policy_d = dbg.derive(evidence, policy)
-    base, ana, m1, nc = dbg.variants(data, policy_d, ag_res)
+    base, ana, m1 = dbg.variants(data, policy_d, ag_res)
     errors.extend(dbg.check_derived(out, ana, m1))
-    for what, want_lines in (("badge table", dbg.render_table(out)), ("NC1 table", dbg.render_nc1(nc))):
+    for what, want_lines in (("badge table", dbg.render_table(out)),):
         i = skill.find(want_lines[0])
         if i < 0:
             errors.append("the %s header is missing from SKILL.md" % what)
@@ -236,8 +236,8 @@ def main() -> int:
                     errors.append("%s row differs: SKILL.md %r, derived %r" % (what, a_, b_))
             if len(got) != len(want_lines):
                 errors.append("%s has %d lines, derived %d" % (what, len(got), len(want_lines)))
-    if policy.get("badge_cells", {}).get("rows") != dbg.mirror(out, nc)["rows"] or \
-            policy.get("badge_cells", {}).get("nc1_argon_rows") != dbg.mirror(out, nc)["nc1"]:
+    if policy.get("badge_cells", {}).get("rows") != dbg.mirror(out)["rows"] or \
+            "nc1_argon_rows" in (policy.get("badge_cells") or {}):
         errors.append("the mirror's badge_cells differ from what derive_badges.py computes")
     bench = (root / "skill" / "opencode-benchmarks.md").read_text(encoding="utf-8")
     if dbg.OPEN not in bench or dbg.CLOSE not in bench:

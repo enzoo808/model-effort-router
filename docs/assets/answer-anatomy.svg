@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="t d">
   <title id="t">Anatomy of the answer: four lines, badge, suffixes and extras</title>
-  <desc id="d">Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines (DeepSeek pricing/retention and Subagents).</desc>
+  <desc id="d">Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines (DeepSeek peak-hours pricing and Subagents).</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #e6edf3; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -31,8 +31,8 @@
   <text x="86" y="208" font-size="13.5" class="mono">`#1`).</text>
   <line x1="60" y1="221" x2="1040" y2="221" class="border" stroke-width="1" stroke-dasharray="3 4"/>
   <text x="60" y="235" font-size="13.5" class="muted">⑤</text>
-  <text x="86" y="235" font-size="13.5" class="mono">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed</text>
-  <text x="86" y="256" font-size="13.5" class="mono">monthly (valid through 31 Dec 2026).</text>
+  <text x="86" y="235" font-size="13.5" class="mono">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).</text>
+  <text x="86" y="256" font-size="13.5" class="mono"></text>
   <text x="60" y="277" font-size="13.5" class="muted">⑤</text>
   <text x="86" y="277" font-size="13.5" class="mono">Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set</text>
   <text x="86" y="298" font-size="13.5" class="mono">CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality</text>
@@ -54,7 +54,7 @@
   <text x="590" y="470" font-size="12.5" class="muted">tie and the fixed order. low-confidence = single unopposed</text>
   <text x="590" y="487" font-size="12.5" class="muted">anchor at R = 3.</text>
   <text x="570" y="522" font-size="14.5" font-weight="700"><tspan class="muted">⑤</tspan>  Extras lines</text>
-  <text x="590" y="543" font-size="12.5" class="muted">Added only when they matter: DeepSeek pricing/retention,</text>
+  <text x="590" y="543" font-size="12.5" class="muted">Added only when they matter: DeepSeek peak hours, Gemini,</text>
   <text x="590" y="560" font-size="12.5" class="muted">Subagents, Ultracode, /fast, human review, data-policy</text>
   <text x="590" y="577" font-size="12.5" class="muted">warnings.</text>
 </svg>

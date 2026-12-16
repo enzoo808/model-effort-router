@@ -66,11 +66,9 @@ def derive_suffixes(item: dict, spec: dict) -> tuple[bool, bool]:
     return want_sub1, want_sub3
 
 
-def cell(out, nc, ana, row, d, r3, nc1, analysis):
+def cell(out, ana, row, d, r3, analysis):
     col = (str(d), "3" if r3 else "le2")
     key = (row,) + col
-    if nc1 and key in nc:
-        return nc[key]
     if analysis and key in ana:
         return ana[key]
     return out[key]
@@ -94,7 +92,7 @@ def ag_pick(ag_res, spec: dict, row: str | None = None):
     return ("model", (dag.SHORT[a["model"]], a["rung"]))
 
 OC_EFFORT = {"DeepSeek V4.1 Flash": "max", "GLM-5.3-Flash": "max", "GLM-5.3": "max", "Hy4": "high",
-             "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high",
+             "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high", "GPT 6 Luna": "max",
              "Kimi K3.1 Pro": "max", "Qwen3.8 Max": "xhigh", "Grok 4.7": "xhigh"}  # D >= 2 rungs (Step 4-OC)
 A1_OC_PREM = {
     "agentic-code": "GLM-5.3", "terminal-tool": "GLM-5.3",
@@ -104,9 +102,11 @@ A1_OC_PREM = {
     "knowledge-work": "Qwen3.8 Max",
 }
 STEP1_OC_GATES = ("high-volume", "bulk-gate", "bulk gate", "latency row", "factual-recall")
-DS_LINE = ("DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); "
-           "zero-retention agreement is renewed monthly (valid through 31 Dec 2026).")
+DS_LINE = "DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri)."
 DS_NOTE = "peak hours cost 2×"
+GM1_LINE = ("Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; "
+            "limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.")
+GM1_NOTE = "opencode-go/gemini-4-argon"
 
 
 def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | None = None) -> str | None:
@@ -124,13 +124,13 @@ def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | No
                           for i, m in enumerate(p, 1))
     if not dec.get("row"):
         return None
-    r3, nc1 = bool(spec.get("r3")), bool(spec.get("nc1"))
+    r3 = bool(spec.get("r3"))
     col = "right" if (d == 3 or r3) else "left"
     tpm = lambda m: policy["pool"]["models"][m]["tasks_per_month"]          # noqa: E731
 
     def pair(row: str) -> list[str]:
         p, _ = OCR.vr1_pair(data, policy, row, col, "confidential")
-        return ["Gemini 4 Argon", p[0]] if (nc1 and row in B.GM1_ROWS and col == "right") else list(p)
+        return ["Gemini 4 Argon", p[0]] if (row in B.GM1_ROWS and col == "right") else list(p)
 
     row = dec["row"]
     main = pair(row)
@@ -148,19 +148,17 @@ def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | No
     if spec.get("shortfall") == "OpenCode":
         if len(rows) != 1:
             return None
-        if nc1 and row in B.GM1_ROWS and col == "left":
+        if row in B.GM1_ROWS and col == "left":
             second = "Gemini 4 Argon"
         elif row in A1_OC_PREM:
             second = A1_OC_PREM[row]
-        elif nc1:
-            second = "Grok 4.7"
         else:
-            return None
+            second = "Grok 4.7"
     return " · ".join("#%d %s · effort: %s" % (i, m, OC_EFFORT[m]) for i, m in enumerate((first, second), 1))
 
 
 def decide(spec: dict, bundle) -> dict:
-    out, ag_res, nc, ana = bundle
+    out, ag_res, ana = bundle
     gate = spec.get("gate")
     if gate == "tg1":                                  # the only decline: the work needs Claude-only means
         return {"order": [("Claude", "")], "ag": ("use", "use Claude"), "first_stage": "gate"}
@@ -179,7 +177,7 @@ def decide(spec: dict, bundle) -> dict:
             left = [a for a, _ in order if a not in gone]
             order = [(a, "=" if i == 0 and len(left) >= 2 else "") for i, a in enumerate(left)]
         return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "np": spec.get("np"), "first_stage": "d<=1", "rows": ["other"]}
-    cells = [(row, cell(out, nc, ana, row, d, spec.get("r3", False), spec.get("nc1", False), spec.get("analysis", False)))
+    cells = [(row, cell(out, ana, row, d, spec.get("r3", False), spec.get("analysis", False)))
              for row in rows]
     # two dominant tags: the stronger first stage decides; equal strength -> fixed order between the first arms
     row, c = sorted(cells, key=lambda rc: (STRENGTH[rc[1]["rank"][0][1]], B.ORDER.index(rc[1]["rank"][0][0])))[0]
@@ -274,6 +272,14 @@ def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, w
             lines.insert(idx["Evidence:"] + 1, DS_LINE)
         elif "DeepSeek V4.1 Flash" not in item["expected_opencode"] and has_ds:
             lines = [ln for ln in lines if not ln.startswith("DeepSeek V4.1 Flash:")]
+        has_gm = any(ln.startswith("Gemini 4 Argon:") for ln in lines)
+        if "Gemini 4 Argon" in item["expected_opencode"] and not has_gm:
+            # insert after DeepSeek line (if present) else after Evidence:
+            ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
+                       next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:")))
+            lines.insert(ins, GM1_LINE)
+        elif "Gemini 4 Argon" not in item["expected_opencode"] and has_gm:
+            lines = [ln for ln in lines if not ln.startswith("Gemini 4 Argon:")]
         idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     lines[idx["Claude:"]] = lines[idx["Claude:"]].split(" · subagents:")[0] + (SUB1_SUF if want_sub1 else "")
     kind, val = dec["ag"]
@@ -319,8 +325,8 @@ def expectations(spec: dict, dec: dict, want_sub3: bool = False) -> dict:
 def build() -> tuple[dict, list[str]]:
     data, policy = B.load()
     out, ag_res, data, policy = B.derive(data, policy)
-    base, ana_all, m1, nc_all = B.variants(data, policy, ag_res)
-    bundle = (out, ag_res, nc_all, ana_all)
+    base, ana_all, m1 = B.variants(data, policy, ag_res)
+    bundle = (out, ag_res, ana_all)
     doc = json.loads(EVALS.read_text(encoding="utf-8"))
     problems = []
     for item in doc["evals"]:
@@ -349,6 +355,10 @@ def build() -> tuple[dict, list[str]]:
                 notes.insert(0, DS_NOTE)
             elif "DeepSeek V4.1 Flash" not in oc and DS_NOTE in notes:
                 notes.remove(DS_NOTE)
+            if "Gemini 4 Argon" in oc and GM1_NOTE not in notes:
+                notes.append(GM1_NOTE)
+            elif "Gemini 4 Argon" not in oc and GM1_NOTE in notes:
+                notes.remove(GM1_NOTE)
             item["expected_notes"] = notes
         for k, v in exp.items():
             item[k] = v
@@ -360,8 +370,8 @@ def build() -> tuple[dict, list[str]]:
 def check_pairs() -> int:
     data, policy = B.load()
     out, ag_res, data, policy = B.derive(data, policy)
-    _, ana_all, _, nc_all = B.variants(data, policy, ag_res)
-    bundle = (out, ag_res, nc_all, ana_all)
+    _, ana_all, _ = B.variants(data, policy, ag_res)
+    bundle = (out, ag_res, ana_all)
     doc = json.loads(EVALS.read_text(encoding="utf-8"))
     checked = skipped = 0
     bad = []

@@ -12,8 +12,8 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--61-8b949e?style=flat-square)](CHANGELOG.md)
-[![Regression evals](https://img.shields.io/badge/regression_evals-84-8b949e?style=flat-square)](#validation)
+[![Policy](https://img.shields.io/badge/policy-iteration--62-8b949e?style=flat-square)](CHANGELOG.md)
+[![Regression evals](https://img.shields.io/badge/regression_evals-76-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Evidence](#evidence-you-can-check)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
 
@@ -63,7 +63,7 @@ Then open a **new** Claude Code session and ask:
 |---|---|---|
 | **One model × effort** inside the Claude 5-hour window. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Adds `· subagents: Haiku 5.5 medium` on qualifying read-only exploration tasks (Rule SUB1). | **One Gemini 4 model and picker rung** (Neon, Carbon or Hydrogen); the arm's best pick, always. Adds `· Orchestrator: planner Neon high, executor Hydrogen high` on `opusplan` tasks (Rule SUB3). Gates end the line `— not recommended: <reason>`. | **Two ordered picks** `#1` and `#2`, each with an effort OpenCode actually offers. Paid models share **one** allowance; premium models are escalation only. Use `#2` if `#1` errors or is overloaded. |
 
-**The badge is computed, not guessed.** The Claude line, the Antigravity line and OpenCode `#1` are compared on the task's own benchmarks at the rung each runs (Rule CF1): a clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at `R = 3` (`low-confidence`); any other tie goes by the fixed order OpenCode, Antigravity, Claude — never by price. **Confidential by default**: models that log or train on prompts are out unless *you* say the work is non-confidential. **Risk raises human oversight, not model tier.** No API key, no Python or Node — the skill is a folder of text and JSON files.
+**The badge is computed, not guessed.** The Claude line, the Antigravity line and OpenCode `#1` are compared on the task's own benchmarks at the rung each runs (Rule CF1): a clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at `R = 3` (`low-confidence`); any other tie goes by the fixed order OpenCode, Antigravity, Claude — never by price. **No prompt training by default**: the router never emits models that train on prompts (Go blocks training endpoints by default) and keeps the Antigravity data-use opt-out note. **Risk raises human oversight, not model tier.** No API key, no Python or Node — the skill is a folder of text and JSON files.
 
 <details>
 <summary><b>How it differs from a typical "model picker"</b></summary>
@@ -76,7 +76,7 @@ Then open a **new** Claude Code session and ask:
 | **Basis** | Vibes, leaderboard rank | **Task-bound evidence**, comparability checked first |
 | **Cost model** | "Cheaper is better" | The 5-hour window and **Go's shared allowance** |
 | **Risk** | Bigger model for scarier work | **Risk raises human oversight, not model tier** — you get a review note, not a pricier model |
-| **Privacy** | Not considered | **Confidential by default** |
+| **Privacy** | Not considered | **Never emits models that train on prompts** (Go blocks training endpoints by default; Antigravity keeps its data-use opt-out note) |
 | **Honesty** | Always sounds sure | Flags `low-confidence` rows, says `n/p` (not published) instead of guessing, never interpolates between effort rungs |
 
 </details>
@@ -122,7 +122,7 @@ Step-by-step detail, with every gate and rule — Step 0 to Step 7: **[docs/how-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/answer-anatomy.svg">
-  <img src="docs/assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines for DeepSeek pricing/retention and Subagents." width="100%">
+  <img src="docs/assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines for DeepSeek pricing and Subagents." width="100%">
 </picture>
 
 ```text
@@ -145,7 +145,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 
 > **If the Claude line ends in `· ultracode`**, the router adds an `Ultracode:` line. Start the prompt you then run in Claude Code with `ultracode:` to run *only that task* as a workflow; `/effort ultracode` would keep it on for the whole session and spend your limits faster. It appears only on jobs over 30 minutes where 100+ units each need judgement, or where three workloads feed each other.
 
-**Writing a good prompt:** the router scores **R**isk, **D**epth, **W**idth and **C**ontext from your wording, so say **what and how big** ("40 files", "400 pages"), **what done looks like** ("make the test suite pass"), and **the stakes** ("goes to prod tonight"). Words that change the answer: *"this is non-confidential"* unlocks GPT 6 Luna, Muse Spark 1.3 and Gemini 4 Argon (never assumed from tone); *"an earlier OpenCode attempt fell short"* escalates `#2` to a premium OpenCode model; *"my Go allowance is used up"* names what still helps (a Zen free twin, Extra Usage, or the Claude line).
+**Writing a good prompt:** the router scores **R**isk, **D**epth, **W**idth and **C**ontext from your wording, so say **what and how big** ("40 files", "400 pages"), **what done looks like** ("make the test suite pass"), and **the stakes** ("goes to prod tonight"). Words that change the answer: *"this is non-confidential"* unlocks models that train on prompts — Muse Spark 1.3 Contributor (never assumed from tone); *"an earlier OpenCode attempt fell short"* escalates `#2` to a premium OpenCode model (or Gemini 4 Argon on GM1 rows); *"my Go allowance is used up"* names what still helps (a Zen free twin, Extra Usage, or the Claude line).
 
 <details>
 <summary><b>Optional suffixes and extras in detail</b></summary>
@@ -185,8 +185,10 @@ Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen hi
 ```text
 Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3 · effort: max
-Evidence: The OpenCode attempt fell short, so #2 escalates to GLM-5.3; the badge does not move: Antigravity and Claude tie within 1.05 on Terminal-Bench 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Gemini 4 Argon · effort: high
+Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 ```
 
 </details>
@@ -202,7 +204,7 @@ Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh · ultracode
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
 Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
 ```
 
@@ -219,7 +221,7 @@ Claude: Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max
 Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
 Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
 ```
 
@@ -235,9 +237,10 @@ Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku pe
 Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
 ⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
 Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high
-OpenCode: #1 Hy4 · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); zero-retention agreement is renewed monthly (valid through 31 Dec 2026); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (the earlier 1017 build; Go serves 1214; zero allowance, 200k / 32k) stands in while the offer lasts.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 ```
 
 </details>
@@ -362,14 +365,14 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 
 | Tier | Models | Role |
 |---|---|---|
-| **Routable** — the default pairs | MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3 156 · GLM-5.3-Flash 316 · Hy4 105 · MiMo-V2.6-Pro 88 | 88–857 tasks a month on the allowance (share at or below the 2% ceiling — VR1) |
-| **Non-confidential only** | GPT 6 Luna 150 · Muse Spark 1.3 95 | Offered only if you say the work isn't confidential — some of them train on prompts |
+| **Routable** — the default pairs | MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3 156 · GLM-5.3-Flash 316 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | 88–857 tasks a month on the allowance (share at or below the 2% ceiling — VR1) |
+| **Non-confidential only** | Muse Spark 1.3 95 | Offered only if you say the work isn't confidential — trains on prompts (Go blocks training endpoints by default) |
 | **Premium** — escalation only | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 22 | 4–40 tasks a month (above the VR1 ceiling — Kimi K3.1 Pro 2.5%); never in a routed pair, only as `#2` after a stated shortfall |
-| **Gemini (GM1)** — overlay | Gemini 4 Argon | Go's plain `gemini-4-argon` (Not used / 55 days — docs/go, 1 Dec 2026): the confidential default eliminates it, Rule NC1 returns it; `#1` only at `D = 3` / `R = 3` on six rows, USD 15 limit (Go console, 3 Dec 2026) — not a default pair |
+| **Gemini (GM1)** — overlay | Gemini 4 Argon | Go's plain `gemini-4-argon` (not trained on — docs/go, 1 Dec 2026), open by default: `#1` at `D = 3` / `R = 3` on six rows and `#2` after a shortfall at `D = 2`, never at `D ≤ 2` with `R ≤ 2`; USD 15 limit (Go console, 3 Dec 2026, about 12 tasks/month, ~8.3% share) |
 | **Unrated** — never selected | Qwen3.8 Flash | Every row under that name is "Qwen3.8-Flash-Next", a different open-weights model; `n/p` |
 | **Dominated** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Rated and tracked; no row ever emits them |
 
-> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash writes `D ≤ 1` `low` and `D ≥ 2` `max` (`high` is offered but never emitted: AA-Briefcase and the Vals Terminal-Bench 4.0 effort chart separate it from `max`; this reverts the iteration-26 three-rung rule). DeepSeek's cap is USD 100 and its zero-retention agreement is valid through 31 Dec 2026 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go has served the **1214** build of DeepSeek V4.1 Flash since 14 Dec 2026 (`models.dev`; the Go console label still reads 1017); no AA, Vals or Arena row exists for 1214 yet, so every DeepSeek figure the router cites is the **1017** revision, kept as the nearest same-family measurement (older-revision numbers back no row or badge; Zen's `deepseek-v4.1-flash-free` twin still runs the 1017 build).
+> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash writes `D ≤ 1` `low` and `D ≥ 2` `max` (`high` is offered but never emitted: AA-Briefcase and the Vals Terminal-Bench 4.0 effort chart separate it from `max`; this reverts the iteration-26 three-rung rule). DeepSeek's cap is USD 100 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go has served the **1214** build of DeepSeek V4.1 Flash since 14 Dec 2026 (`models.dev`; the Go console label still reads 1017); no AA, Vals or Arena row exists for 1214 yet, so every DeepSeek figure the router cites is the **1017** revision, kept as the nearest same-family measurement (older-revision numbers back no row or badge; Zen's `deepseek-v4.1-flash-free` twin still runs the 1017 build).
 
 ## Evidence you can check
 
@@ -388,7 +391,7 @@ Raw numbers live in [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.m
 
 ## Validation
 
-`evals/routing/evals.json` is a deterministic regression set — **84 prompts** — graded by a pure-regex grader (no LLM in the loop). It checks the Claude model and effort, **both OpenCode picks** (model, effort, order), which side holds the badge, a non-trivial `Evidence:` line, required / forbidden text for the confidentiality default, and the Rule OUT1 trailing-line guard.
+`evals/routing/evals.json` is a deterministic regression set — **76 prompts** — graded by a pure-regex grader (no LLM in the loop). It checks the Claude model and effort, **both OpenCode picks** (model, effort, order), which side holds the badge, a non-trivial `Evidence:` line, required / forbidden text for the prompt-training gate, and the Rule OUT1 trailing-line guard.
 
 ```bash
 python evals/routing/grade_routing.py --selftest --results-dir /tmp/x   # goldens vs grader
@@ -403,9 +406,9 @@ python scripts/check_readme_facts.py     # counts, pool size, iteration, tier ta
 python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or declared in the Turkish mirror (claude-ai/)
 ```
 
-These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 84 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
+These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 76 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (15 Dec 2026, iteration-61):** Iteration-61 resolves the findings of the 15 Dec cold run (73 of 84 evals ran; 11 `b3` IDs were stopped by safeguards; official re-graded first write **60/73** under the fixed OUT1-fence-tolerant grader in `evals/routing/results/iteration-59/grading-official.json`, matching the 60/73 diagnostic first write and 62/73 after one re-run): adds `no_trailing_text` fence tolerance + selftests (`grade_routing.py`), adds `derive_goldens.py --check-pairs` in CI and fixes 8 stale OpenCode pairs (`j1`, `fa1`, `ag8`, `lim1`, `lim1tr`, `sub3`, `ctx1`, `np5`), fixes `w4` `expected_tie: true`, clarifies prompts for `k1`, `k2`, `p1`, `ctx1`, `np5`, and adds the salient Step 1 `Context > 512k tokens` pointer plus the Step 3 read-only `W` clarification (`SKILL.md` 78,504 bytes, ceiling 79,000; 30-eval cold-run backlog in `evals/routing/results/iteration-61/coldrun-list.md`). Iteration-59 refreshed benchmarks (MLCR-AA new scale, Elo drift, Arena Agent 12 Dec scores/cost p50, Vals TB 4.0, ARC-AGI-2). Iteration-58 added `subagents:` and `Orchestrator:` suffixes (SUB1/SUB3/SUB4) and 4 new evals (**84 total**). Full history: [`CHANGELOG.md`](CHANGELOG.md).
+**Where it stands (16 Dec 2026, iteration-62):** Iteration-62 removes prompt-storage duration gates from the router entirely (policy only; no benchmark numbers changed). Step 1 and Rule NC1 now gate only models that train on prompts (`Muse Spark 1.3 Contributor` and training-enabled free/Contributor endpoints; Antigravity keeps its `AG-OPT` / `AG1` data-use note). Gemini 4 Argon (GM1 right-hand column on 6 rows + A1-OC `#2`; USD 15 cap, ~12 tasks/month, ~8.3% share) and GPT 6 Luna (VR1 Tier B + `latency-volume` `#2` `low`) become default for everyone; the separate NC1 Argon badge table is merged into Step 6's single badge table; 8 redundant evals are removed (**76 total**; `SKILL.md` 76,811 bytes, ceiling 79,000; cold-run list in `evals/routing/results/iteration-62/coldrun-list.md`). Iteration-61 resolved the 15 Dec cold-run findings; iteration-59 refreshed benchmarks; iteration-58 added `subagents:` and `Orchestrator:` suffixes. Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -414,7 +417,7 @@ These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on ever
 - **The trigger eval is a proxy.** Run `evals/trigger/run_trigger.py` from a logged-in terminal for the real number.
 - **The biology gate is fixed at `high` effort.** Its classifiers may block research tasks; on the first flagged request Claude Code moves the session to Opus 5, later biology-flagged requests are refused.
 - **The 1000+ files gate uses the normal D rung.** It fixes Fable 5.2, not the effort.
-- **Prices, caps and retention terms are dated.** They are a snapshot and OpenCode Go can change them — corrections with a primary source are the most valuable contribution.
+- **Prices, caps and training terms are dated.** They are a snapshot and OpenCode Go can change them — corrections with a primary source are the most valuable contribution.
 - **The badge says which model is best, not which quota to spend.** Where the Antigravity or Claude line leads cleanly, the badge goes there even if your OpenCode quota is fuller; say a limit is reached and that arm leaves the comparison.
 - **Only `SKILL.md` is the source of truth** for routing; the `claude-ai/` fallback is a hand-synced derivative.
 
@@ -473,7 +476,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-61** (15 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and retention terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-62** (16 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, read 1 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map
@@ -495,7 +498,7 @@ CHANGELOG.md                 Every policy iteration, newest first
 
 ## Contributing
 
-Corrections to model specs, prices, caps, retention terms, effort defaults or **benchmark records** are very welcome — cite the primary source and put the harness, effort and date next to the number. Rule changes must keep the checks above green. See **[CONTRIBUTING.md](CONTRIBUTING.md)**. Bug reports and data corrections use the issue forms; questions and routing results are welcome in [Discussions](https://github.com/enzoo808/model-effort-router/discussions).
+Corrections to model specs, prices, caps, training terms, effort defaults or **benchmark records** are very welcome — cite the primary source and put the harness, effort and date next to the number. Rule changes must keep the checks above green. See **[CONTRIBUTING.md](CONTRIBUTING.md)**. Bug reports and data corrections use the issue forms; questions and routing results are welcome in [Discussions](https://github.com/enzoo808/model-effort-router/discussions).
 
 ## License
 

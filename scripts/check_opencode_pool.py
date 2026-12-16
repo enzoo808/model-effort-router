@@ -17,9 +17,9 @@ Checks (all mechanical, all fail loudly):
      effort that OpenCode actually offers for that model (policy `opencode_variants`), never `GLM-5.3 · low` / `Kimi K3 · low`, and never a
      USD 15-cap model at `low` (only the latency row's GPT 6 Luna is exempt).
   5. No model outside the 23 appears in a Step 4-OC row or an example.
-  6. Rule GM1: Gemini 4 Argon is an overlay the confidential default eliminates -- it appears in no Step 4-OC
-     table cell, the rule text names every policy `gm1_rows` row and says only Rule NC1 returns it to the pool
-     (55-day retention, Go privacy table 19 Nov 2026); an example that names it carries the auto-added Gemini line (Step 7 rule 11).
+  6. Rule GM1: Gemini 4 Argon is an overlay (open by default, not gated on NC1) -- it appears in no Step 4-OC
+     table cell, the rule text names every policy `gm1_rows` row and says it never takes a slot at `D ≤ 2` with `R ≤ 2`;
+     an example that names it carries the auto-added Gemini line (Step 7 rule 11).
   7. Rule VR1 (iteration-44): every Step 4-OC pair equals the pair
      `derive_opencode_rows.vr1_pair` derives at the shipped parameters (share ceiling 2%, share_eff floor
      0.40, F = 50 left / 70 right, k = 1.5), and every emitted model has at least one independent value
@@ -232,9 +232,10 @@ def main() -> int:
         for t in gm1:
             if "`%s`" % t not in gm1_text.group(1):
                 errors.append("GM1: the rule text does not name policy row %r" % t)
-        if "only Rule NC1 returns it to the pool" not in gm1_text.group(1):
-            errors.append("GM1: the rule text must say the confidential default eliminates Gemini 4 Argon and "
-                          "only Rule NC1 returns it to the pool (Go privacy table 19 Nov 2026: 55-day retention)")
+        if "never takes a slot at `D ≤ 2` with `R ≤ 2`" not in gm1_text.group(1):
+            errors.append("GM1: the rule text must say Gemini 4 Argon never takes a slot at `D ≤ 2` with `R ≤ 2`")
+        if "only Rule NC1 returns it to the pool" in gm1_text.group(1):
+            errors.append("GM1: the rule text must no longer gate Gemini 4 Argon on Rule NC1")
         if "Contributor" in gm1_text.group(1) and "gemini-4-argon-contributor" in gm1_text.group(1):
             errors.append("GM1: the rule text still names the retired Contributor route id")
 
@@ -315,8 +316,8 @@ def main() -> int:
                 errors.append("%s · low is dominated (Rule E6) and must never be emitted" % model)
             if eff == "low" and pool[model]["cap_usd"] == 15 and model != "GPT 6 Luna":
                 errors.append("USD 15-cap model %s at low violates Rule CAP1 (D<=1 goes to the Flash tier)" % model)
-            if st in ("routable-nc1",) and model != "Grok 4.7" and "non-confidential" not in block \
-                    and "nothing confidential" not in block and "Luna" in model:
+            if st in ("routable-nc1",) and "non-confidential" not in block \
+                    and "nothing confidential" not in block:
                 errors.append("%s emitted without a stated non-confidentiality (Rule NC1)" % model)
 
     if n_ex == 0:

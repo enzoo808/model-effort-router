@@ -28,7 +28,7 @@ Not "always cheapest". Not "always strongest". Not "highest benchmark score wins
 ```
 prompt
   → quality gate                     (Step 0)
-  → hard gates: capability/safety/availability/retention   (Step 1)
+  → hard gates: capability/safety/availability/training    (Step 1)
   → task capability profile          (Step 2)
   → R/D/W/C + scope                  (Step 3)
   → candidate model × effort         (Step 4: Claude; Step 4-OC: two OpenCode models, then efforts)
@@ -64,7 +64,7 @@ Only `SKILL.md` is read when routing.
 | Step | What happens |
 |---|---|
 | **0 · Quality gate** | Four mechanical checks. If any fires → **no model, no badge, one `Clarify:` line.** |
-| **1 · Hard gates** | Claude: sub-second/bulk → Haiku 5.5; offensive security → Opus 4.8; biology → Fable 5.2 (its classifiers can block research tasks; first flag moves the session to Opus 5, later ones are refused); 1000+ files → Fable 5.2. **OpenCode: offensive security / biology / computer-use → `use Claude` (no models); confidential work removes Muse Spark, Grok 4.7 and GPT 6 Luna; image input removes GLM-5.3 (text-only); factual recall removes DeepSeek V4.1 Flash and Hy4; bulk/latency → DeepSeek V4.1 Flash.** |
+| **1 · Hard gates** | Claude: sub-second/bulk → Haiku 5.5; offensive security → Opus 4.8; biology → Fable 5.2 (its classifiers can block research tasks; first flag moves the session to Opus 5, later ones are refused); 1000+ files → Fable 5.2. **OpenCode: offensive security / biology / computer-use → `use Claude` (no models); confidential work removes models that train on prompts (Muse Spark 1.3 Contributor; Go blocks training endpoints by default); image input removes GLM-5.3 (text-only); factual recall removes DeepSeek V4.1 Flash and Hy4; bulk/latency → DeepSeek V4.1 Flash · GPT 6 Luna.** |
 | **2 · Capability profile** | One or two tags (`agentic-code`, `deep-reasoning`, `knowledge-work`, `long-context`, `workflow-automation`, …) — what makes benchmark evidence applicable or not. |
 | **3 · Score scope & stakes** | **R**isk, **D**epth, **W**idth, **C**ontext — each 0–3. |
 | **4 · Candidate model × effort** | Claude: Haiku 5.5 by Rule H1, else model ← `max(D,C)` + profile; effort ← D (`low/medium/high/xhigh`; Rule SX1 sets `xhigh` at `D=2` on `agentic-code`, `terminal-tool` and `workflow-automation`), a `· ultracode` flag on 3+ phases (never a level of its own), `opusplan`. **OpenCode (4-OC): a pair derived by Rule VR1 (share ceiling 2%, E = perf ÷ share_eff) — `D ≤ 1` → DeepSeek V4.1 Flash · GLM-5.3-Flash; otherwise the capability's VR1 pair, right-column variant at `D = 3` / `R = 3`; effort = the model's own variant: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash `low` at `D ≤ 1`, `max` at `D ≥ 2`; else `default` (MiMo), `xhigh` (Qwen).** |
