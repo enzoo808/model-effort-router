@@ -28,7 +28,7 @@
   <text x="336.0" y="222.6" text-anchor="middle" font-size="13" class="muted">26 rated models</text>
 
   <rect x="423" y="202" width="178" height="32" rx="16.0" class="surface border" stroke-width="1.2"/>
-  <text x="512.0" y="222.6" text-anchor="middle" font-size="13" class="muted">policy iteration-67</text>
+  <text x="512.0" y="222.6" text-anchor="middle" font-size="13" class="muted">policy iteration-68</text>
 
   <text x="56" y="272" font-size="15" class="muted">Routes only — never runs your task.</text>
   <text x="56" y="300" font-size="15" class="muted">Claude Code &amp; claude.ai skill · MIT · independent benchmarks only.</text>

@@ -2170,3 +2170,21 @@ Only the two proven no-training Zen free twins enter Rule FR2:
 
 - **15 of 40 badge cells** change first arm (`OC → FR` on 14 cells; `AG † → FR =` on `workflow-automation D = 2, R = 3`, where Muse Ember 1.1's `71.6` on AutomationBench-AA sits within `1.05` of Hydrogen `high`'s `74.4` and Ember is `n/p` on Zapier, removing Hydrogen's unopposed lead). Full 4-arm derivations live in §31 (`scripts/derive_badges.py --sync`).
 - **Step 7:** Rule 10 keeps only DeepSeek's paid-line peak 2× warning; Rule 16 (Ember free-twin auto line) is withdrawn while keeping the number; Rule 17 emits `Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.` whenever `OpenCode Free:` names a model.
+
+## 41. iteration-68 badge-discrimination study (17 Dec 2026)
+
+Offloaded record for iteration-68 (Rule E12 + CF1/Step 6 badge-discrimination study across the 40-cell badge table).
+
+- **40 badge cells:** **2** clean BD1 leads (both Antigravity: `deep-reasoning` `D=2, R≤2`, `science` `D=2, R≤2`), **10** `R = 3` single-anchor (`†`), **28** ties = **14** within the 1.05 band, **12** single-anchor, **2** split anchors, **0** unrated. `OpenCode Free` leads **15** cells: **0** clean, **2** `†`, **13** tie order.
+- **Bar sensitivity:** at `1.03`, **5** first-arm flips; at `1.10`, **2** flips; **1.05** kept.
+- **Official Terminal-Bench 4.1 (`tbench.ai` rows with 95% CIs, Claude `max` as upper bound)** tested as an extra anchor on `agentic-code` and `terminal-tool`: **0** `tie → lead` and **0** `lead → opposed` flips; **22** model pairs with overlapping CIs (`Opus 5.5`, `Fable 5.2`, `Sonnet 5.5`, `Carbon`, `Neon` all pairwise); stays a within-arm sanity check.
+- **Vals rows** (`Legal Research v2`, `Tax Agent`, `Finance Agent v2.1`, `Vibe Code v1.1.1`) carry no effort rung, so `n/p` under Step 6.
+- **E12 rung evidence (AA Intelligence Index v5.0.2, read 17 Dec 2026):**
+  - `Claude Fable 5.2`: `high` **61.87** (`USD 9.08`/task, `15.2` min) vs `xhigh` **62.22** (`USD 14.83`/task, `24.9` min) — **+0.34** with no published interval and **+63%** cost, so the next rung sits inside the band (`max` **64.77**, `USD 26.54`/task, `42.2` min, only through M1). Fable 5.2 writes `high`, never `xhigh`.
+  - `Claude Opus 5.5`: `high` **51.79** (`USD 3.46`/task, `9.0` min) vs `xhigh` **57.52** (`USD 6.05`/task, `15.6` min) — keeps `xhigh` (`max` only through M1).
+- **Evaluated and not adopted (from an outside research report):**
+  - **Price-based tie-break:** badge is capability-first, price never sets it.
+  - **Demoting `OpenCode Free` to a side badge:** `FR` remains a full CF1 arm (Rule FR2).
+  - **Merging `workflow-automation` with `orchestration`:** `orchestration` is the **O1** mechanism, not a benchmark tag.
+  - **Uptime gate:** no telemetry source.
+  - **CI-overlap test replacing `1.05`:** no flips where measurable.
