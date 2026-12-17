@@ -4,6 +4,11 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-66 (17 Dec 2026): Rule E1 rationale on AA v5.0.2, no routing change
+
+- **E1 rationale only:** the `Sonnet 5.5 · max` bullet now uses AA v5.0.2 figures (54.7 @ USD 10.02/task vs `Opus 5.5 · xhigh` 57.5 @ USD 6.05, token proxy), states Sonnet's TB 4.0/AutomationBench/MLCR leads (no published intervals) and its AA-Briefcase lead 1804 vs 1753 (clears both 95% intervals), and rests on cost and M1 instead of dominance; the FrontierCode footnote is dropped (not valid on v5). No cell, pair, badge or golden changes, so no cold run is needed. Mirrors: `skill/reference.md`, `claude-ai/instructions.tr.md`; `docs/evidence.html` rebuilt only if its check demanded it.
+
+
 ## iteration-65 (17 Dec 2026): data refresh, > 60% factual-recall threshold, Step 5 & Hy4 flash rated, AG2 higher-perf tie-break
 
 - **D1 Factual-recall gate (`derive_opencode_rows.py`, threshold > 60% on AA-Omniscience v1.1):** replaced the hard-coded name list with a > 60% threshold on `AA-Omniscience v1.1 hallucination rate (lower better)` (nearest published rung if the emitted rung is unpublished; Luna v1 `76.7%` replaced by v1.1 `79.35%`). Five pool models are gated: `Hy4 flash` (`high` **92.39%**), `Hy4` (`high` **89.07%**), `GPT 6 Luna` (`max` **79.35%**, `low` 84.82%), `DeepSeek V4.1 Flash` (`1214 max` **64.18%**, `1017 high` **61.2%**), and `MiMo-V2.6-Pro` (`default` **60.22%**). One OpenCode pair cell moves: `research-synthesis` right (`D = 3` / `R = 3`) `Muse Ember 1.1 · GPT 6 Luna` → **`Muse Ember 1.1 · GLM-5.3`** (with GM1 Argon `#1`, Ember stays `#2`).

@@ -635,8 +635,8 @@ bandı genişlet, emin değilsen güçlüyü al.
 başarılı görev başına token → kota baskısı → gecikme. **OpenCode kolu (açık vs açık): Go cap
 baskısı** (görev maliyeti ÷ modelin aylık tavanı, sonra 5 saatlik çıktı-token bütçesi) **→ reasoning
 token → output token → gecikme.**
-- **E1:** `Sonnet 5.5 · max` (56, ~197k token)
-  `Opus 5.5 · xhigh` (56, daha az token) ile AYNI skoru veriyor (AA v5: Sonnet 55 vs Opus 57, AA görev başına maliyet 10.02 vs 6.05 — token kullanımının vekili, ödenen fiyat değil) → router `Sonnet 5.5 · max` **üretmez**.
+- **E1:** `Sonnet 5.5 · max` (AA v5.0.2: 54.7, görev başına USD 10.02) ile
+  `Opus 5.5 · xhigh` (57.5, USD 6.05; token vekili, ödenen fiyat değil) aynı değil: Sonnet TB 4.0/AutomationBench/MLCR'de önde (CI yok) ve Briefcase'te 1804>1753 (her iki %95 CI'yı da geçiyor); Opus endeks+reasoning'de önde, daha ucuz - maliyet/M1 `max`'ı engelliyor. Asla üretme; `Opus 5.5 · xhigh`'a yükselt.
 - **E3:** `max`, `xhigh`'ın üstüne Claude'da az şey katar (Fable 5.1 53=53; Opus 5.5 58 vs 56 = +2 için +%73; AA v5: 59 vs 57, +%66; AA görev başına maliyeti, token vekili).
 - **E5:** açık modeller E3'ün istisnası: `max` +11 (GLM-5.3) ve +14 (Kimi K3) puan satın alır; DeepSeek 1017'de non-reasoning 19 → `max` 32 (AA v5) olduğu için DeepSeek `D ≥ 2`'den itibaren `max` yazar (E7).
 - **E6 (domine, asla çıkmaz):** `GLM-5.3 · low` → GLM-5.3-Flash; `Kimi K3 · low` → MiMo-V2.6-Flash; DeepSeek
