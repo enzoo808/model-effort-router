@@ -52,7 +52,8 @@ POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 CANDIDATES = [
     "MiMo-V2.6-Pro", "GLM-5.3", "Kimi K3", "Grok 4.7", "Muse Spark 1.3 Contributor",
     "GLM-5.3-Flash", "MiMo-V2.6-Flash", "DeepSeek V4.1 Flash", "GPT 6 Luna",
-    "Qwen3.8 Max", "Gemini 4 Argon", "Qwen4 Max", "Hy4", "Muse Ember 1.1",
+    "Qwen3.8 Max", "Gemini 4 Argon", "Qwen4 Max", "Hy4", "GLM-5.4", "MiniMax M4",
+    "Muse Ember 1.1", "Step 5", "Hy4 flash",
 ]
 EVIDENCE_ALIAS = {"Muse Spark 1.3 Contributor": "Muse Spark 1.3"}
 # Step 1 gates per case: default removes models that train on prompts (Muse Spark 1.3 Contributor);
@@ -63,9 +64,10 @@ CASES = {
     "nc1": list(CANDIDATES),
     "image": [m for m in CANDIDATES if m not in CONF_REMOVE and m != "GLM-5.3"],
 }
-# iteration-44: the factual-recall gate covers Hy4 as well (Omniscience v1.1
-# hallucination 89.1%, the pool's worst).
-GATED = {"research-synthesis": ["DeepSeek V4.1 Flash", "Hy4"]}
+# D1 (iteration-65): factual-recall gate removes any candidate whose AA-Omniscience v1.1
+# hallucination rate at the emitted rung (or nearest published rung if unpublished) is > 60%.
+OMNI_V11_HALL = "AA-Omniscience v1.1 hallucination rate (lower better)"
+HALLUCINATION_THRESHOLD = 60.0
 
 # which anchors feed which capability (aggregates / partial versions excluded).
 # terminal-tool reads its own Step 2 anchors only: AA Terminal-Bench 4.0 and the
@@ -113,11 +115,22 @@ def share_of(policy: dict, m: str) -> float | None:
     return 100.0 / tpm if tpm else None
 
 
-def candidates_for(case: str, row: str, policy: dict) -> list[str]:
+def is_factual_recall_gated(data: dict | None, m: str) -> bool:
+    """D1: gate any candidate whose AA-Omniscience v1.1 hallucination rate is > 60%."""
+    if not data:
+        return False
+    v = get_val(data, OMNI_V11_HALL, m)
+    return v is not None and v > HALLUCINATION_THRESHOLD
+
+
+def candidates_for(case: str, row: str, policy: dict, data: dict | None = None) -> list[str]:
+    if data is None:
+        data = json.loads(DATA.read_text(encoding="utf-8"))
     pool = policy["pool"]["models"]
     cands = [m for m in CASES[case] if m in pool
              and share_of(policy, m) is not None and share_of(policy, m) <= CEILING + 1e-9]
-    cands = [m for m in cands if m not in GATED.get(row, [])]
+    if row == "research-synthesis":
+        cands = [m for m in cands if not is_factual_recall_gated(data, m)]
     if row == "long-context":
         cands = [m for m in cands if m != "Grok 4.7"]   # context > 500k gate
     return cands
@@ -135,7 +148,7 @@ def get_val(data: dict, anchor: str, m: str) -> float | None:
 
 def compute(data: dict, policy: dict, case: str, row: str):
     """(perf, share_eff, rated, N_row) for every candidate; perf in [0, 1]."""
-    cands = candidates_for(case, row, policy)
+    cands = candidates_for(case, row, policy, data)
     sh = {m: max(share_of(policy, m), S0) for m in cands}
     # versions never mix on research-synthesis: a model with a v1.1 row drops the
     # frozen v1 anchors, one without drops the v1.1 anchors.
@@ -263,6 +276,15 @@ def selftest() -> list[str]:
         pair, _ = vr1_pair(data, pol, "_selftest", "right", case="_selftestcase")
         if "E" in (pair or []):
             fails.append(f"unit5: {pair} admits E below the F=70 floor")
+        # unit 6 (D1): factual-recall threshold > 60% on AA-Omniscience v1.1 hallucination
+        data = {"anchors": {
+            "AA-Omniscience v1.1 index": mk({"A": 10.0, "B": 15.0, "C": 20.0}),
+            "AA-Omniscience v1.1 accuracy": mk({"A": 30.0, "B": 40.0, "C": 50.0}),
+            OMNI_V11_HALL: mk({"A": 59.9, "B": 60.2, "C": 40.0}, hb=False),
+        }}
+        pair, _ = vr1_pair(data, pol, "research-synthesis", "left", case="_selftestcase")
+        if "B" in (pair or []) or set(pair or []) != {"A", "C"}:
+            fails.append(f"unit6: {pair}, want B (60.2% > 60%) gated and A (59.9%) kept")
     finally:
         TAGS.pop("_selftest", None)
         CASES.pop("_selftestcase", None)

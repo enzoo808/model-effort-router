@@ -24,8 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EVIDENCE = ROOT / "skill" / "opencode-evidence.json"
+POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 MODELS_DEV_URL = "https://models.dev/api.json"
 GO_CONSOLE_URL = "https://opencode.ai/console/go"
+GO_MODELS_URL = "https://opencode.ai/zen/go/v1/models"
 AA_1214_URL = "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
 UA = {"User-Agent": "Mozilla/5.0"}
 
@@ -113,6 +115,21 @@ def main() -> int:
     aa_status = check_status(AA_1214_URL)
     print(f"\n=== Watch URL ===")
     print(f"  AA 1214 ({AA_1214_URL}): HTTP {aa_status} (200 = ready to refresh: {'YES' if aa_status == 200 else 'NO'})")
+
+    # D2: watch Step 5 Go cap (promo USD 60 -> if it drops, VR1 removes it)
+    policy = json.loads(POLICY.read_text(encoding="utf-8"))
+    want_step5_cap = policy.get("pool", {}).get("models", {}).get("Step 5", {}).get("cap_usd")
+    _, go_raw = fetch(GO_MODELS_URL)
+    go_list = json.loads(go_raw).get("data", []) if go_raw else []
+    s5 = next((x for x in go_list if x.get("id") == "step-5"), None)
+    s5_cap = ((s5 or {}).get("go") or {}).get("monthly_usage", {}).get("go")
+    promo = "Step 5 gets higher usage limits for a limited time" in console_html
+    if want_step5_cap is not None and s5_cap != want_step5_cap:
+        mismatches += 1
+        print(f"  [MISMATCH] Step 5 Go cap: /zen/go/v1/models says USD {s5_cap}, policy says USD {want_step5_cap}")
+    else:
+        print(f"  Step 5 Go cap: USD {s5_cap} (policy USD {want_step5_cap}; console promo banner={promo})")
+
     print(f"  Total flagged mismatches: {mismatches}")
     return 0
 

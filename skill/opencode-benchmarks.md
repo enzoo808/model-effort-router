@@ -557,6 +557,8 @@ test of one blog (n = 12): none served HTTP 200 (Opus 5.5 3/3) — noted, not we
 runs 0.33–0.77× AA cost for the other models; Argon has no Arena row). That is premium-tier arithmetic, which is why BUD1 keeps Argon out of `D ≤ 2 ∧ R ≤ 2` pairs and GM1 spends it
 only on the five rows where it leads, at `D = 3` / `R = 3`.
 
+> **Deprecation caveat (1 & 15 Dec 2026; iteration-65, verified via `ai.google.dev/gemini-api/docs/deprecations` and `changelog`):** Google deprecated `gemini-4-argon` (announced 1 Dec 2026) and removed it from Google AI Studio; effective **15 Dec 2026**, API requests to `gemini-4-argon` from existing projects automatically route to `gemini-4-carbon` at Gemini 4 Carbon rates (`$4 / $20` per 1M tokens) and new projects cannot call it. OpenCode Go (`opencode.ai/console/go` and `/zen/go/v1/models`, 17 Dec 2026) still lists `gemini-4-argon` (USD 15 / 142 req per 5 h), and OpenRouter/Vertex still serve it; whether Go's Argon now routes to Carbon is **UNVERIFIED**. GM1, pairs and rung (`high`) stay unchanged.
+
 ### 13.4 The Google membership, and the "server load" error
 
 *Background only since 26 Oct: the user cannot use the membership in OpenCode, so the router relies on Go's Contributor route alone.*
@@ -596,6 +598,8 @@ independent coding row and its free status is time-limited. (4) The Antigravity 
 artificialanalysis.ai (Argon page; comparisons vs MiMo-V2.6-Pro for Argon, Gemini 3.8 Flash, Nemotron 3 Ultra, MiniMax M3.1 Flash) · benchlm.ai/models/{gemini-4-argon,minimax-m3-1-flash} ·
 ai.google.dev/gemini-api/{pricing,terms} · blog.google …/gdp-premium-ai-pro-ultra · developersdigest.tech and smartscope.blog (credits) · discuss.ai.google.dev (suspension thread; 429/503 handling) ·
 computingforgeeks.com and eesel.ai (Argon API hands-on) · github.com/digithings-ai/digithings PR 5494 (free-tier probe).
+
+> **17 Dec 2026 free-lane refresh (iteration-65):** `flint-v1.1-free` (Recursive, 262k/262k, no paid twin; OpenCode docs: collected data may be used to improve the model, 30-day retention; trains on prompts per Recursive terms, Gemini-only) replaces Flint 40B Free (never selected). `opencode/hy4-flash-free` (0 days, no training per Go docs privacy table) now has a rated Tier B paid twin (`hy4-flash`), so it only gets a Step 7 auto line if Hy4 flash ever enters a pair. `Tidepool Alpha Free` is absent from `/zen/v1/models` on 17 Dec (stays never selected). `MiniMax M3.1 Flash` now has an AA v5 row (index 29.1 @ USD 0.49/task, Omniscience v1.1 acc 45.1% / hall 93.69% [`1 - hall = 6.31%`], no Arena cost → still unrated). `opencode/mimo-v2.6-flash-free`: `docs/console/models/` says *"The team is using this time to collect feedback"* without an explicit no-training clause (unlike DeepSeek, Hy4 flash and SubQ Savant), and `docs/console/go/` is silent on the free twin → **Step 7 Rule 15 withdrawn**.
 
 
 ## 14. Iteration-27 — the 10 November 2026 re-read (Go page, Gemini 4 Argon, MiniMax, Kimi K3.1 Pro, AA Index v5)
@@ -1754,26 +1758,26 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 xhigh | Hydrogen high | GLM-5.3-Flash max | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 32.8→0.574 | 1.0 / 0.946 / 0.574 | **OC = › AG = › CL** (first stage: tie; Claude Sonnet 5.5 xhigh leads on single anchor) |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 57.1→0.898 | 0.937 / 1.0 / 0.898 | **OC = › AG = › CL** (first stage: tie; Neon xhigh leads on single anchor) |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Carbon high | Gemini 4 Argon high | TB 4.0 C 59.6→0.914 / A 65.2→1.0 / O 57.1→0.876 | 0.914 / 1.0 / 0.876 | **OC = › AG = › CL** (first stage: tie; Carbon high leads on single anchor) |
 | D=2 · R=3 | Claude Sonnet 5.5 xhigh | Hydrogen high | Gemini 4 Argon high | TB 4.0 C 57.1→1.0 / A 54.0→0.946 / O 57.1→1.0 | 1.0 / 0.946 / 1.0 | **OC = › CL † › AG** (first stage: tie) |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | TB 4.0 C 59.6→0.937 / A 63.6→1.0 / O 57.1→0.898 | 0.937 / 1.0 / 0.898 | **AG † › OC = › CL** |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Carbon high | Gemini 4 Argon high | TB 4.0 C 59.6→0.914 / A 65.2→1.0 / O 57.1→0.876 | 0.914 / 1.0 / 0.876 | **AG † › OC = › CL** |
 
 ### `deep-reasoning`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 33.1→0.603; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 42.0→0.683; ARC-AGI-2 C 67.36→0.748 / A 90.0→1.0 / O 78.06→0.867 | 0.734 / 1.0 / 0.718 | **AG › OC = › CL** |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; ARC-AGI-2 C 92.5→0.987 / A 93.75→1.0 / O 91.25→0.973 | 0.961 / 0.965 / 0.849 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Carbon high | Gemini 4 Argon high | HLE-Diamond C 64.0→0.926 / A 69.1→1.0 / O 56.7→0.821; CritPt v2 C 67.5→0.978 / A 69.0→1.0 / O 52.5→0.761; ARC-AGI-2 C 92.5→1.0 / A 92.08→0.995 / O 91.25→0.986 | 0.968 / 0.998 / 0.856 | **AG = › CL › OC** (first stage: tie) |
 | D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Gemini 4 Argon high | HLE-Diamond C 33.8→0.596 / A 54.9→0.968 / O 56.7→1.0; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 52.5→0.854; ARC-AGI-2 C 67.36→0.738 / A 90.0→0.986 / O 91.25→1.0 | 0.724 / 0.985 / 0.951 | **OC = › AG › CL** (first stage: tie) |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; ARC-AGI-2 C 92.5→0.987 / A 93.75→1.0 / O 91.25→0.973 | 0.961 / 0.965 / 0.849 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Carbon high | Gemini 4 Argon high | HLE-Diamond C 64.0→0.926 / A 69.1→1.0 / O 56.7→0.821; CritPt v2 C 67.5→0.978 / A 69.0→1.0 / O 52.5→0.761; ARC-AGI-2 C 92.5→1.0 / A 92.08→0.995 / O 91.25→0.986 | 0.968 / 0.998 / 0.856 | **AG = › CL › OC** (first stage: tie) |
 
 ### `knowledge-work`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
-| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | AA-Briefcase C 1628.11→0.978 / A 1495.93→0.618 / O 1635.82→1.0; GDPval-AA C 1550.89→0.491 / A n/p / O 1745.77→1.0 | 0.735 / 0.618 / 1.0 | **OC = › AG = › CL** (first stage: tie; DeepSeek V4.1 Flash max leads on single anchor) |
+| D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | AA-Briefcase C 1628.11→0.978 / A 1495.86→0.618 / O 1635.82→1.0; GDPval-AA C 1550.89→0.491 / A n/p / O 1745.77→1.0 | 0.735 / 0.618 / 1.0 | **OC = › AG = › CL** (first stage: tie; DeepSeek V4.1 Flash max leads on single anchor) |
 | D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | AA-Briefcase C 1729.84→1.0 / A 1691.39→0.89 / O 1635.82→0.736; GDPval-AA C 1744.8→0.997 / A n/p / O 1745.77→1.0 | 0.999 / 0.89 / 0.868 | **OC = › AG = › CL** (first stage: tie; Claude Sonnet 5.5 xhigh leads on single anchor) |
-| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | AA-Briefcase C 1628.11→0.978 / A 1495.93→0.618 / O 1635.82→1.0; GDPval-AA C 1550.89→0.491 / A n/p / O 1745.77→1.0 | 0.735 / 0.618 / 1.0 | **OC † › CL † › AG** |
+| D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | AA-Briefcase C 1628.11→0.978 / A 1495.86→0.618 / O 1635.82→1.0; GDPval-AA C 1550.89→0.491 / A n/p / O 1745.77→1.0 | 0.735 / 0.618 / 1.0 | **OC † › CL † › AG** |
 | D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | AA-Briefcase C 1729.84→1.0 / A 1691.39→0.89 / O 1635.82→0.736; GDPval-AA C 1744.8→0.997 / A n/p / O 1745.77→1.0 | 0.999 / 0.89 / 0.868 | **CL † › AG † › OC** |
 
 ### `workflow-automation`
@@ -1808,18 +1812,18 @@ Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-co
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | HLE-Diamond C 33.8→0.616 / A 54.9→1.0 / O 33.1→0.603; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 42.0→0.683; TB-Science C 34.3→0.829 / A 41.4→1.0 / O 30.5→0.737 | 0.761 / 1.0 / 0.674 | **AG › CL › OC** |
-| D=3 · R≤2 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 52.9→0.756 | 0.927 / 0.965 / 0.776 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R≤2 | Claude Opus 5.5 xhigh | Carbon high | Gemini 4 Argon high | HLE-Diamond C 64.0→0.926 / A 69.1→1.0 / O 56.7→0.821; CritPt v2 C 67.5→0.978 / A 69.0→1.0 / O 52.5→0.761; TB-Science C 61.9→0.955 / A 64.8→1.0 / O 52.9→0.816 | 0.953 / 1.0 / 0.799 | **AG = › CL › OC** (first stage: tie) |
 | D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | Gemini 4 Argon high | HLE-Diamond C 33.8→0.596 / A 54.9→0.968 / O 56.7→1.0; CritPt v2 C 51.5→0.837 / A 61.5→1.0 / O 52.5→0.854; TB-Science C 34.3→0.648 / A 41.4→0.783 / O 52.9→1.0 | 0.694 / 0.917 / 0.951 | **OC = › AG › CL** (first stage: tie) |
-| D=3 · R=3 | Claude Opus 5.5 xhigh | Neon xhigh | Gemini 4 Argon high | HLE-Diamond C 64.0→0.898 / A 71.3→1.0 / O 56.7→0.795; CritPt v2 C 67.5→1.0 / A 60.5→0.896 / O 52.5→0.778; TB-Science C 61.9→0.884 / A 70.0→1.0 / O 52.9→0.756 | 0.927 / 0.965 / 0.776 | **AG = › CL › OC** (first stage: tie) |
+| D=3 · R=3 | Claude Opus 5.5 xhigh | Carbon high | Gemini 4 Argon high | HLE-Diamond C 64.0→0.926 / A 69.1→1.0 / O 56.7→0.821; CritPt v2 C 67.5→0.978 / A 69.0→1.0 / O 52.5→0.761; TB-Science C 61.9→0.955 / A 64.8→1.0 / O 52.9→0.816 | 0.953 / 1.0 / 0.799 | **AG = › CL › OC** (first stage: tie) |
 
 ### `doc-data-understanding`
 
 | D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |
 |---|---|---|---|---|---|---|
 | D=2 · R≤2 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 22.8→0.76 | 0.84 / 1.0 / 0.76 | **OC = › AG = › CL** (first stage: tie; Hydrogen high leads on single anchor) |
-| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 22.8→0.814 | 0.879 / 1.0 / 0.814 | **OC = › AG = › CL** (first stage: tie; Neon xhigh leads on single anchor) |
+| D=3 · R≤2 | Claude Sonnet 5.5 xhigh | Carbon high | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.866 / A 28.4→1.0 / O 22.8→0.803 | 0.866 / 1.0 / 0.803 | **OC = › AG = › CL** (first stage: tie; Carbon high leads on single anchor) |
 | D=2 · R=3 | Claude Sonnet 5.5 high | Hydrogen high | DeepSeek V4.1 Flash max | GDP.pdf C 25.2→0.84 / A 30.0→1.0 / O 22.8→0.76 | 0.84 / 1.0 / 0.76 | **AG † › CL † › OC** |
-| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Neon xhigh | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.879 / A 28.0→1.0 / O 22.8→0.814 | 0.879 / 1.0 / 0.814 | **AG † › CL † › OC** |
+| D=3 · R=3 | Claude Sonnet 5.5 xhigh | Carbon high | DeepSeek V4.1 Flash max | GDP.pdf C 24.6→0.866 / A 28.4→1.0 / O 22.8→0.803 | 0.866 / 1.0 / 0.803 | **AG † › CL † › OC** |
 
 ### `anything else`
 
@@ -2105,3 +2109,26 @@ Live plain GETs read 2026-12-17 (`artificialanalysis.ai/models/deepseek-v4-1-fla
 
 - **Region:** verified working (`EMBER_REGION = works`); removed `"availability in Türkiye unverified"` everywhere while keeping `"Region-limited by Meta's Geographic Use Policy"`.
 - **Zen free twin (`opencode/muse-ember-1.1-free`):** verified live 2026-12-17 on `https://opencode.ai/zen/v1/models`, `https://models.dev/api.json` (`canonical_model_id: meta/muse-ember-1.1`, `1,048,576` context / `270,000` output, USD 0/0) and `https://opencode.ai/docs/zen` (`Not used for model training. Data is retained for 30 days`). Added as Step 7 rule 16 (`FR1`, `grade_routing.py ALLOWED_PREFIXES`, `derive_goldens.py`, `instructions.tr.md`, and 35 additional Ember auto-line goldens).
+
+---
+
+## 39. Iteration-65 — Data refresh, 60% factual-recall gate, Step 5 & Hy4 flash rated, AG2 higher-perf tie-break (17 December 2026)
+
+Live plain GETs read 2026-12-17 (`opencode.ai/console/go`, `/zen/go/v1/models` [37 ids], `/zen/v1/models` [12 free ids], `/docs/console/go/`, `/docs/console/models/`, `models.dev/api.json`, `ai.google.dev/gemini-api/docs/deprecations` + `/changelog`, `artificialanalysis.ai/models/{step-5,tencent-hy4-flash,deepseek-v4-1-flash,gpt-6-luna,minimax-m3-1-flash,mimo-v2-6-pro,mimo-v2-6-flash,kimi-k3-1-pro,qwen4-max,minimax-m4,glm-5-4,gemini-4-{hydrogen,neon,carbon},claude-{sonnet-5-5,opus-5-5,fable-5-2}}`, `artificialanalysis.ai/evaluations/terminalbench-4-0`, `vals.ai/benchmarks/terminal-bench-{4,4-1}`). Arena figures are labelled *Arena, Gemini-transcribed* with their dates.
+
+### 39.1 D1 — Factual-recall gate (`> 60%` AA-Omniscience v1.1 hallucination)
+
+- Replaced the hard-coded `["DeepSeek V4.1 Flash", "Hy4"]` list in `derive_opencode_rows.py` with a threshold over `AA-Omniscience v1.1 hallucination rate (lower better)`: any model > 60% at the emitted rung (using the nearest published rung of the same model where the emitted rung is unpublished — so DeepSeek V4.1 Flash at `low` stays gated by its `high` `61.2%` / `max` `64.2%`) is removed from `research-synthesis`. One Omniscience version per comparison: GPT 6 Luna's v1 `76.7%` is replaced by v1.1 `79.35%` (`Max`, confirmed on `/models/gpt-6-luna`).
+- **Gated pool models (5):** `Hy4 flash` (`high` **92.39%**), `Hy4` (`high` **89.07%**), `GPT 6 Luna` (`max` **79.35%**; `low` 84.82%), `DeepSeek V4.1 Flash` (`1214 max` **64.18%**, `1017 high` **61.2%**), and `MiMo-V2.6-Pro` (`default` **60.22%**, confirmed `0.602249` on `/models/mimo-v2-6-pro`). (Tier D dominated models `DeepSeek V4 Pro` 94.1% and `MiniMax M3` 91.4% also exceed 60% on AA, never emitted; `MiniMax M4` emits `max` `41.61%` <= 60%, `xhigh`/`medium`/`low` 60.78%/60.77%/66.87% never emitted.)
+- **Derived pair move (1):** `research-synthesis` right (`D = 3` / `R = 3`) moves `Muse Ember 1.1 · GPT 6 Luna` → **`Muse Ember 1.1 · GLM-5.3`** (with GM1 Argon `#1`, Ember stays `#2`).
+
+### 39.2 D2 & D3 — Step 5 (proxy) and Hy4 flash join the 26-model pool (Tier B, 0 pairs / 0 badges)
+
+- **Step 5 (`step-5`, row 25, Tier B promo):** Go cap **USD 60** / Go Plus **USD 180** / Teams **USD 65**, `1,700` / `5,110` req per 5 h, tagged *"New, Limited time"* with console banner *"Step 5 gets higher usage limits for a limited time"* (no base cap shown); `/zen/go/v1/models` efforts `low|medium|high|xhigh|max`; privacy `0 days`, not trained on. AA v5.0.2 (`/models/step-5`): II **40.4** @ **USD 1.48/task** (replaces stale 2.53), FC 2.0 **25.1%**, HLE-D **43.5%**, CritPt2 **47.0%**, Briefcase **1475.46**, AutoB **65.5%**, MLCR **32.8%**, GDP.pdf **17.8%**, TB-Sci **22.9%**, MMMU-Pro **76.0%**, Omni v1.1 **32.1 / 50.1% / 36.1%**, TB 4.1 **44.4%** (not an anchor), TB 4.0 `n/p`. Vals TB 4.0 (**conflict**): Gemini claimed `38.89 ±5.02`, plain GET of `vals.ai/benchmarks/terminal-bench-4` shows proxy `Step 5 Preview` at **31.82%** (stderr 4.58). Arena *"Step 5 Preview"* (12 Dec, Gemini-transcribed): Elo `1,042 ±20`, `13,104` sessions, p50 **USD 0.79** (proxy) → `76 tasks/mo` (`share 1.32%`). Added Step 5 cap watch to `scripts/revision_watch.py`. Reached **0** OpenCode pairs and **0** badge cells.
+- **Hy4 flash (`hy4-flash`, row 26, Tier B):** Go cap **USD 100** / Go Plus **USD 200** / Teams **USD 105**, `60,700` / `121,000` req per 5 h; `/zen/go/v1/models` efforts `none|high`; privacy `0 days`, not trained on. AA v5.0.2 (`/models/tencent-hy4-flash`): II **24.3** @ **USD 0.0562/task**, `124.2` tok/s, FC 2.0 **20.0%**, HLE-D **17.9%**, CritPt2 **31.0%**, Briefcase **1324.52**, AutoB **61.0%**, GDP.pdf **17.8%**, TB-Sci **4.3%**, Omni v1.1 **−24.7 / 35.2% / 92.39%** (> 60% gated), TB 4.1 **17.2%** (**conflict**: absent from `/evaluations/terminalbench-4-0`, so AA TB 4.0 stays `n/p`). Vals TB 4.0 **15.15%** (stderr 3.31). Arena (12 Dec, Gemini-transcribed): Elo `1,055 ±16`, `11,802` sessions, p50 **USD 0.03** → `3,333 tasks/mo` (`share 0.03%`). Reached **0** OpenCode pairs and **0** badge cells.
+
+### 39.3 D4–D8 & cross-checks
+
+- **D4 AG2 tie-break:** at `D = 3`, higher perf wins inside the 1.05 band (dropped cheapest-list-price rule). **4 Antigravity cells** move `Neon xhigh` → **`Carbon high`**: `terminal-tool` (1.000 vs 0.975), `deep-reasoning` (0.985 vs 0.938), `science` (0.965 vs 0.959), `doc-data-understanding` (1.000 vs 0.986). **0 badge cells** move; **20 goldens** updated (`c2, d1, g1, j1, k1, k2, t1, sc1, dr1, da1, dg1, v1, fa1, ag5, ag8, ag3tr, lim1, lim1tr, np2, sub3`).
+- **DeepSeek 1214 & Luna & Hydrogen Briefcase:** DeepSeek 1214 Arena 15 Dec (Max, Gemini-transcribed: Elo `1,152 ±27`, `4,931` sessions, `5.9` min, p50 **USD 0.15**, net-outcome `n/p` so `-0.44%` stays 1017 fallback) updates `588 → 667 tasks/mo` (`share_eff` stays `0.40%`); AA TB 4.0 (`33.8`) and Vals TB 4.0 (`31.82`, updated 2026-12-09) remain 1017 fallbacks. GPT 6 Luna AA v5 cost updated `0.15 → 0.20/task` (`0.2038`). Gemini 4 Hydrogen `high` Briefcase updated `1495.93 → 1495.86 [1486.02, 1505.59]`.
+- **D5 Argon caveat, D6 Free lane (Rule 15 withdrawn), D7 Muse Spark note, D8 E1 check:** see §13 for Argon & free-lane details. Muse Spark 1.3 Contributor stays Tier N (Meta API/PAYG removed 16 Dec [Gemini]; Go console lists it, `/zen/go/v1/models` lacks it → Go availability unverified). Claude cross-check: all stored AA v5 values match plain GETs (Opus 5.5 `xhigh` MLCR `25.0%` & Omni hall `65.0%` confirmed on `/models/claude-opus-5-5`); E1 `Sonnet 5.5 max` vs `Opus 5.5 xhigh` on v5: Index `54.7` vs `57.5`, TB 4.0 `63.6` vs `59.6`, FC 2.0 `41.9` vs `44.2`, HLE-D `53.3` vs `64.0`, CritPt2 `59.0` vs `67.5`, AutoB `71.8` vs `65.0`, MLCR `41.7` vs `25.0`, Briefcase `1804` vs `1753`, Omni hall `43.3` vs `65.0`, cost `$10.02` vs `$6.05` (E1 unchanged).

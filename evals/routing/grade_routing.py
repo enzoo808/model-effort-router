@@ -88,7 +88,7 @@ MIN_EVIDENCE_CHARS = 20
 # Rule OUT1 (iteration-55): allowed output line prefixes (derived from the goldens plus cold-run MODEL: header).
 ALLOWED_PREFIXES = (
     "Claude:", "Antigravity:", "OpenCode:", "Evidence:", "Clarify:", "Data:",
-    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Ultracode:", "Subagents:", "Fable 5.2:", "MiMo-V2.6-Flash:", "Muse Ember 1.1:",
+    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Ultracode:", "Subagents:", "Fable 5.2:", "Muse Ember 1.1:",
     "⚠️ Effort does not carry over", "⚡ Claude /fast available", "Do not apply without human review.",
 )
 
