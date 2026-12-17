@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero.svg">
-  <img src="docs/assets/hero-light.svg" alt="model-effort-router — best-fit model and effort on Claude, Antigravity and OpenCode Go, with one RECOMMENDED AI badge. It routes; it doesn't run." width="100%">
+  <img src="docs/assets/hero-light.svg" alt="model-effort-router — best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free, with one RECOMMENDED AI badge. It routes; it doesn't run." width="100%">
 </picture>
 
 <br>
@@ -15,13 +15,13 @@
 [![Policy](https://img.shields.io/badge/policy-iteration--68-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-78-8b949e?style=flat-square)](#validation)
 
-**[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
+**[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
 
 </div>
 
 # Paste a task. Get the model and effort to run it on.
 
-For **Claude**, **Antigravity** (Google AI Pro, when allowed) *and* your **OpenCode Go** plan — plus which to use. It never runs the task; it only routes it.
+For **Claude**, **Antigravity** (Google AI Pro, when allowed), your **OpenCode Go** plan *and* **OpenCode Free** (Zen) — plus which to use. It never runs the task; it only routes it.
 
 `model-effort-router` is a Claude skill that scores your task, checks it against independent benchmarks, and replies in five lines: a Claude model and effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, one `OpenCode Free:` pick (proven no-training Zen free twin, Rule FR2), and one `Evidence:` sentence — plus exactly one `✅ RECOMMENDED AI` badge for the line that works best for *this* prompt. Picking the biggest model by reflex burns what actually runs out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance** — so inside each arm it picks the lowest-quota model × effort that stays on the task's capability frontier. Its output is English and it routes prompts in any language.
 
@@ -59,9 +59,9 @@ Then open a **new** Claude Code session and ask:
 
 ## What you get
 
-| Claude | Antigravity | OpenCode Go |
+| Claude | Antigravity | OpenCode Go &amp; Free |
 |---|---|---|
-| **One model × effort** inside the Claude 5-hour window. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Adds `· subagents: Haiku 5.5 medium` on qualifying read-only exploration tasks (Rule SUB1). | **One Gemini 4 model and picker rung** (Neon, Carbon or Hydrogen); the arm's best pick, always. Adds `· Orchestrator: planner Neon high, executor Hydrogen high` on `opusplan` tasks (Rule SUB3). Gates end the line `— not recommended: <reason>`. | **Two ordered picks** `#1` and `#2`, each with an effort OpenCode actually offers. Paid models share **one** allowance; premium models are escalation only. Use `#2` if `#1` errors or is overloaded. |
+| **One model × effort** inside the Claude 5-hour window. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Adds `· subagents: Haiku 5.5 medium` on qualifying read-only exploration tasks (Rule SUB1). | **One Gemini 4 model and picker rung** (Neon, Carbon or Hydrogen); the arm's best pick, always. Adds `· Orchestrator: planner Neon high, executor Hydrogen high` on `opusplan` tasks (Rule SUB3). Gates end the line `— not recommended: <reason>`. | **Two ordered Go picks** `#1` and `#2` (shared allowance; premium models are escalation only) plus one `OpenCode Free:` Zen twin (Rule FR2), each with an effort OpenCode actually offers. Use `#2` if `#1` errors or is overloaded. |
 
 **The badge is computed, not guessed.** The Claude line, the Antigravity line, OpenCode `#1` and OpenCode Free (`FR`, Rule FR2) are compared on the task's own benchmarks at the rung each runs (Rule CF1): a clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at `R = 3` (`low-confidence`); any other tie goes by the fixed order OpenCode Free, OpenCode, Antigravity, Claude — never by price. **No prompt training by default**: the router never emits models that train on prompts (Go blocks training endpoints by default; both FR2 free twins — `opencode/deepseek-v4.1-flash-free` and `opencode/muse-ember-1.1-free` — are documented as not trained on) and keeps the Antigravity data-use opt-out note. **Risk raises human oversight, not model tier.** No API key, no Python or Node — the skill is a folder of text and JSON files.
 
@@ -71,8 +71,8 @@ Then open a **new** Claude Code session and ask:
 
 | | Typical "model picker" | **model-effort-router** |
 |---|---|---|
-| **Scope** | One vendor, a model name | **Three arms**, a model **and its effort level**, side by side |
-| **Output** | "Use the strongest model" | Claude pick + Antigravity pick + two ordered OpenCode picks with their own efforts + **one** recommendation |
+| **Scope** | One vendor, a model name | **Four arm lines** (Claude, Antigravity, OpenCode Go, OpenCode Free), model **and effort level**, side by side |
+| **Output** | "Use the strongest model" | Claude pick + Antigravity pick + two ordered OpenCode Go picks + OpenCode Free twin + **one** recommendation |
 | **Basis** | Vibes, leaderboard rank | **Task-bound evidence**, comparability checked first |
 | **Cost model** | "Cheaper is better" | The 5-hour window and **Go's shared allowance** |
 | **Risk** | Bigger model for scarier work | **Risk raises human oversight, not model tier** — you get a review note, not a pricier model |
@@ -163,7 +163,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 ## Examples
 
-Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language.
+Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language. Browse all 78 goldens in the [example gallery](https://enzoo808.github.io/model-effort-router/gallery.html).
 
 <details>
 <summary><b>eval x1 — tie on Omniscience; badge goes to OpenCode Free</b></summary>
@@ -416,6 +416,7 @@ python scripts/derive_goldens.py --check # every golden's badge, Antigravity lin
 python scripts/check_examples.py         # every worked example agrees with its golden
 python scripts/check_readme_facts.py     # counts, pool size, iteration, tier tables and hero/social figures match the data
 python scripts/build_evidence_page.py --check  # docs/evidence.html matches opencode-evidence.json and the derive scripts
+python scripts/build_gallery_page.py --check   # docs/gallery.html matches evals/routing/evals.json
 python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or declared in the Turkish mirror (claude-ai/)
 ```
 
@@ -441,7 +442,7 @@ These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on ever
 <details>
 <summary><b>What is model-effort-router?</b></summary>
 <br>
-It is a Claude skill that scores a task, checks independent benchmarks, and returns one Claude model × effort, one Antigravity Gemini 4 model and rung, and two ordered OpenCode Go picks — then marks one ecosystem ✅ RECOMMENDED AI. It never runs the task.
+It is a Claude skill that scores a task, checks independent benchmarks, and replies in five lines: one Claude model × effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, one `OpenCode Free:` Zen twin (Rule FR2), and one `Evidence:` sentence — then marks one ecosystem ✅ RECOMMENDED AI. It never runs the task.
 </details>
 
 <details>
@@ -520,6 +521,6 @@ MIT — see [LICENSE](LICENSE).
 <div align="center">
 <br>
 
-*Routes three AI subscriptions by capability and protects each one's limits.*
+*Routes across Claude, Antigravity, OpenCode Go and OpenCode Free by capability and protects each subscription's limits.*
 
 </div>

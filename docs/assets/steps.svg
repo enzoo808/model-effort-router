@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="250" viewBox="0 0 1100 250" role="img" aria-labelledby="t d">
   <title id="t">Three steps: install, claude.ai zip, ask /model-secici</title>
-  <desc id="d">Three steps: install in Claude Code with ./install.sh or .\install.ps1 (or the README one-liner); or turn on code execution in claude.ai and upload model-secici.zip under Settings → Features → Custom Skills; then start a new session and ask /model-secici followed by your task. The answer covers Claude, Antigravity and OpenCode Go.</desc>
+  <desc id="d">Three steps: install in Claude Code with ./install.sh or .\install.ps1 (or the README one-liner); or turn on code execution in claude.ai and upload model-secici.zip under Settings → Features → Custom Skills; then start a new session and ask /model-secici followed by your task. The answer covers Claude, Antigravity, OpenCode Go and OpenCode Free.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #e6edf3; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -39,7 +39,7 @@
   <text x="774" y="63.5" text-anchor="middle" font-size="15" font-weight="700" class="badge-text">3</text>
   <text x="800" y="64" font-size="18" font-weight="700">Ask /model-secici</text>
   <text x="760" y="98" font-size="11.3" class="mono blue">/model-secici  &lt;your task&gt;</text>
-  <text x="760" y="119" font-size="12.5" class="muted">Start a new session first — it covers all three arms.</text>
+  <text x="760" y="119" font-size="12.5" class="muted">Start a new session first — it covers every arm line.</text>
   <text x="760" y="139" font-size="12.5" class="muted">Antigravity and OpenCode: no separate install.</text>
   <text x="760" y="159" font-size="12.5" class="muted">Routes only — never runs your task.</text>
 </svg>

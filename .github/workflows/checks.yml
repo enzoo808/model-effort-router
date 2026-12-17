@@ -37,5 +37,7 @@ jobs:
         run: python scripts/check_readme_facts.py
       - name: Evidence page matches opencode-evidence.json and the derive scripts
         run: python scripts/build_evidence_page.py --check
+      - name: Example gallery matches evals/routing/evals.json
+        run: python scripts/build_gallery_page.py --check
       - name: Turkish mirror carries or declares every rule
         run: python scripts/check_mirror_rules.py
