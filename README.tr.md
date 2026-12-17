@@ -15,7 +15,7 @@
 [![Policy](https://img.shields.io/badge/politika-iteration--64-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-78-8b949e?style=flat-square)](#doğrulama)
 
-**[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
+**[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
 
 </div>
 
@@ -86,7 +86,7 @@ Sonra **yeni** bir Claude Code oturumu aç ve sor:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/demo.svg">
-  <img src="docs/assets/demo-light.svg" alt="İki gerçek altın cevap: eval x1 RECOMMENDED AI rozetini OpenCode'a verir (Muse Ember 1.1 max, GLM-5.3-Flash max); eval p1, bir OpenCode denemesi yetersiz kaldıktan sonra rozeti Antigravity'ye (Gemini 4 Hydrogen high) verir." width="860">
+  <img src="docs/assets/demo-light.svg" alt="İki gerçek altın cevap: eval x1 RECOMMENDED AI rozetini OpenCode'a verir (Muse Ember 1.1 max, GLM-5.3-Flash max); eval p1, bir OpenCode denemesi yetersiz kaldıktan sonra rozeti Antigravity'ye (Gemini 4 Hydrogen high) verir; iki cevap da otomatik Zen ücretsiz ikiz satırlarını taşır." width="860">
 </picture>
 
 </div>
@@ -123,7 +123,7 @@ Adım adım ayrıntı, tüm kapılar ve kurallarla — Adım 0'dan Adım 7'ye: *
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/answer-anatomy.svg">
-  <img src="docs/assets/answer-anatomy-light.svg" alt="lc1 altın örneğiyle cevabın anatomisi: isteğe bağlı subagents son ekiyle Claude satırı, isteğe bağlı Orchestrator son ekiyle Antigravity satırı, RECOMMENDED AI rozeti ve sıralı iki seçimle OpenCode satırı, Evidence satırı ve DeepSeek fiyatlandırma ile Subagents ekstra satırları." width="100%">
+  <img src="docs/assets/answer-anatomy-light.svg" alt="lc1 altın örneğiyle cevabın anatomisi: isteğe bağlı subagents son ekiyle Claude satırı, isteğe bağlı Orchestrator son ekiyle Antigravity satırı, RECOMMENDED AI rozeti ve sıralı iki seçimle OpenCode satırı, Evidence satırı ve DeepSeek yoğun saat fiyatlandırması, Ember Zen ücretsiz ikizi ile Subagents ekstra satırları." width="100%">
 </picture>
 
 ```text
@@ -173,6 +173,7 @@ Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
 Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
 ```
 
 </details>
@@ -188,6 +189,7 @@ Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
 Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 ```
 
@@ -204,6 +206,7 @@ Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh · ultracode
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Muse Ember 1.1 · effort: max
 Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
 Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
 ```
 
@@ -365,29 +368,29 @@ Plugin skill'leri plugin adıyla ad alanına girer; kurulumdan sonra skill yeni 
 
 | Katman | Modeller | Rol |
 |---|---|---|
-| **Yol alınabilir** — varsayılan çiftler | Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | Kotayla ayda 88–2.000 görev (pay %2 tavanının altında — VR1; Muse Ember 1.1 Meta Coğrafi Kullanım Politikası ile bölge sınırlı, Zen ücretsiz ikizi `opencode/muse-ember-1.1-free` 1M / 270k) |
+| **Yol alınabilir** — varsayılan çiftler | Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | Kotayla ayda 88–2.000 görev (pay %2 tavanının altında — VR1; Muse Ember 1.1 Türkiye'den çalışır durumda doğrulandı ve Meta Coğrafi Kullanım Politikası ile bölge sınırlı, Zen ücretsiz ikizi `opencode/muse-ember-1.1-free` 1M / 270k) |
 | **Yalnızca gizli olmayan iş** | Muse Spark 1.3 100 | İşin gizli olmadığını söylersen sunulur — promptlar üzerinde eğitilir (Go eğitim uç noktalarını varsayılan olarak engeller) |
 | **Premium** — yalnızca yükseltme | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 23 | Kotayla ayda 4–40 görev (VR1 tavanının üstünde — Kimi K3.1 Pro %2,5); yönlendirilen çiftte asla yok, yalnızca bildirilen bir yetersizlikten sonra `#2` |
-| **Gemini (GM1)** — kaplama | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (eğitimde kullanılmaz — docs/go, 1 Ara 2026), varsayılan olarak açık: altı satırda `D = 3` / `R = 3` için `#1` ve `D = 2` yetersizlik sonrası `#2`, `D ≤ 2` ve `R ≤ 2`'de asla değil; USD 15 limit (Go konsolu, 3 Ara 2026, ≈ 12 görev/ay, ~%8,3 pay) |
+| **Gemini (GM1)** — kaplama (yalnızca GM1, asla VR1 çift yuvası değil) | Gemini 4 Argon | Go'nun düz `gemini-4-argon`u (eğitimde kullanılmaz — docs/go, 1 Ara 2026), varsayılan olarak açık: altı satırda `D = 3` / `R = 3` için `#1` ve `D = 2` yetersizlik sonrası `#2`, `D ≤ 2` ve `R ≤ 2`'de asla değil; USD 15 limit (Go konsolu, 3 Ara 2026, ≈ 12 görev/ay, ~%8,3 pay) |
 | **Puanlanmamış** — asla seçilmez | Qwen3.8 Flash | Bu ad altındaki her satır "Qwen3.8-Flash-Next", farklı bir açık ağırlıklı model; `n/p` |
 | **Baskın olunan** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Puanlanır ve izlenir; hiçbir satır bunları üretmez |
 
-> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash ve Muse Ember 1.1 `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (DeepSeek `high` sunulur, asla yazılmaz). DeepSeek'in limiti USD 100'dür (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go konsolu ve Zen'in ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free`, sıfır kota, 200k / 32k) ikisi de **1214** sürümünü sunuyor (17 Ara 2026): AA'nın `/models/deepseek-v4-1-flash` (`Max`, II 40.6 @ USD 0.86 AA liste fiyatı, TB 4.1 %53.0, Omni v1.1 halüsinasyon %64.2), Vals TB 4.1 (%44.95) ve resmî TB 4.1 (%57.0) **1214** kullanır; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2 ve Arena Agent (`588 görev/ay`) **1017** yedeklemesinde kalır.
+> Efor, OpenCode'un o model için *gerçekten sunduğu* varyanttır (`low` / `high` / `max`, `xhigh` ya da `default`); asla reddedeceği bir değer yazılmaz. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash ve Muse Ember 1.1 `D ≤ 1` için `low`, `D ≥ 2` için `max` yazar (DeepSeek `high` sunulur, asla yazılmaz). DeepSeek'in limiti USD 100'dür (Go sayfası DeepSeek için Settings → Privacy → Regions altında **Global**'in seçilmesini de söyler; varsayılan bölgeler Avrupa ve ABD'dir). Go konsolu ve Zen'in ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free`, sıfır kota, 200k / 32k) ikisi de **1214** sürümünü sunuyor (17 Ara 2026): AA'nın `/models/deepseek-v4-1-flash` (`Max`, II 40.6 @ USD 0.86 AA liste fiyatı, TB 4.1 %53.0, Omni v1.1 halüsinasyon %64.2), Vals TB 4.1 (%44.95) ve resmî TB 4.1 (%57.0) **1214** kullanır; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier ve Arena Agent (`588 görev/ay`) **1017** yedeklemesinde kalır.
 
 ## Kontrol edebileceğiniz kanıtlar
 
 > **Kanıt yönü ve denklik bandını belirler; yetenek profili hangi kanıtın geçerli olduğunu söyler; verimlilik, yeteneğin açık bıraktığı eşitlikleri çözer. Tek başına bir liderlik tablosu sırası hiçbir şeyi belirlemez.**
 
-- **Artificial Analysis — Intelligence Index v5.0.2** (24 Kas 2026; 1 Ara 2026'da okundu; parantez içi USD/görev 1 Ara'da yeniden okundu — yalnızca Gemini 4 Argon değişti). AA Intelligence Index v5 ayrı sütunda yaşar; tüm v4.3.2 II / TB / USD-görev-başı rakamları **dondurulmuştur**; iki sürüm asla karşılaştırılmaz. MLCR-AA 15 Aralık 2026'da üç kol için yeni ölçekte yeniden okundu (eski ölçek satırları emekliye ayrıldı); AA-Briefcase / GDPval Elo kayması ve hassasiyet güncellemeleri uygulandı.
-- **Vals — Terminal-Bench 4.0.** Vals'in TB 4.0 satırları TB sütununun kullandığı sürümü paylaşır; efor grafiği DeepSeek `max` ile `high`'ı ayırır. GLM-5.4 ve MiniMax M4 TB 4.0 satırları 15 Aralık 2026'da eklendi.
+- **Artificial Analysis — Intelligence Index v5.0.2** (24 Kas 2026; 1 Ara 2026'da okundu; 16–17 Aralık 2026'da yenilendi; parantez içi USD/görev 1 Ara'da yeniden okundu — yalnızca Gemini 4 Argon değişti). AA Intelligence Index v5 ayrı sütunda yaşar; tüm v4.3.2 II / TB / USD-görev-başı rakamları **dondurulmuştur**; iki sürüm asla karşılaştırılmaz. MLCR-AA 15 Aralık 2026'da üç kol için yeni ölçekte yeniden okundu (eski ölçek satırları emekliye ayrıldı); AA-Briefcase / GDPval Elo kayması ve hassasiyet güncellemeleri uygulandı.
+- **Vals — Terminal-Bench 4.0 / 4.1.** Vals'in TB 4.0 satırları TB sütununun kullandığı sürümü paylaşır; efor grafiği DeepSeek `max` ile `high`'ı ayırır. GLM-5.4 ve MiniMax M4 TB 4.0 satırları 15 Aralık 2026'da eklendi; TB 4.1, DeepSeek V4.1 Flash **1214**'ü %44.95 ile taşır (17 Aralık 2026'da okundu).
 - **Resmî Terminal-Bench 4.1.** AA verisi artık TB 4.1 taşır (aynı 66 görev, güncellenmiş verifier'lar, skorlar ≤ 3 puan kaydı), ancak sağlayıcıya özgü ajan harness'ları kollar arasında farklıdır ve Claude yalnızca `max`'ta listelenir; bu yüzden resmî 4.1 yalnızca kol içi bir sağlamlık kontrolüdür — asla bir TB 4.0 satırının ikinci ölçümü değildir.
 - **ARC Prize — ARC-AGI-2.** Yönlendirici basamağı satırları (15 Ara 2026'da okundu), üç kolun da satırı olduğu yerde `deep-reasoning` CF1'e bağlandı; Arena Agent karar verici değil, çünkü işaretli oran-dışı skoru performanstan çıkarılır.
 - **Zapier AutomationBench 1.5.3 (`pass^5`).** 9 Aralık 2026'da alındı; ikinci `workflow-automation` ankrajı. Sonnet 5.5 `pass^5`: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).
 - **Arena — Agent Arena, 15 Aralık 2026** (HF veri kümesi, maliyet p50): tek anlık görüntü, 24 puanlanan model için bilgilendirici `tasks/mo` sütununu yeniler (`Muse Ember 1.1` USD 0.03 p50 → 2.000 görev/ay, VR1 katman B dahil); mevcut katman değişmedi, Kimi K3.1 Pro 40 görev / %2,5 ile Premium kalır.
 - **Bağımsız kaynaklar yönü belirler:** Artificial Analysis, DeepSWE v1.1 (hata payıyla), Agent Arena, Vals, FrontierSWE v2, ARC-AGI, Gray Swan. Bir sağlayıcının aynı rakamı yeniden anması iki değil, bir sayıdır. **Yön için uyumlu iki bağımsız ölçüm gerekir**; tek bir ölçüm yalnızca `R = 3`'te karar verir. Efor basamakları arasında enterpolasyon yok; `n/p` bir cevaptır; AA Elo aralıkları eşitliği çözer; toplam endeks yalnızca verimlilik eşitlik bozmasına izin verir.
-- **Sürüm nöbeti:** Go konsolu ve Zen'in `DeepSeek V4.1 Flash 1214 Free` ikizi ikisi de **1214** sürümünü sunuyor (17 Ara 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 ve resmî TB 4.1 yayımlanan yerlerde **1214** kullanır; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2 ve Arena Agent **1017** yedeklemesini korur (`scripts/revision_watch.py` eksik 1214 çıpalarını izler, ağ ister, CI'da değil).
+- **Sürüm nöbeti:** Go konsolu ve Zen'in `DeepSeek V4.1 Flash 1214 Free` ikizi ikisi de **1214** sürümünü sunuyor (17 Ara 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 ve resmî TB 4.1 yayımlanan yerlerde **1214** kullanır; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier ve Arena Agent **1017** yedeklemesini korur (`scripts/revision_watch.py` eksik 1214 çıpalarını izler, ağ ister, CI'da değil). Çıpa başına sürüm etiketleri [kanıt sayfasında](https://enzoo808.github.io/model-effort-router/evidence.html).
 
-Ham sayılar [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`skill/opencode-evidence.json`](skill/opencode-evidence.json) ve [`skill/reference.md`](skill/reference.md) içindedir. Bunlar denetim verisidir ve yönlendirmek için **asla yüklenmez**; bu da bir yönlendirme çağrısının token maliyetini düşük tutar.
+Ham sayılar [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`skill/opencode-evidence.json`](skill/opencode-evidence.json) ve [`skill/reference.md`](skill/reference.md) içindedir; [kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html) her yetenek satırının karşılaştırılan modellerini, VR1 perf/E değerlerini ve rozet hücrelerini gösterir. Bunlar denetim verisidir ve yönlendirmek için **asla yüklenmez**; bu da bir yönlendirme çağrısının token maliyetini düşük tutar.
 
 ## Doğrulama
 
@@ -403,6 +406,7 @@ python scripts/derive_badges.py --selftest
 python scripts/derive_goldens.py --check # her altının rozeti, Antigravity satırı ve Evidence bayrakları cf1 spec'inden türer
 python scripts/check_examples.py         # her işlenmiş örnek altınıyla uyuşur
 python scripts/check_readme_facts.py     # sayılar, havuz boyutu, iteration, katman tabloları ve hero/social rakamları veriyle eşleşir
+python scripts/build_evidence_page.py --check  # docs/evidence.html opencode-evidence.json ve türetme betikleriyle eşleşir
 python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe aynada (claude-ai/) taşınır veya beyan edilir
 ```
 
@@ -452,7 +456,7 @@ Kural CF1, Claude satırını, Antigravity satırını ve OpenCode `#1`'i görev
 <details>
 <summary><b>Hangi modelleri kapsar?</b></summary>
 <br>
-Altı Claude modeli (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlarda 24 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen. Tam liste [Model havuzu](#model-havuzu) bölümünde.
+Altı Claude modeli (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlarda 24 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen. Muse Ember 1.1 Türkiye'den çalışır durumda doğrulandı (Meta Coğrafi Kullanım Politikası yine sınırlı bölgeler listeler). Tam liste [Model havuzu](#model-havuzu) bölümünde.
 </details>
 
 <details>

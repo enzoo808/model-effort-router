@@ -31,10 +31,11 @@ bilingual", which is a small credibility signal, not a barrier.
 ## GitHub repo settings
 
 **Description:**
-> Routes a prompt to the best-fit model and effort on Claude, Antigravity (Google AI Pro) and OpenCode Go: three lines plus a capability-first RECOMMENDED badge checked against independent benchmarks. It only routes; it never runs your task.
+> Routes a prompt to the best-fit model and effort on Claude, Antigravity (Google AI Pro) and OpenCode Go: four-line answer, a capability-first RECOMMENDED AI badge, and optional subagent/Orchestrator hints, checked against independent benchmarks. It only routes; it never runs your task. Claude Code and claude.ai skill.
 
-**Topics:** `claude` `claude-code` `anthropic` `opencode` `open-weight` `llm` `ai-agents`
-`prompt-engineering` `developer-tools` `model-routing` `skill` `antigravity` `gemini` `benchmarks`
+**Topics:** `ai-agent` `ai-agents` `anthropic` `claude` `claude-code` `developer-tools` `llm` `model-routing`
+`prompt-engineering` `opencode` `skill` `skill-md` `skills` `antigravity` `benchmarks` `gemini`
+`claude-code-skill` `claude-skills` `llm-router` `model-selection`
 
 ## Timing
 
@@ -63,14 +64,14 @@ buried.
 >
 > It's sourced from the official docs, every uncertain claim is labelled, and
 > there's a deterministic regression eval (cold agents read the rules fresh and
-> route a fixed prompt set; a regex grader checks the output). Currently an 80-prompt set, plus separate no-LLM checks: policy sync, pool/badge-table checks, worked-example checks and README-facts consistency (the old benchmark validator/compiler suite was removed upstream).
+> route a fixed prompt set; a regex grader checks the output). Currently a 78-prompt set, plus separate no-LLM checks: policy sync, pool/badge-table checks, worked-example checks, README-facts consistency and a generated evidence-page check (the old benchmark validator/compiler suite was removed upstream).
 >
 > Repo: <link>
 
 Then a first comment from you with the concrete "here's what it does" example and
-the honest limitations (Turkish skill body, model-name/price data has a shelf
+the honest limitations (English skill body with a Turkish README mirror, model-name/price data has a shelf
 life, no open model has verified biology / offensive-security / computer-use evidence so the OpenCode arm punts to Claude there;
-AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a lead of 1.05× on the task's own anchors decides, a lead on one anchor says `low-confidence`, and a tie goes OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
+AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a clean lead needs ≥ 1.05× every rival on at least two agreeing anchors, a single unopposed anchor decides only at `R = 3` (`low-confidence`), at `D = 3` Rule TL1 bars arms below best / 1.5, and any tie goes OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
 
 ## r/ClaudeAI (and cross-post to r/LocalLLaMA, r/OpenAI)
 
@@ -79,7 +80,7 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 
 **Body:**
 > Short version: paste a task, it replies with four lines —
-> `Claude: Sonnet 5.5 · effort: high` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Carbon · effort: high` / `OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 GLM-5.3-Flash · effort: max` / `Evidence: …` — and doesn't
+> `Claude: Sonnet 5.5 · effort: xhigh` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high` / `OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high` / `Evidence: …` — and doesn't
 > run anything.
 >
 > It's built around one idea: the common mistake is reaching for the biggest
@@ -109,7 +110,7 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
    made v1 collapse every prompt onto the same 2 models.
 4. Everything's sourced from the official docs, uncertain claims are labelled,
    and there's a deterministic eval suite — cold agents route a fixed prompt set,
-   a regex grader checks it. 80 prompts in the set, and the benchmark evidence
+   a regex grader checks it. 78 prompts in the set, and the benchmark evidence
    behind the rules has its own deterministic checks.
 5. MIT. One-line install for Claude Code. English port of the rules is the top
    open issue if anyone wants a first PR. <link>

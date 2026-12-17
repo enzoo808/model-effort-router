@@ -21,6 +21,7 @@
 
 ## Evidence and history
 
+- [Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html): per capability row, the compared OpenCode models (tasks/month, share, perf, E), badge cells, and each anchor's DeepSeek revision tag (1214 or 1017 fallback).
 - [CHANGELOG](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/CHANGELOG.md): every routing-policy iteration, newest first.
 - [OpenCode benchmarks](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-benchmarks.md): evidence per model, with sources.
 - [Evidence JSON](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-evidence.json): machine-readable rows the checks derive from.

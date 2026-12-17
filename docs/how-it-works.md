@@ -45,7 +45,7 @@ prompt
 
 - **Benchmarks are bound to capabilities.** A pure maths prompt gives Terminal-Bench a weight of zero.
 - **Comparability is checked first.** Benchmark, version, harness, tool access, scaffold *and* effort must match.
-- **AA Intelligence Index v5 lives in its own column (v5.0.2, 24 Nov 2026; read 1 Dec 2026; MLCR-AA re-read on the new scale 15 Dec 2026).** All v4.3.2 II / TB / USD-per-task figures stay frozen; the two versions are never compared.
+- **AA Intelligence Index v5 lives in its own column (v5.0.2, 24 Nov 2026; read 1 Dec 2026, refreshed 16–17 Dec 2026; MLCR-AA re-read on the new scale 15 Dec 2026).** All v4.3.2 II / TB / USD-per-task figures stay frozen; the two versions are never compared. DeepSeek V4.1 Flash 1214 keeps its 1017 fallbacks on anchors without a 1214 row, labelled per anchor on the [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html).
 - **AA Elo intervals decide ties.** A gap inside AA's published Elo interval is not a direction, however large it looks.
   Traps in the record: Z.ai's launch table (vendor-reported, Terminal-Bench 2.1 88.2 — saturated); AA's Coding Agent
   Index is a harness × model aggregate that *contains* Terminal-Bench 4.0, so it is not a second measurement;
@@ -56,6 +56,7 @@ prompt
 
 The raw evidence is in `../skill/opencode-evidence.json` (machine-readable, what the checks read),
 `../skill/opencode-benchmarks.md` (per-model write-up) and `../skill/reference.md` (Claude prices and limits).
+The generated [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html) shows per capability row the compared OpenCode models, their VR1 perf/E, the badge cells and each anchor's DeepSeek revision tag (1214 or 1017 fallback).
 Only `SKILL.md` is read when routing.
 
 
@@ -67,11 +68,12 @@ Only `SKILL.md` is read when routing.
 | **1 · Hard gates** | Claude: sub-second/bulk → Haiku 5.5; offensive security → Opus 4.8; biology → Fable 5.2 (its classifiers can block research tasks; first flag moves the session to Opus 5, later ones are refused); 1000+ files → Fable 5.2. **OpenCode: offensive security / biology / computer-use → `use Claude` (no models); confidential work removes models that train on prompts (Muse Spark 1.3 Contributor; Go blocks training endpoints by default); image input removes GLM-5.3 (text-only); factual recall removes DeepSeek V4.1 Flash and Hy4; bulk/latency → DeepSeek V4.1 Flash · GPT 6 Luna.** |
 | **2 · Capability profile** | One or two tags (`agentic-code`, `deep-reasoning`, `knowledge-work`, `long-context`, `workflow-automation`, …) — what makes benchmark evidence applicable or not. |
 | **3 · Score scope & stakes** | **R**isk, **D**epth, **W**idth, **C**ontext — each 0–3. |
-| **4 · Candidate model × effort** | Claude: Haiku 5.5 by Rule H1, else model ← `max(D,C)` + profile; effort ← D (`low/medium/high/xhigh`; Rule SX1 sets `xhigh` at `D=2` on `agentic-code`, `terminal-tool` and `workflow-automation`), a `· ultracode` flag on 3+ phases (never a level of its own), `opusplan`. **OpenCode (4-OC): a pair derived by Rule VR1 (share ceiling 2%, E = perf ÷ share_eff) — `D ≤ 1` → DeepSeek V4.1 Flash · GLM-5.3-Flash; otherwise the capability's VR1 pair, right-column variant at `D = 3` / `R = 3`; effort = the model's own variant: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash `low` at `D ≤ 1`, `max` at `D ≥ 2`; else `default` (MiMo), `xhigh` (Qwen).** |
+| **4 · Candidate model × effort** | Claude: Haiku 5.5 by Rule H1, else model ← `max(D,C)` + profile; effort ← D (`low/medium/high/xhigh`; Rule SX1 sets `xhigh` at `D=2` on `agentic-code`, `terminal-tool` and `workflow-automation`), a `· ultracode` flag on 3+ phases (never a level of its own), `opusplan`. **OpenCode (4-OC): a pair derived by Rule VR1 (share ceiling 2%, E = perf ÷ share_eff, confidential default) — `D ≤ 1` → Muse Ember 1.1 · DeepSeek V4.1 Flash; otherwise the capability's VR1 pair, right-column variant at `D = 3` / `R = 3`; effort = the model's own variant: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash / Muse Ember 1.1 `low` at `D ≤ 1`, `max` at `D ≥ 2`; else `default` (MiMo), `xhigh` (Qwen).** Gemini 4 Argon is a GM1-only overlay, never a Step 4-OC pair slot: right-column `#1` on the six GM1 rows and `#2` after a shortfall at `D = 2`. |
 | **5 · Evidence, equivalence, efficiency** | Comparability → published dispersion only → dominance (Go cap pressure first for OpenCode). |
 | **6 · `✅ RECOMMENDED AI`** | Hard gate → stated limit → MECH1 → applicable capability and its evidence (B1, BD1) read through **CF1: capability first** — the Claude line, the Antigravity line and OpenCode `#1` are compared at the rung each runs; a clean lead requires perf ≥ 1.05× on ≥ 2 agreeing anchors with none opposing (a single unopposed anchor decides only at `R = 3` with `low-confidence`), otherwise it is a `tie` (fixed order OpenCode, Antigravity, Claude; `Evidence:` names any single-anchor leader in ≤ 12 words). One badge, one `Evidence:` sentence, and all four lines always print. |
-| **7 · Quota guards** | `R=3` → human-review note. Escalation is a model change. Data-policy and DeepSeek lines are auto-added. |
+| **7 · Quota guards** | `R=3` → human-review note. Escalation is a model change. Data-policy, DeepSeek and Zen free-twin lines (including `opencode/muse-ember-1.1-free`, Muse Ember 1.1, Rule 16) are auto-added. |
 
+Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy note stays).
 Two design choices carried over: **risk raises human oversight, not model tier**, and
 **when in doubt, round down**.
 

@@ -54,6 +54,7 @@
         <li><a href="#how">How it decides</a></li>
         <li><a href="#examples">Examples</a></li>
         <li><a href="#evidence">Evidence</a></li>
+        <li><a href="evidence.html">Evidence page</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="https://github.com/enzoo808/model-effort-router">GitHub</a></li>
       </ul>
@@ -85,12 +86,13 @@
           <span class="tag">Golden eval p1 · current output</span>
           <span class="tag">Policy iteration-64</span>
         </div>
-        <p class="prompt">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass</p>
+        <p class="prompt">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass</p>
 <pre><code><span class="c-claude">Claude:</span> Sonnet 5.5 · effort: xhigh
 <span class="c-amber">Antigravity:</span> <span class="rec">✅ RECOMMENDED AI</span> · Gemini 4 Hydrogen · effort: high
 <span class="c-green">OpenCode:</span> #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
-<span class="c-blue">Evidence:</span> The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (~8.3% share); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
-<span class="c-amber">Muse Ember 1.1:</span> its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.</code></pre>
+<span class="c-blue">Evidence:</span> The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+<span class="c-amber">Muse Ember 1.1:</span> its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+<span class="c-blue">Gemini 4 Argon:</span> opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.</code></pre>
         <p class="foot">It routes. It doesn't run.</p>
       </div>
     </div>
@@ -105,7 +107,7 @@
       <figure class="figure">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/demo.svg">
-          <img src="assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short." width="1100" height="510">
+          <img src="assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short; both include their automatic Zen free-twin lines." width="1100" height="510">
         </picture>
         <figcaption>Golden evals x1 and p1 from <code>evals/routing/evals.json</code>, text verbatim.</figcaption>
       </figure>
@@ -181,9 +183,9 @@
       <figure class="figure">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/answer-anatomy.svg">
-          <img src="assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines for DeepSeek pricing and Subagents." width="1100" height="700">
+          <img src="assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines for DeepSeek peak-hours pricing, the Muse Ember 1.1 Zen free twin and Subagents." width="1100" height="700">
         </picture>
-        <figcaption>Anatomy of the answer. Golden eval lc1, with extras for DeepSeek pricing and Subagents.</figcaption>
+        <figcaption>Anatomy of the answer. Golden eval lc1, with extras for DeepSeek peak-hours pricing, the Ember Zen free twin and Subagents.</figcaption>
       </figure>
     </div>
   </section>
@@ -202,18 +204,20 @@
 <pre><code>Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
-Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</code></pre>
+Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.</code></pre>
         </div>
       </details>
 
       <details>
         <summary>eval p1 — an earlier OpenCode attempt fell short; Antigravity keeps the badge</summary>
         <div class="details-body">
-          <p class="prompt">Prompt: The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the test suite pass</p>
+          <p class="prompt">Prompt: The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass</p>
 <pre><code>Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
 Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.</code></pre>
         </div>
       </details>
@@ -226,6 +230,7 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Muse Ember 1.1 · effort: max
 Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
+Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
 Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.</code></pre>
         </div>
       </details>
@@ -269,18 +274,18 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
       <div class="grid grid-2">
         <article class="card evidence-card">
           <h3>Artificial Analysis — Intelligence Index v5.0.2</h3>
-          <span class="date">24 Nov 2026 · read 1 Dec 2026 · MLCR-AA new scale 15 Dec 2026</span>
-          <p>AA Intelligence Index v5 lives in its own column; v4.3.2 figures stay frozen and the two versions are never compared. TB stays 4.0, the version Vals rows share. Elo intervals decide ties, and the aggregate index never sets a direction.</p>
+          <span class="date">24 Nov 2026 · read 1 Dec 2026 · refreshed 16–17 Dec 2026 · MLCR-AA new scale 15 Dec 2026</span>
+          <p>AA Intelligence Index v5 lives in its own column; v4.3.2 figures stay frozen and the two versions are never compared. TB 4.0 and TB 4.1 rows are kept as separate versions. Elo intervals decide ties, and the aggregate index never sets a direction.</p>
         </article>
         <article class="card evidence-card">
-          <h3>Vals — Terminal-Bench 4.0</h3>
-          <span class="date">TB 4.0 effort chart · GLM-5.4 / MiniMax M4 rows 15 Dec 2026</span>
-          <p>Vals' Terminal-Bench 4.0 effort chart separates DeepSeek's <code>max</code> from <code>high</code>; its TB 4.0 rows share the version the TB column uses.</p>
+          <h3>Vals — Terminal-Bench 4.0 / 4.1</h3>
+          <span class="date">TB 4.0 effort chart · GLM-5.4 / MiniMax M4 rows 15 Dec 2026 · TB 4.1 read 17 Dec 2026</span>
+          <p>Vals' Terminal-Bench 4.0 effort chart separates DeepSeek's <code>max</code> from <code>high</code>; its TB 4.0 rows share the version the TB column uses. Vals TB 4.1 carries DeepSeek V4.1 Flash <strong>1214</strong> at 44.95%.</p>
         </article>
         <article class="card evidence-card">
           <h3>Official Terminal-Bench 4.1</h3>
           <span class="date">within-arm sanity check only</span>
-          <p>Per-vendor agent harnesses differ per arm and Claude is listed at <code>max</code> only, so 4.1 serves only as a within-arm sanity check — never a second measurement of a TB 4.0 row.</p>
+          <p>Per-vendor agent harnesses differ per arm and Claude is listed at <code>max</code> only, so 4.1 serves only as a within-arm sanity check — never a second measurement of a TB 4.0 row. DeepSeek V4.1 Flash <strong>1214</strong> max sits at 57.0%.</p>
         </article>
         <article class="card evidence-card">
           <h3>ARC Prize — ARC-AGI-2</h3>
@@ -298,7 +303,7 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
           <p>One snapshot refreshes the informational <code>tasks/mo</code> column for the 24 rated models (including Muse Ember 1.1 at 2,000 tasks/month, VR1 Tier B). No existing tier flipped; Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.</p>
         </article>
       </div>
-      <p class="note"><strong>Revision watch:</strong> Go console and Zen's <code>DeepSeek V4.1 Flash 1214 Free</code> twin both serve the <strong>1214</strong> build (re-verified 17 Dec 2026). DeepSeek V4.1 Flash now uses <strong>1214</strong> figures where AA and Vals publish them (AA Intelligence Index 41, TB 4.1 53.0% AA / 44.95% Vals / 57.0% official, Omniscience 64.2% hallucination), and falls back to <strong>1017</strong> where no 1214 row exists yet (TB 4.0, Arena). <code>scripts/revision_watch.py</code> tracks remaining 1214 gaps. Raw numbers: <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">opencode-benchmarks.md</a> and <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">opencode-evidence.json</a>.</p>
+      <p class="note"><strong>Revision watch:</strong> Go console and Zen's <code>DeepSeek V4.1 Flash 1214 Free</code> twin both serve the <strong>1214</strong> build (re-verified 17 Dec 2026). DeepSeek V4.1 Flash now uses <strong>1214</strong> figures where AA, Vals and official Terminal-Bench publish them (AA Intelligence Index 40.6 / displayed 41, TB 4.1 53.0% AA / 44.95% Vals / 57.0% official, Omniscience 64.2% hallucination), and keeps <strong>1017</strong> as a labelled fallback where no 1214 row exists yet (TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier, Arena). Per-anchor revision tags and the VR1 comparison are on the <a href="evidence.html">evidence page</a>; <code>scripts/revision_watch.py</code> tracks remaining 1214 gaps. Raw numbers: <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">opencode-benchmarks.md</a> and <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">opencode-evidence.json</a>.</p>
     </div>
   </section>
 
@@ -330,7 +335,7 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
         </details>
         <details>
           <summary>Which models does it cover?</summary>
-          <div class="details-body"><p>Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 24 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. The full list is in the <a href="https://github.com/enzoo808/model-effort-router#the-model-pool">model pool</a>.</p></div>
+          <div class="details-body"><p>Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 24 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in the <a href="https://github.com/enzoo808/model-effort-router#the-model-pool">model pool</a>.</p></div>
         </details>
         <details>
           <summary>Does it recommend subagents or the Orchestrator?</summary>
@@ -358,6 +363,7 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
       <li><a href="https://github.com/enzoo808/model-effort-router">README</a></li>
       <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/README.tr.md">Türkçe</a></li>
       <li><a href="how-it-works.html">How it works</a></li>
+      <li><a href="evidence.html">Evidence page</a></li>
       <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">Benchmarks</a></li>
       <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">Evidence JSON</a></li>

@@ -1,9 +1,10 @@
 # Design system — model-effort-router
 
 One restrained system shared by the README figures (`docs/assets/*.svg`), the
-Pages landing page (`docs/assets/site.css`, `docs/index.html`) and the social
-preview (`docs/social-preview.html`). No gradients, no external fonts, images
-or scripts; system UI sans for prose, monospace only for model lines and code.
+Pages landing page (`docs/assets/site.css`, `docs/index.html`), the generated
+evidence page (`docs/evidence.html`) and the social preview (`docs/social-preview.html`).
+No gradients, no external fonts, images or scripts; system UI sans for prose,
+monospace only for model lines and code.
 
 ## Colour tokens
 
@@ -73,8 +74,8 @@ social card; everything else uses a 1 px border.
   button and summary; never removed.
 - Body text ≥ 4.5:1, large text and UI parts ≥ 3:1. Target 44 px touch height
   for links/buttons in navigation.
-- Motion: only a short opacity fade in `demo.svg`; every animation is disabled
-  under `@media (prefers-reduced-motion: reduce)`. The page itself needs no JS.
+- Motion: none — pages and figures are static; the reduced-motion CSS block stays
+  as a safeguard. The pages need no JS.
 - Responsive down to 360 px; code blocks scroll horizontally with
   `overflow-x: auto`; figures scale with `max-width: 100%`; no fixed widths.
 
@@ -116,3 +117,9 @@ threshold 4.5), lowest UI border is dark `border on surface` at **3.77:1**
 Label colours reuse the same tokens: `routing-bug` amber, `data-correction`
 claude purple, `docs` accent blue, `evidence` green, `good first issue` green,
 `question` muted.
+
+The evidence page adds no new colour pair: `1214` revision tags use green on
+`bg`, `1017 fallback` tags use amber on `bg`, pick chips use green or accent on
+`surface`, and the inline SVG bars use green on `surface`; all are covered by
+the pairs above (green on surface 6.81 / 4.77, amber on bg 9.72 / 4.87, green on
+bg 7.45 / 5.08, blue on surface 6.85 / 4.88, border on bg/surface as listed).

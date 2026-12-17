@@ -589,6 +589,207 @@ details.plain .details-body {
   min-height: 36px;
 }
 
+/* evidence page */
+.evidence-page {
+  padding: 40px 0 56px;
+}
+
+.evidence-page .lede {
+  max-width: 78ch;
+}
+
+.ev-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.ev-kpis li {
+  flex: 1 1 260px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.ev-kpis strong {
+  color: var(--text);
+}
+
+.evidence-page h2 {
+  margin-top: 36px;
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.evidence-page h3 {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+.evidence-page .section-intro {
+  max-width: 78ch;
+  color: var(--muted);
+}
+
+.evidence-page .table-wrap {
+  margin: 12px 0;
+  padding-bottom: 2px;
+  overflow-x: auto;
+}
+
+.evidence-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.evidence-page th,
+.evidence-page td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.evidence-page th {
+  background: var(--surface);
+}
+
+.evidence-page caption {
+  caption-side: top;
+  padding: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+
+.evidence-page td.num {
+  min-width: 92px;
+}
+
+.evidence-page .pick {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.evidence-page .pick.alt {
+  color: var(--accent);
+}
+
+.evidence-page .rev {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.evidence-page .rev-1214 { color: var(--green); }
+.evidence-page .rev-1017 { color: var(--amber); }
+.evidence-page .rev-none { color: var(--muted); font-weight: 600; }
+
+.evidence-page .ev-row {
+  margin-top: 44px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.evidence-page .ev-row h2 {
+  margin-top: 20px;
+}
+
+.evidence-page .ev-pair {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.evidence-page .ev-pair strong {
+  color: var(--text);
+}
+
+.evidence-page .ev-note {
+  margin-top: 12px;
+}
+
+.evidence-page .ev-toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 10px 0 0;
+  padding-left: 22px;
+}
+
+.evidence-page .ev-why {
+  margin-top: 8px;
+}
+
+.evidence-page .ev-why summary {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.evidence-page .ev-why p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.evidence-page .ebar {
+  display: block;
+  width: 84px;
+  height: 8px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.ebar rect {
+  fill: var(--green);
+}
+
+@media (max-width: 700px) {
+  .evidence-page .t-pool table { min-width: 680px; }
+  .evidence-page .t-anchors table { min-width: 560px; }
+  .evidence-page .t-cand table { min-width: 560px; }
+  .evidence-page .t-badge table { min-width: 760px; }
+}
+
+@media (max-width: 520px) {
+  .ev-kpis li {
+    flex-basis: 100%;
+  }
+
+  .evidence-page th,
+  .evidence-page td {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+
+  .evidence-page .ebar {
+    width: 64px;
+  }
+}
+
 /* how-it-works page */
 .page {
   padding: 40px 0 56px;
