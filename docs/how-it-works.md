@@ -31,9 +31,9 @@ prompt
   → hard gates: capability/safety/availability/training    (Step 1)
   → task capability profile          (Step 2)
   → R/D/W/C + scope                  (Step 3)
-  → candidate model × effort         (Step 4: Claude; Step 4-OC: two OpenCode models, then efforts)
+  → candidate model × effort         (Step 4: Claude; Step 4-OC: two OpenCode Go models + FR2 free twin; Step 4-AG: Antigravity)
   → benchmark evidence · comparability · equivalence · dominance (Step 5)
-  → capability-first comparison of the three lines → ✅ RECOMMENDED AI + Evidence line (Step 6, Rule CF1)
+  → capability-first comparison of the four arm lines → ✅ RECOMMENDED AI + Evidence line (Step 6, Rule CF1 + FR2)
   → quota guards + data-policy lines (Step 7)
 ```
 
@@ -70,8 +70,8 @@ Only `SKILL.md` is read when routing.
 | **3 · Score scope & stakes** | **R**isk, **D**epth, **W**idth, **C**ontext — each 0–3. |
 | **4 · Candidate model × effort** | Claude: Haiku 5.5 by Rule H1, else model ← `max(D,C)` + profile; effort ← D (`low/medium/high/xhigh`; Rule SX1 sets `xhigh` at `D=2` on `agentic-code`, `terminal-tool` and `workflow-automation`), a `· ultracode` flag on 3+ phases (never a level of its own), `opusplan`. **OpenCode (4-OC): a pair derived by Rule VR1 (share ceiling 2%, E = perf ÷ share_eff, confidential default) — `D ≤ 1` → Muse Ember 1.1 · DeepSeek V4.1 Flash; otherwise the capability's VR1 pair, right-column variant at `D = 3` / `R = 3`; effort = the model's own variant: DeepSeek V4.1 Flash / GLM-5.3 / GLM-5.3-Flash / Muse Ember 1.1 `low` at `D ≤ 1`, `max` at `D ≥ 2`; else `default` (MiMo), `xhigh` (Qwen).** Gemini 4 Argon is a GM1-only overlay, never a Step 4-OC pair slot: right-column `#1` on the six GM1 rows and `#2` after a shortfall at `D = 2`. |
 | **5 · Evidence, equivalence, efficiency** | Comparability → published dispersion only → dominance (Go cap pressure first for OpenCode). |
-| **6 · `✅ RECOMMENDED AI`** | Hard gate → stated limit → MECH1 → applicable capability and its evidence (B1, BD1) read through **CF1: capability first** — the Claude line, the Antigravity line and OpenCode `#1` are compared at the rung each runs; a clean lead requires perf ≥ 1.05× on ≥ 2 agreeing anchors with none opposing (a single unopposed anchor decides only at `R = 3` with `low-confidence`), otherwise it is a `tie` (fixed order OpenCode, Antigravity, Claude; `Evidence:` names any single-anchor leader in ≤ 12 words). One badge, one `Evidence:` sentence, and all four lines always print. |
-| **7 · Quota guards** | `R=3` → human-review note. Escalation is a model change. Data-policy, DeepSeek and Zen free-twin lines (including `opencode/muse-ember-1.1-free`, Muse Ember 1.1, Rule 16) are auto-added. |
+| **6 · `✅ RECOMMENDED AI`** | Hard gate → stated limit → MECH1 → applicable capability and its evidence (B1, BD1) read through **CF1: capability first** — the Claude line, the Antigravity line, OpenCode `#1` and `OpenCode Free:` (Rule FR2, picking between the two proven no-training Zen twins `opencode/deepseek-v4.1-flash-free` 200k/32k and `opencode/muse-ember-1.1-free` 1M/270k) are compared at the rung each runs; a clean lead requires perf ≥ 1.05× on ≥ 2 agreeing anchors with none opposing (a single unopposed anchor decides only at `R = 3` with `low-confidence`), otherwise it is a `tie` (fixed order OpenCode Free, OpenCode, Antigravity, Claude; `Evidence:` names any single-anchor leader in ≤ 12 words). One badge, one `Evidence:` sentence, and all five lines always print. |
+| **7 · Quota guards** | `R=3` → human-review note. Escalation is a model change. Data-policy, DeepSeek paid peak-hours (Rule 10), Gemini (Rule 11) and the compact `Free lane:` limited-time notice (Rule 17; Rule 16 withdrawn) are auto-added. |
 
 Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy note stays).
 Two design choices carried over: **risk raises human oversight, not model tier**, and

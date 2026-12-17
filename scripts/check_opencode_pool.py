@@ -178,9 +178,9 @@ def main() -> int:
         """Step 4-OC rows whose `#1`/`#2` cells name `model` as a whole name."""
         return [r for r in rows if len(r) >= 3 and (mentions(model, r[1]) or mentions(model, r[2]))]
     for r in rows:
-        if len(r) < 4:
+        if len(r) < 5:
             continue
-        cap_cell, r2, r3, evid = r[0], r[1], r[2], r[3]
+        cap_cell, r2, r3, fr_cell, evid = r[0], r[1], r[2], r[3], r[4]
         tags = re.findall(r"`([a-z-]+)`", cap_cell)
         key_tags = [t for t in tags if t in want or t in
                     ("agentic-code", "terminal-tool", "deep-reasoning", "knowledge-work",
@@ -194,6 +194,7 @@ def main() -> int:
             continue  # orchestration / anything else are checked below
         a = models_in(r2, names)
         b = models_in(r3, names) if strip_md(r3) != "same" else a
+        fr_models = models_in(fr_cell, list(dr.FREE_DISPLAY.values()))
         for t in key_tags:
             seen.add(t)
             w = want.get(t)
@@ -204,6 +205,13 @@ def main() -> int:
                 errors.append("row %r R<=2: SKILL.md %s, policy %s" % (t, a, w["r_le_2"]))
             if b != w["r_eq_3"]:
                 errors.append("row %r R=3: SKILL.md %s, policy %s" % (t, b, w["r_eq_3"]))
+            if "free_r_le_2" not in w or "free_r_eq_3" not in w:
+                errors.append("row %r policy missing free_r_le_2 / free_r_eq_3 (Rule FR2)" % t)
+            else:
+                want_fr = [dr.FREE_DISPLAY[w["free_r_le_2"]]] if w["free_r_le_2"] == w["free_r_eq_3"] else [
+                    dr.FREE_DISPLAY[w["free_r_le_2"]], dr.FREE_DISPLAY[w["free_r_eq_3"]]]
+                if fr_models != want_fr:
+                    errors.append("row %r Free (FR2): SKILL.md %s, policy %s" % (t, fr_models, want_fr))
         if "NC1" in evid:
             nc_tag = key_tags[0]
             nc_key = nc_tag + "+NC1"
@@ -253,21 +261,38 @@ def main() -> int:
                 if len(r) >= 3 and re.search(re.escape(m) + r"(?!-)", r[1] + " " + r[2]):
                     errors.append("Step 4-OC emits premium model %s in row %r (Rule VR1)" % (m, r[0][:40]))
 
-    # 2b -- iteration-44: Rule VR1 derives every pair. Each Step 4-OC cell must equal the
-    # vr1_pair output at the shipped parameters, and every emitted model must carry at
-    # least one independent value on the row's anchors (no unrated champion).
+    # Rule FR2 -- free-lane fifth line: rule block present and every derived free pick matches.
+    fr2_text = re.search(r"<!-- rule:FR2 -->\n(.*?)\n<!-- /rule:FR2 -->", skill, re.S)
+    if not fr2_text:
+        errors.append("FR2: rule block missing from SKILL.md")
+    else:
+        for req in ("deepseek-v4.1-flash-free", "muse-ember-1.1-free", "200k", "none usable", "use Claude"):
+            if req not in fr2_text.group(1):
+                errors.append("FR2: the rule text must mention %r" % req)
+
+    # 2b -- iteration-44/67: Rule VR1 derives every pair and Rule FR2 derives every free pick.
     errors.extend(dr.selftest())
     for tag in dr.TAGS:
         w = want.get(tag)
         if not w:
             continue
-        for col, key in (("left", "r_le_2"), ("right", "r_eq_3")):
+        for col, key, fkey in (("left", "r_le_2", "free_r_le_2"), ("right", "r_eq_3", "free_r_eq_3")):
             order, why = dr.vr1_pair(evidence, policy, tag, col)
             if order != w[key]:
                 errors.append("VR1: %s %s column is %s, derived %s (%s)" % (tag, col, w[key], order, why))
+            fp, fwhy = dr.fr2_pick(evidence, policy, tag, col)
+            if w.get(fkey) != fp:
+                errors.append("FR2: %s %s free pick is %r, derived %r (%s)" % (tag, col, w.get(fkey), fp, fwhy))
         for m in w["r_le_2"] + w["r_eq_3"]:
             if not any(dr.get_val(evidence, a, m) is not None for a in dr.TAGS[tag]):
                 errors.append("VR1: %s has no independent evidence for %r but row %r emits it" % (m, tag, tag))
+    for special, src_row in (("D<=1", "other"), ("latency-volume", "latency-volume")):
+        w = want.get(special)
+        if w:
+            fp, fwhy = dr.fr2_pick(evidence, policy, src_row, "left")
+            for fkey in ("free_r_le_2", "free_r_eq_3"):
+                if w.get(fkey) != fp:
+                    errors.append("FR2: %s %s is %r, derived %r (%s)" % (special, fkey, w.get(fkey), fp, fwhy))
 
     # 3 -- the badge table is checked by scripts/check_antigravity.py (iteration-47: Rule CF1 derives it
     # from the three arms' evidence); here only the policy mirror must still carry the derived cells.
@@ -286,6 +311,24 @@ def main() -> int:
         if oc is None or "<" in oc:
             continue
         n_ex += 1
+        oc_fr = next((ln.strip()[len("OpenCode Free:"):].strip() for ln in block.split("\n")
+                      if ln.strip().startswith("OpenCode Free:")), None)
+        if oc_fr is None:
+            errors.append("example is missing an OpenCode Free: line (FR2): %r" % oc[:60])
+        else:
+            fr_body = oc_fr.replace("✅ RECOMMENDED AI · ", "").strip()
+            if fr_body.lower().startswith(("use claude", "none usable")):
+                if "Free lane:" in block:
+                    errors.append("example prints 'Free lane:' auto line when OpenCode Free has no model: %r" % oc_fr)
+            else:
+                fr_used = models_in(fr_body, list(dr.FREE_DISPLAY.values()))
+                if len(fr_used) != 1:
+                    errors.append("example OpenCode Free line must name one proven free twin: %r" % oc_fr)
+                em_fr = re.search(r"effort:\s*(\w+)", fr_body)
+                if not em_fr or em_fr.group(1) not in ("low", "max"):
+                    errors.append("example OpenCode Free effort must be low or max: %r" % oc_fr)
+                if "Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line." not in block:
+                    errors.append("example names a free twin without the Rule 17 Free lane auto line: %r" % oc_fr)
         if oc.lower().startswith(("use claude", "unverified")):
             continue
         if "Gemini 4 Argon" in oc and "Gemini 4 Argon: opencode-go/gemini-4-argon —" not in block:

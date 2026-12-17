@@ -142,7 +142,13 @@ def main() -> int:
     require("docs/index.html", r"Muse Ember 1\.1 is verified working from Türkiye", "Ember availability wording (index)")
     require("docs/how-it-works.md", r"Muse Ember 1\.1 is verified working from Türkiye", "Ember availability wording (how-it-works)")
     for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md"):
-        require(rel, r"opencode/muse-ember-1\.1-free", "Ember Zen free-twin line (Rule 16)")
+        require(rel, r"opencode/muse-ember-1\.1-free", "Ember Zen free twin (FR2)")
+        require(rel, r"OpenCode Free:", "fifth OpenCode Free output line (FR2)")
+    for rel in ("README.md", "docs/index.html", "docs/how-it-works.md", "llms.txt"):
+        require(rel, r"(?i)five lines|5 lines", "five-line output wording (FR2)")
+        forbid(rel, r"(?i)\bfour lines\b|\ball four\b", "stale four-line output wording")
+    require("README.tr.md", r"(?i)beş satır|5 satır", "five-line output wording (tr)")
+    forbid("README.tr.md", r"(?i)\bdört satır|\bdördünü de\b", "stale four-line output wording (tr)")
     for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md",
                 "docs/evidence.html"):
         forbid(rel, r"(?i)availability in Türkiye unverified|Türkiye availability unverified|Türkiye erişimi doğrulanmadı",

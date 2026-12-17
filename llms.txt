@@ -1,6 +1,6 @@
 # model-effort-router
 
-> Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity (Gemini 4) and OpenCode Go. It prints one Claude model × effort, one Antigravity model and rung, two ordered OpenCode picks, and one capability-first RECOMMENDED AI badge. It never runs the task.
+> Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity (Gemini 4), OpenCode Go and OpenCode Free (Rule FR2). It replies in five lines: one Claude model × effort, one Antigravity model and rung, two ordered OpenCode Go picks, one proven no-training Zen free twin, and one Evidence sentence — plus one capability-first RECOMMENDED AI badge. It never runs the task.
 
 ## Start
 

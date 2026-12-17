@@ -69,6 +69,14 @@ CASES = {
 OMNI_V11_HALL = "AA-Omniscience v1.1 hallucination rate (lower better)"
 HALLUCINATION_THRESHOLD = 60.0
 
+# Rule FR2 (iteration-67): the two proven Zen free twins (documented as not trained on).
+FREE_TWINS = ["DeepSeek V4.1 Flash", "Muse Ember 1.1"]
+FREE_DISPLAY = {
+    "DeepSeek V4.1 Flash": "DeepSeek V4.1 Flash 1214 Free",
+    "Muse Ember 1.1": "Muse Ember 1.1 Free",
+}
+FREE_PREFER = "Muse Ember 1.1"   # wider limits (1M / 270k vs 200k / 32k) breaks VR1 ties
+
 # which anchors feed which capability (aggregates / partial versions excluded).
 # terminal-tool reads its own Step 2 anchors only: AA Terminal-Bench 4.0 and the
 # Vals table, two measurements of the same 4.0 version -- not FrontierCode-AA 2.0
@@ -234,6 +242,48 @@ def vr1_pair(data: dict, policy: dict, row: str, column: str, case: str = "confi
     return [p1, p2], f"{why1}; {why2}; {cov}; {detail}"
 
 
+def fr2_pick(data: dict, policy: dict, row: str, column: str = "left",
+             case: str = "confidential", ctx_over_200k: bool = False):
+    """Rule FR2 (iteration-67): free-lane pick from the two proven Zen twins
+    (DeepSeek V4.1 Flash 1214 Free, Muse Ember 1.1 Free) using VR1's perf, floor,
+    coverage and tie band K = 1.5 with share ignored; ties go to wider limits
+    (Muse Ember 1.1, 1M/270k vs 200k/32k). Returns (paid_model_name | None, why)."""
+    if row == "latency-volume":
+        if ctx_over_200k:
+            return None, "context > 200k removes DeepSeek Free; Ember TTFT 22.5s fails latency-volume"
+        return "DeepSeek V4.1 Flash", "latency-volume: DeepSeek 1214 230 tok/s (Ember TTFT 22.5s)"
+    perf, _sh, rated, n_row, used = compute(data, policy, case, row)
+    cands = [m for m in FREE_TWINS if m in perf]
+    if ctx_over_200k:
+        cands = [m for m in cands if m != "DeepSeek V4.1 Flash"]
+    if not cands:
+        return None, "no usable free twin"
+    if len(cands) == 1:
+        m = cands[0]
+        return m, f"sole usable twin; perf {m} {100 * perf[m]:.1f}% ({', '.join(used[m])})"
+    bestp = max(perf.values())
+    f = FLOOR[column] / 100.0
+    elig = [m for m in cands if perf[m] >= f * bestp] or cands
+    thr = min(n_row, 2)
+    leaders = [m for m in elig if rated[m] >= thr]
+    pool = leaders if leaders else elig
+    if len(pool) == 1:
+        m = pool[0]
+        why = f"floor/coverage >= {thr} of {n_row}"
+        return m, f"{why}; perf {m} {100 * perf[m]:.1f}% ({', '.join(used[m])})"
+    a, b = sorted(pool, key=lambda m: -perf[m])
+    r = perf[a] / perf[b] if perf[b] > 0 else float("inf")
+    if r < K:
+        w = FREE_PREFER if FREE_PREFER in (a, b) else a
+        why = f"tie perf-ratio {r:.2f} < {K} -> wider limits ({w})"
+    else:
+        w = a
+        why = f"clear perf-ratio {r:.2f} >= {K} -> higher perf ({w})"
+    detail = (f"perf {a} {100 * perf[a]:.1f}% ({', '.join(used[a])}) vs "
+              f"{b} {100 * perf[b]:.1f}% ({', '.join(used[b])})")
+    return w, f"{why}; {detail}"
+
+
 def selftest() -> list[str]:
     """VR1 unit cases on synthetic data; returns the failures (empty = pass)."""
     def mk(vals, hb=True):
@@ -285,9 +335,66 @@ def selftest() -> list[str]:
         pair, _ = vr1_pair(data, pol, "research-synthesis", "left", case="_selftestcase")
         if "B" in (pair or []) or set(pair or []) != {"A", "C"}:
             fails.append(f"unit6: {pair}, want B (60.2% > 60%) gated and A (59.9%) kept")
+        # unit 7 (FR2): free-lane selection on the two proven twins
+        pol_fr = {"pool": {"models": {
+            "DeepSeek V4.1 Flash": {"tasks_per_month": 667},
+            "Muse Ember 1.1": {"tasks_per_month": 2000},
+        }}}
+        CASES["_selftestfr"] = list(FREE_TWINS)
+        # 7a: perf gap < K (1.5) -> wider limits (Muse Ember 1.1)
+        data_fr = {"anchors": {
+            "A1": mk({"DeepSeek V4.1 Flash": 90.0, "Muse Ember 1.1": 80.0}),
+            "A2": mk({"DeepSeek V4.1 Flash": 90.0, "Muse Ember 1.1": 80.0}),
+        }}
+        w, _ = fr2_pick(data_fr, pol_fr, "_selftest", "left", case="_selftestfr")
+        if w != "Muse Ember 1.1":
+            fails.append(f"unit7a: {w}, want Muse Ember 1.1 (gap 1.125 < 1.5 -> wider limits)")
+        # 7b: perf gap >= K (1.5) -> higher perf (DeepSeek V4.1 Flash)
+        data_fr2 = {"anchors": {
+            "A1": mk({"DeepSeek V4.1 Flash": 90.0, "Muse Ember 1.1": 50.0}),
+            "A2": mk({"DeepSeek V4.1 Flash": 90.0, "Muse Ember 1.1": 50.0}),
+        }}
+        w, _ = fr2_pick(data_fr2, pol_fr, "_selftest", "left", case="_selftestfr")
+        if w != "DeepSeek V4.1 Flash":
+            fails.append(f"unit7b: {w}, want DeepSeek V4.1 Flash (gap 1.80 >= 1.5 -> higher perf)")
+        # 7c: context > 200k removes DeepSeek Free even when DeepSeek leads on perf
+        w, _ = fr2_pick(data_fr2, pol_fr, "_selftest", "left", case="_selftestfr", ctx_over_200k=True)
+        if w != "Muse Ember 1.1":
+            fails.append(f"unit7c: {w}, want Muse Ember 1.1 (ctx > 200k removes DeepSeek Free)")
+        # 7d: coverage >= min(N_row, 2) keeps 2-anchor DeepSeek ahead of 1-anchor Ember
+        data_fr3 = {"anchors": {
+            "A1": mk({"DeepSeek V4.1 Flash": 80.0, "Muse Ember 1.1": 95.0}),
+            "A2": mk({"DeepSeek V4.1 Flash": 80.0}),
+        }}
+        # Add a third candidate so A2 has >=2 candidates (n_row = 2)
+        pol_fr3 = {"pool": {"models": {
+            "DeepSeek V4.1 Flash": {"tasks_per_month": 667},
+            "Muse Ember 1.1": {"tasks_per_month": 2000},
+            "C": {"tasks_per_month": 100},
+        }}}
+        CASES["_selftestfr3"] = list(FREE_TWINS) + ["C"]
+        data_fr3["anchors"]["A2"]["values"]["C"] = 70.0
+        w, _ = fr2_pick(data_fr3, pol_fr3, "_selftest", "left", case="_selftestfr3")
+        if w != "DeepSeek V4.1 Flash":
+            fails.append(f"unit7d: {w}, want DeepSeek V4.1 Flash (2/2 coverage vs 1/2)")
+        # 7e: factual-recall gate (>60% hall) removes DeepSeek Free
+        data_fr4 = {"anchors": {
+            "AA-Omniscience v1.1 index": mk({"DeepSeek V4.1 Flash": -0.5, "Muse Ember 1.1": 6.8}),
+            "AA-Omniscience v1.1 accuracy": mk({"DeepSeek V4.1 Flash": 38.8, "Muse Ember 1.1": 25.0}),
+            OMNI_V11_HALL: mk({"DeepSeek V4.1 Flash": 64.2, "Muse Ember 1.1": 24.2}, hb=False),
+        }}
+        w, _ = fr2_pick(data_fr4, pol_fr, "research-synthesis", "left", case="_selftestfr")
+        if w != "Muse Ember 1.1":
+            fails.append(f"unit7e: {w}, want Muse Ember 1.1 (64.2% hall removes DeepSeek Free)")
+        # 7f: latency-volume + ctx > 200k -> None (none usable)
+        w, _ = fr2_pick(data_fr, pol_fr, "latency-volume", "left", case="_selftestfr", ctx_over_200k=True)
+        if w is not None:
+            fails.append(f"unit7f: {w}, want None (latency-volume + ctx > 200k eliminates both)")
     finally:
         TAGS.pop("_selftest", None)
         CASES.pop("_selftestcase", None)
+        CASES.pop("_selftestfr", None)
+        CASES.pop("_selftestfr3", None)
     return fails
 
 
@@ -305,14 +412,27 @@ def main() -> int:
         entry = {}
         for col in ("left", "right"):
             pair, why = vr1_pair(data, policy, row, col, case)
-            entry[col] = {"pair": pair, "why": why}
+            fp, fwhy = fr2_pick(data, policy, row, col, case)
+            entry[col] = {"pair": pair, "why": why, "free": fp, "free_display": FREE_DISPLAY.get(fp), "free_why": fwhy}
         result[row] = entry
         if not as_json:
             print(f"\n== {row}  ({case})")
             for col in ("left", "right"):
                 p = result[row][col]["pair"]
-                print(f"  {col:5s} {' · '.join(p) if p else 'thin'}")
+                fdisp = result[row][col]["free_display"] or "none usable"
+                print(f"  {col:5s} {' · '.join(p) if p else 'thin'}  |  free: {fdisp}")
                 print(f"        {result[row][col]['why']}")
+                print(f"        free: {result[row][col]['free_why']}")
+    # D<=1 and latency-volume free picks
+    d1_fp, d1_fwhy = fr2_pick(data, policy, "other", "left", case)
+    lat_fp, lat_fwhy = fr2_pick(data, policy, "latency-volume", "left", case)
+    result["D<=1"] = {"left": {"free": d1_fp, "free_display": FREE_DISPLAY.get(d1_fp), "free_why": d1_fwhy},
+                      "right": {"free": d1_fp, "free_display": FREE_DISPLAY.get(d1_fp), "free_why": d1_fwhy}}
+    result["latency-volume"] = {"left": {"free": lat_fp, "free_display": FREE_DISPLAY.get(lat_fp), "free_why": lat_fwhy},
+                                "right": {"free": lat_fp, "free_display": FREE_DISPLAY.get(lat_fp), "free_why": lat_fwhy}}
+    if not as_json:
+        print(f"\n== D<=1 ({case})\n  free: {FREE_DISPLAY.get(d1_fp)} ({d1_fwhy})")
+        print(f"\n== latency-volume ({case})\n  free: {FREE_DISPLAY.get(lat_fp)} ({lat_fwhy})")
     if as_json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
