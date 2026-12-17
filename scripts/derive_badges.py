@@ -222,7 +222,7 @@ def cell_for(data, policy, ag_res, row, d, r, variant="line"):
     col = "right" if (d == "3" or r == "3") else "left"
     pair, _ = doc.vr1_pair(data, policy, row, col, "confidential")
     oc = pair[0]
-    oc_rung = {"Hy4": "high", "MiMo-V2.6-Flash": "default"}.get(oc, "max")
+    oc_rung = {"Hy4": "high", "Hy4 flash": "high", "MiMo-V2.6-Flash": "default", "Step 5": "default"}.get(oc, "max")
     if row in GM1_ROWS and col == "right":
         oc, oc_rung = "Gemini 4 Argon", "high"
     agv = ag_res[(row, d)]

@@ -94,7 +94,7 @@ def main() -> int:
     errors: list[str] = []
 
     # 1 -- roster -----------------------------------------------------------------
-    roster = table_after(skill, "**OpenCode pool — the 24 rated models**")
+    roster = table_after(skill, f"**OpenCode pool — the {len(names)} rated models**")
     roster_caps = {}
     roster_rows = {}
     for r in roster:

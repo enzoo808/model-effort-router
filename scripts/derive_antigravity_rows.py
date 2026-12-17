@@ -25,10 +25,7 @@ value ratio is computed. Selection per cell (iteration-48: depth-class tier matc
      publish of m's score at that rung divided by the best candidate's score on
      the anchor (Elo rows: 2 / (1 + 10 ** ((best - m) / 400)); lower-better
      rows: best / score; the Omniscience INDEX never feeds perf).
-  3. Highest perf wins. Candidates inside the BAND (best / perf < 1.05) are tied:
-     the cheaper model by Google's list price wins — Hydrogen ($1.50 / $7.50 per 1M
-     tokens), then Neon ($3 / $15), then Carbon ($4 / $20); list prices are only the
-     cost-order signal, Antigravity meters work done, not tokens.
+  3. Highest perf wins (including inside the 1.05 band; Rule AG2, iteration-65).
 
 `scripts/check_antigravity.py` fails unless the SKILL.md table and the policy
 mirror equal what this script derives.
@@ -110,7 +107,7 @@ def pick(ag: dict, row: str, col: str, cands: tuple[str, ...] | list[str] | None
     perf = perf_of(ag, row, col, cands=cands)
     best = max(perf.values())
     tied = [m for m in perf if best / perf[m] < BAND]
-    chosen = min(tied, key=lambda m: (ag["models"][m].get("cost_rank", 99), NAME_ORDER[m]))
+    chosen = max(tied, key=lambda m: (perf[m], -NAME_ORDER[m]))
     return chosen, perf
 
 
@@ -168,14 +165,14 @@ def selftest() -> list[str]:
         if m != "Gemini 4 Hydrogen":
             fails.append(f"unit1: {m}, want Hydrogen (only it is inside the band)")
         ag["anchors"]["x"]["values"]["Gemini 4 Carbon"]["high"] = 96
-        m, _ = pick(ag, "_t", "2")            # Carbon .96 is 1.04x below Hydrogen -> tied; cheaper list price (Hydrogen 1 < Carbon 3)
+        m, _ = pick(ag, "_t", "2")            # Carbon .96 is 1.04x below Hydrogen 1.0 -> higher perf (Hydrogen) wins
         if m != "Gemini 4 Hydrogen":
-            fails.append(f"unit2: {m}, want Hydrogen (inside the band, cheaper list price)")
+            fails.append(f"unit2: {m}, want Hydrogen (higher perf inside the 1.05 band)")
         ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 1
         ag["anchors"]["x"]["values"]["Gemini 4 Neon"]["high"] = 94
-        m, _ = pick(ag, "_t", "2")            # Neon .94 vs Carbon .96 (1.021x < 1.05): cheaper list price (Neon 2 < Carbon 3), even though Carbon Index 50 > 30
-        if m != "Gemini 4 Neon":
-            fails.append(f"unit3: {m}, want Neon (cheaper list price inside the band beats higher Index)")
+        m, _ = pick(ag, "_t", "2")            # Neon .94 vs Carbon .96 (1.021x < 1.05): higher perf (Carbon) wins
+        if m != "Gemini 4 Carbon":
+            fails.append(f"unit3: {m}, want Carbon (higher perf inside the 1.05 band beats cheaper list price)")
         ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 100
         ag["anchors"]["y"] = {"higher_better": True, "values": {"Gemini 4 Hydrogen": {"high": 1}}}
         ROWS["_t"] = ["x", "y"]
@@ -183,9 +180,9 @@ def selftest() -> list[str]:
         if abs(p["Gemini 4 Hydrogen"] - 1.0) > 1e-9:
             fails.append("unit4: an anchor published for one candidate must not feed perf")
         ag["anchors"]["x"]["values"]["Gemini 4 Hydrogen"]["high"] = 999
-        m, _ = pick(ag, "_t", "3", cands=D3_CANDS)   # D=3 considers Neon and Carbon only
-        if m != "Gemini 4 Neon":
-            fails.append(f"unit5: {m}, want Neon (D=3 ignores Hydrogen)")
+        m, _ = pick(ag, "_t", "3", cands=D3_CANDS)   # D=3 considers Neon and Carbon only (Carbon 96 > Neon 94)
+        if m != "Gemini 4 Carbon":
+            fails.append(f"unit5: {m}, want Carbon (D=3 ignores Hydrogen)")
     finally:
         ROWS.pop("_t", None)
     return fails

@@ -133,7 +133,7 @@ def build() -> str:
         slug = row.replace("_", "-")
         label = row_name(row)
         toc.append(f'<li><a href="#row-{slug}">{esc(label)}</a></li>')
-        cands = doc.candidates_for("confidential", row, policy)
+        cands = doc.candidates_for("confidential", row, policy, ev)
         perf, sh, _rated, _n_row, _used = doc.compute(ev, policy, "confidential", row)
         e_vals = {m: perf[m] / sh[m] for m in perf}
         left_pair, left_why = doc.vr1_pair(ev, policy, row, "left", "confidential")

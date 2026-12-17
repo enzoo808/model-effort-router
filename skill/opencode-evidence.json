@@ -59,7 +59,7 @@
       "measured_sources": {
         "aa": "artificialanalysis.ai/models/deepseek-v4-1-flash ('DeepSeek V4.1 Flash 1214 (Max)', rel 2026-12-14, v5.0.2, read 2026-12-17: II 40.64 @ USD 0.8575/task [AA list price 0.30/1.20, 208k out toks/task], 229.6 tok/s, TTFT 0.81s, first-answer-token 27.39s, TB 4.1 53.0%, FC 2.0 28.4%, HLE-D 33.1%, CritPt2 42.0%, TB-Sci 30.5%, Omni v1.1 -0.5 / 38.8% / 64.2%, AutoB 73.4%, Briefcase 1635.82 [1625.16, 1646.74], MLCR 32.2%, GDP.pdf 22.8%); 1017 fallback (nearest same-family measurement) on /models/deepseek-v4-1-flash-1017 (deprecated): TB 4.0 33.8%, GDPval-AA 1745.77 [1724.98, 1766.56], LCR 82.7%, MMMU-Pro 80.6%, SciCode 55.9%, HLE 43.3%, CritPt 24.0%",
         "vals": "vals.ai/benchmarks/terminal-bench-4-1 (Updated 2026-12-14, read 2026-12-17: 1214 at 44.95% @ USD 0.68); vals.ai/benchmarks/terminal-bench-4 (Updated 2026-12-09, read 2026-12-17: no 1214 row, 1017 fallback 31.82% @ USD 0.54)",
-        "arena": "lmarena-ai/leaderboard-dataset agent snapshot 2026-12-15 (read 2026-12-17: no 1214 row; 1017 fallback 'DeepSeek-V4.1-Flash-20261017 (Max)', -0.44%, USD 0.1661 p50 -> 588 tasks/mo)",
+        "arena": "Arena 'DeepSeek V4.1 Flash 1214 (Max)' 2026-12-15 (Arena, Gemini-transcribed: Elo 1,152 +-27, 4,931 sessions, p50 USD 0.15, 5.9 min -> 667 tasks/mo on USD 100 cap; net-outcome % n/p, keep -0.44% 1017 fallback)",
         "arc_agi_2": "arcprize.org/leaderboard v2_Semi_Private (read 2026-12-17: no 1214 row; 1017 fallback 78.06%)",
         "zapier": "zapier.com/benchmarks AutomationBench 1.5.3 pass^5 (read 2026-12-17: 14.0%, 1017 fallback)",
         "official_tb_4_1": "terminal-bench.ai (read 2026-12-17: DeepSeek V4.1 Flash 1214 Max 57.0% +-3.6, n=330)"
@@ -87,7 +87,7 @@
         "GDP.pdf": "1214 (Max, AA live 2026-12-17: 22.8%)",
         "AA Terminal-Bench 4.0": "1017 (fallback: nearest same-family measurement; terminalBench40 n/p on 1214)",
         "Terminal-Bench 4.0 (Vals)": "1017 (fallback: nearest same-family measurement; no 1214 row on vals.ai 2026-12-17)",
-        "Arena Agent Arena (net outcome vs avg model, %)": "1017 (fallback: nearest same-family measurement; HF 2026-12-15 lists 20261017 only)",
+        "Arena Agent Arena (net outcome vs avg model, %)": "1214 Arena p50 USD 0.15 (667 tasks/mo, Arena Gemini-transcribed 15 Dec); net-outcome % n/p so -0.44% stays 1017 fallback",
         "ARC-AGI-2": "1017 (fallback: nearest same-family measurement; no 1214 row on arcprize.org 2026-12-17)",
         "GDPval-AA (Elo)": "1017 (fallback: nearest same-family measurement; gdpval n/p on 1214)",
         "AA-LCR": "1017 (fallback: nearest same-family measurement; lcr n/p on 1214)",
@@ -189,6 +189,30 @@
       },
       "note": "Meta proprietary; Go cap USD 60 / 41,200 reqs per 5h (Go Plus USD 240 / 165,000; Teams USD 65); USD 0.07/0.35 per 1M, cache read 0.002; 1,048,576 ctx / 270,000 out; text+image+video+pdf; efforts minimal|low|medium|high|xhigh|max; training: false; Limited regions per Meta's Geographic Use Policy.",
       "zen_free_twin": "opencode/muse-ember-1.1-free ('Muse Ember 1.1 Free', canonical meta/muse-ember-1.1, USD 0/0, 1,048,576 ctx / 270,000 out, not used for model training per opencode.ai/docs/zen; verified 2026-12-17 on opencode.ai/zen/v1/models and models.dev/api.json)"
+    },
+    "Step 5": {
+      "go_id": "step-5",
+      "console_label": "Step 5",
+      "served_revision": "stepfun/step-5",
+      "measured_revision": "stepfun/step-5 (Arena/Vals proxy: Step 5 Preview)",
+      "measured_sources": {
+        "aa": "artificialanalysis.ai/models/step-5 ('Step 5', rel 2026-11-30, v5.0.2, read 2026-12-17: II 40.40 @ USD 1.48/task [replaces stale USD 2.53], TB 4.1 44.4% [not an anchor], TB 4.0 n/p, FC 2.0 25.1%, HLE-D 43.5%, CritPt2 47.0%, TB-Sci 22.9%, AutoB 65.5%, Briefcase 1475.46 [1464.42, 1487.06], MLCR 32.8%, GDP.pdf 17.8%, MMMU-Pro 76.0%, Omni v1.1 32.1 / 50.1% / 36.1%)",
+        "vals": "vals.ai/benchmarks/terminal-bench-4 (Updated 2026-12-09, read 2026-12-17: proxy 'Step 5 Preview' 31.82% stderr 4.58 @ USD 3.11; conflicts with Gemini claim 38.89 +-5.02)",
+        "arena": "Arena 'Step 5 Preview' 2026-12-12 (Arena, Gemini-transcribed: Elo 1,042 +-20, 13,104 sessions, p50 USD 0.79 -> 76 tasks/mo on USD 60 promo cap)"
+      },
+      "note": "Go cap USD 60 / Go Plus USD 180 / Teams USD 65, 1,700 / 5,110 req per 5h (banner: 'Step 5 gets higher usage limits for a limited time', tagged 'New, Limited time'; no base cap shown); /zen/go/v1/models efforts low|medium|high|xhigh|max; privacy 0 days, training: false, zdr: true."
+    },
+    "Hy4 flash": {
+      "go_id": "hy4-flash",
+      "console_label": "Hy4 flash",
+      "served_revision": "tencent/hy4-flash",
+      "measured_revision": "tencent/hy4-flash",
+      "measured_sources": {
+        "aa": "artificialanalysis.ai/models/tencent-hy4-flash ('Tencent Hy4 Flash', v5.0.2, read 2026-12-17: II 24.30 @ USD 0.0562/task, 124.2 tok/s, TB 4.1 17.2% [absent from evaluations/terminalbench-4-0 page so TB 4.0 n/p], FC 2.0 20.0%, HLE-D 17.9%, CritPt2 31.0%, TB-Sci 4.3%, AutoB 61.0%, Briefcase 1324.52 [1314.81, 1333.92], GDP.pdf 17.8%, Omni v1.1 -24.7 / 35.2% / 92.39%)",
+        "vals": "vals.ai/benchmarks/terminal-bench-4 (Updated 2026-12-09, read 2026-12-17: 'Hy4 Flash' 15.15% stderr 3.31 @ USD 0.10)",
+        "arena": "Arena 'Hy4 flash' 2026-12-12 (Arena, Gemini-transcribed: Elo 1,055 +-16, 11,802 sessions, p50 USD 0.03 -> 3,333 tasks/mo on USD 100 cap)"
+      },
+      "note": "Go cap USD 100 / Go Plus USD 200 / Teams USD 105, 60,700 / 121,000 req per 5h; /zen/go/v1/models efforts none|high; privacy 0 days, training: false, zdr: true; Zen free twin opencode/hy4-flash-free (0 days, no training)."
     }
   },
   "iteration_45": {
@@ -402,7 +426,9 @@
     "Qwen4 Max",
     "Hy4",
     "GLM-5.4",
-    "MiniMax M4"
+    "MiniMax M4",
+    "Step 5",
+    "Hy4 flash"
   ],
   "anchors": {
     "AA-HLE-Diamond": {
@@ -428,7 +454,9 @@
         "Claude Opus 5.5": 64.0,
         "Claude Sonnet 5.5": 33.8,
         "Gemini 3.8 Flash": 33.1,
-        "Muse Ember 1.1": 29.0
+        "Muse Ember 1.1": 29.0,
+        "Step 5": 43.5,
+        "Hy4 flash": 17.9
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -457,7 +485,9 @@
         "Claude Opus 5.5": 67.5,
         "Claude Sonnet 5.5": 51.5,
         "Gemini 3.8 Flash": 46.5,
-        "Muse Ember 1.1": 46.5
+        "Muse Ember 1.1": 46.5,
+        "Step 5": 47.0,
+        "Hy4 flash": 31.0
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -485,7 +515,9 @@
         "GLM-5.3": 9.5,
         "Claude Opus 5.5": 61.9,
         "Claude Sonnet 5.5": 34.3,
-        "Muse Ember 1.1": 27.1
+        "Muse Ember 1.1": 27.1,
+        "Step 5": 22.9,
+        "Hy4 flash": 4.3
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -512,7 +544,9 @@
         "Claude Sonnet 5.5 high": 41.5,
         "Claude Sonnet 5.5 xhigh": 49.9,
         "Claude Opus 5.5 xhigh": 57.5,
-        "Muse Ember 1.1": 40.8
+        "Muse Ember 1.1": 40.8,
+        "Step 5": 40.4,
+        "Hy4 flash": 24.3
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -538,7 +572,9 @@
         "Gemini 4 Argon": 58.1,
         "Claude Sonnet 5.5 xhigh": 56.6,
         "Claude Opus 5.5 xhigh": 59.6,
-        "Muse Ember 1.1": 54.0
+        "Muse Ember 1.1": 54.0,
+        "Step 5": 44.4,
+        "Hy4 flash": 17.2
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -566,7 +602,9 @@
         "Claude Sonnet 5.5 high": 25.5,
         "Claude Sonnet 5.5 xhigh": 35.6,
         "Claude Opus 5.5 xhigh": 44.2,
-        "Muse Ember 1.1": 29.7
+        "Muse Ember 1.1": 29.7,
+        "Step 5": 25.1,
+        "Hy4 flash": 20.0
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -595,7 +633,13 @@
         "Claude Sonnet 5.5 high": 18.7,
         "Claude Sonnet 5.5 xhigh": 20.6,
         "Claude Opus 5.5 xhigh": 43.1,
-        "Muse Ember 1.1": 6.8
+        "Muse Ember 1.1": 6.8,
+        "Step 5": 32.1,
+        "Hy4 flash": -24.7,
+        "GPT 6 Luna": -8.3,
+        "Kimi K3.1 Pro": 29.9,
+        "Qwen4 Max": 27.7,
+        "MiniMax M3.1 Flash": -6.4
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -621,7 +665,13 @@
         "DeepSeek V4.1 Flash": 38.8,
         "Gemini 4 Argon": 48.3,
         "Hy4": 50.0,
-        "Muse Ember 1.1": 25.0
+        "Muse Ember 1.1": 25.0,
+        "Step 5": 50.1,
+        "Hy4 flash": 35.2,
+        "GPT 6 Luna": 39.63,
+        "Kimi K3.1 Pro": 48.93,
+        "Qwen4 Max": 43.7,
+        "MiniMax M3.1 Flash": 45.07
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -641,7 +691,7 @@
         "GLM-5.4": 11.9,
         "MiniMax M4": 41.6,
         "Hy4": 89.1,
-        "MiMo-V2.6-Pro": 60.2,
+        "MiMo-V2.6-Pro": 60.22,
         "DeepSeek V4.1 Flash": 64.2,
         "GLM-5.3-Flash": 38.3,
         "Gemini 4 Argon": 4.3,
@@ -650,7 +700,13 @@
         "Claude Sonnet 5.5 high": 63.6,
         "Claude Sonnet 5.5 xhigh": 61.7,
         "Claude Opus 5.5 xhigh": 65.0,
-        "Muse Ember 1.1": 24.2
+        "Muse Ember 1.1": 24.2,
+        "Step 5": 36.1,
+        "Hy4 flash": 92.39,
+        "GPT 6 Luna": 79.35,
+        "Kimi K3.1 Pro": 37.34,
+        "Qwen4 Max": 28.42,
+        "MiniMax M3.1 Flash": 93.69
       },
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
@@ -795,7 +851,7 @@
         "MiMo-V2.6-Pro": 0.17,
         "Gemini 3.8 Flash": 0.86,
         "Muse Spark 1.3": 0.6,
-        "DeepSeek V4.1 Flash": 0.17,
+        "DeepSeek V4.1 Flash": 0.15,
         "Qwen3.8 Max": 1.65,
         "GPT 6 Luna": 0.1,
         "MiMo-V2.6-Flash": 0.07,
@@ -805,7 +861,9 @@
         "GLM-5.4": 0.99,
         "MiniMax M4": 0.66,
         "Qwen3.7 Plus": 0.18,
-        "Muse Ember 1.1": 0.03
+        "Muse Ember 1.1": 0.03,
+        "Step 5": 0.79,
+        "Hy4 flash": 0.03
       },
       "note": "Single-date snapshot: lmarena-ai/leaderboard-dataset (config=agent, split=latest), leaderboard_publish_date 2026-12-15 (read 2026-12-16; live arena.ai/leaderboard/agent HTTP 403). Scores are net outcome vs average model in % (signed, non-ratio: excluded from VR1/CF1 perf). cost_per_task_p50_usd drives pool tasks_per_month = round(cap_usd / cost_p50).",
       "previous_revision": {
@@ -1220,7 +1278,9 @@
         "DeepSeek V4.1 Flash": 1635.82,
         "Qwen4 Max": 1678.79,
         "Hy4": 1442.8,
-        "Muse Ember 1.1": 1568.3
+        "Muse Ember 1.1": 1568.3,
+        "Step 5": 1475.46,
+        "Hy4 flash": 1324.52
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -1276,6 +1336,14 @@
         "Muse Ember 1.1": [
           1558.01,
           1578.91
+        ],
+        "Step 5": [
+          1464.42,
+          1487.06
+        ],
+        "Hy4 flash": [
+          1314.81,
+          1333.92
         ]
       }
     },
@@ -1360,7 +1428,9 @@
         "DeepSeek V4.1 Flash": 73.4,
         "Qwen4 Max": 72.6,
         "Hy4": 65.6,
-        "Muse Ember 1.1": 71.6
+        "Muse Ember 1.1": 71.6,
+        "Step 5": 65.5,
+        "Hy4 flash": 61.0
       },
       "iteration_27_note": {
         "Kimi K3.1 Pro": "AA live data 2026-11-10, same benchmark version as the other rows"
@@ -1495,7 +1565,8 @@
         "Hy4": 32.8,
         "GLM-5.4": 20.6,
         "MiniMax M4": 33.9,
-        "Muse Ember 1.1": 22.8
+        "Muse Ember 1.1": 22.8,
+        "Step 5": 32.8
       },
       "retired": {
         "date": "2026-12-15",
@@ -1658,7 +1729,9 @@
         "DeepSeek V4.1 Flash": 22.8,
         "Qwen4 Max": 26.2,
         "Hy4": 21.6,
-        "Muse Ember 1.1": 27.4
+        "Muse Ember 1.1": 27.4,
+        "Step 5": 17.8,
+        "Hy4 flash": 17.8
       },
       "iteration_27_note": {
         "Kimi K3.1 Pro": "AA live data 2026-11-10, same benchmark version as the other rows"
@@ -1691,7 +1764,8 @@
         "MiniMax M3": 78.6,
         "MiMo-V2.6-Flash": 73.1,
         "Claude Opus 5.5": 87.7,
-        "DeepSeek V4.1 Flash": 80.6
+        "DeepSeek V4.1 Flash": 80.6,
+        "Step 5": 76.0
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -1747,7 +1821,9 @@
         "Hy4": 39.39,
         "MiniMax M4": 44.95,
         "GLM-5.4": 41.92,
-        "Muse Ember 1.1": 45.96
+        "Muse Ember 1.1": 45.96,
+        "Step 5": 31.82,
+        "Hy4 flash": 15.15
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -1757,7 +1833,8 @@
         "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)",
         "Qwen3.8 Max": "row 'Qwen 3.8 Max'; the separate '0902' row reads 38.89",
         "Qwen4 Max": "row 'Qwen 4 Max' (48.48); single revision, launched 2026-11-16",
-        "Hy4": "row 'Hy4' (39.39); rung n/p (Vals states no rung); single revision"
+        "Hy4": "row 'Hy4' (39.39); rung n/p (Vals states no rung); single revision",
+        "Step 5": "proxy: Step 5 Preview on vals.ai/benchmarks/terminal-bench-4 (2026-12-09, read 2026-12-17: 31.82% stderr 4.58; Gemini claimed 38.89 +-5.02)"
       },
       "note": "Same benchmark as AA Terminal-Bench 4.0 but a different harness (Mini-SWE-agent) - kept as its own anchor. Wired into derive_opencode_rows.py TAGS['agentic-code'] since iteration-29; in iteration-28 it sat in this file but was NOT read by the derivation (the iteration-28 wording 'Vals TB 4.0 31.8' was evidence-cell text, not a derivation input). Adding it moved no band or pair (agentic-code: MiMo-V2.6-Pro 0.77, DeepSeek 0.65, GLM-5.3-Flash 0.57)."
     },
@@ -4466,9 +4543,9 @@
               1572.97
             ],
             "high": [
-              1495.93,
-              1486.12,
-              1505.94
+              1495.86,
+              1486.02,
+              1505.59
             ],
             "medium": [
               1295.03,
@@ -7394,5 +7471,29 @@
         "https://opencode.ai/docs/zen"
       ]
     }
+  },
+  "iteration_65": {
+    "date": "2026-12-17",
+    "scope": "iteration-65: data refresh + D1-D9 rule updates (60% v1.1 factual-recall threshold, Step 5 proxy rated, Hy4 flash rated, AG2 higher-perf tie-break in 1.05 band, Argon Google deprecation caveat, free lane refresh & Rule 15 MiMo free twin withdrawn, Muse Spark availability note).",
+    "plain_get_checks_2026_12_17": [
+      "opencode.ai/console/go, /zen/go/v1/models (37 ids, no muse-spark), /zen/v1/models (12 free ids, no tidepool-alpha-free), /docs/console/go/, /docs/console/models/ (MiMo-V2.6-Flash Free says 'collect feedback', silent on no-training)",
+      "ai.google.dev/gemini-api/docs/deprecations + /changelog (1 and 15 Dec: gemini-4-argon deprecated, removed from AI Studio, existing projects auto-route to gemini-4-carbon from 15 Dec)",
+      "artificialanalysis.ai/models/{step-5,tencent-hy4-flash,deepseek-v4-1-flash,gpt-6-luna,minimax-m3-1-flash,mimo-v2-6-pro,mimo-v2-6-flash,kimi-k3-1-pro,qwen4-max,minimax-m4,glm-5-4,gemini-4-{hydrogen,neon,carbon},claude-{sonnet-5-5,opus-5-5,fable-5-2}}",
+      "artificialanalysis.ai/evaluations/terminalbench-4-0 (Hy4 flash absent -> TB 4.0 n/p; DeepSeek 1214 & Step 5 absent)",
+      "vals.ai/benchmarks/terminal-bench-4 (Hy4 flash 15.15 stderr 3.31; Step 5 Preview 31.82 stderr 4.58 [conflict with Gemini 38.89 +-5.02]; DeepSeek 1214 absent -> keep 1017 fallback 31.82)"
+    ],
+    "conflicts": [
+      "Step 5 Vals TB 4.0: Gemini claimed 38.89 +-5.02; plain GET of vals.ai/benchmarks/terminal-bench-4 shows Step 5 Preview at 31.82% (stderr 4.58).",
+      "Hy4 flash AA TB 4.0: Gemini claimed 17.2 for both 4.0 and 4.1; plain GET of artificialanalysis.ai/evaluations/terminalbench-4-0 does not list Hy4 flash (17.2 is TB 4.1 only).",
+      "Claude Opus 5.5 xhigh: Gemini wrote n/p for MLCR and Omniscience v1.1 hallucination; AA model page confirms stored 25.0% and 65.0% (unchanged).",
+      "DeepSeek V4.1 Flash 1214 Vals TB 4.0: page has an older 'DeepSeek V4.1 Flash' row (19.70%) whose href redirects to -1214, but benchmark updated 2026-12-09 (< 1214 release 2026-12-14), so 1017 fallback (31.82%) stays."
+    ],
+    "unverified_gemini_17_dec": [
+      "Arena 'Step 5 Preview' 12 Dec: Elo 1,042 +-20, 13,104 sessions, p50 USD 0.79 (Arena, Gemini-transcribed)",
+      "Arena 'Hy4 flash' 12 Dec: Elo 1,055 +-16, 11,802 sessions, p50 USD 0.03 (Arena, Gemini-transcribed)",
+      "Arena 'DeepSeek V4.1 Flash 1214 (Max)' 15 Dec: Elo 1,152 +-27, 4,931 sessions, p50 USD 0.15, 5.9 min (Arena, Gemini-transcribed)",
+      "Flint 1.1 Free trains on prompts per Recursive terms (Gemini-only; OpenCode docs/console/models says 'collected data may be used to improve the model. Data is retained for 30 days')",
+      "Meta API/PAYG removed Muse Spark 1.3 Contributor on 16 Dec (Gemini)"
+    ]
   }
 }

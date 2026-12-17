@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--64-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--65-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-78-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -238,7 +238,7 @@ Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku pe
 ```text
 Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
 ⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
-Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high
+Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Hydrogen high
 OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
 Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
@@ -363,18 +363,18 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 | **Fable 5.2** | Frontier scale (1000+ files) and biology-adjacent R&D (`/fast` available) |
 | **Mythos 5.2** | Fable 5.2 with permissive safeguards — Life Sciences Verification Program only |
 
-**OpenCode Go arm** — the **24 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by data** (Rule VR1: share = `100 ÷ tasks_mo` at or below the 2% ceiling); the task counts below are one informational Arena snapshot (15 Dec 2026, HF dataset, cost p50, every row from the same release):
+**OpenCode Go arm** — the **26 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by data** (Rule VR1: share = `100 ÷ tasks_mo` at or below the 2% ceiling); the task counts below are from the 15 Dec 2026 HF snapshot plus 12 Dec Arena pages (Step 5 Preview proxy, Hy4 flash, DeepSeek 1214 p50 USD 0.15):
 
 | Tier | Models | Role |
 |---|---|---|
-| **Routable** — the default pairs | Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 588 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | 88–2,000 tasks a month on the allowance (share at or below the 2% ceiling — VR1; Muse Ember 1.1 is verified working from Türkiye and still region-limited by Meta's Geographic Use Policy, Zen free twin `opencode/muse-ember-1.1-free` 1M / 270k) |
-| **Non-confidential only** | Muse Spark 1.3 100 | Offered only if you say the work isn't confidential — trains on prompts (Go blocks training endpoints by default) |
+| **Routable** — the default pairs | Hy4 flash 3333 · Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 667 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 · Step 5 76 | 76–3,333 tasks a month on the allowance (share at or below the 2% ceiling — VR1; Step 5 uses Preview p50 USD 0.79 on Go promo USD 60; Muse Ember 1.1 is verified working from Türkiye and still region-limited by Meta's Geographic Use Policy, Zen free twin `opencode/muse-ember-1.1-free` 1M / 270k; Rule 15 `mimo-v2.6-flash-free` withdrawn) |
+| **Non-confidential only** | Muse Spark 1.3 100 | Offered only if you say the work isn't confidential — trains on prompts (Go blocks training endpoints by default; Meta API dropped 16 Dec, absent from `/zen/go/v1/models`) |
 | **Premium** — escalation only | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 23 | 4–40 tasks a month (above the VR1 ceiling — Kimi K3.1 Pro 2.5%); never in a routed pair, only as `#2` after a stated shortfall |
-| **Gemini (GM1)** — overlay (GM1-only, never a VR1 pair slot) | Gemini 4 Argon | Go's plain `gemini-4-argon` (not trained on — docs/go, 1 Dec 2026), open by default: `#1` at `D = 3` / `R = 3` on six rows and `#2` after a shortfall at `D = 2`, never at `D ≤ 2` with `R ≤ 2`; USD 15 limit (Go console, 3 Dec 2026, about 12 tasks/month, ~8.3% share) |
+| **Gemini (GM1)** — overlay (GM1-only, never a VR1 pair slot) | Gemini 4 Argon | Go's plain `gemini-4-argon` (not trained on — docs/go), open by default: `#1` at `D = 3` / `R = 3` on six rows and `#2` after a shortfall at `D = 2`, never at `D ≤ 2` with `R ≤ 2`; USD 15 limit (about 12 tasks/month, ~8.3% share; Google deprecated `gemini-4-argon` 15 Dec — Go equivalence unverified) |
 | **Unrated** — never selected | Qwen3.8 Flash | Every row under that name is "Qwen3.8-Flash-Next", a different open-weights model; `n/p` |
 | **Dominated** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Rated and tracked; no row ever emits them |
 
-> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash and Muse Ember 1.1 write `D ≤ 1` `low` and `D ≥ 2` `max` (DeepSeek `high` is offered but never emitted). DeepSeek's cap is USD 100 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go and Zen's free twin (`DeepSeek V4.1 Flash 1214 Free`, zero allowance, 200k / 32k) both serve the **1214** build (console + `models.dev`, 17 Dec 2026): AA's `/models/deepseek-v4-1-flash` (`Max`, II 40.6 @ USD 0.86 AA list price, TB 4.1 53.0%, Omni v1.1 hall 64.2%), Vals TB 4.1 (44.95%) and official TB 4.1 (57.0%) use **1214**, while AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier and Arena Agent (`588 tasks/mo`) stay on **1017** fallback (nearest same-family measurement).
+> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash and Muse Ember 1.1 write `D ≤ 1` `low` and `D ≥ 2` `max` (DeepSeek `high` is offered but never emitted). DeepSeek's cap is USD 100 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go and Zen's free twin (`DeepSeek V4.1 Flash 1214 Free`, zero allowance, 200k / 32k) both serve the **1214** build (console + `models.dev`, 17 Dec 2026): AA's `/models/deepseek-v4-1-flash` (`Max`, II 40.6 @ USD 0.86 AA list price, TB 4.1 53.0%, Omni v1.1 hall 64.2%), Vals TB 4.1 (44.95%) and official TB 4.1 (57.0%) use **1214**, while AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier and Arena Agent (`667 tasks/mo` at 15 Dec p50 USD 0.15) stay on **1017** fallback (nearest same-family measurement).
 
 ## Evidence you can check
 
@@ -385,7 +385,7 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 - **Official Terminal-Bench 4.1.** AA's data now carries TB 4.1 (same 66 tasks, updated verifiers, scores moved ≤ 3 points), but per-vendor agent harnesses differ per arm and Claude is listed at `max` only, so official 4.1 serves only as a within-arm sanity check — never a second measurement of a TB 4.0 row.
 - **ARC Prize — ARC-AGI-2.** Router-rung rows (read 15 Dec 2026) are wired into `deep-reasoning` CF1 where all three arms have a row; Arena Agent stays non-decisive because its signed, non-ratio score is excluded from performance.
 - **Zapier AutomationBench 1.5.3 (`pass^5`).** Captured 9 Dec 2026; the second `workflow-automation` anchor. Sonnet 5.5 `pass^5`: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).
-- **Arena — Agent Arena, 15 Dec 2026** (HF dataset, cost p50): one snapshot refreshes the informational `tasks/mo` column for all 24 rated models (including `Muse Ember 1.1` at USD 0.03 p50 → 2,000 tasks/month, VR1 Tier B); no existing tier flipped, Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.
+- **Arena — Agent Arena, 12–15 Dec 2026** (HF dataset + Arena pages, cost p50): refreshes the informational `tasks/mo` column for all 26 rated models (including `Step 5` Preview proxy at USD 0.79 → 76 tasks/mo on promo USD 60, `Hy4 flash` at USD 0.03 → 3,333 tasks/mo, and `DeepSeek 1214` p50 USD 0.15 → 667 tasks/mo); no existing tier flipped, Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.
 - **Independent sources set the direction:** Artificial Analysis, DeepSWE v1.1 (with error margins), Agent Arena, Vals, FrontierSWE v2, ARC-AGI, Gray Swan. One vendor re-citing the same figure is one number, not two. **A direction needs two independent measurements that agree**; a single one decides only at `R = 3`. No interpolation between effort rungs; `n/p` is an answer; AA Elo intervals decide ties; the aggregate index only licenses the efficiency tie-break.
 - **Revision watch:** Go console and Zen's `DeepSeek V4.1 Flash 1214 Free` twin both serve the **1214** build (verified 17 Dec 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 and official TB 4.1 now use **1214** where published; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier and Arena Agent keep **1017** fallbacks (`scripts/revision_watch.py` tracks missing 1214 anchors, networked, not in CI). Per-anchor revision tags are on the [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html).
 
@@ -411,7 +411,7 @@ python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or 
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 78 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (17 Dec 2026, iteration-64):** Iteration-64 fixes AA's DeepSeek 1214 watch slug (`artificialanalysis.ai/models/deepseek-v4-1-flash`, HTTP 200) and updates 13 AA anchors + Vals TB 4.1 (44.95%) + official TB 4.1 (57.0%) to **1214** (II v5.0.2 40.6 @ USD 0.86 AA list price, 230 tok/s, Briefcase 1635.82, MLCR 32.2%, Omni hall 64.2% — factual-recall gate kept) while keeping **1017** fallback on TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier and Arena (`USD 0.17` p50 → `588 tasks/mo`), moving **7 VR1 base pairs**, **4 CF1 badge cells** (1 first-arm flip: `long-context` `D=3 R=3` → `OC =`) and **21** pair/tie/low goldens; verifies **Muse Ember 1.1** region access (removes unverified Türkiye caveat) and adds **Step 7 rule 16** for its Zen free twin `opencode/muse-ember-1.1-free` (1M / 270k, not trained on; **35** additional auto-line goldens + `np3` rename → **57** changed of **78** evals; `SKILL.md` 78,583 bytes, ceiling 79,000; consolidated cold-run list in `evals/routing/results/iteration-64/coldrun-list.md`). Full history: [`CHANGELOG.md`](CHANGELOG.md).
+**Where it stands (17 Dec 2026, iteration-65):** Iteration-65 refreshes AA/Vals/Go/Google data and applies D1–D9: replaces the factual-recall name list with a **> 60% AA-Omniscience v1.1 hallucination** gate (gates Hy4 flash 92.4%, Hy4 89.1%, GPT 6 Luna 79.35%, DeepSeek V4.1 Flash 64.2%/61.2%, MiMo-V2.6-Pro 60.22% → `research-synthesis` right moves `Ember · GLM-5.3`); adds **Step 5** (proxy Arena Preview p50 0.79 on promo USD 60 → 76 tasks/mo) and **Hy4 flash** (USD 100 / p50 0.03 → 3,333 tasks/mo) as Tier B (26 rated models; **0** pairs, **0** badges); updates AG2 `D = 3` tie-break to **higher perf** inside the 1.05 band (**4** AG cells `Neon xhigh → Carbon high`, **0** badge cells, **20** goldens); updates DeepSeek 1214 Arena p50 USD 0.15 (`667 tasks/mo`, **1017** fallback on TB 4.0) and GPT 6 Luna AA v5 cost USD 0.20/task; adds the Google `gemini-4-argon` 15 Dec deprecation caveat and Muse Spark Go availability note; withdraws Rule 15 (`mimo-v2.6-flash-free` says "collect feedback" without a no-training clause; consolidated cold-run list in `evals/routing/results/iteration-65/coldrun-list.md`). Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -455,7 +455,7 @@ Rule CF1 compares the Claude line, the Antigravity line and OpenCode `#1` on the
 <details>
 <summary><b>Which models does it cover?</b></summary>
 <br>
-Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 24 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in [The model pool](#the-model-pool).
+Six Claude models (Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2), 26 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in [The model pool](#the-model-pool).
 </details>
 
 <details>
@@ -479,7 +479,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-64** (17 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-65** (17 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map
