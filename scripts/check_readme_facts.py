@@ -106,6 +106,10 @@ def main() -> int:
     expect("README.tr.md", r"\*\*(\d+) prompt\*\*", n_evals, "eval count (validation)")
     expect("docs/assets/hero.svg", r"(\d+) regression evals", n_evals, "hero chip")
     expect("docs/social-preview.html", r"(\d+) regression evals", n_evals, "social preview")
+    gallery_cards = len(re.findall(r'class="g-card"', read("docs/gallery.html")))
+    checks += 1
+    if gallery_cards != n_evals:
+        errors.append(f"docs/gallery.html: card count is {gallery_cards}, evals.json has {n_evals}")
 
     # pool size
     expect("README.md", r"\*\*(\d+) rated models\*\*", n_models, "pool size")

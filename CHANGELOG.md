@@ -4,6 +4,15 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## presentation-refresh-3 (17 Dec 2026): facts pass, example gallery page, social preview refresh
+
+- **No policy change; `routing-policy-version` stays `iteration-68`.** Presentation-only refresh across the READMEs, landing page, docs, plugin manifest and fallback mirror intro.
+- **Facts pass across public surfaces:** updated stale `"three arms"` / `"four lines"` / `"iteration-67"` wording across `README.md`, `README.tr.md`, `docs/index.html`, `docs/_layouts/default.html`, `docs/social-preview.html` (+ re-rendered PNG, 1280×640, 114,081 B), `docs/assets/hero*.svg` (`<desc>`), `docs/assets/steps*.svg`, `docs/LAUNCH.md`, `llms.txt`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `scripts/build_evidence_page.py` (`docs/evidence.html`), the FAQ answers, `claude-ai/instructions.tr.md` (intro/principle lines only; rule blocks untouched), and the GitHub repository About description (`gh repo edit`).
+- **Generated example gallery (`docs/gallery.html`, 203,270 B):** deterministic static HTML built by `scripts/build_gallery_page.py` from `evals/routing/evals.json` (inline CSS, no external requests, works without JS, optional vanilla-JS filter + desktop auto-expand; cards collapsed by default on mobile). Shows a computed summary strip (78 goldens: 29 FR / 22 AG / 4 OC / 21 CL, 2 Step-0 `Clarify`, 16 gate cases), jump links, per-card `id`, prompt (collapsed in `<details>` when > 220 chars), monospace golden output with the `✅ RECOMMENDED AI` line highlighted, and `tests_rule` as "What this tests". Wired `--check` into `.github/workflows/checks.yml`, linked from `docs/index.html`, `README.md`, `README.tr.md`, `llms.txt` and `docs/sitemap.xml`, and asserted `card_count == eval_count` in both `build_gallery_page.py --check` and `check_readme_facts.py`.
+- **Visual QA & PII scan:** scanned all 78 eval prompts (0 emails, 0 URLs, 0 real company/person names — synthetic prompts only); Playwright + headless Edge at 1440×900 and 390×844 (light/dark) on `index.html`, `evidence.html` and `gallery.html` passed with 0 horizontal overflow, 16 px body, ≥ 44 px nav tap targets, 0 console errors and `docs/assets/contrast.py` 0 failures.
+
+---
+
 ## iteration-68 (17 Dec 2026): Rule E12 (`Fable 5.2` effort ceiling `high`) + badge-discrimination study
 
 - **New Rule E12 (`skill/SKILL.md` Step 5):** `Fable 5.2` writes `high`, never `xhigh` (AA v5.0.2 `high` **61.87** at `USD 9.08`/task, `15.2` min vs `xhigh` **62.22** at `USD 14.83`/task, `24.9` min: **+0.34** with no published interval and **+63%** cost, so the next rung sits inside the band; `Opus 5.5` **51.79** vs **57.52** keeps `xhigh`; `max` only through **M1**).

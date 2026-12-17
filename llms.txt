@@ -4,7 +4,7 @@
 
 ## Start
 
-- [Landing page](https://enzoo808.github.io/model-effort-router/): install command, demo, three arms, decision diagram, examples, evidence and FAQ.
+- [Landing page](https://enzoo808.github.io/model-effort-router/): install command, demo, four arm lines, decision diagram, examples, evidence and FAQ.
 - [README](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): what it is, quick start, install, FAQ, model pool and worked examples.
 - [Install in Claude Code](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): one-liner, clone, plugin and per-project routes, plus update and uninstall.
 - [Install in claude.ai](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): turn on code execution, then upload the latest model-secici.zip as a custom skill.
@@ -17,7 +17,8 @@
 - [How it decides (raw Markdown)](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/docs/how-it-works.md): source of the page above.
 - [SKILL.md](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/SKILL.md): the routing rules, single source of truth.
 - [Model pool and tiers](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): six Claude models, 26 rated OpenCode Go models, Gemini 4 Neon / Carbon / Hydrogen.
-- [Worked examples](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): tasks with Claude, Antigravity and OpenCode picks and the badge.
+- [Worked examples](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): tasks with Claude, Antigravity, OpenCode and OpenCode Free picks and the badge.
+- [Example gallery](https://enzoo808.github.io/model-effort-router/gallery.html): all 78 deterministic regression goldens from evals/routing/evals.json with summary counts and arm/gate filters.
 
 ## Evidence and history
 

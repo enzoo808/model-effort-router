@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero.svg">
-  <img src="docs/assets/hero-light.svg" alt="model-effort-router — Claude, Antigravity ve OpenCode Go için göreve en uygun model ve efor, tek RECOMMENDED AI rozetiyle. Yönlendirir; çalıştırmaz." width="100%">
+  <img src="docs/assets/hero-light.svg" alt="model-effort-router — Claude, Antigravity, OpenCode Go ve OpenCode Free için göreve en uygun model ve efor, tek RECOMMENDED AI rozetiyle. Yönlendirir; çalıştırmaz." width="100%">
 </picture>
 
 <br>
@@ -15,13 +15,13 @@
 [![Policy](https://img.shields.io/badge/politika-iteration--68-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-78-8b949e?style=flat-square)](#doğrulama)
 
-**[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
+**[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
 
 </div>
 
 # Bir görev yapıştır. Çalıştıracağın modeli ve eforu al.
 
-**Claude**, **Antigravity** (Google AI Pro, izin verildiğinde) *ve* **OpenCode Go** planın için — hangisini kullanacağınla birlikte. Görevi asla çalıştırmaz; yalnızca yönlendirir.
+**Claude**, **Antigravity** (Google AI Pro, izin verildiğinde), **OpenCode Go** planın *ve* **OpenCode Free** (Zen) için — hangisini kullanacağınla birlikte. Görevi asla çalıştırmaz; yalnızca yönlendirir.
 
 `model-effort-router`, görevini puanlayan, bağımsız benchmark'larla karşılaştıran ve beş satırda cevap veren bir Claude skill'idir: bir Claude modeli ve efor, bir Antigravity Gemini 4 modeli ve basamağı, sıralı iki OpenCode Go seçimi, bir `OpenCode Free:` seçimi (eğitimde kullanılmayan kanıtlanmış Zen ücretsiz ikizi, Kural FR2) ve bir `Evidence:` cümlesi — artı *bu* görev için en iyi çalışan satıra tam olarak bir `✅ RECOMMENDED AI` rozeti. Refleksle en büyük modeli seçmek, gerçekte tükenen şeyi yakar — **Claude'un 5 saatlik penceresi** ve **OpenCode Go'nun tek ortak aylık kotası** — bu yüzden her kolun içinde görevin yetenek sınırında kalan en düşük kotayı harcayan model × eforu seçer. Çıktısı İngilizcedir ve her dildeki promptu yönlendirir.
 
@@ -60,9 +60,9 @@ Sonra **yeni** bir Claude Code oturumu aç ve sor:
 
 ## Ne elde edersin
 
-| Claude | Antigravity | OpenCode Go |
+| Claude | Antigravity | OpenCode Go ve Free |
 |---|---|---|
-| **Bir model × efor**, Claude'un 5 saatlik penceresi içinde. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Uygun salt-okuma keşif görevlerinde `· subagents: Haiku 5.5 medium` ekler (Kural SUB1). | **Bir Gemini 4 modeli ve seçici basamağı** (Neon, Carbon veya Hydrogen); her zaman kolun en iyi seçimi. `opusplan` görevlerinde `· Orchestrator: planner Neon high, executor Hydrogen high` ekler (Kural SUB3). Kapılar satırı `— not recommended: <reason>` ile bitirir. | **Sıralı iki seçim** `#1` ve `#2`; her biri OpenCode'un gerçekten sunduğu bir eforla. Ücretli modeller **tek** kotayı paylaşır; premium modeller yalnızca yükseltmedir. `#1` hata verir veya yüklenirse `#2`'yi kullan. |
+| **Bir model × efor**, Claude'un 5 saatlik penceresi içinde. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Uygun salt-okuma keşif görevlerinde `· subagents: Haiku 5.5 medium` ekler (Kural SUB1). | **Bir Gemini 4 modeli ve seçici basamağı** (Neon, Carbon veya Hydrogen); her zaman kolun en iyi seçimi. `opusplan` görevlerinde `· Orchestrator: planner Neon high, executor Hydrogen high` ekler (Kural SUB3). Kapılar satırı `— not recommended: <reason>` ile bitirir. | **Sıralı iki Go seçimi** `#1` ve `#2` (ortak kota; premium modeller yalnızca yükseltmedir) artı bir `OpenCode Free:` Zen ikizi (Kural FR2); her biri OpenCode'un gerçekten sunduğu bir eforla. `#1` hata verir veya yüklenirse `#2`'yi kullan. |
 
 **Rozet hesaplanır, tahmin edilmez.** Claude satırı, Antigravity satırı, OpenCode `#1` ve OpenCode Free (`FR`, Kural FR2), görevin kendi benchmark'larında her satırın çalıştığı basamakta karşılaştırılır (Kural CF1): temiz bir öncülük için her rakibe karşı performans ≥ 1.05× ve en az iki uyuşan ankraj (hiçbiri karşıt değil) gerekir; tek başına karşısız bir ankraj yalnızca `R = 3`'te karar verir (`low-confidence`); diğer her eşitlik sabit sırayı izler: OpenCode Free, OpenCode, Antigravity, Claude — asla fiyata göre değil. **Varsayılan olarak prompt eğitimi yok**: yönlendirici promptlar üzerinde eğitim yapan modelleri asla üretmez (Go eğitim uç noktalarını varsayılan olarak engeller; iki FR2 ücretsiz ikizi `opencode/deepseek-v4.1-flash-free` ve `opencode/muse-ember-1.1-free` eğitimde kullanılmaz) ve Antigravity veri-kullanımı çıkış notunu korur. **Risk, insan denetimini yükseltir, model katmanını değil.** API anahtarı, Python veya Node gerekmez — skill bir metin ve JSON dosyaları klasörüdür.
 
@@ -72,8 +72,8 @@ Sonra **yeni** bir Claude Code oturumu aç ve sor:
 
 | | Tipik "model seçici" | **model-effort-router** |
 |---|---|---|
-| **Kapsam** | Tek sağlayıcı, bir model adı | **Üç kol**, bir model **ve efor düzeyi**, yan yana |
-| **Çıktı** | "En güçlü modeli kullan" | Claude seçimi + Antigravity seçimi + kendi eforlarıyla sıralı iki OpenCode seçimi + **tek** öneri |
+| **Kapsam** | Tek sağlayıcı, bir model adı | **Dört kol satırı** (Claude, Antigravity, OpenCode Go, OpenCode Free), model **ve efor düzeyi**, yan yana |
+| **Çıktı** | "En güçlü modeli kullan" | Claude seçimi + Antigravity seçimi + kendi eforlarıyla sıralı iki OpenCode Go seçimi + OpenCode Free ikizi + **tek** öneri |
 | **Temel** | His, liderlik tablosu sırası | **Göreve bağlı kanıt**, önce karşılaştırılabilirlik kontrolü |
 | **Maliyet modeli** | "Ucuz olan iyidir" | 5 saatlik pencere ve **Go'nun ortak kotası** |
 | **Risk** | Korkutucu işe daha büyük model | **Risk, insan denetimini yükseltir, model katmanını değil** — daha pahalı model değil, inceleme notu alırsın |
@@ -164,7 +164,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 ## Örnekler
 
-`evals/routing/evals.json` içinden beş gerçek altın örnek; metin birebir. Çıktı İngilizcedir; promptlar her dilde olabilir.
+`evals/routing/evals.json` içinden beş gerçek altın örnek; metin birebir. Çıktı İngilizcedir; promptlar her dilde olabilir. Tüm 78 altın örneği [örnek galerisinde](https://enzoo808.github.io/model-effort-router/gallery.html) incele.
 
 <details>
 <summary><b>eval x1 — Omniscience eşitliği; rozet OpenCode Free'ye gider</b></summary>
@@ -417,6 +417,7 @@ python scripts/derive_goldens.py --check # her altının rozeti, Antigravity sat
 python scripts/check_examples.py         # her işlenmiş örnek altınıyla uyuşur
 python scripts/check_readme_facts.py     # sayılar, havuz boyutu, iteration, katman tabloları ve hero/social rakamları veriyle eşleşir
 python scripts/build_evidence_page.py --check  # docs/evidence.html opencode-evidence.json ve türetme betikleriyle eşleşir
+python scripts/build_gallery_page.py --check   # docs/gallery.html evals/routing/evals.json ile eşleşir
 python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe aynada (claude-ai/) taşınır veya beyan edilir
 ```
 
@@ -442,7 +443,7 @@ Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her 
 <details>
 <summary><b>model-effort-router nedir?</b></summary>
 <br>
-Görevi puanlayan, bağımsız benchmark'ları kontrol eden ve bir Claude modeli × eforu, bir Antigravity Gemini 4 modeli ve basamağı, sıralı iki OpenCode Go seçimi döndüren — sonra bir ekosistemi ✅ RECOMMENDED AI olarak işaretleyen bir Claude skill'idir. Görevi asla çalıştırmaz.
+Görevi puanlayan, bağımsız benchmark'ları kontrol eden ve beş satırda cevap veren bir Claude skill'idir: bir Claude modeli × eforu, bir Antigravity Gemini 4 modeli ve basamağı, sıralı iki OpenCode Go seçimi, bir `OpenCode Free:` Zen ikizi (Kural FR2) ve bir `Evidence:` cümlesi — sonra bir ekosistemi ✅ RECOMMENDED AI olarak işaretler. Görevi asla çalıştırmaz.
 </details>
 
 <details>
@@ -521,6 +522,6 @@ MIT — bkz. [LICENSE](LICENSE).
 <div align="center">
 <br>
 
-*Üç AI aboneliğini yeteneğe göre yönlendirir ve her birinin limitlerini korur.*
+*Claude, Antigravity, OpenCode Go ve OpenCode Free arasında yeteneğe göre yönlendirir ve her aboneliğin limitlerini korur.*
 
 </div>

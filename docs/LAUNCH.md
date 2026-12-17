@@ -21,8 +21,8 @@ bilingual", which is a small credibility signal, not a barrier.
 - [ ] `git config user.name` / `user.email` are the identity you want on commits
 - [ ] README renders correctly on GitHub (tables, the code blocks)
 - [ ] Social preview image set (Settings → General → Social preview) — even a
-      plain card with the four-line output example converts well
-- [ ] A 10-second asciinema/GIF of `/model-secici <task>` → four-line output,
+      plain card with the five-line output example converts well
+- [ ] A 10-second asciinema/GIF of `/model-secici <task>` → five-line output,
       embedded near the top of the README
 - [ ] `evals` run is green and the iteration folder is committed
 - [ ] One "good first issue" open (e.g. "English port of SKILL.md §X")
@@ -31,7 +31,7 @@ bilingual", which is a small credibility signal, not a barrier.
 ## GitHub repo settings
 
 **Description:**
-> Routes a prompt to the best-fit model and effort on Claude, Antigravity (Google AI Pro) and OpenCode Go: four-line answer, a capability-first RECOMMENDED AI badge, and optional subagent/Orchestrator hints, checked against independent benchmarks. It only routes; it never runs your task. Claude Code and claude.ai skill.
+> Routes a prompt to the best-fit model and effort on Claude, Antigravity (Google AI Pro), OpenCode Go and OpenCode Free: five-line answer, a capability-first RECOMMENDED AI badge, and optional subagent/Orchestrator hints, checked against independent benchmarks. It only routes; it never runs your task. Claude Code and claude.ai skill.
 
 **Topics:** `ai-agent` `ai-agents` `anthropic` `claude` `claude-code` `developer-tools` `llm` `model-routing`
 `prompt-engineering` `opencode` `skill` `skill-md` `skills` `antigravity` `benchmarks` `gemini`
@@ -54,7 +54,7 @@ buried.
 > I kept reflexively running everything on the most expensive model, so I wrote
 > a decision procedure that scores a task on four axes — risk, depth, breadth,
 > context — and outputs which model and effort level to use on Claude,
-> Antigravity and OpenCode Go, plus a capability-first ✅ RECOMMENDED AI badge
+> Antigravity, OpenCode Go and OpenCode Free, plus a capability-first ✅ RECOMMENDED AI badge
 > decided on the task's own benchmarks. It doesn't run the task, it just routes it.
 >
 > The interesting design choice: risk *doesn't* raise the model tier, only the
@@ -71,7 +71,7 @@ buried.
 Then a first comment from you with the concrete "here's what it does" example and
 the honest limitations (English skill body with a Turkish README mirror, model-name/price data has a shelf
 life, no open model has verified biology / offensive-security / computer-use evidence so the OpenCode arm punts to Claude there;
-AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a clean lead needs ≥ 1.05× every rival on at least two agreeing anchors, a single unopposed anchor decides only at `R = 3` (`low-confidence`), at `D = 3` Rule TL1 bars arms below best / 1.5, and any tie goes OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
+AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a clean lead needs ≥ 1.05× every rival on at least two agreeing anchors, a single unopposed anchor decides only at `R = 3` (`low-confidence`), at `D = 3` Rule TL1 bars arms below best / 1.5, and any tie goes OpenCode Free, OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
 
 ## r/ClaudeAI (and cross-post to r/LocalLLaMA, r/OpenAI)
 
@@ -79,13 +79,13 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 `I built a skill that tells you which model + effort to use for a task (Claude + OpenCode Go + Gemini)`
 
 **Body:**
-> Short version: paste a task, it replies with four lines —
-> `Claude: Sonnet 5.5 · effort: xhigh` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high` / `OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high` / `Evidence: …` — and doesn't
+> Short version: paste a task, it replies with five lines —
+> `Claude: Sonnet 5.5 · effort: xhigh` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high` / `OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high` / `OpenCode Free: Muse Ember 1.1 Free · effort: max` / `Evidence: …` — and doesn't
 > run anything.
 >
 > It's built around one idea: the common mistake is reaching for the biggest
 > model by reflex. It scores risk/depth/breadth/context, compares the best-fit
-> model for the prompt on each arm — Claude, Antigravity, OpenCode Go — on
+> model for the prompt on each arm — Claude, Antigravity, OpenCode Go, OpenCode Free — on
 > independent benchmarks, and inside each arm picks the lowest-quota model ×
 > effort that stays on the task's capability frontier. The ✅ RECOMMENDED AI
 > badge goes to the line whose model works best for the prompt on the task's
@@ -102,9 +102,9 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 
 1. The common mistake is reaching for the biggest model by reflex.
    I built a router that picks the best-fit model + effort for the prompt instead. 🧵
-2. Paste a task → it tells you the fit model + effort for Claude, Antigravity
-   and OpenCode Go, plus the ✅ RECOMMENDED AI badge on the task's own benchmarks. It doesn't run the task.
-   [GIF of the four-line output]
+2. Paste a task → it tells you the fit model + effort for Claude, Antigravity,
+   OpenCode Go and OpenCode Free, plus the ✅ RECOMMENDED AI badge on the task's own benchmarks. It doesn't run the task.
+   [GIF of the five-line output]
 3. Design choice I'm happiest with: risk raises the *human-review note*, not the
    model tier. Forcing risky work onto the flagship and walking it back is what
    made v1 collapse every prompt onto the same 2 models.
