@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
-  <title id="t">model-effort-router — best-fit model and effort on three arms</title>
-  <desc id="d">model-effort-router hero: one prompt in, three arm lines out (Claude Sonnet 5.5 xhigh; Antigravity Gemini 4 Hydrogen high with the RECOMMENDED AI badge; OpenCode #1 Muse Ember 1.1 max, #2 DeepSeek V4.1 Flash max). It routes, it does not run. Chips: 78 regression evals, 26 rated models, policy iteration-65.</desc>
+  <title id="t">model-effort-router — best-fit model and effort on four arm lines</title>
+  <desc id="d">model-effort-router hero: one prompt in, four arm lines out (Claude Sonnet 5.5 xhigh; Antigravity Gemini 4 Hydrogen high with the RECOMMENDED AI badge; OpenCode #1 Muse Ember 1.1 max, #2 DeepSeek V4.1 Flash max; OpenCode Free Muse Ember 1.1 Free max). It routes, it does not run. Chips: 78 regression evals, 26 rated models, policy iteration-67.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -17,9 +17,9 @@
     .bg { fill: #ffffff; }
     </style></defs>
   <rect x="0.5" y="0.5" width="1199" height="379" rx="20" class="bg border" stroke-width="1.2"/>
-  <text x="56" y="54" font-size="12.5" letter-spacing="1.8" class="muted">CLAUDE CODE · CLAUDE.AI · ANTIGRAVITY · OPENCODE GO</text>
+  <text x="56" y="54" font-size="12.5" letter-spacing="1.8" class="muted">CLAUDE CODE · CLAUDE.AI · ANTIGRAVITY · OPENCODE GO &amp; FREE</text>
   <text x="56" y="112" font-size="46" font-weight="700" letter-spacing="-1.2">model<tspan class="blue">-</tspan>effort<tspan class="blue">-</tspan>router</text>
-  <text x="56" y="150" font-size="18.5">Paste a task. Get the <tspan font-weight="700">best-fit model and effort</tspan> on three arms —</text>
+  <text x="56" y="150" font-size="18.5">Paste a task. Get the <tspan font-weight="700">best-fit model and effort</tspan> on four arm lines —</text>
   <text x="56" y="177" font-size="18.5">and one badge for the model that works best for that task.</text>
   <rect x="56" y="202" width="193" height="32" rx="16.0" class="surface border" stroke-width="1.2"/>
   <text x="152.5" y="222.6" text-anchor="middle" font-size="13" class="muted">78 regression evals</text>
@@ -28,26 +28,29 @@
   <text x="336.0" y="222.6" text-anchor="middle" font-size="13" class="muted">26 rated models</text>
 
   <rect x="423" y="202" width="178" height="32" rx="16.0" class="surface border" stroke-width="1.2"/>
-  <text x="512.0" y="222.6" text-anchor="middle" font-size="13" class="muted">policy iteration-65</text>
+  <text x="512.0" y="222.6" text-anchor="middle" font-size="13" class="muted">policy iteration-67</text>
 
   <text x="56" y="272" font-size="15" class="muted">Routes only — never runs your task.</text>
   <text x="56" y="300" font-size="15" class="muted">Claude Code &amp; claude.ai skill · MIT · independent benchmarks only.</text>
-  <rect x="690" y="36" width="462" height="308" rx="14" class="surface border" stroke-width="1.2"/>
-  <text x="716" y="66" font-size="11.5" letter-spacing="1.4" class="muted">ONE PROMPT IN</text>
-  <text x="716" y="92" font-size="15.5">Refactor the payment module across 40 files…</text>
-  <line x1="716" y1="110" x2="1126" y2="110" class="border" stroke-width="1"/>
-  <circle cx="722" cy="132" r="4.5" class="claude"/>
-  <text x="736" y="136" font-size="12.5" class="muted">Claude</text>
-  <text x="716" y="160" font-size="14.5" class="mono"><tspan class="claude" font-weight="700">Sonnet 5.5</tspan> · effort: xhigh</text>
-  <circle cx="722" cy="186" r="4.5" class="amber"/>
-  <text x="736" y="190" font-size="12.5" class="muted">Antigravity</text>
-  <rect x="960" y="173" width="166" height="24" rx="12.0" class="badge-bg"/>
-  <text x="1043.0" y="189.0" text-anchor="middle" font-size="11.5" font-weight="700" class="badge-text">✓ RECOMMENDED AI</text>
+  <rect x="690" y="24" width="462" height="332" rx="14" class="surface border" stroke-width="1.2"/>
+  <text x="716" y="50" font-size="11.5" letter-spacing="1.4" class="muted">ONE PROMPT IN</text>
+  <text x="716" y="74" font-size="15.5">Refactor the payment module across 40 files…</text>
+  <line x1="716" y1="88" x2="1126" y2="88" class="border" stroke-width="1"/>
+  <circle cx="722" cy="108" r="4.5" class="claude"/>
+  <text x="736" y="112" font-size="12.5" class="muted">Claude</text>
+  <text x="716" y="133" font-size="14" class="mono"><tspan class="claude" font-weight="700">Sonnet 5.5</tspan> · effort: xhigh</text>
+  <circle cx="722" cy="157" r="4.5" class="amber"/>
+  <text x="736" y="161" font-size="12.5" class="muted">Antigravity</text>
+  <rect x="960" y="145" width="166" height="23" rx="11.5" class="badge-bg"/>
+  <text x="1043.0" y="160.5" text-anchor="middle" font-size="11.5" font-weight="700" class="badge-text">✓ RECOMMENDED AI</text>
 
-  <text x="716" y="214" font-size="14.5" class="mono"><tspan class="amber" font-weight="700">Gemini 4 Hydrogen</tspan> · effort: high</text>
-  <circle cx="722" cy="240" r="4.5" class="green"/>
-  <text x="736" y="244" font-size="12.5" class="muted">OpenCode</text>
-  <text x="716" y="268" font-size="14.5" class="mono"><tspan class="green" font-weight="700">#1 Muse Ember 1.1</tspan> · effort: max</text>
-  <text x="716" y="290" font-size="14.5" class="mono"><tspan class="green" font-weight="700">#2 DeepSeek V4.1 Flash</tspan> · effort: max</text>
-  <text x="716" y="322" font-size="13.5" class="blue">It routes. It doesn't run.</text>
+  <text x="716" y="182" font-size="14" class="mono"><tspan class="amber" font-weight="700">Gemini 4 Hydrogen</tspan> · effort: high</text>
+  <circle cx="722" cy="206" r="4.5" class="green"/>
+  <text x="736" y="210" font-size="12.5" class="muted">OpenCode</text>
+  <text x="716" y="231" font-size="14" class="mono"><tspan class="green" font-weight="700">#1 Muse Ember 1.1</tspan> · effort: max</text>
+  <text x="716" y="250" font-size="14" class="mono"><tspan class="green" font-weight="700">#2 DeepSeek V4.1 Flash</tspan> · effort: max</text>
+  <circle cx="722" cy="274" r="4.5" class="blue"/>
+  <text x="736" y="278" font-size="12.5" class="muted">OpenCode Free</text>
+  <text x="716" y="299" font-size="14" class="mono"><tspan class="blue" font-weight="700">Muse Ember 1.1 Free</tspan> · effort: max</text>
+  <text x="716" y="335" font-size="13.5" class="blue">It routes. It doesn't run.</text>
 </svg>

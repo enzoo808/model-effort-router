@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620" role="img" aria-labelledby="t d">
   <title id="t">How the badge is decided: task to R/D/W/C to arm lines to CF1 to badge or tie to OUT1</title>
-  <desc id="d">Flow diagram: your task -&gt; score R, D, W, C each 0-3 -&gt; three arm lines (Claude, Antigravity, OpenCode) -&gt; Rule CF1 compares the three lines on the task's own anchors (clean lead &gt;= 1.05x on &gt;=2 agreeing anchors, single anchor only at R=3, else tie by fixed order OpenCode, Antigravity, Claude; TL1 bars D=3 arms below best/1.5) -&gt; badge or tie -&gt; Rule OUT1: one answer block only, four lines, one badge, extras only when they apply, nothing before or after.</desc>
+  <desc id="d">Flow diagram: your task -&gt; score R, D, W, C each 0-3 -&gt; four arm lines (Claude, Antigravity, OpenCode, OpenCode Free) -&gt; Rule CF1 compares the four lines on the task's own anchors (clean lead &gt;= 1.05x on &gt;=2 agreeing anchors, single anchor only at R=3, else tie by fixed order OpenCode Free, OpenCode, Antigravity, Claude; TL1 bars D=3 arms below best/1.5) -&gt; badge or tie -&gt; Rule OUT1: one answer block only, five lines, one badge, extras only when they apply, nothing before or after.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #e6edf3; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -17,55 +17,57 @@
     .bg { fill: #0d1117; }
     </style></defs>
 <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8b949e"/></marker></defs>
-  <rect x="0.5" y="0.5" width="1099" height="599" rx="16" class="bg border" stroke-width="1.2"/>
+  <rect x="0.5" y="0.5" width="1099" height="619" rx="16" class="bg border" stroke-width="1.2"/>
   <text x="40" y="46" font-size="24" font-weight="700">How the badge is decided</text>
   <text x="40" y="72" font-size="14" class="muted">From the README “How it decides” — full gates and rules in docs/how-it-works.md.</text>
-  <rect x="40" y="92" width="190" height="116" rx="12" class="surface border" stroke-width="1.2"/>
+  <rect x="40" y="92" width="190" height="136" rx="12" class="surface border" stroke-width="1.2"/>
   <text x="56" y="122" font-size="16" font-weight="700">Your task</text>
-  <text x="56" y="148" font-size="13" class="muted">Step 0 quality gate</text>
-  <text x="56" y="170" font-size="13" class="muted">vague → one Clarify: line</text>
-  <text x="56" y="191" font-size="13" class="muted">clear → score it</text>
-  <rect x="270" y="92" width="300" height="116" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="56" y="152" font-size="13" class="muted">Step 0 quality gate</text>
+  <text x="56" y="176" font-size="13" class="muted">vague → one Clarify: line</text>
+  <text x="56" y="200" font-size="13" class="muted">clear → score it</text>
+  <rect x="270" y="92" width="300" height="136" rx="12" class="surface border" stroke-width="1.2"/>
   <text x="288" y="122" font-size="16" font-weight="700">Score the task — R · D · W · C</text>
-  <text x="288" y="150" font-size="13.5"><tspan font-weight="700" class="blue">R</tspan>  Risk  0–3</text>
-  <text x="426" y="150" font-size="13.5"><tspan font-weight="700" class="blue">D</tspan>  Depth  0–3</text>
-  <text x="288" y="178" font-size="13.5"><tspan font-weight="700" class="blue">W</tspan>  Width  0–3</text>
-  <text x="426" y="178" font-size="13.5"><tspan font-weight="700" class="blue">C</tspan>  Context  0–3</text>
-  <rect x="610" y="92" width="450" height="116" rx="12" class="surface border" stroke-width="1.2"/>
-  <text x="628" y="122" font-size="16" font-weight="700">Three arm lines (Step 4)</text>
-  <circle cx="634" cy="144" r="4" class="claude"/>
-  <text x="646" y="148" font-size="13"><tspan font-weight="700" class="claude">Claude</tspan>  <tspan class="muted">model × effort (+ optional · subagents:)</tspan></text>
-  <circle cx="634" cy="165" r="4" class="amber"/>
-  <text x="646" y="169" font-size="13"><tspan font-weight="700" class="amber">Antigravity</tspan>  <tspan class="muted">Gemini 4 model × rung (+ optional · Orchestrator:)</tspan></text>
-  <circle cx="634" cy="186" r="4" class="green"/>
-  <text x="646" y="190" font-size="13"><tspan font-weight="700" class="green">OpenCode</tspan>  <tspan class="muted">two ordered picks #1 / #2, each with its effort</tspan></text>
-  <line x1="238" y1="150.0" x2="260" y2="150.0" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
-  <line x1="578" y1="150.0" x2="600" y2="150.0" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
-  <line x1="835" y1="208" x2="835" y2="238" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
-  <rect x="40" y="248" width="1020" height="172" rx="12" class="surface border" stroke-width="1.2"/>
-  <text x="60" y="280" font-size="17" font-weight="700">Compare the three lines on the task’s own anchors — Rule CF1 (Step 6)</text>
-  <circle cx="66" cy="303.5" r="2.6" class="blue"/>
-  <text x="78" y="308" font-size="13.5">Clean lead: perf ≥ 1.05× every rival on at least two agreeing anchors, none opposing.</text>
-  <circle cx="66" cy="322.5" r="2.6" class="blue"/>
-  <text x="78" y="327" font-size="13.5">A single unopposed anchor decides only at R = 3 (low-confidence, †).</text>
-  <circle cx="66" cy="341.5" r="2.6" class="blue"/>
-  <text x="78" y="346" font-size="13.5">Otherwise tie → fixed order OpenCode, Antigravity, Claude. Never by price.</text>
-  <circle cx="66" cy="360.5" r="2.6" class="blue"/>
-  <text x="78" y="365" font-size="13.5">At D = 3, Rule TL1 bars any rated arm below best / 1.5 from a tie or fixed-order badge.</text>
-  <circle cx="66" cy="379.5" r="2.6" class="blue"/>
-  <text x="78" y="384" font-size="13.5">A limit you state (“my quota is used up”) removes that arm from the comparison.</text>
-  <circle cx="66" cy="398.5" r="2.6" class="blue"/>
-  <text x="78" y="403" font-size="13.5">The subagent / Orchestrator hints never affect perf, ties, the badge or Evidence: (SUB4).</text>
-  <line x1="550" y1="420" x2="550" y2="446" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
-  <rect x="40" y="456" width="360" height="84" rx="12" class="surface border" stroke-width="1.2"/>
-  <rect x="60" y="472" width="170" height="26" rx="13.0" class="badge-bg"/>
-  <text x="145.0" y="489.2" text-anchor="middle" font-size="12" font-weight="700" class="badge-text">✓ RECOMMENDED AI</text>
+  <text x="288" y="156" font-size="13.5"><tspan font-weight="700" class="blue">R</tspan>  Risk  0–3</text>
+  <text x="426" y="156" font-size="13.5"><tspan font-weight="700" class="blue">D</tspan>  Depth  0–3</text>
+  <text x="288" y="188" font-size="13.5"><tspan font-weight="700" class="blue">W</tspan>  Width  0–3</text>
+  <text x="426" y="188" font-size="13.5"><tspan font-weight="700" class="blue">C</tspan>  Context  0–3</text>
+  <rect x="610" y="92" width="450" height="136" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="628" y="120" font-size="16" font-weight="700">Four arm lines (Step 4)</text>
+  <circle cx="634" cy="140" r="4" class="claude"/>
+  <text x="646" y="144" font-size="13"><tspan font-weight="700" class="claude">Claude</tspan>  <tspan class="muted">model × effort (+ optional · subagents:)</tspan></text>
+  <circle cx="634" cy="161" r="4" class="amber"/>
+  <text x="646" y="165" font-size="13"><tspan font-weight="700" class="amber">Antigravity</tspan>  <tspan class="muted">Gemini 4 model × rung (+ optional · Orchestrator:)</tspan></text>
+  <circle cx="634" cy="182" r="4" class="green"/>
+  <text x="646" y="186" font-size="13"><tspan font-weight="700" class="green">OpenCode</tspan>  <tspan class="muted">two ordered picks #1 / #2, each with its effort</tspan></text>
+  <circle cx="634" cy="203" r="4" class="blue"/>
+  <text x="646" y="207" font-size="13"><tspan font-weight="700" class="blue">OpenCode Free</tspan>  <tspan class="muted">Zen free twin (DeepSeek or Ember) × effort (FR2)</tspan></text>
+  <line x1="238" y1="160.0" x2="260" y2="160.0" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="578" y1="160.0" x2="600" y2="160.0" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="835" y1="228" x2="835" y2="258" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
+  <rect x="40" y="268" width="1020" height="172" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="60" y="300" font-size="17" font-weight="700">Compare the four lines on the task’s own anchors — Rule CF1 (Step 6)</text>
+  <circle cx="66" cy="323.5" r="2.6" class="blue"/>
+  <text x="78" y="328" font-size="13.5">Clean lead: perf ≥ 1.05× every rival on at least two agreeing anchors, none opposing.</text>
+  <circle cx="66" cy="342.5" r="2.6" class="blue"/>
+  <text x="78" y="347" font-size="13.5">A single unopposed anchor decides only at R = 3 (low-confidence, †).</text>
+  <circle cx="66" cy="361.5" r="2.6" class="blue"/>
+  <text x="78" y="366" font-size="13.5">Otherwise tie → fixed order OpenCode Free, OpenCode, Antigravity, Claude. Never by price.</text>
+  <circle cx="66" cy="380.5" r="2.6" class="blue"/>
+  <text x="78" y="385" font-size="13.5">At D = 3, Rule TL1 bars any rated arm below best / 1.5 from a tie or fixed-order badge.</text>
+  <circle cx="66" cy="399.5" r="2.6" class="blue"/>
+  <text x="78" y="404" font-size="13.5">A limit you state (“my quota is used up”) removes that arm from the comparison.</text>
+  <circle cx="66" cy="418.5" r="2.6" class="blue"/>
+  <text x="78" y="423" font-size="13.5">The subagent / Orchestrator hints never affect perf, ties, the badge or Evidence: (SUB4).</text>
+  <line x1="550" y1="440" x2="550" y2="466" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
+  <rect x="40" y="476" width="360" height="84" rx="12" class="surface border" stroke-width="1.2"/>
+  <rect x="60" y="492" width="170" height="26" rx="13.0" class="badge-bg"/>
+  <text x="145.0" y="509.2" text-anchor="middle" font-size="12" font-weight="700" class="badge-text">✓ RECOMMENDED AI</text>
 
-  <text x="60" y="522" font-size="13.5"><tspan font-weight="700">Badge or tie</tspan> <tspan class="muted">· winning line or fixed-order pick</tspan></text>
-  <line x1="408" y1="498.0" x2="438" y2="498.0" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
-  <rect x="450" y="456" width="610" height="84" rx="12" class="surface border" stroke-width="1.2"/>
-  <text x="470" y="486" font-size="16" font-weight="700">OUT1 — answer block only</text>
-  <text x="470" y="510" font-size="13.5" class="muted">One code block: four lines, one badge, extras only when they apply.</text>
-  <text x="470" y="529" font-size="13.5" class="muted">Nothing before or after the block — no second recommendation, comment or question.</text>
-  <text x="40" y="572" font-size="13" class="muted">Rules referenced: CF1 · BD1 · TL1 · OUT1 · SUB1 / SUB3 / SUB4. Evidence rows and dates: skill/opencode-benchmarks.md.</text>
+  <text x="60" y="542" font-size="13.5"><tspan font-weight="700">Badge or tie</tspan> <tspan class="muted">· winning line or fixed-order pick</tspan></text>
+  <line x1="408" y1="518.0" x2="438" y2="518.0" class="border" stroke-width="1.6" marker-end="url(#ar)"/>
+  <rect x="450" y="476" width="610" height="84" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="470" y="506" font-size="16" font-weight="700">OUT1 — answer block only</text>
+  <text x="470" y="530" font-size="13.5" class="muted">One code block: five lines, one badge, extras only when they apply.</text>
+  <text x="470" y="549" font-size="13.5" class="muted">Nothing before or after the block — no second recommendation, comment or question.</text>
+  <text x="40" y="592" font-size="13" class="muted">Rules referenced: CF1 · BD1 · TL1 · FR2 · OUT1 · SUB1 / SUB3 / SUB4. Evidence rows and dates: skill/opencode-benchmarks.md.</text>
 </svg>

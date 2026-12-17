@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--66-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--67-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-78-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -23,7 +23,7 @@
 
 For **Claude**, **Antigravity** (Google AI Pro, when allowed) *and* your **OpenCode Go** plan — plus which to use. It never runs the task; it only routes it.
 
-`model-effort-router` is a Claude skill that scores your task, checks it against independent benchmarks, and replies in four lines: a Claude model and effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, and one `Evidence:` sentence — plus exactly one `✅ RECOMMENDED AI` badge for the line that works best for *this* prompt. Picking the biggest model by reflex burns what actually runs out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance** — so inside each arm it picks the lowest-quota model × effort that stays on the task's capability frontier. Its output is English and it routes prompts in any language.
+`model-effort-router` is a Claude skill that scores your task, checks it against independent benchmarks, and replies in five lines: a Claude model and effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, one `OpenCode Free:` pick (proven no-training Zen free twin, Rule FR2), and one `Evidence:` sentence — plus exactly one `✅ RECOMMENDED AI` badge for the line that works best for *this* prompt. Picking the biggest model by reflex burns what actually runs out — **Claude's 5-hour window** and **OpenCode Go's one shared monthly allowance** — so inside each arm it picks the lowest-quota model × effort that stays on the task's capability frontier. Its output is English and it routes prompts in any language.
 
 ## Quick start
 
@@ -63,7 +63,7 @@ Then open a **new** Claude Code session and ask:
 |---|---|---|
 | **One model × effort** inside the Claude 5-hour window. Haiku 5.5, Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2. Adds `· subagents: Haiku 5.5 medium` on qualifying read-only exploration tasks (Rule SUB1). | **One Gemini 4 model and picker rung** (Neon, Carbon or Hydrogen); the arm's best pick, always. Adds `· Orchestrator: planner Neon high, executor Hydrogen high` on `opusplan` tasks (Rule SUB3). Gates end the line `— not recommended: <reason>`. | **Two ordered picks** `#1` and `#2`, each with an effort OpenCode actually offers. Paid models share **one** allowance; premium models are escalation only. Use `#2` if `#1` errors or is overloaded. |
 
-**The badge is computed, not guessed.** The Claude line, the Antigravity line and OpenCode `#1` are compared on the task's own benchmarks at the rung each runs (Rule CF1): a clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at `R = 3` (`low-confidence`); any other tie goes by the fixed order OpenCode, Antigravity, Claude — never by price. **No prompt training by default**: the router never emits models that train on prompts (Go blocks training endpoints by default) and keeps the Antigravity data-use opt-out note. **Risk raises human oversight, not model tier.** No API key, no Python or Node — the skill is a folder of text and JSON files.
+**The badge is computed, not guessed.** The Claude line, the Antigravity line, OpenCode `#1` and OpenCode Free (`FR`, Rule FR2) are compared on the task's own benchmarks at the rung each runs (Rule CF1): a clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at `R = 3` (`low-confidence`); any other tie goes by the fixed order OpenCode Free, OpenCode, Antigravity, Claude — never by price. **No prompt training by default**: the router never emits models that train on prompts (Go blocks training endpoints by default; both FR2 free twins — `opencode/deepseek-v4.1-flash-free` and `opencode/muse-ember-1.1-free` — are documented as not trained on) and keeps the Antigravity data-use opt-out note. **Risk raises human oversight, not model tier.** No API key, no Python or Node — the skill is a folder of text and JSON files.
 
 <details>
 <summary><b>How it differs from a typical "model picker"</b></summary>
@@ -85,7 +85,7 @@ Then open a **new** Claude Code session and ask:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/demo.svg">
-  <img src="docs/assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short; both include their automatic Zen free-twin lines." width="860">
+  <img src="docs/assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short; both print all five lines plus their automatic Free lane line." width="860">
 </picture>
 
 </div>
@@ -94,7 +94,7 @@ Then open a **new** Claude Code session and ask:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-badge-decided.svg">
-  <img src="docs/assets/how-badge-decided-light.svg" alt="Flow diagram: your task → score R, D, W, C each 0–3 → three arm lines (Claude, Antigravity, OpenCode) → Rule CF1 compares the three lines on the task's own anchors (clean lead ≥ 1.05× on at least two agreeing anchors, single anchor only at R = 3, else tie by fixed order OpenCode, Antigravity, Claude; TL1 bars D = 3 arms below best / 1.5) → badge or tie → Rule OUT1: one answer block only, four lines, one badge, extras only when they apply, nothing before or after." width="100%">
+  <img src="docs/assets/how-badge-decided-light.svg" alt="Flow diagram: your task → score R, D, W, C each 0–3 → four arm lines (Claude, Antigravity, OpenCode, OpenCode Free) → Rule CF1 compares the four arm lines on the task's own anchors (clean lead ≥ 1.05× on at least two agreeing anchors, single anchor only at R = 3, else tie by fixed order OpenCode Free, OpenCode, Antigravity, Claude; TL1 bars D = 3 arms below best / 1.5) → badge or tie → Rule OUT1: one answer block only, five lines, one badge, extras only when they apply, nothing before or after." width="100%">
 </picture>
 
 Every task is scored on four axes, each 0–3:
@@ -110,10 +110,11 @@ The decision principle, in one sentence:
 
 > **Pick the best-fit model × effort for this prompt on each arm, compared on independent benchmarks; inside each arm, select the lowest-quota combination that stays on the task-specific capability frontier.** Prefer the stronger candidate when the task-relevant difference is meaningful; prefer the more quota-efficient one when capability sits inside a defensible equivalence band.
 
-- **Rule CF1 (capability-first badge):** clean lead = performance ≥ 1.05× every rival on ≥ 2 agreeing anchors rating both models, none opposing; otherwise a tie (fixed order OpenCode, Antigravity, Claude). A single unopposed anchor decides only at `R = 3` (`low-confidence`, `†`).
+- **Rule CF1 (capability-first badge):** clean lead = performance ≥ 1.05× every rival on ≥ 2 agreeing anchors rating both models, none opposing; otherwise a tie (fixed order OpenCode Free, OpenCode, Antigravity, Claude). A single unopposed anchor decides only at `R = 3` (`low-confidence`, `†`).
+- **Rule FR2 (OpenCode Free fifth line):** compares the two proven no-training Zen twins (`DeepSeek V4.1 Flash 1214 Free` 200k/32k, `Muse Ember 1.1 Free` 1M/270k) by VR1 perf/coverage with share ignored (ties < 1.5 → wider limits, Ember); enters CF1 as a fourth candidate (`FR`).
 - **Rule TL1 (trail guard):** at `D = 3` (any `R`), a rated candidate with `perf < best / 1.5` cannot take the badge through the fixed order or a single-anchor tie.
 - **Rule OUT1 (answer block only):** reply with the answer lines in **one** code block and nothing before or after it — no advice, second recommendation, translation, summary or question.
-- **Stated limits:** say "my Antigravity quota is used up" (or Claude, or Go) and that arm leaves the comparison.
+- **Stated limits:** say "my Antigravity quota is used up" (or Claude, or Go) and that arm leaves the comparison; a stated Go limit drops only paid `OpenCode` (zero-allowance `OpenCode Free` stays).
 - **Subagent / Orchestrator hints** (`· subagents: …`, `· Orchestrator: …`) are optional suffixes; Rule SUB4 bars them from affecting perf, ties, the badge or `Evidence:`.
 
 Step-by-step detail, with every gate and rule — Step 0 to Step 7: **[docs/how-it-works.md](docs/how-it-works.md)** (or the [Pages version](https://enzoo808.github.io/model-effort-router/how-it-works.html)).
@@ -122,15 +123,17 @@ Step-by-step detail, with every gate and rule — Step 0 to Step 7: **[docs/how-
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/answer-anatomy.svg">
-  <img src="docs/assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines for DeepSeek peak-hours pricing, the Muse Ember 1.1 Zen free twin and Subagents." width="100%">
+  <img src="docs/assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line, OpenCode line, OpenCode Free line with the RECOMMENDED AI badge (Muse Ember 1.1 Free max because 700 pages > 200k), Evidence line, and extras lines for DeepSeek peak-hours pricing, Free lane offer notice and Subagents." width="100%">
 </picture>
 
 ```text
-Claude:   Sonnet 5.5 · effort: xhigh
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
-OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
-Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); …
+Claude:        Sonnet 5.5 · effort: xhigh
+Antigravity:   ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+OpenCode:      #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence:      Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 | Line | What it tells you |
@@ -138,9 +141,10 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 | `Claude:` | The one Claude model and effort to use if you pick Claude — plus `· subagents: Haiku 5.5 medium` under Rule SUB1 when a read-only exploration phase qualifies (`Sonnet 5.5`/`Opus 5.5`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`). |
 | `Antigravity:` | One Gemini 4 model and picker rung (`Neon` / `Carbon` / `Hydrogen`), always — it only recommends, so the line never reads as if the prompt cannot run there. Appends `· Orchestrator: planner Neon high, executor Hydrogen high` on `opusplan` tasks (Rule SUB3). A gate adds `— not recommended: <reason>` and bars the badge; only Claude-only tools (TG1) print `use Claude`. Shipped with `AG-OPT: confirmed`. |
 | `OpenCode:` | **Two** Go models in order — `#1` the pick, `#2` the runner-up — each with the effort OpenCode actually offers (`low` / `high` / `max`, `xhigh`, or `default`). |
-| `✅ RECOMMENDED AI` | The ecosystem whose model works best for this prompt (Rule CF1). Exactly one badge; **every answer prints all four lines, then stops** (Rule OUT1). |
+| `OpenCode Free:` | **One** proven no-training Zen free twin (`DeepSeek V4.1 Flash 1214 Free` or `Muse Ember 1.1 Free`) with its effort (`low` at `D ≤ 1`, `max` at `D ≥ 2`) — or `none usable — <reason>` / `use Claude — same gate` (Rule FR2). Can take the badge when usable. |
+| `✅ RECOMMENDED AI` | The ecosystem whose model works best for this prompt (Rule CF1). Exactly one badge; **every answer prints all five lines, then stops** (Rule OUT1). |
 | `Evidence:` | One sentence naming the leading arm and benchmark(s), or the tie and fixed order. `low-confidence` = `R = 3` single unopposed anchor; `tie` = within 5%, unrated, or single-anchor/disagreeing at `R ≤ 2` (Rule TL1 filters at `D = 3` by `best / 1.5`; names any single-anchor leader in ≤ 12 words). |
-| *Extra lines* | Added only when they matter: a human-review note at high risk, DeepSeek's peak-hours pricing, `/fast` availability, an `Ultracode:` or `Subagents:` hint, data-policy warnings. |
+| *Extra lines* | Added only when they matter: a human-review note at high risk, DeepSeek's peak-hours pricing, `Free lane:` limited-time notice, `/fast` availability, an `Ultracode:` or `Subagents:` hint, data-policy warnings. |
 | `Clarify:` | Instead of everything above, when the prompt is too ambiguous to route. |
 
 > **If the Claude line ends in `· ultracode`**, the router adds an `Ultracode:` line. Start the prompt you then run in Claude Code with `ultracode:` to run *only that task* as a workflow; `/effort ultracode` would keep it on for the whole session and spend your limits faster. It appears only on jobs over 30 minutes where 100+ units each need judgement, or where three workloads feed each other.
@@ -162,7 +166,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language.
 
 <details>
-<summary><b>eval x1 — tie on Omniscience; badge goes to OpenCode</b></summary>
+<summary><b>eval x1 — tie on Omniscience; badge goes to OpenCode Free</b></summary>
 <br>
 
 **Prompt:** Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side
@@ -170,9 +174,10 @@ Five real goldens from `evals/routing/evals.json`, text verbatim. Output is Engl
 ```text
 Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
-Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode: #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
+Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination alone): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 </details>
@@ -187,9 +192,10 @@ Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero
 Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
-Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance); the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order gives Antigravity (Hydrogen high).
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance) and OpenCode Free cannot take the badge; Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so fixed order gives Antigravity (Hydrogen high).
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 </details>
@@ -204,8 +210,9 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
 Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: xhigh · ultracode
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: #1 GLM-5.3-Flash · effort: max · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: DeepSeek V4.1 Flash 1214 Free · effort: max
 Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.
 ```
 
@@ -221,9 +228,10 @@ Ultracode: start the prompt with "ultracode:" to run only this task as a workflo
 Claude: Sonnet 5.5 · effort: xhigh · subagents: Haiku 5.5 medium
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
-Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
 ```
 
@@ -240,9 +248,11 @@ Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
 ⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
 Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Hydrogen high
 OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
 Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 </details>
@@ -411,7 +421,7 @@ python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or 
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 78 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (17 Dec 2026, iteration-66):** Iteration-66 rewrites only the Rule E1 rationale on AA v5.0.2 (no routing change). Iteration-65 refreshes AA/Vals/Go/Google data and applies D1–D9: replaces the factual-recall name list with a **> 60% AA-Omniscience v1.1 hallucination** gate (gates Hy4 flash 92.4%, Hy4 89.1%, GPT 6 Luna 79.35%, DeepSeek V4.1 Flash 64.2%/61.2%, MiMo-V2.6-Pro 60.22% → `research-synthesis` right moves `Ember · GLM-5.3`); adds **Step 5** (proxy Arena Preview p50 0.79 on promo USD 60 → 76 tasks/mo) and **Hy4 flash** (USD 100 / p50 0.03 → 3,333 tasks/mo) as Tier B (26 rated models; **0** pairs, **0** badges); updates AG2 `D = 3` tie-break to **higher perf** inside the 1.05 band (**4** AG cells `Neon xhigh → Carbon high`, **0** badge cells, **20** goldens); updates DeepSeek 1214 Arena p50 USD 0.15 (`667 tasks/mo`, **1017** fallback on TB 4.0) and GPT 6 Luna AA v5 cost USD 0.20/task; adds the Google `gemini-4-argon` 15 Dec deprecation caveat and Muse Spark Go availability note; withdraws Rule 15 (`mimo-v2.6-flash-free` says "collect feedback" without a no-training clause; consolidated cold-run list in `evals/routing/results/iteration-65/coldrun-list.md`). Full history: [`CHANGELOG.md`](CHANGELOG.md).
+**Where it stands (17 Dec 2026, iteration-67):** Iteration-67 adds the fifth output line, **`OpenCode Free:`** (Rule **FR2**), naming one of the two proven no-training Zen free twins (`DeepSeek V4.1 Flash 1214 Free` 200k/32k or `Muse Ember 1.1 Free` 1M/270k; derived per row by `derive_opencode_rows.py` with VR1 perf/coverage and share ignored, ties < 1.5 → wider limits, Ember). `FR` enters CF1 as a fourth arm with tie order `FR › OC › AG › CL` (**15** of 40 badge cells change first arm; **29** of 78 evals now give the badge to `FR`; Step 7 Rule 10 drops the twin sentence, Rule 16 is withdrawn, Rule 17 adds the compact `Free lane:` auto line; paid `#1/#2` logic unchanged; cold-run list in `evals/routing/results/iteration-67/coldrun-list.md`, not run). Earlier: iteration-66 rewrote only Rule E1 on AA v5.0.2; iteration-65 added the >60% Omniscience v1.1 factual-recall gate, rated Step 5 and Hy4 flash (26 models) and switched AG2 `D = 3` tie-breaks to higher perf (**1017** fallback remains labelled where 1214 is unpublished). Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -449,7 +459,7 @@ No, it only routes — it prints the model and effort to use, and you run the ta
 <details>
 <summary><b>How is the ✅ RECOMMENDED AI badge decided?</b></summary>
 <br>
-Rule CF1 compares the Claude line, the Antigravity line and OpenCode `#1` on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode, then Antigravity, then Claude — except at `D = 3`, where Rule TL1 bars any rated arm with `perf < best / 1.5` from taking a tie or fixed-order badge. See [How it decides](#how-it-decides).
+Rule CF1 compares the Claude line, the Antigravity line, OpenCode `#1` and OpenCode Free (`FR`, Rule FR2) on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode Free, OpenCode, Antigravity, then Claude — except at `D = 3`, where Rule TL1 bars any rated arm with `perf < best / 1.5` from taking a tie or fixed-order badge. See [How it decides](#how-it-decides).
 </details>
 
 <details>
@@ -479,7 +489,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-65** (17 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-67** (17 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

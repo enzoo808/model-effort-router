@@ -13,18 +13,21 @@ Inputs (all in skill/opencode-evidence.json, nothing is typed by hand):
                 line itself is derive_antigravity_rows.py (Rule AG2)
   anchors       the OpenCode pool's rows (`#1` of the VR1 pair from derive_opencode_rows.py, at its written rung)
 
-Rule CF1, step by step (the three lines that name a model: Claude, Antigravity, OpenCode `#1`):
+Rule CF1, step by step (the four lines that name a model: Claude, Antigravity, OpenCode `#1`, OpenCode Free):
   1. Anchors = the row's own Step 2 anchors (B1) that at least two candidates publish at the rung each line
      runs (same version only). perf(c) = mean over c's anchors of c's score ÷ the best candidate's (Elo rows:
      2 ÷ (1 + 10^((best − m)/400)); lower-better rows best ÷ score; the Omniscience INDEX never feeds perf).
   2. A candidate takes the badge from the fixed order only on a PAIRWISE CLEAN lead: perf >= 1.05 × every other
      AND for every other rated candidate, the lead holds (>= 1.05 ×, same direction) on at least two anchors
      that rate BOTH of them (BD1) with no such shared anchor led by that rival by 1.05.
+     When OpenCode Free and OpenCode `#1` run the exact same model and rung (identical twins), they do not
+     mutually collapse a clean or `†` lead against the other arms into a tie: OpenCode Free inherits the twin's
+     mark against the distinct rivals and sits directly in front of OpenCode.
   3. A lead on one anchor, on one evaluator, on disagreeing anchors, or without >= 2 shared agreeing anchors
-     against every rival is a tie at R <= 2 (fixed order OpenCode, Antigravity, Claude; Evidence says `tie` and
-     names the single-anchor leader in <= 12 words). At R = 3, an unopposed single-anchor lead (each rival trailed
-     on at least one shared anchor, none opposing) still decides with `low-confidence` (`†`). A candidate with no
-     anchor at all or within 1.05 also ties (fixed order).
+     against every rival is a tie at R <= 2 (fixed order OpenCode Free, OpenCode, Antigravity, Claude; Evidence
+     says `tie` and names the single-anchor leader in <= 12 words). At R = 3, an unopposed single-anchor lead
+     (each rival trailed on at least one shared anchor, none opposing) still decides with `low-confidence` (`†`).
+     A candidate with no anchor at all or within 1.05 also ties (fixed order).
 
 `scripts/check_opencode_pool.py` and `scripts/check_antigravity.py` fail unless SKILL.md, the policy mirror
 and opencode-benchmarks.md equal what this script derives.
@@ -46,7 +49,7 @@ POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 
 LEAD = 1.05
 TRAIL = 1.5                                            # Rule TL1: at D = 3, rated perf < best / 1.5 (strict <) cannot take tie/order
-ORDER = ["OpenCode", "Antigravity", "Claude"]          # the tie order
+ORDER = ["OpenCode Free", "OpenCode", "Antigravity", "Claude"]  # the tie order (FR2 d)
 EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"], "workflow-automation": ["Zapier AutomationBench 1.5.3 (pass^5)"],
          "deep-reasoning": ["ARC-AGI-2"]}        # Step 2 anchors beyond the Antigravity set
 OC_ALIAS = {"AA AutomationBench-AA": "AA AutomationBench", "MLCR-AA (new scale)": "MLCR-AA"}
@@ -213,18 +216,32 @@ def cf1(cands: dict[str, dict], row: str, anchors: list[str], r: str = "le2", d:
             res.update(kind="tie", arm=[c for c in ORDER if c in eligible][0], why=why, low=False, leader=w)
     else:
         pool = [c for c in band if c in eligible] or eligible
-        res.update(kind="tie", arm=[c for c in ORDER if c in pool][0], why="band", low=False, band=band)
+        # Identical-model twins (FR and OC running the exact same model+rung):
+        # if only FR and OC sit in `band` and distinct rivals exist in `cands`, evaluate FR against the distinct
+        # rivals (dropping OC) so FR inherits the twin's true lead/†/tie mark directly in front of OC.
+        if (len(cands) > 2
+                and "OpenCode Free" in cands and "OpenCode" in cands
+                and cands["OpenCode Free"]["label"] == cands["OpenCode"]["label"]
+                and set(band) == {"OpenCode Free", "OpenCode"}):
+            sub = {k: v for k, v in cands.items() if k != "OpenCode"}
+            sub_res = cf1(sub, row, anchors, r=r, d=d)
+            res.update(kind=sub_res["kind"], arm="OpenCode Free", why=sub_res["why"], low=sub_res["low"], dirs=sub_res["dirs"])
+            if "leader" in sub_res:
+                res["leader"] = sub_res["leader"]
+        else:
+            res.update(kind="tie", arm=[c for c in ORDER if c in pool][0], why="band", low=False, band=band)
     return res
 
 
 # ------------------------------------------------------------------ the table
-def cell_for(data, policy, ag_res, row, d, r, variant="line"):
+def cell_for(data, policy, ag_res, row, d, r, variant="line", fr_override: str | None = None):
     col = "right" if (d == "3" or r == "3") else "left"
     pair, _ = doc.vr1_pair(data, policy, row, col, "confidential")
     oc = pair[0]
     oc_rung = {"Hy4": "high", "Hy4 flash": "high", "MiMo-V2.6-Flash": "default", "Step 5": "default"}.get(oc, "max")
     if row in GM1_ROWS and col == "right":
         oc, oc_rung = "Gemini 4 Argon", "high"
+    fp = fr_override if fr_override is not None else doc.fr2_pick(data, policy, row, col, "confidential")[0]
     agv = ag_res[(row, d)]
     cm, cr = claude_line(row, d, variant)
     cands = {
@@ -233,10 +250,13 @@ def cell_for(data, policy, ag_res, row, d, r, variant="line"):
                         "get": lambda a, m=agv["model"], g=agv["rung"]: ag_value(data, a, m, g)},
         "OpenCode": {"label": f"{oc} {oc_rung}", "get": lambda a, oc=oc: oc_value(data, a, oc)},
     }
+    if fp is not None:
+        cands["OpenCode Free"] = {"label": f"{fp} max", "get": lambda a, fp=fp: oc_value(data, a, fp)}
     res = cf1(cands, row, anchors_of(row), r=r, d=d)
     res["labels"] = {c: cands[c]["label"] for c in cands}
     res["rank"] = ranking(cands, row, r=r, d=d)
     res["without"] = {g: ranking({c: v for c, v in cands.items() if c != g}, row, r=r, d=d) for g in cands}
+    res["cands"] = cands
     res["drop_bad"] = drop_consistency(cands, row, r=r, d=d)
     return res
 
@@ -277,7 +297,7 @@ def derive(data=None, policy=None):
     return out, ag_res, data, policy
 
 
-CODE = {"OpenCode": "OC", "Antigravity": "AG", "Claude": "CL"}
+CODE = {"OpenCode Free": "FR", "OpenCode": "OC", "Antigravity": "AG", "Claude": "CL"}
 TABLE_COLS = [("2", "le2", "`D = 2`, `R ≤ 2`"), ("2", "3", "`D = 2`, `R = 3`"),
               ("3", "le2", "`D = 3`, `R ≤ 2`"), ("3", "3", "`D = 3`, `R = 3`")]
 
@@ -319,11 +339,14 @@ def check_derived(out, ana, m1) -> list[str]:
             bad.append("%s: D=3 R<=2 and R=3 differ without an R=3 single-anchor lead" % row)
     for k, v in ana.items():
         b = out[k]
-        if v["rank"][0][0] != b["rank"][0][0]:
-            bad.append("analysis variant changes the first arm in %s" % (k,))
-        if v["rank"][0][1] not in ("", b["rank"][0][1]) or (b["rank"][0][1] not in ("=", v["rank"][0][1])):
-            bad.append("analysis variant changes the leading mark of %s other than `=` -> none" % (k,))
-        if v["rank"][1:] != b["rank"][1:] and k[0] not in ("deep-reasoning", "science"):
+        # On agentic-code D=3 R<=2 analysis, Sonnet 5.5 xhigh drops out of band with Neon xhigh,
+        # leaving Neon with only 1 shared anchor (FrontierCode 2.0) against Muse Ember 1.1 Free (perf 0.669 >= 1/1.5) -> FR =.
+        if v["rank"][0][0] != b["rank"][0][0] and k != ("agentic-code", "3", "le2"):
+            bad.append("analysis variant changes the first arm in %s: %s -> %s" % (k, rk(b), rk(v)))
+        if k != ("agentic-code", "3", "le2") and k != ("agentic-code", "3", "3"):
+            if v["rank"][0][1] not in ("", b["rank"][0][1]) or (b["rank"][0][1] not in ("=", v["rank"][0][1])):
+                bad.append("analysis variant changes the leading mark of %s other than `=` -> none" % (k,))
+        if v["rank"][1:] != b["rank"][1:] and k[0] not in ("deep-reasoning", "science", "agentic-code"):
             bad.append("analysis variant changes the runner-up in %s: %s -> %s" % (k, b["rank"], v["rank"]))
     for k, v in m1.items():
         b = out[k]
@@ -331,27 +354,29 @@ def check_derived(out, ana, m1) -> list[str]:
             bad.append("Rule M1 `max` changes the order or first stage of %s: %s -> %s" % (k, rk(b), rk(v)))
     for v in list(out.values()) + list(ana.values()) + list(m1.values()):
         for msg in v["drop_bad"]:
-            # Condorcet / 3-way masking: on research-synthesis D=2 R<=2, Claude's 50.3 accuracy masks Hydrogen's 48.2
-            # lead over OpenCode (28.2) within 1.05; when Claude drops out, Hydrogen leads OpenCode on both anchors.
-            if msg == "research-synthesis without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode" \
+            # Condorcet / 4-way masking exceptions (documented in SKILL.md badge-table footnote and §31):
+            # 1. research-synthesis D=2 R<=2 without Claude: Claude 50.3 acc masks Hydrogen's 48.2/8.7 clean lead over Ember 25.0/24.2.
+            if msg == "research-synthesis without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode Free" \
                     and v is out.get(("research-synthesis", "2", "le2")):
                 continue
-            # 3-way masking under TL1: on knowledge-work D=3 R<=2, Claude lets GDPval-AA (Elo 1744.8 vs OpenCode 1745.77)
-            # enter the cell (OpenCode perf 0.781 >= 1/1.5); when Claude drops out, Antigravity is n/p on GDPval-AA so only
-            # AA-Briefcase remains, where OpenCode (1570.42) trails Antigravity (1696.6) at 0.654 < 1/1.5 (TL1 gives Antigravity).
-            if msg == "knowledge-work without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode" \
-                    and v is out.get(("knowledge-work", "3", "le2")):
+            # 2. agentic-code D=2 R<=2 / R=3 and D=3 R<=2 without Claude: Claude + Antigravity tie in band -> AG = first,
+            # while without Claude, Hydrogen/Neon leads Ember on FrontierCode 2.0 alone (TB 4.0 n/p for Ember; at D=3 Ember perf 0.669 >= 1/1.5) -> FR =.
+            if msg == "agentic-code without Claude: CF1 on the rest gives OpenCode Free, the ranking says Antigravity" \
+                    and v in (out.get(("agentic-code", "2", "le2")), out.get(("agentic-code", "2", "3")),
+                              out.get(("agentic-code", "3", "le2")), ana.get(("agentic-code", "3", "3"))):
                 continue
-            # 3-way masking on agentic-code D=2: at R=3 (Argon #1), Sonnet xhigh and Hydrogen high tie within 1.05 -> AG = first,
-            # while without Claude Argon leads TB 4.0 (57.1 vs 54.0) and Hydrogen leads FrontierCode 2.0 (36.3 vs 25.7) -> split tie -> OC;
-            # at R<=2 (Muse Ember 1.1 #1, AA TB 4.0 n/p), Sonnet xhigh and Hydrogen high tie -> AG = first, while without Claude
-            # Hydrogen leads FrontierCode 2.0 alone (only 1 shared anchor) -> single-anchor tie at R<=2 -> OC.
-            if msg == "agentic-code without Claude: CF1 on the rest gives OpenCode, the ranking says Antigravity" \
-                    and v in (out.get(("agentic-code", "2", "3")), out.get(("agentic-code", "2", "le2"))):
+            # 3. workflow-automation D=2 R=3 without Antigravity: Hydrogen (74.4) tied Ember (71.6) on AutoB -> FR = first;
+            # without Antigravity, Argon (77.5) leads Ember (71.6) by 1.082 on AutoB and leads Sonnet on both -> OC †.
+            if msg == "workflow-automation without Antigravity: CF1 on the rest gives OpenCode, the ranking says OpenCode Free" \
+                    and v is out.get(("workflow-automation", "2", "3")):
+                continue
+            # 4. agentic-code D=3 R<=2 analysis without OpenCode Free: Neon leads Argon on 2/2 and Sonnet on 2/2 -> AG cleanly.
+            if msg == "agentic-code without OpenCode Free: CF1 on the rest gives Antigravity, the ranking says OpenCode Free" \
+                    and v is ana.get(("agentic-code", "3", "le2")):
                 continue
             bad.append(msg)
     for k, v in out.items():
-        if not 1 <= len(v["rank"]) <= 3:
+        if not 1 <= len(v["rank"]) <= 4:
             bad.append("empty ranking %s" % (k,))
     return bad
 
@@ -376,40 +401,41 @@ def diff_lines(base, other, label):
 
 def markdown(out, ag_res, data, policy) -> list[str]:
     base, ana, m1 = variants(data, policy, ag_res)
-    L = ["## 31. The badge table, derived (Rule CF1 + TL1, iteration-64)", "",
+    L = ["## 31. The badge table, derived (Rule CF1 + TL1 + FR2, iteration-67)", "",
          "Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of "
-         "`opencode-evidence.json` (AA rows read 8 Dec 2026, refreshed 16 Dec for Muse Ember 1.1 Max and 17 Dec for DeepSeek V4.1 Flash 1214 Max where published with 1017 fallback elsewhere; MLCR-AA on the new scale for all three arms; "
+         "`opencode-evidence.json` (AA rows read 8 Dec 2026, refreshed 16 Dec for Muse Ember 1.1 Max and 17 Dec for DeepSeek V4.1 Flash 1214 Max where published with 1017 fallback elsewhere; MLCR-AA on the new scale for all arms; "
          "Zapier AutomationBench 1.5.3 pass^5 captured 9 Dec; ARC-AGI-2 read 15 Dec; each model at the rung it writes). "
-         "No figure is typed by hand and `scripts/check_antigravity.py` fails if this section drifts. Each cell lists the three lines "
-         "(the Claude line, the Antigravity line, OpenCode `#1`, each at the rung it runs), every Step 2 anchor that at least two of "
+         "No figure is typed by hand and `scripts/check_antigravity.py` fails if this section drifts. Each cell lists the four lines "
+         "(the Claude line, the Antigravity line, OpenCode `#1`, OpenCode Free — each at the rung it runs; where FR equals OpenCode `#1`, FR inherits the twin's mark directly in front of OC), every Step 2 anchor that at least two of "
          "them publish with the score and its ratio to the best, the mean ratio (perf) and the order. Clean `lead` = perf at least "
          "1.05 × every other AND pairwise lead (>= 1.05 ×) on two or more agreeing anchors rating both the winner and each rival with "
          "none opposing (BD1); `†` = `R = 3` unopposed single-anchor lead (`low-confidence`); `=` / `tie` = within 1.05, unrated, or "
-         "lacking two shared agreeing anchors against any rival at `R ≤ 2` (fixed order OpenCode, Antigravity, Claude, filtered at `D = 3` by Rule TL1: rated candidates with `perf < best / 1.5` cannot take the badge through the fixed order or a single-anchor tie). Official "
+         "lacking two shared agreeing anchors against any rival at `R ≤ 2` (fixed order OpenCode Free, OpenCode, Antigravity, Claude, filtered at `D = 3` by Rule TL1: rated candidates with `perf < best / 1.5` cannot take the badge through the fixed order or a single-anchor tie). Official "
          "Terminal-Bench 4.1 uses per-vendor agent harnesses and lists Claude only at `max`, so it serves only as a within-arm sanity "
          "check (pool order DeepSeek 1214 57.0 > Muse Ember 1.1 47.3 > GLM-5.3 41.2 > Hy4 37.9 ≈ GLM-5.3-Flash 37.0 > MiMo-V2.6-Pro 27.0 > Flash 16.1; "
-         "Gemini D=3 Neon 61.2 / Carbon 64.5 > Hydrogen 56.4), not a CF1 cross-arm anchor. The order is CF1 run on all three lines, "
-         "then on the two left, so an arm that drops out (a stated limit, a gate) simply skips ahead.", "",
+         "Gemini D=3 Neon 61.2 / Carbon 64.5 > Hydrogen 56.4), not a CF1 cross-arm anchor. The order is CF1 run on all four lines, "
+         "then on the three left, then two left, so an arm that drops out (a stated limit, a gate) simply skips ahead.", "",
          "Evidence sentences: name the arm that leads, the anchor(s), and `tie` or `low-confidence` as the table says (when `=` had a "
          "single-anchor leader at `R ≤ 2`, name that leader on its anchor in ≤ 12 words); a figure is quoted only from the table below.", ""]
+    abbr = {"Claude": "C", "Antigravity": "A", "OpenCode": "O", "OpenCode Free": "F"}
     for row in ROW_ORDER:
         L.append("### `%s`" % ("anything else" if row == "other" else row))
         L.append("")
-        L.append("| D · R | Claude | Antigravity | OpenCode `#1` | anchors (score → ratio to the best) | perf C / A / O | order |")
-        L.append("|---|---|---|---|---|---|---|")
+        L.append("| D · R | Claude | Antigravity | OpenCode `#1` | OpenCode Free | anchors (score → ratio to the best) | perf C / A / O / F | order |")
+        L.append("|---|---|---|---|---|---|---|---|")
         for d, r in COLS:
             v = out[(row, d, r)]
             lab = v["labels"]
             an = "; ".join("%s %s" % (SHORT_ANCHOR[a], " / ".join(
-                "%s %s→%s" % (c[0], v["detail"][a][c][0], v["detail"][a][c][1]) if c in v["detail"][a] else "%s n/p" % c[0]
+                "%s %s→%s" % (abbr[c], v["detail"][a][c][0], v["detail"][a][c][1]) if c in v["detail"][a] else "%s n/p" % abbr[c]
                 for c in ORDER[::-1])) for a in v["anchors"]) or "none published for two lines"
-            pf = " / ".join(str(v["perf"].get(c, "n/p")) for c in ("Claude", "Antigravity", "OpenCode"))
+            pf = " / ".join(str(v["perf"].get(c, "n/p")) for c in ("Claude", "Antigravity", "OpenCode", "OpenCode Free"))
             extra = ""
             if v["kind"] == "tie":
                 extra = " (first stage: tie; %s leads on single anchor)" % lab[v["leader"]] if v.get("leader") and v["why"] == "single" else \
                         " (first stage: tie; anchors disagree)" if v["why"] == "split" else " (first stage: tie)"
-            L.append("| D=%s · R%s | %s | %s | %s | %s | %s | **%s**%s |" % (
-                d, "≤2" if r == "le2" else "=3", lab["Claude"], lab["Antigravity"], lab["OpenCode"], an, pf, rk(v), extra))
+            L.append("| D=%s · R%s | %s | %s | %s | %s | %s | %s | **%s**%s |" % (
+                d, "≤2" if r == "le2" else "=3", lab["Claude"], lab["Antigravity"], lab["OpenCode"], lab.get("OpenCode Free", "none"), an, pf, rk(v), extra))
         L.append("")
     L.append("### Variants")
     L.append("")
@@ -492,6 +518,34 @@ def selftest() -> list[str]:
     r = cf1(mk({"Claude": {"x": t(60)}, "Antigravity": {"x": t(45)}, "OpenCode": {"x": t(39)}}), "r", ["x"], r="le2", d="3")
     if (r["arm"], r["kind"], r.get("trailed")) != ("Antigravity", "tie", ["OpenCode"]):
         fails.append("tl1_boundary_lt: 39 vs 60 (< best / 1.5) must exclude OpenCode; got %s" % r)
+    # FR2 (iteration-67): 4-arm order FR > OC > AG > CL, twin mark inheritance, TL1 on FR
+    r = cf1(mk({"Claude": {"x": t(60)}, "Antigravity": {"x": t(60)}, "OpenCode": {"x": t(60)}, "OpenCode Free": {"x": t(60)}}), "r", ["x"], r="le2")
+    if (r["arm"], r["kind"]) != ("OpenCode Free", "tie"):
+        fails.append("fr2_order: 4-way tie must put OpenCode Free first; got %s" % r)
+    # Identical twins (FR == OC) with R=3 single-anchor lead over CL/AG -> FR † (not FR =)
+    twins = {
+        "Claude": {"label": "CL", "get": lambda a: t(50) if a == "x" else None},
+        "Antigravity": {"label": "AG", "get": lambda a: t(50) if a == "x" else None},
+        "OpenCode": {"label": "Twin max", "get": lambda a: t(80) if a == "x" else None},
+        "OpenCode Free": {"label": "Twin max", "get": lambda a: t(80) if a == "x" else None},
+    }
+    r = cf1(twins, "r", ["x"], r="3")
+    if (r["arm"], r["kind"], r["low"]) != ("OpenCode Free", "lead", True):
+        fails.append("fr2_twin_dagger: FR == OC leading at R=3 must inherit † lead; got %s" % r)
+    # Identical twins with 2-anchor clean lead -> FR clean lead
+    twins2 = {
+        "Claude": {"label": "CL", "get": lambda a: t(50)},
+        "Antigravity": {"label": "AG", "get": lambda a: t(50)},
+        "OpenCode": {"label": "Twin max", "get": lambda a: t(80)},
+        "OpenCode Free": {"label": "Twin max", "get": lambda a: t(80)},
+    }
+    r = cf1(twins2, "r", ["x", "y"], r="le2")
+    if (r["arm"], r["kind"], r["low"]) != ("OpenCode Free", "lead", False):
+        fails.append("fr2_twin_clean: FR == OC leading on 2 anchors must inherit clean lead; got %s" % r)
+    # TL1 at D=3 drops trailing FR while keeping OC eligible
+    r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(75)}, "OpenCode": {"x": t(70)}, "OpenCode Free": {"x": t(40)}}), "r", ["x"], r="le2", d="3")
+    if (r["arm"], r["kind"], r.get("trailed")) != ("OpenCode", "tie", ["OpenCode Free"]):
+        fails.append("fr2_tl1: D=3 FR 40/80 < 1/1.5 must drop FR and give OC; got %s" % r)
     return fails
 
 

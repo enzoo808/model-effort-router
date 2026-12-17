@@ -173,9 +173,9 @@ def main() -> int:
         if not block or not block[0].startswith("Claude:") or any("<" in ln for ln in block):
             continue
         n_ex += 1
-        heads = [ln.split(":", 1)[0] for ln in block if re.match(r"(Claude|Antigravity|OpenCode|Evidence):", ln)]
-        if heads[:4] != ["Claude", "Antigravity", "OpenCode", "Evidence"]:
-            errors.append("example does not print Claude / Antigravity / OpenCode / Evidence in order: %r" % block[0][:50])
+        heads = [ln.split(":", 1)[0] for ln in block if re.match(r"(Claude|Antigravity|OpenCode Free|OpenCode|Evidence):", ln)]
+        if heads[:5] != ["Claude", "Antigravity", "OpenCode", "OpenCode Free", "Evidence"]:
+            errors.append("example does not print Claude / Antigravity / OpenCode / OpenCode Free / Evidence in order: %r" % block[0][:50])
         agl = next((ln for ln in block if ln.startswith("Antigravity:")), None)
         if agl is None:
             errors.append("example without an Antigravity: line: %r" % block[0][:50])
@@ -207,6 +207,9 @@ def main() -> int:
     for a, b in zip(tf[0::2], tf[1::2]):
         blk = tr[a + 1:b]
         if blk and blk[0].startswith("Claude:") and not any("<" in ln for ln in blk):
+            theads = [ln.split(":", 1)[0] for ln in blk if re.match(r"(Claude|Antigravity|OpenCode Free|OpenCode|Evidence):", ln)]
+            if theads[:5] != ["Claude", "Antigravity", "OpenCode", "OpenCode Free", "Evidence"]:
+                errors.append("instructions.tr.md example does not print 5 lines in order (%s): %r" % (theads, blk[0][:50]))
             tl = next((ln for ln in blk if ln.startswith("Antigravity:")), None)
             if tl is None:
                 errors.append("Turkish mirror example without an Antigravity: line: %r" % blk[0][:50])

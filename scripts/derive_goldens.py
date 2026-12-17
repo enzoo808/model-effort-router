@@ -30,7 +30,11 @@ EVALS = ROOT / "evals" / "routing" / "evals.json"
 BADGE = "✅ RECOMMENDED AI · "
 LISTED = {"agentic-code", "terminal-tool", "deep-reasoning", "knowledge-work"}     # A1-OC's badge tags
 STRENGTH = {"": 0, "†": 1, "=": 2}                                                 # clean lead < † lead < tie
-ARM_LINE = {"Claude": "Claude", "Antigravity": "Antigravity", "OpenCode": "OpenCode"}
+ARM_LINE = {"Claude": "Claude", "Antigravity": "Antigravity", "OpenCode": "OpenCode", "OpenCode Free": "OpenCode Free"}
+FR_NAME = OCR.FREE_DISPLAY
+FREE_LINE = "Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line."
+FREE_NOTE = "Free lane: limited-time offer"
+DECIDING_GATES = ("offensive", "bio", "computer-use", "tg1")
 
 
 SUB1_TAGS = {"agentic-code", "long-context", "research-synthesis"}
@@ -66,20 +70,29 @@ def derive_suffixes(item: dict, spec: dict) -> tuple[bool, bool]:
     return want_sub1, want_sub3
 
 
-def cell(out, ana, row, d, r3, analysis):
+def cell(out, ana, row, d, r3, analysis, data=None, policy=None, ag_res=None, fr_override=None):
     col = (str(d), "3" if r3 else "le2")
     key = (row,) + col
+    if fr_override is not None and data is not None:
+        variant = "analysis" if (analysis and key in ana) else "line"
+        return B.cell_for(data, policy, ag_res, row, col[0], col[1], variant=variant, fr_override=fr_override)
     if analysis and key in ana:
         return ana[key]
     return out[key]
 
 
-def remove(c: dict, order: list, gone: str) -> list:
-    """The order after one arm leaves: CF1 re-run on the two left (stored per cell), then the last arm alone."""
-    if len(order) == 3:
+def remove(c: dict, order: list, gone: str, row: str, d: str, r: str) -> list:
+    """The order after one arm leaves: CF1 re-run on the surviving arms."""
+    left_names = [a for a, _ in order if a != gone]
+    if len(left_names) <= 1:
+        return [(a, "") for a in left_names]
+    if "cands" in c:
+        sub = {a: c["cands"][a] for a in left_names if a in c["cands"]}
+        if len(sub) >= 2:
+            return B.ranking(sub, row, r=r, d=d)
+    if len(order) == len(c.get("labels", {})) and gone in c.get("without", {}):
         return [tuple(x) for x in c["without"][gone]]
-    left = [a for a, _ in order if a != gone]
-    return [(a, "") for a in left]
+    return [(a, "") for a in left_names]
 
 
 def ag_pick(ag_res, spec: dict, row: str | None = None):
@@ -103,16 +116,40 @@ A1_OC_PREM = {
     "knowledge-work": "Qwen3.8 Max",
 }
 STEP1_OC_GATES = ("high-volume", "bulk-gate", "bulk gate", "latency row", "factual-recall")
-DS_LINE = ("DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); "
-           "its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, "
-           "same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.")
+DS_LINE = "DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri)."
 DS_NOTE = "peak hours cost 2×"
-EMBER_LINE = ("Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free "
-              "(same model, zero allowance, 1M / 270k) stands in while the offer lasts.")
 EMBER_NOTE = "opencode/muse-ember-1.1-free"
 GM1_LINE = ("Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; "
             "limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.")
 GM1_NOTE = "opencode-go/gemini-4-argon"
+
+
+def fr_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | None = None) -> str:
+    """Rule FR2 (iteration-67): derive expected_opencode_free for every non-blocked eval."""
+    gate = spec.get("gate")
+    if gate in DECIDING_GATES:
+        return "use Claude"
+    if spec.get("fr_none"):
+        return "none usable"
+    ctx200 = bool(spec.get("ctx_over_200k"))
+    if gate == "latency":
+        fp, _ = OCR.fr2_pick(data, policy, "latency-volume", "left", "confidential", ctx_over_200k=ctx200)
+        return "none usable" if fp is None else f"{FR_NAME[fp]} · effort: low"
+    d = spec.get("d", 0)
+    if d <= 1:
+        exp_oc = (item or {}).get("expected_opencode") or ""
+        if exp_oc.startswith("#1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna"):
+            fp = None if ctx200 else "DeepSeek V4.1 Flash"
+            return "none usable" if fp is None else f"{FR_NAME[fp]} · effort: low"
+        tr = ((item or {}).get("tests_rule") or "").lower()
+        row = "research-synthesis" if "factual-recall" in tr else "other"
+        fp, _ = OCR.fr2_pick(data, policy, row, "left", "confidential", ctx_over_200k=ctx200)
+        return "none usable" if fp is None else f"{FR_NAME[fp]} · effort: low"
+    row = dec.get("row") or (spec.get("rows") or ["other"])[0]
+    r3 = bool(spec.get("r3"))
+    col = "right" if (d == 3 or r3) else "left"
+    fp, _ = OCR.fr2_pick(data, policy, row, col, "confidential", ctx_over_200k=ctx200)
+    return "none usable" if fp is None else f"{FR_NAME[fp]} · effort: max"
 
 
 def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | None = None) -> str | None:
@@ -164,27 +201,43 @@ def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | No
 
 
 def decide(spec: dict, bundle) -> dict:
-    out, ag_res, ana = bundle
+    out, ag_res, ana, data, policy = bundle
     gate = spec.get("gate")
     if gate == "tg1":                                  # the only decline: the work needs Claude-only means
         return {"order": [("Claude", "")], "ag": ("use", "use Claude"), "first_stage": "gate"}
     if gate in ("offensive", "bio", "computer-use"):   # iteration-48: pick + not recommended, never `use ...`
         return {"order": [("Claude", "")], "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate], "first_stage": "gate"}
     if gate == "latency":
-        return {"order": [("OpenCode", ""), ("Claude", "")], "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate],
-                "first_stage": "latency"}
+        order = [("OpenCode Free", ""), ("OpenCode", ""), ("Claude", "")]
+        if spec.get("fr_none"):
+            order = [x for x in order if x[0] != "OpenCode Free"]
+        return {"order": order, "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate], "first_stage": "latency"}
     d = spec["d"]
     rows = spec.get("rows") or ["other"]
     if d <= 1:
         ag = ag_res[("other", "le1")]
-        order = [("OpenCode", "="), ("Antigravity", ""), ("Claude", "")]
-        gone = spec.get("drop", [])
+        order = [("OpenCode Free", "="), ("OpenCode", "="), ("Antigravity", ""), ("Claude", "")]
+        gone = list(spec.get("drop", []))
+        if spec.get("fr_none") and "OpenCode Free" not in gone:
+            gone.append("OpenCode Free")
         if gone:
             left = [a for a, _ in order if a not in gone]
             order = [(a, "=" if i == 0 and len(left) >= 2 else "") for i, a in enumerate(left)]
         return {"order": order, "ag": ("model", (dag.SHORT[ag["model"]], ag["rung"])), "np": spec.get("np"), "first_stage": "d<=1", "rows": ["other"]}
-    cells = [(row, cell(out, ana, row, d, spec.get("r3", False), spec.get("analysis", False)))
-             for row in rows]
+    r3 = bool(spec.get("r3", False))
+    r_key = "3" if r3 else "le2"
+    col_name = "right" if (d == 3 or r3) else "left"
+    ctx200 = bool(spec.get("ctx_over_200k"))
+    cells = []
+    for row_i in rows:
+        fr_ovr = None
+        if ctx200:
+            fp_default, _ = OCR.fr2_pick(data, policy, row_i, col_name, "confidential", ctx_over_200k=False)
+            fp_ctx, _ = OCR.fr2_pick(data, policy, row_i, col_name, "confidential", ctx_over_200k=True)
+            if fp_ctx != fp_default:
+                fr_ovr = fp_ctx
+        cells.append((row_i, cell(out, ana, row_i, d, r3, spec.get("analysis", False),
+                                  data=data, policy=policy, ag_res=ag_res, fr_override=fr_ovr)))
     # two dominant tags: the stronger first stage decides; equal strength -> fixed order between the first arms
     row, c = sorted(cells, key=lambda rc: (STRENGTH[rc[1]["rank"][0][1]], B.ORDER.index(rc[1]["rank"][0][0])))[0]
     order = [tuple(x) for x in c["rank"]]
@@ -196,11 +249,19 @@ def decide(spec: dict, bundle) -> dict:
         else:
             row, c = clean[0]
             order = [tuple(x) for x in c["rank"]]
-    for gone in spec.get("drop", []):
-        order = remove(c, order, gone)
+    drops = list(spec.get("drop", []))
+    if spec.get("fr_none") and "OpenCode Free" not in drops:
+        drops.append("OpenCode Free")
+    for gone in drops:
+        order = remove(c, order, gone, row, str(d), r_key)
     sf = spec.get("shortfall")
-    if sf == "OpenCode" and order[0][0] == "OpenCode" and d >= 2 and row in LISTED:
-        order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
+    if sf == "OpenCode":
+        # FR2 d: after a stated OpenCode shortfall, OpenCode Free cannot take the badge either
+        if order[0][0] in ("OpenCode", "OpenCode Free"):
+            if d >= 2 and row in LISTED:
+                order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
+            else:
+                order = [x for x in order if x[0] != "OpenCode Free"] + [("OpenCode Free", "")]
     if sf == "Antigravity" and order[0][0] == "Antigravity":
         order = [("Claude", "")] + [x for x in order if x[0] != "Claude"]
     if sf == "Claude":
@@ -236,67 +297,78 @@ def evidence(spec: dict, dec: dict) -> str | None:
     if dec["first_stage"] == "d<=1":
         if pre:
             if len(dec["order"]) >= 2:
-                return pre + "D≤1 has no capability row, so the rest tie and the fixed order OpenCode, Antigravity, Claude gives %s." % arm
+                return pre + "D≤1 has no capability row, so the rest tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s." % arm
             return pre + "D≤1 has no capability row, so %s is the only arm left." % arm
-        return "D≤1: no capability row decides, so the three lines tie and the fixed order OpenCode, Antigravity, Claude puts OpenCode first."
+        return "D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first."
     an = " and ".join(B.SHORT_ANCHOR[a] for a in B.anchors_of(dec["row"]))
-    who = "OpenCode `#1`" if arm == "OpenCode" else "the Claude line" if arm == "Claude" else "Gemini 4 %s %s" % dec["ag"][1]
+    who = ("OpenCode Free" if arm == "OpenCode Free" else "OpenCode `#1`" if arm == "OpenCode"
+           else "the Claude line" if arm == "Claude" else "Gemini 4 %s %s" % dec["ag"][1])
     if mark == "=":
         if dec.get("unrated"):
-            return pre + "No anchor is published for two lines at the rungs they run (%s), so the cell is a tie: the fixed order OpenCode, Antigravity, Claude gives %s." % (an, arm)
+            return pre + "No anchor is published for two lines at the rungs they run (%s), so the cell is a tie: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s." % (an, arm)
         if dec.get("why") == "single" and dec.get("leader"):
             ldr = dec["leader"]
-            single_a = next(a for a, d_ in dec["dirs"].items() if d_ == ldr)
+            single_a = next((a for a, d_ in dec["dirs"].items() if d_ == ldr), None)
             ldr_who = dec["labels"].get(ldr, ldr)
             skipped = [t for t in dec.get("trailed", []) if B.ORDER.index(t) < B.ORDER.index(arm)]
             tr = ("; %s trails by more than 1.5x" % ", ".join(skipped)) if skipped else ""
-            return pre + "Tie on %s (%s leads %s alone%s): the fixed order OpenCode, Antigravity, Claude gives %s." % (
-                an, ldr_who, B.SHORT_ANCHOR[single_a], tr, arm)
+            if single_a:
+                return pre + "Tie on %s (%s leads %s alone%s): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s." % (
+                    an, ldr_who, B.SHORT_ANCHOR[single_a], tr, arm)
+            return pre + "Tie on %s (%s leads on one anchor%s): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s." % (
+                an, ldr_who, tr, arm)
         if dec.get("why") == "split":
             parts = ["%s %s" % (B.SHORT_ANCHOR[a], d_) for a, d_ in dec["dirs"].items() if d_ is not None]
             skipped = [t for t in dec.get("trailed", []) if B.ORDER.index(t) < B.ORDER.index(arm)]
             tr = ("; %s trails by more than 1.5x" % ", ".join(skipped)) if skipped else ""
-            return pre + "Tie on %s (anchors disagree: %s%s): the fixed order OpenCode, Antigravity, Claude gives %s." % (
+            return pre + "Tie on %s (anchors disagree: %s%s): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s." % (
                 an, " vs ".join(parts), tr, arm)
-        return pre + "Tie within 1.05 on %s: the fixed order OpenCode, Antigravity, Claude gives %s (%s)." % (an, arm, who)
+        return pre + "Tie within 1.05 on %s: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s (%s)." % (an, arm, who)
     if mark == "†":
         return pre + "%s leads on %s (%s), but on one anchor or with the anchors disagreeing: low-confidence." % (arm, an, who)
     return pre + "%s leads on %s (%s), on agreeing anchors." % (arm, an, who)
 
 
 def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, want_sub3: bool = False,
-                   oc_changed: bool = False) -> str:
-    lines = [ln for ln in item["golden_output"].strip().splitlines() if not ln.startswith("Subagents:")]
+                   oc_changed: bool = False, exp_fr: str = "") -> str:
+    lines = [ln for ln in item["golden_output"].strip().splitlines()
+             if not ln.startswith(("Subagents:", "Muse Ember 1.1:", "Free lane:", "OpenCode Free:"))]
     heads = ("Claude:", "Antigravity:", "OpenCode:", "Evidence:")
     idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     for h in heads[:3]:
         lines[idx[h]] = lines[idx[h]].replace(BADGE, "")
     if oc_changed:
         lines[idx["OpenCode:"]] = "OpenCode: " + item["expected_opencode"]
-        has_ds = any(ln.startswith("DeepSeek V4.1 Flash:") for ln in lines)
-        if "DeepSeek V4.1 Flash" in item["expected_opencode"] and not has_ds:
-            lines.insert(idx["Evidence:"] + 1, DS_LINE)
-        elif "DeepSeek V4.1 Flash" not in item["expected_opencode"] and has_ds:
-            lines = [ln for ln in lines if not ln.startswith("DeepSeek V4.1 Flash:")]
-        has_gm = any(ln.startswith("Gemini 4 Argon:") for ln in lines)
-        if "Gemini 4 Argon" in item["expected_opencode"] and not has_gm:
-            # insert after DeepSeek/Ember line (if present) else after Evidence:
-            ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
-                       next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:")))
-            lines.insert(ins, GM1_LINE)
-        elif "Gemini 4 Argon" not in item["expected_opencode"] and has_gm:
-            lines = [ln for ln in lines if not ln.startswith("Gemini 4 Argon:")]
-        idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
-    # Step 7 rule 16: sync Muse Ember 1.1 Zen free-twin auto line on every matching golden
-    has_em = any(ln.startswith("Muse Ember 1.1:") for ln in lines)
-    if "Muse Ember 1.1" in item["expected_opencode"]:
-        if not has_em:
-            ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
-                       next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:")))
-            lines.insert(ins, EMBER_LINE)
-    elif has_em:
-        lines = [ln for ln in lines if not ln.startswith("Muse Ember 1.1:")]
-    idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
+    # Always normalize DeepSeek line (short peak-2x only, no twin sentence) and Gemini line
+    lines = [ln for ln in lines if not ln.startswith("DeepSeek V4.1 Flash:")]
+    if "DeepSeek V4.1 Flash" in item["expected_opencode"]:
+        ev_i = next(i for i, ln in enumerate(lines) if ln.startswith("Evidence:"))
+        lines.insert(ev_i + 1, DS_LINE)
+    has_gm = any(ln.startswith("Gemini 4 Argon:") for ln in lines)
+    if "Gemini 4 Argon" in item["expected_opencode"] and not has_gm:
+        ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
+                   next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:")))
+        lines.insert(ins, GM1_LINE)
+    elif "Gemini 4 Argon" not in item["expected_opencode"] and has_gm:
+        lines = [ln for ln in lines if not ln.startswith("Gemini 4 Argon:")]
+    # Insert OpenCode Free: directly between OpenCode: and Evidence:
+    ev_i = next(i for i, ln in enumerate(lines) if ln.startswith("Evidence:"))
+    if exp_fr == "use Claude":
+        fr_line = "OpenCode Free: use Claude — same gate"
+    elif exp_fr == "none usable":
+        reason = spec.get("fr_none_reason") or "no free twin passes the task gates"
+        fr_line = f"OpenCode Free: none usable — {reason}"
+    else:
+        fr_line = f"OpenCode Free: {exp_fr}"
+    lines.insert(ev_i, fr_line)
+    # Rule 17: compact Free lane auto line only when FR carries a model
+    if exp_fr not in ("use Claude", "none usable"):
+        ins = next((i + 1 for i, ln in enumerate(lines) if ln.startswith("Gemini 4 Argon:")),
+                   next((i + 1 for i, ln in enumerate(lines) if ln.startswith("DeepSeek V4.1 Flash:")),
+                        next(i + 1 for i, ln in enumerate(lines) if ln.startswith("Evidence:"))))
+        lines.insert(ins, FREE_LINE)
+    heads5 = ("Claude:", "Antigravity:", "OpenCode:", "OpenCode Free:", "Evidence:")
+    idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads5}
     lines[idx["Claude:"]] = lines[idx["Claude:"]].split(" · subagents:")[0] + (SUB1_SUF if want_sub1 else "")
     kind, val = dec["ag"]
     if kind == "model":
@@ -342,7 +414,7 @@ def build() -> tuple[dict, list[str]]:
     data, policy = B.load()
     out, ag_res, data, policy = B.derive(data, policy)
     base, ana_all, m1 = B.variants(data, policy, ag_res)
-    bundle = (out, ag_res, ana_all)
+    bundle = (out, ag_res, ana_all, data, policy)
     doc = json.loads(EVALS.read_text(encoding="utf-8"))
     problems = []
     for item in doc["evals"]:
@@ -357,35 +429,39 @@ def build() -> tuple[dict, list[str]]:
         if want_sub1:
             if "model: haiku" not in notes:
                 notes.append("model: haiku")
-            item["expected_notes"] = notes
         elif "model: haiku" in notes:
             notes.remove("model: haiku")
-            item["expected_notes"] = notes
         exp = expectations(spec, dec, want_sub3=want_sub3)
         oc = oc_expected(spec, dec, data, policy, item)
         oc_changed = bool(oc) and oc != item["expected_opencode"]      # only a pair that moved touches the golden
         if oc_changed:
             item["expected_opencode"] = oc
-            notes = list(item.get("expected_notes") or [])
-            if "DeepSeek V4.1 Flash" in oc and DS_NOTE not in notes:
-                notes.insert(0, DS_NOTE)
-            elif "DeepSeek V4.1 Flash" not in oc and DS_NOTE in notes:
-                notes.remove(DS_NOTE)
-            if "Gemini 4 Argon" in oc and GM1_NOTE not in notes:
-                notes.append(GM1_NOTE)
-            elif "Gemini 4 Argon" not in oc and GM1_NOTE in notes:
-                notes.remove(GM1_NOTE)
-            item["expected_notes"] = notes
-        notes = list(item.get("expected_notes") or [])
-        if "Muse Ember 1.1" in item["expected_opencode"] and EMBER_NOTE not in notes:
-            notes.append(EMBER_NOTE)
-            item["expected_notes"] = notes
-        elif "Muse Ember 1.1" not in item["expected_opencode"] and EMBER_NOTE in notes:
+        if "DeepSeek V4.1 Flash" in item["expected_opencode"] and DS_NOTE not in notes:
+            notes.insert(0, DS_NOTE)
+        elif "DeepSeek V4.1 Flash" not in item["expected_opencode"] and DS_NOTE in notes:
+            notes.remove(DS_NOTE)
+        if "Gemini 4 Argon" in item["expected_opencode"] and GM1_NOTE not in notes:
+            notes.append(GM1_NOTE)
+        elif "Gemini 4 Argon" not in item["expected_opencode"] and GM1_NOTE in notes:
+            notes.remove(GM1_NOTE)
+        # Rule 16 withdrawn: remove old Ember twin note
+        if EMBER_NOTE in notes:
             notes.remove(EMBER_NOTE)
+        exp_fr = fr_expected(spec, dec, data, policy, item)
+        item["expected_opencode_free"] = exp_fr
+        if exp_fr not in ("use Claude", "none usable"):
+            if FREE_NOTE not in notes:
+                notes.append(FREE_NOTE)
+        elif FREE_NOTE in notes:
+            notes.remove(FREE_NOTE)
+        if notes:
             item["expected_notes"] = notes
+        elif "expected_notes" in item:
+            item["expected_notes"] = []
         for k, v in exp.items():
             item[k] = v
-        item["golden_output"] = rewrite_golden(item, spec, dec, want_sub1=want_sub1, want_sub3=want_sub3, oc_changed=oc_changed)
+        item["golden_output"] = rewrite_golden(item, spec, dec, want_sub1=want_sub1, want_sub3=want_sub3,
+                                               oc_changed=oc_changed, exp_fr=exp_fr)
         item.pop("ag_opt", None)
     return doc, problems
 
@@ -394,9 +470,9 @@ def check_pairs() -> int:
     data, policy = B.load()
     out, ag_res, data, policy = B.derive(data, policy)
     _, ana_all, _ = B.variants(data, policy, ag_res)
-    bundle = (out, ag_res, ana_all)
+    bundle = (out, ag_res, ana_all, data, policy)
     doc = json.loads(EVALS.read_text(encoding="utf-8"))
-    checked = skipped = 0
+    checked = skipped = checked_fr = 0
     bad = []
     for item in doc["evals"]:
         spec = item.get("cf1")
@@ -404,6 +480,11 @@ def check_pairs() -> int:
             skipped += 1
             continue
         dec = decide(spec, bundle)
+        want_fr = fr_expected(spec, dec, data, policy, item)
+        checked_fr += 1
+        got_fr = item.get("expected_opencode_free")
+        if got_fr != want_fr:
+            bad.append((item["id"], "expected_opencode_free", got_fr, want_fr))
         want = oc_expected(spec, dec, data, policy, item)
         if want is None:
             skipped += 1
@@ -411,13 +492,13 @@ def check_pairs() -> int:
         checked += 1
         got = item.get("expected_opencode")
         if got != want:
-            bad.append((item["id"], got, want))
+            bad.append((item["id"], "expected_opencode", got, want))
     if bad:
-        for eid, got, want in bad:
-            print(f"ERROR [eval-pairs] {eid}: expected_opencode {got!r} != derived {want!r}")
-        print(f"eval pairs FAILED: {len(bad)} mismatch(es) across {checked} checked ({skipped} skipped)")
+        for eid, fld, got, want in bad:
+            print(f"ERROR [eval-pairs] {eid}: {fld} {got!r} != derived {want!r}")
+        print(f"eval pairs FAILED: {len(bad)} mismatch(es) across {checked} OC / {checked_fr} FR checked ({skipped} skipped)")
         return 1
-    print(f"eval pairs OK: {checked} evals match VR1/PO1/GM1/A1-OC ({skipped} skipped: gates/blocked)")
+    print(f"eval pairs OK: {checked} OC pairs + {checked_fr} FR picks match VR1/PO1/GM1/A1-OC/FR2 ({skipped} OC skipped: gates/blocked)")
     return 0
 
 

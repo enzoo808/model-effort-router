@@ -1,5 +1,10 @@
 # model-secici eval set
 
+> **iteration-67 (17 Dec 2026): fifth output line `OpenCode Free:` (Rule FR2), 78 evals.**
+>
+> - **Five lines mandatory.** Every non-Clarify output prints `Claude:`, `Antigravity:`, `OpenCode:`, `OpenCode Free:`, `Evidence:` in that order with exactly one `✅ RECOMMENDED AI` badge across the four arm lines. `grade_routing.py` adds `grade_opencode_free()` (model + `low`/`max` effort, `none usable — <reason, ≤ 12 words>`, `use Claude — <reason, ≤ 12 words>`, rejecting non-candidate free models and badges on non-model lines) and extends `--selftest` to test all five lines, line swaps and duplicate badges.
+> - **Derived free picks & 4-arm CF1.** `derive_opencode_rows.py` (`fr2_pick`) derives each row's free pick from the two proven no-training Zen twins (`DeepSeek V4.1 Flash 1214 Free` 200k/32k, `Muse Ember 1.1 Free` 1M/270k); `derive_badges.py` adds `FR` as the fourth CF1 arm (`FR › OC › AG › CL`; 15 of 40 badge cells change first arm); `derive_goldens.py` regenerates all 78 goldens (`expected_opencode_free`, Rule 17 `Free lane:` auto line, Rule 16 withdrawn; 29 evals now carry the badge on `opencode free`). Cold-run list (all 78 evals, not run): `results/iteration-67/coldrun-list.md`.
+
 > **iteration-57 (15 Dec 2026): Go serves DeepSeek V4.1 Flash 1214; figures labelled 1017.** Go (`models.dev`) moved `deepseek-v4.1-flash` to **1214** on 14 Dec 2026 (console label still reads 1017; Zen free twin `deepseek-v4.1-flash-free` stays on 1017; AA 1214 URL returns 404, no 1214 Vals/Arena row). No badge, pair, model, effort or flag changed; 23 goldens updated for line wording only (21 DeepSeek auto-line + `a4`/`np4` `served 1017` -> `measured 1017`; listed in `results/iteration-57/coldrun-list.md`, script-checked, no cold run needed).
 
 > **iteration-48 (8 Dec 2026): the arm lines are recommendations (Rule AG1) and AG2 tier-matching, 80 evals.**

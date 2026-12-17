@@ -31,6 +31,7 @@ SKILL = ROOT / "skill" / "SKILL.md"
 EVALS = ROOT / "evals" / "routing" / "evals.json"
 
 CLAUDE_MODELS = ["Haiku 5.5", "Haiku 4.5", "Sonnet 5.5", "Opus 4.8", "Opus 5.5", "Fable 5.2", "Fable 5.1", "Mythos 5.2", "Mythos 5.1", "opusplan"]
+FREE_MODELS = ["DeepSeek V4.1 Flash 1214 Free", "Muse Ember 1.1 Free"]
 BADGE = "recommended ai"
 DECLINE = ("unverified", "use claude")
 NP_MARK = " — not recommended"
@@ -115,26 +116,26 @@ def main() -> int:
         is_clarify = "Clarify:" in block and "Claude:" not in block
         if is_clarify:
             if "RECOMMENDED AI" in block or "Claude:" in block or "OpenCode:" in block \
-                    or "Evidence:" in block:
+                    or "OpenCode Free:" in block or "Evidence:" in block:
                 errors.append("blocked example is not clean: %r" % block[:60])
             if "?" not in block:
                 errors.append("blocked example has no clarifying question: %r" % block[:60])
             continue
-        heads = [ln.split(":", 1)[0] for ln in block.splitlines() if re.match(r"(Claude|Antigravity|OpenCode|Evidence):", ln)]
-        if heads[:4] != ["Claude", "Antigravity", "OpenCode", "Evidence"]:
-            errors.append("example must print Claude / Antigravity / OpenCode / Evidence, in that order (found %s): %r"
+        heads = [ln.split(":", 1)[0] for ln in block.splitlines() if re.match(r"(Claude|Antigravity|OpenCode Free|OpenCode|Evidence):", ln)]
+        if heads[:5] != ["Claude", "Antigravity", "OpenCode", "OpenCode Free", "Evidence"]:
+            errors.append("example must print Claude / Antigravity / OpenCode / OpenCode Free / Evidence, in that order (found %s): %r"
                           % (heads, block[:50]))
-        cl, oc, ev = line(block, "Claude"), line(block, "OpenCode"), line(block, "Evidence")
+        cl, oc, fr, ev = line(block, "Claude"), line(block, "OpenCode"), line(block, "OpenCode Free"), line(block, "Evidence")
         ag = line(block, "Antigravity")
-        if cl is None or oc is None:
-            errors.append("example missing a Claude:/OpenCode: line: %r" % block[:60])
+        if cl is None or oc is None or fr is None:
+            errors.append("example missing a Claude:/OpenCode:/OpenCode Free: line: %r" % block[:60])
             continue
         if ag is None:
             errors.append("example missing an Antigravity: line (iteration-46): %r" % block[:60])
             ag = ""
         if ev is None:
             errors.append("example missing an Evidence: line: %r" % block[:60])
-        badges = sum(1 for t in (cl, ag, oc) if BADGE in t.lower())
+        badges = sum(1 for t in (cl, ag, oc, fr) if BADGE in t.lower())
         if badges != 1:
             errors.append("example must carry exactly one RECOMMENDED AI badge, found %d: %r"
                           % (badges, (label or block[:50])))
@@ -213,10 +214,25 @@ def main() -> int:
                 errors.append("%s antigravity: `not recommended: <reason, <= 12 words>` must appear exactly where the golden has it: %r" % (eid, ag))
             if sep and BADGE in ag.lower():
                 errors.append("%s antigravity: a line marked not recommended cannot carry the badge: %r" % (eid, ag))
+
+        # OpenCode Free side (FR2)
+        exp_f = golden.get("expected_opencode_free", "")
+        frb = fr.replace("✅ RECOMMENDED AI · ", "").strip()
+        if exp_f.lower() == "use claude":
+            if not re.match(r"use Claude — \S", frb, re.I) or BADGE in fr.lower():
+                errors.append("%s opencode free: golden is use Claude, example says %r" % (eid, fr))
+        elif exp_f.lower() == "none usable":
+            if not re.match(r"none usable — \S", frb, re.I) or BADGE in fr.lower():
+                errors.append("%s opencode free: golden is none usable, example says %r" % (eid, fr))
+        else:
+            want_fm = next((m for m in FREE_MODELS if m in exp_f), None)
+            if not want_fm or want_fm not in frb or effort_in(exp_f) != effort_in(frb):
+                errors.append("%s opencode free: example says %r, golden expects %r" % (eid, fr, exp_f))
+
         want = golden.get("expected_recommended")
         if want:
             got = ("claude" if BADGE in cl.lower() else "antigravity" if BADGE in ag.lower()
-                   else "opencode" if BADGE in oc.lower() else None)
+                   else "opencode" if BADGE in oc.lower() else "opencode free" if BADGE in fr.lower() else None)
             if got != want:
                 errors.append("%s: example badge on %r, golden expects %r" % (eid, got, want))
         low = ev is not None and "low-confidence" in ev.lower().replace(" ", "-")

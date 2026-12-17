@@ -138,6 +138,10 @@ def build() -> str:
         e_vals = {m: perf[m] / sh[m] for m in perf}
         left_pair, left_why = doc.vr1_pair(ev, policy, row, "left", "confidential")
         right_pair, right_why = doc.vr1_pair(ev, policy, row, "right", "confidential")
+        left_free, _ = doc.fr2_pick(ev, policy, row, "left", "confidential")
+        right_free, _ = doc.fr2_pick(ev, policy, row, "right", "confidential")
+        fr_label = doc.FREE_DISPLAY.get(left_free, "none usable") if left_free == right_free else (
+            f"{doc.FREE_DISPLAY.get(left_free, 'none')} / {doc.FREE_DISPLAY.get(right_free, 'none')}")
 
         parts = [f'<section class="ev-row" id="row-{slug}" aria-labelledby="row-{slug}-title">',
                  f'<h2 id="row-{slug}-title">{esc(label)}</h2>']
@@ -145,7 +149,8 @@ def build() -> str:
             f'<p class="ev-pair"><strong>VR1 left</strong> (D ≤ 2, R ≤ 2): '
             f'<span class="pick">#1</span> {esc(left_pair[0])} · <span class="pick alt">#2</span> {esc(left_pair[1])} '
             f'&nbsp;|&nbsp; <strong>VR1 right</strong> (D = 3 or R = 3): '
-            f'<span class="pick">#1</span> {esc(right_pair[0])} · <span class="pick alt">#2</span> {esc(right_pair[1])}</p>')
+            f'<span class="pick">#1</span> {esc(right_pair[0])} · <span class="pick alt">#2</span> {esc(right_pair[1])} '
+            f'&nbsp;|&nbsp; <strong>FR2 free</strong>: {esc(fr_label)}</p>')
 
         # Gate / exclusion notes
         not_compared = [m for m in doc.CANDIDATES if m not in cands]
@@ -217,16 +222,16 @@ def build() -> str:
         for d, r, _cell_txt in db.TABLE_COLS:
             cell = badges[(row, d, r)]
             labels = cell["labels"]
-            pf = " / ".join(str(cell["perf"].get(arm, "n/p")) for arm in ("Claude", "Antigravity", "OpenCode"))
+            pf = " / ".join(str(cell["perf"].get(arm, "n/p")) for arm in ("Claude", "Antigravity", "OpenCode", "OpenCode Free"))
             badge_rows.append(
                 f'<tr><th scope="row">D = {esc(d)}, R {esc(CELL_LABEL[r])}</th>'
                 f'<td>{esc(labels["Claude"])}</td><td>{esc(labels["Antigravity"])}</td>'
-                f'<td>{esc(labels["OpenCode"])}</td><td>{esc(pf)}</td>'
-                f'<td><code>{esc(db.rk(cell))}</code></td></tr>')
-        parts.append("<h3>Badge cells — CF1, derived</h3>")
+                f'<td>{esc(labels["OpenCode"])}</td><td>{esc(labels.get("OpenCode Free", "none"))}</td>'
+                f'<td>{esc(pf)}</td><td><code>{esc(db.rk(cell))}</code></td></tr>')
+        parts.append("<h3>Badge cells — CF1 + FR2, derived</h3>")
         parts.append(wrap_table(
-            f"CF1 badge cells for {label}: arm lines, perf C / A / O and derived order.",
-            ["Cell", "Claude line", "Antigravity line", "OpenCode #1", "perf C / A / O", "Badge cell"],
+            f"CF1 badge cells for {label}: four arm lines, perf C / A / O / F and derived order.",
+            ["Cell", "Claude line", "Antigravity line", "OpenCode #1", "OpenCode Free", "perf C / A / O / F", "Badge cell"],
             badge_rows, "badge"))
         parts.append("</section>")
         sections.append("\n".join(parts))
@@ -283,8 +288,10 @@ def build() -> str:
       <p><strong>VR1</strong> picks each row's OpenCode pair in the confidential default: <code>share = 100 ÷ tasks/mo</code>,
       <code>share_eff = max(share, {doc.S0:g})</code>, <code>perf</code> is the mean ratio to the best candidate on the row's
       ratio anchors, <code>E = perf ÷ share_eff</code>. Eligibility floor F = {doc.FLOOR["left"]:g}% left / {doc.FLOOR["right"]:g}% right;
-      tie band k = {doc.K:g}. <strong>CF1</strong> compares the Claude line, Antigravity line and OpenCode <code>#1</code>
-      on the row's own anchors for the badge cell. The derivation scripts remain the source of truth —
+      tie band k = {doc.K:g}. <strong>FR2</strong> picks the free Zen twin (DeepSeek V4.1 Flash 1214 Free or Muse Ember 1.1 Free)
+      on the same anchors with share ignored (ties under k = {doc.K:g} break to wider limits, Muse Ember 1.1).
+      <strong>CF1</strong> compares the Claude line, Antigravity line, OpenCode <code>#1</code> and OpenCode Free
+      on the row's own anchors for the badge cell (tie order FR, OC, AG, CL). The derivation scripts remain the source of truth —
       <code>scripts/derive_opencode_rows.py</code> and <code>scripts/derive_badges.py</code>.</p>
       <p><strong>Revision tags:</strong> DeepSeek V4.1 Flash is served as build 1214; each anchor below is tagged
       <span class="rev rev-1214">1214</span> when its value measures that build, or

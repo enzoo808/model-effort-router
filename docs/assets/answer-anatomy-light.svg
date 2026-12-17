@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="t d">
-  <title id="t">Anatomy of the answer: four lines, badge, suffixes and extras</title>
-  <desc id="d">Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with the RECOMMENDED AI badge and two ordered picks, Evidence line, and extras lines (DeepSeek peak-hours pricing, the Muse Ember 1.1 Zen free twin and Subagents).</desc>
+  <title id="t">Anatomy of the answer: five lines, badge, suffixes and extras</title>
+  <desc id="d">Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line with optional Orchestrator suffix, OpenCode line with two ordered picks, OpenCode Free line with the RECOMMENDED AI badge (Rule FR2), Evidence line, and extras lines (DeepSeek peak-hours pricing, Free lane notice, and Subagents).</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -18,24 +18,25 @@
     </style></defs>
   <rect x="0.5" y="0.5" width="1099" height="699" rx="16" class="bg border" stroke-width="1.2"/>
   <text x="40" y="46" font-size="24" font-weight="700">Anatomy of the answer</text>
-  <text x="40" y="72" font-size="14" class="muted">Four lines, one badge; suffixes and extras appear only when they apply. Golden eval lc1, read top to bottom.</text>
+  <text x="40" y="72" font-size="14" class="muted">Five lines, one badge; suffixes and extras appear only when they apply. Golden eval lc1, read top to bottom.</text>
   <rect x="40" y="92" width="1020" height="302" rx="12" class="code border" stroke-width="1.2"/>
   <text x="60" y="124" font-size="13.5" class="muted">①</text>
   <text x="86" y="124" font-size="13.5" class="mono"><tspan class="claude" font-weight="700">Claude:</tspan> Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium</text>
   <text x="60" y="144" font-size="13.5" class="muted">②</text>
   <text x="86" y="144" font-size="13.5" class="mono"><tspan class="amber" font-weight="700">Antigravity:</tspan> Gemini 4 Hydrogen · effort: high</text>
   <text x="60" y="164" font-size="13.5" class="muted">③</text>
-  <text x="86" y="164" font-size="13.5" class="mono"><tspan class="green" font-weight="700">OpenCode:</tspan> ✓ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max</text>
+  <text x="86" y="164" font-size="13.5" class="mono"><tspan class="green" font-weight="700">OpenCode:</tspan> #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max</text>
   <text x="60" y="184" font-size="13.5" class="muted">④</text>
-  <text x="86" y="184" font-size="13.5" class="mono">Evidence: Tie on MLCR-AA (DeepSeek V4.1 Flash max leads MLCR-AA alone): the fixed order OpenCode, Antigravity,</text>
-  <text x="86" y="204" font-size="13.5" class="mono">Claude gives OpenCode.</text>
-  <line x1="60" y1="226" x2="1040" y2="226" class="border" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="60" y="244" font-size="13.5" class="muted">⑤</text>
-  <text x="86" y="244" font-size="13.5" class="mono">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).</text>
-  <text x="60" y="264" font-size="13.5" class="muted">⑤</text>
-  <text x="86" y="264" font-size="13.5" class="mono">Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in</text>
-  <text x="86" y="284" font-size="13.5" class="mono">while the offer lasts.</text>
-  <text x="60" y="304" font-size="13.5" class="muted">⑤</text>
+  <text x="86" y="184" font-size="13.5" class="mono"><tspan class="blue" font-weight="700">OpenCode Free:</tspan> ✓ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max</text>
+  <text x="60" y="204" font-size="13.5" class="muted">⑤</text>
+  <text x="86" y="204" font-size="13.5" class="mono">Evidence: Tie on MLCR-AA (DeepSeek V4.1 Flash max leads MLCR-AA alone): the fixed order OpenCode Free,</text>
+  <text x="86" y="224" font-size="13.5" class="mono">OpenCode, Antigravity, Claude gives OpenCode Free.</text>
+  <line x1="60" y1="246" x2="1040" y2="246" class="border" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="60" y="264" font-size="13.5" class="muted">⑥</text>
+  <text x="86" y="264" font-size="13.5" class="mono">DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).</text>
+  <text x="60" y="284" font-size="13.5" class="muted">⑥</text>
+  <text x="86" y="284" font-size="13.5" class="mono">Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</text>
+  <text x="60" y="304" font-size="13.5" class="muted">⑥</text>
   <text x="86" y="304" font-size="13.5" class="mono">Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set</text>
   <text x="86" y="324" font-size="13.5" class="mono">CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality</text>
   <text x="86" y="344" font-size="13.5" class="mono">claim.</text>
@@ -51,12 +52,16 @@
   <text x="60" y="633" font-size="12.5" class="muted">Two ordered picks — #1 the pick, #2 the runner-up — each with</text>
   <text x="60" y="650" font-size="12.5" class="muted">an effort OpenCode actually offers. The badge sits on</text>
   <text x="60" y="667" font-size="12.5" class="muted">whichever line wins CF1.</text>
-  <text x="570" y="432" font-size="14.5" font-weight="700"><tspan class="blue">④</tspan>  Evidence line</text>
-  <text x="590" y="453" font-size="12.5" class="muted">One sentence naming the leading arm and benchmark(s), or the</text>
-  <text x="590" y="470" font-size="12.5" class="muted">tie and the fixed order. low-confidence = single unopposed</text>
-  <text x="590" y="487" font-size="12.5" class="muted">anchor at R = 3.</text>
-  <text x="570" y="522" font-size="14.5" font-weight="700"><tspan class="muted">⑤</tspan>  Extras lines</text>
-  <text x="590" y="543" font-size="12.5" class="muted">Added only when they matter: DeepSeek peak hours, Zen free</text>
-  <text x="590" y="560" font-size="12.5" class="muted">twins, Gemini, Subagents, Ultracode, /fast, human review,</text>
-  <text x="590" y="577" font-size="12.5" class="muted">data-policy warnings.</text>
+  <text x="570" y="432" font-size="14.5" font-weight="700"><tspan class="blue">④</tspan>  OpenCode Free line</text>
+  <text x="590" y="453" font-size="12.5" class="muted">Best of the two zero-allowance Zen free twins (DeepSeek or</text>
+  <text x="590" y="470" font-size="12.5" class="muted">Ember) for the row and gates — or none usable / use Claude</text>
+  <text x="590" y="487" font-size="12.5" class="muted">(Rule FR2). Can take the badge.</text>
+  <text x="570" y="522" font-size="14.5" font-weight="700"><tspan class="muted">⑤</tspan>  Evidence line</text>
+  <text x="590" y="543" font-size="12.5" class="muted">One sentence naming the leading arm and benchmark(s), or the</text>
+  <text x="590" y="560" font-size="12.5" class="muted">tie and the fixed order. low-confidence = single unopposed</text>
+  <text x="590" y="577" font-size="12.5" class="muted">anchor at R = 3.</text>
+  <text x="570" y="612" font-size="14.5" font-weight="700"><tspan class="muted">⑥</tspan>  Extras lines</text>
+  <text x="590" y="633" font-size="12.5" class="muted">Added only when they matter: DeepSeek peak hours, Free lane,</text>
+  <text x="590" y="650" font-size="12.5" class="muted">Gemini, Subagents, Ultracode, /fast, human review, and</text>
+  <text x="590" y="667" font-size="12.5" class="muted">data-policy warnings.</text>
 </svg>

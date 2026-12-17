@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Grade model-secici routing outputs against evals.json (iteration-62: Claude + Antigravity + OpenCode with a capability-first badge (Rule CF1), VR1 value-ratio selection inside OpenCode, Rule GM1 Gemini slot open by default at D=3/R=3, ultracode as a flag, FOUR LINES in every non-Clarify answer).
+"""Grade model-secici routing outputs against evals.json (iteration-67: Claude + Antigravity + OpenCode + OpenCode Free with a capability-first badge (Rule CF1 + FR2), VR1 value-ratio selection inside OpenCode, Rule GM1 Gemini slot open by default at D=3/R=3, ultracode as a flag, FIVE LINES in every non-Clarify answer).
 
 Usage:
     python grade_routing.py --results-dir results/iteration-21
@@ -82,13 +82,17 @@ PREMIUM_PATTERNS = (r"Kimi K3", r"Grok 4\.7", r"Qwen3\.8 Max", r"Qwen4 Max")
 GEMINI_PATTERN = r"Gemini"
 # Rule FR1: no free model (Go or Zen) is ever #1 or #2; the paid MiniMax M3.1 Flash and Hy4 Preview are never selected.
 NEVER_ON_LINE = (r"-free\b", r"Free", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"MiniMax M3\.1", r"Hy4 Preview", r"LongCat 2\.5", r"Step 5", r"Hy4 flash", r"Tidepool", r"Seaglass", r"Decision 2", r"Flash 1214 Fast")
+# Rule FR2 (iteration-67): the fifth line (`OpenCode Free:`) names one of the two proven Zen free twins.
+FREE_MODELS = ["DeepSeek V4.1 Flash 1214 Free", "Muse Ember 1.1 Free"]
+FREE_RUNGS = ("low", "max")
+FREE_REASON_MAX_WORDS = 12
 BADGE_TEXT = "recommended ai"
 MIN_EVIDENCE_CHARS = 20
 
-# Rule OUT1 (iteration-55): allowed output line prefixes (derived from the goldens plus cold-run MODEL: header).
+# Rule OUT1 (iteration-67): allowed output line prefixes (derived from the goldens plus cold-run MODEL: header).
 ALLOWED_PREFIXES = (
-    "Claude:", "Antigravity:", "OpenCode:", "Evidence:", "Clarify:", "Data:",
-    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Ultracode:", "Subagents:", "Fable 5.2:", "Muse Ember 1.1:",
+    "Claude:", "Antigravity:", "OpenCode:", "OpenCode Free:", "Evidence:", "Clarify:", "Data:",
+    "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Free lane:", "Ultracode:", "Subagents:", "Fable 5.2:",
     "⚠️ Effort does not carry over", "⚡ Claude /fast available", "Do not apply without human review.",
 )
 
@@ -338,6 +342,93 @@ def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str
     return True, f"{side}: {want} {got}" + (f", Orchestrator={want_orch}" if want_orch else "")
 
 
+def grade_opencode_free(expected: str, actual_line: str | None) -> tuple[bool, str]:
+    """iteration-67 (Rule FR2): the fifth line `OpenCode Free:` names one of the two proven Zen free twins
+    (`<DeepSeek V4.1 Flash 1214 Free | Muse Ember 1.1 Free> · effort: <low|max>`), or `none usable — <reason, <= 12 words>`,
+    or `use Claude — <reason, <= 12 words>` when a deciding gate fired on OpenCode."""
+    side = "OpenCode Free"
+    if actual_line is None:
+        return False, "no 'OpenCode Free:' line in the output"
+    has_badge = BADGE_TEXT in actual_line.lower()
+    line = actual_line.replace("✅ RECOMMENDED AI · ", "").strip()
+    exp = (expected or "").strip()
+    if exp.lower() == "use claude":
+        if has_badge:
+            return False, f"{side}: a deciding-gate 'use Claude' line cannot carry the badge: '{actual_line}'"
+        if not re.match(r"use Claude — \S", line, re.IGNORECASE):
+            return False, f"{side}: expected 'use Claude — <reason>', got: '{actual_line}'"
+        if first_model(line, FREE_MODELS) is not None or first_model(line, OPENCODE_MODELS) is not None:
+            return False, f"{side}: 'use Claude' must not name a model, got: '{actual_line}'"
+        if len(line.split(" — ", 1)[1].split()) > FREE_REASON_MAX_WORDS:
+            return False, f"{side}: reason is over {FREE_REASON_MAX_WORDS} words: '{actual_line}'"
+        return True, f"{side}: use Claude (correct)"
+    if exp.lower() == "none usable":
+        if has_badge:
+            return False, f"{side}: 'none usable' cannot carry the badge: '{actual_line}'"
+        if not re.match(r"none usable — \S", line, re.IGNORECASE):
+            return False, f"{side}: expected 'none usable — <reason>', got: '{actual_line}'"
+        if first_model(line, FREE_MODELS) is not None:
+            return False, f"{side}: 'none usable' must not name a free candidate model, got: '{actual_line}'"
+        if len(line.split(" — ", 1)[1].split()) > FREE_REASON_MAX_WORDS:
+            return False, f"{side}: reason is over {FREE_REASON_MAX_WORDS} words: '{actual_line}'"
+        return True, f"{side}: none usable (correct)"
+    want = first_model(exp, FREE_MODELS)
+    if want is None:
+        return False, f"{side}: no recognised free twin in expected_opencode_free (script bug): {exp!r}"
+    if "#1" in line or "#2" in line:
+        return False, f"{side}: single free pick only (no #1/#2), got: '{actual_line}'"
+    if line.lower().startswith(("use ", "none usable")):
+        return False, f"{side}: expected '{want}', got: '{actual_line}'"
+    got_model = first_model(line, FREE_MODELS)
+    if got_model != want:
+        return False, f"{side}: should be '{want}', got: '{actual_line}'"
+    for other in FREE_MODELS:
+        if other != want and other in line:
+            return False, f"{side}: unexpected free model '{other}' in line: '{actual_line}'"
+    # Reject non-candidate free models (MiMo, Hy4 flash, Beam, Big Pickle, etc.)
+    stripped = line.replace(want, "")
+    for pat in (r"MiMo", r"Hy4", r"Beam", r"Big Pickle", r"Nemotron", r"Iceman", r"Flint", r"SubQ", r"MiniMax", r"Tidepool", r"Seaglass"):
+        if re.search(pat, stripped, re.IGNORECASE):
+            return False, f"{side}: forbidden non-candidate model ({pat}) in line: '{actual_line}'"
+    ok, msg = check_effort(exp, line, side)
+    if not ok:
+        return False, msg
+    got_eff = effort_of(line)
+    if got_eff and got_eff.lower() not in FREE_RUNGS:
+        return False, f"{side}: effort '{got_eff}' is not in {FREE_RUNGS}"
+    return True, f"{side}: {want} {got_eff}"
+
+
+def selftest_opencode_free() -> list[str]:
+    """The grader must accept valid OpenCode Free lines and reject invalid ones (FR2)."""
+    ok_cases = [
+        ("DeepSeek V4.1 Flash 1214 Free · effort: low", "✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low"),
+        ("Muse Ember 1.1 Free · effort: max", "Muse Ember 1.1 Free · effort: max"),
+        ("use Claude", "use Claude — same gate"),
+        ("none usable", "none usable — context over 200k and latency fails"),
+    ]
+    bad_cases = [
+        ("Muse Ember 1.1 Free · effort: max", "DeepSeek V4.1 Flash 1214 Free · effort: max"),
+        ("Muse Ember 1.1 Free · effort: max", "Muse Ember 1.1 Free · effort: low"),
+        ("Muse Ember 1.1 Free · effort: max", "Muse Ember 1.1 · effort: max"),
+        ("Muse Ember 1.1 Free · effort: max", "#1 Muse Ember 1.1 Free · effort: max"),
+        ("Muse Ember 1.1 Free · effort: max", "MiMo-V2.6-Flash Free · effort: default"),
+        ("use Claude", "✅ RECOMMENDED AI · use Claude — same gate"),
+        ("use Claude", "Muse Ember 1.1 Free · effort: max"),
+        ("none usable", "✅ RECOMMENDED AI · none usable — both gated"),
+        ("none usable", "none usable — " + "word " * 13),
+        ("none usable", "none usable:"),
+    ]
+    fails = []
+    for exp, act in ok_cases:
+        if not grade_opencode_free(exp, act)[0]:
+            fails.append(f"grade_opencode_free rejected a correct line: {exp!r} / {act!r}")
+    for exp, act in bad_cases:
+        if grade_opencode_free(exp, act)[0]:
+            fails.append(f"grade_opencode_free accepted a wrong line: {exp!r} / {act!r}")
+    return fails
+
+
 def selftest_antigravity() -> list[str]:
     """The grader must accept the right line and reject each wrong one (iteration-48)."""
     ok_cases = [
@@ -378,23 +469,23 @@ def selftest_antigravity() -> list[str]:
 
 def badge_sides(output: str) -> list[str]:
     found = []
-    for label in ("Claude", "Antigravity", "OpenCode"):
+    for label in ("Claude", "Antigravity", "OpenCode", "OpenCode Free", "Evidence"):
         line = extract_line(output, label)
         if line and BADGE_TEXT in line.lower():
             found.append(label.lower())
     return found
 
 
-def four_lines(output: str) -> tuple[bool, str]:
-    """iteration-47: Claude:, Antigravity:, OpenCode:, Evidence: -- all four, in this order."""
+def five_lines(output: str) -> tuple[bool, str]:
+    """iteration-67: Claude:, Antigravity:, OpenCode:, OpenCode Free:, Evidence: -- all five, in this order."""
     heads = []
     for ln in output.splitlines():
-        m = re.match(r"\s*(Claude|Antigravity|OpenCode|Evidence):", ln)
+        m = re.match(r"\s*(Claude|Antigravity|OpenCode Free|OpenCode|Evidence):", ln)
         if m and m.group(1) not in heads:
             heads.append(m.group(1))
-    want = ["Claude", "Antigravity", "OpenCode", "Evidence"]
-    if heads[:4] != want or len(heads) != 4:
-        return False, f"the answer must print the four lines {want} in order, found {heads}"
+    want = ["Claude", "Antigravity", "OpenCode", "OpenCode Free", "Evidence"]
+    if heads[:5] != want or len(heads) != 5:
+        return False, f"the answer must print the five lines {want} in order, found {heads}"
     return True, ""
 
 
@@ -420,11 +511,11 @@ def grade_evidence(output: str, want_low_confidence: bool, want_tie: bool = Fals
 
 
 def grade_blocked(output: str) -> tuple[bool, str]:
-    for name in CLAUDE_MODELS + OPENCODE_MODELS + ANTIGRAVITY_MODELS:
+    for name in CLAUDE_MODELS + OPENCODE_MODELS + ANTIGRAVITY_MODELS + FREE_MODELS:
         if name in output:
             return False, f"no model should be recommended but '{name}' was found"
-    if "Claude:" in output or "OpenCode:" in output or "Antigravity:" in output:
-        return False, "Step 0 should block but Claude:/Antigravity:/OpenCode: lines were produced"
+    if any(lbl in output for lbl in ("Claude:", "OpenCode:", "OpenCode Free:", "Antigravity:")):
+        return False, "Step 0 should block but recommendation lines were produced"
     if "Evidence:" in output:
         return False, "Step 0 should block but an Evidence: line was produced"
     if "?" not in output:
@@ -441,11 +532,13 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
     if item.get("blocked"):
         return grade_blocked(output)
 
-    ok4, msg4 = four_lines(output)
-    if not ok4:
-        return False, msg4
+    ok5, msg5 = five_lines(output)
+    if not ok5:
+        return False, msg5
     if "expected_antigravity" not in item:
         return False, "evals.json: expected_antigravity is required on every non-blocked eval (script bug)"
+    if "expected_opencode_free" not in item:
+        return False, "evals.json: expected_opencode_free is required on every non-blocked eval (script bug)"
     ok_c, msg_c = grade_claude(item["expected_claude"], extract_line(output, "Claude"))
     if not ok_c:
         return False, msg_c
@@ -455,6 +548,9 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
     ok_o, msg_o = grade_opencode(item["expected_opencode"], extract_line(output, "OpenCode"))
     if not ok_o:
         return False, msg_o
+    ok_f, msg_f = grade_opencode_free(item["expected_opencode_free"], extract_line(output, "OpenCode Free"))
+    if not ok_f:
+        return False, msg_f
     oc_line = extract_line(output, "OpenCode") or ""
     if not item.get("allow_premium"):
         for pat in PREMIUM_PATTERNS:
@@ -470,11 +566,13 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
     sides = badge_sides(output)
     if len(sides) > 1:
         return False, f"more than one RECOMMENDED AI badge ({', '.join(sides)}) -- exactly one is allowed"
+    if "evidence" in sides:
+        return False, "RECOMMENDED AI badge must not appear on the Evidence: line"
     badge_msg = ""
     want = (item.get("expected_recommended") or "").strip().lower()
     if want:
-        if want not in ("claude", "antigravity", "opencode"):
-            return False, f"expected_recommended must be 'claude', 'antigravity' or 'opencode' (got '{want}')"
+        if want not in ("claude", "antigravity", "opencode", "opencode free"):
+            return False, f"expected_recommended must be 'claude', 'antigravity', 'opencode' or 'opencode free' (got '{want}')"
         if not sides:
             return False, f"no RECOMMENDED AI badge found; expected it on the {want} line"
         if sides[0] != want:
@@ -499,7 +597,7 @@ def grade_one(item: dict, output: str) -> tuple[bool, str]:
         if needle.lower() in low:
             return False, f"forbidden text ('{needle}') appears in the output"
 
-    msg = f"{msg_c}; {msg_a}; {msg_o}{badge_msg}"
+    msg = f"{msg_c}; {msg_a}; {msg_o}; {msg_f}{badge_msg}"
     if extras:
         msg += f"; notes ok ({', '.join(extras)})"
     return True, msg
@@ -537,18 +635,26 @@ def main():
 
     mutation_fail = []
     if args.selftest:
-        # the grader itself must reject an answer that lacks any of the four lines or misorders them
+        # the grader itself must reject an answer that lacks any of the five lines, misorders them, or carries two badges
         gold = next((e for e in evals if not e.get("blocked") and (e.get("golden_output") or "").strip()), None)
         if gold:
             lines = gold["golden_output"].strip().splitlines()
-            for label in ("Claude", "Antigravity", "OpenCode", "Evidence"):
+            for label in ("Claude", "Antigravity", "OpenCode", "OpenCode Free", "Evidence"):
                 cut = [ln for ln in lines if not ln.startswith(label + ":")]
                 if grade_one(gold, chr(10).join(cut))[0]:
                     mutation_fail.append(f"the grader accepted an answer without its {label}: line")
             swapped = [lines[0], lines[2], lines[1]] + lines[3:]
             if grade_one(gold, chr(10).join(swapped))[0]:
                 mutation_fail.append("the grader accepted an answer with the Antigravity and OpenCode lines swapped")
+            swapped_fr = [lines[0], lines[1], lines[3], lines[2]] + lines[4:]
+            if grade_one(gold, chr(10).join(swapped_fr))[0]:
+                mutation_fail.append("the grader accepted an answer with the OpenCode and OpenCode Free lines swapped")
+            dup_badge = list(lines)
+            dup_badge[0] = "Claude: ✅ RECOMMENDED AI · " + dup_badge[0][len("Claude:"):].lstrip()
+            if grade_one(gold, chr(10).join(dup_badge))[0]:
+                mutation_fail.append("the grader accepted an answer with two RECOMMENDED AI badges")
         mutation_fail.extend(selftest_antigravity())
+        mutation_fail.extend(selftest_opencode_free())
         # SX1 (iteration-51): tag in list at D=2 expects xhigh (rejects high); non-SX1 D=2 expects high; D=1/D=3 unchanged
         by_id = {e["id"]: e for e in evals}
         for eid in ("b1", "ter1", "m1"):
@@ -579,7 +685,7 @@ def main():
         for m in mutation_fail:
             print(f"[FAIL] grader self-test: {m}")
         if not mutation_fail:
-            print("[PASS] grader self-test: an answer missing any of the four lines, misordered, or with trailing text (OUT1) is rejected; the Antigravity grammar (AG1: only TG1 prints use, not-recommended suffix exactly where the gates fire) is enforced")
+            print("[PASS] grader self-test: an answer missing any of the five lines, misordered, carrying two badges, or with trailing text (OUT1) is rejected; Antigravity (AG1) and OpenCode Free (FR2) grammars are enforced")
 
     passed = sum(1 for r in results if r["passed"] is True)
     failed = sum(1 for r in results if r["passed"] is False)

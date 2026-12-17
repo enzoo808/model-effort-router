@@ -3,25 +3,24 @@ name: model-secici
 description: >-
   Routes a prompt: which model + effort on Claude (Haiku 5.5 / Sonnet 5.5 /
   Opus 5.5 / Opus 4.8 / Fable 5.2), on Antigravity (Gemini 4 Neon / Carbon /
-  Hydrogen, when allowed) and on OpenCode (two models out of the 26 it
-  rates — Go's routable tier and Go's Gemini 4 Argon for hard cases —
-  each with an effort), and which ecosystem to use — the one whose model works
-  best for the prompt. Use for "which model / effort / AI should I use" or
-  /model-secici. Reply with the answer block only.
+  Hydrogen, when allowed), on OpenCode (two Go models out of the 26 rated) and
+  on OpenCode Free (one proven Zen free twin, Rule FR2), and which ecosystem to
+  use — the one whose model works best for the prompt. Use for "which model /
+  effort / AI should I use" or /model-secici. Reply with the answer block only.
 ---
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-66 -->
+<!-- routing-policy-version: iteration-67 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
 <!-- /rule:OUT1 -->
 
-Route the user's prompt — **do not run it**. Print four lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
-effort) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
+Route the user's prompt — **do not run it**. Print five lines: **Claude**, **Antigravity** (one model, Rule AG2), **OpenCode** (**two** models, `#1` / `#2`, each with its own
+effort), **OpenCode Free** (one proven Zen free twin, Rule FR2) and `Evidence:`, and mark one ecosystem `✅ RECOMMENDED AI` — **the model that works best for this prompt** (Rule CF1).
 
-**Principle.** Each arm line picks the best-fit model × effort for its own arm — sufficient, neither oversized nor undersized — then Rule CF1 compares them on the task's own anchors at their run rungs: a clean two-anchor lead (BD1) — or one unopposed anchor at `R = 3` — takes the badge, else fixed order OpenCode, Antigravity, Claude (quota never sets the badge, CF1 b). Protected: Claude's 5-hour window, Go's **one shared allowance** (USD 10/month; 5h = 20%, weekly 50%; CAP1/VR1 cap each model's share at 2%), and Antigravity's percentage quotas (AG1–AG2). Gemini 4 Argon and the free lane: GM1, NC1, FR1. When in doubt, round **down**.
+**Principle.** Each arm line picks the best-fit model × effort for its own arm — sufficient, neither oversized nor undersized — then Rule CF1 compares them on the task's own anchors at their run rungs: a clean two-anchor lead (BD1) — or one unopposed anchor at `R = 3` — takes the badge, else fixed order OpenCode Free, OpenCode, Antigravity, Claude (quota never sets the badge, CF1 b). Protected: Claude's 5-hour window, Go's **one shared allowance** (USD 10/month; 5h = 20%, weekly 50%; CAP1/VR1 cap each model's share at 2%), and Antigravity's percentage quotas (AG1–AG2). Gemini 4 Argon and the free lane: GM1, NC1, FR1–FR2. When in doubt, round **down**.
 
 **Run Steps 0–6 in one pass, silently.** If Step 0 is clean and no gate fires,
 score once — do not re-derive. Then print the answer block only (Rule OUT1). `opencode-benchmarks.md`
@@ -49,40 +48,44 @@ re-read. `TB` = AA Terminal-Bench 4.0; 4.1 (same 66 tasks, new verifiers, ≤ 3 
 
 | # | Model | II | TB | USD/task | II v5 (USD/task) | cap | tasks/mo | tier | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | **MiMo-V2.6-Pro** | **46** | 35 | **0.13** | 30 (0.26) | 15 | 88 | B | Best index per dollar; leads SciCode in the routable tier (60.9); Hy4 leads HLE-D / CritPt v2 / AA TB 4.0; takes images; **no effort variant** |
-| 2 | **GLM-5.3** | 45 | **42** | 2.01 | 32 (5.01) | 200 | 159 | **B** | Best open coder (TB 4.0 42, DeepSWE 72.0, FrontierSWE v2 30.2); hallucination 38.9% on Omniscience v1.1 — Argon 4.3% is the lowest rated. Text-only |
-| 3 | **Kimi K3** | 44 | 13 | 2.00 | n/p | 15 | 11 | **P** | Contested coder; best AA-LCR (88.7); weak prompt-injection resistance; `max` only; no AA v5 row — A1-OC uses Kimi K3.1 Pro instead |
-| 4 | **Grok 4.7** | 46 | 26 | 3.74 | 35 (7.77) | 15 | 4 | **P** | Not the Elo leader (GDPval-AA 1719 vs DeepSeek 1746; Briefcase 1630 vs Qwen4 Max 1679); 25% of the allowance per real task; 500k context |
-| 5 | **Muse Spark 1.3 Contributor** | **48** | 33 | ~0.10 | n/p | 60 | 100 | N | **Trains on prompts** — NC1 only; Meta API dropped 16 Dec (unverified), absent from `/zen/go/v1/models` (Go unverified) |
-| 6 | **GLM-5.3-Flash** | 42 | 33 | 0.25 | 28 (0.58) | 60 | 316 | B | Text + image; `terminal-tool` / `workflow-automation` `#1` |
+| 1 | **MiMo-V2.6-Pro** | **46** | 35 | **0.13** | 30 (0.26) | 15 | 88 | B | Best index/dollar; SciCode 60.9; text+image; **no effort variant** |
+| 2 | **GLM-5.3** | 45 | **42** | 2.01 | 32 (5.01) | 200 | 159 | **B** | Best open coder (TB 4.0 42, DeepSWE 72.0); Omni hall 38.9%; text-only |
+| 3 | **Kimi K3** | 44 | 13 | 2.00 | n/p | 15 | 11 | **P** | AA-LCR 88.7; `max` only; no AA v5 row — A1-OC uses Kimi K3.1 Pro |
+| 4 | **Grok 4.7** | 46 | 26 | 3.74 | 35 (7.77) | 15 | 4 | **P** | 25% share/task; 500k context; A1-OC fallback |
+| 5 | **Muse Spark 1.3 Contributor** | **48** | 33 | ~0.10 | n/p | 60 | 100 | N | **Trains on prompts** — NC1 only (Go status unverified §37) |
+| 6 | **GLM-5.3-Flash** | 42 | 33 | 0.25 | 28 (0.58) | 60 | 316 | B | Text+image; `terminal-tool` / `workflow-automation` `#1` |
 | 7 | **MiMo-V2.6-Flash** | 38 | 23 | **0.06** | 27 (0.13) | 60 | 857 | B | Cheapest; no effort variant |
-| 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | **41** (0.86*) | 100 | 667 | B | 1214 on AA (II 40.6 @ USD 0.86* AA price, 230 tok/s, §38) & Vals/TB 4.1; **1017 fallback** on TB 4.0 (34 / Vals 31.8), GDPval 1746, LCR 82.7, MMMU-Pro 80.6, ARC 78.1; Arena p50 0.15 (667 tasks/mo); **hallucination 64.2%** (>60% gated); peak 2× |
-| 9 | **GPT 6 Luna** | 38 | 13 | 0.07 | 28 (0.20) | 15 | 150 | B | Fast bulk (147 tok/s); `max` at `D ≥ 2`; weak on agentic code (TB 13); v1.1 hall 79.35% (>60% gated) |
-| 10 | Qwen3.8 Flash | n/p | n/p | n/p | n/p | 30 | n/p | — | **Never selected (unrated)** — no independent row for the served model: the AA/Arena "Qwen3.8-Flash-Next" rows are a different model (open-weights, 256k). Go's own listing: 1M context; takes images |
-| 11 | **Qwen3.8 Max** | 45 | 39 | 5.41 | 34 (10.02) † | 15 | 9 | **P** | A1-OC only. † AA tests the "0902" revision; Go's is n/p |
+| 8 | **DeepSeek V4.1 Flash** | n/p | 34 | n/p | **41** (0.86*) | 100 | 667 | B | 1214 on AA (40.6, 230 tok/s, §38) & TB 4.1; **1017 fallback** on TB 4.0/GDPval/LCR/MMMU/ARC; Arena p50 0.15; **hall 64.2%** (>60% gated); peak 2× |
+| 9 | **GPT 6 Luna** | 38 | 13 | 0.07 | 28 (0.20) | 15 | 150 | B | Fast bulk (147 tok/s); `max` at `D ≥ 2`; v1.1 hall 79.35% (>60% gated) |
+| 10 | Qwen3.8 Flash | n/p | n/p | n/p | n/p | 30 | n/p | — | **Unrated** (never selected; AA/Arena "Next" is a different 256k model) |
+| 11 | **Qwen3.8 Max** | 45 | 39 | 5.41 | 34 (10.02) † | 15 | 9 | **P** | A1-OC only. † AA tests "0902"; Go's rev n/p |
 | 12 | DeepSeek V4 Pro | 36 | 14 | 0.67 | n/p | 15 | n/p | D | Dominated by V4.1 Flash |
 | 13 | MiniMax M3 | 29 | 2 | 0.51 | 19 (1.29) | 60 | 140 | D | Dominated |
 | 14 | Kimi K2.7 Code | 26 | 1 | 0.54 | n/p | — | n/p | D | Dominated; left Go 1 Dec |
 | 15 | Qwen3.7 Plus | 25 | 1 | 0.22 | n/p | 60 | 333 | D | Dominated |
-| 16 | Claude Haiku 5.5 | 43 | 33 | 0.21 | 37 (0.41) | 15 | 107 | D | Dominated on Go (E9); its home is the Claude line (H1) |
-| 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 51 (7.06) | 15 | 12 | **G** | `opencode-go/gemini-4-argon`: not trained on; Omni v1.1 46.1 / hall 4.3%; HLE-D 56.7; `high` (GM1). Google deprecated `gemini-4-argon` 15 Dec (API routes to Carbon); Go status unverified (§13) |
-| 18 | Gemini 3.8 Flash | 41 (High) | 20 | 1.24 | 31 (n/p) | — | — | D | Dominated (E10); not offered on Go |
-| 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 47 (3.68) | 60 | 40 | **P** | `kimi-k3.1-pro`, not trained on, 1M, takes images; `low`/`high`/`max` (default `max`). TB 4.0 67 (AA) / 63.6 (Vals); Arena Agent 5.51 ±1.40 at USD 1.51 (15 Dec). A1-OC only |
-| 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 8 | **P** | `qwen4-max`, on Go 16 Nov, not trained on, 1M, text+image+video; Arena 5.64 ±1.71 at USD 1.91 (15 Dec). Dominates Qwen3.8 Max; `low`/`high`/`xhigh` → `xhigh` |
-| 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 105 | **B** | `hy4`, on Go 4 Nov, not trained on, 1M, text+image; `none`/`high` → `high`; FrontierCode-AA 2.0 31.2; Arena 5.84 ±1.19 at USD 0.57 (15 Dec) |
-| 22 | **GLM-5.4** | n/p | n/p | n/p | 42 (5.08) | 15 | 15 | **P** | `glm-5.4`, on Go 3 Dec, 1M, text+image; `low`/`high`/`max` → `max`. AA v5 42 at `max`, TB 4.1 46.5; Vals TB 4.0 41.92; Arena 0.52 ±2.74 at USD 0.99 (15 Dec); share 6.7%. Never emitted |
-| 23 | **MiniMax M4** | n/p | n/p | n/p | 47 (1.74) | 15 | 23 | **P** | `minimax-m4`, on Go 3 Dec, 1M, text+image; `low` … `max`. AA v5 47 (`max` only), TB 4.1 56.1; Vals TB 4.0 44.95; Arena 8.32 ±2.86 at USD 0.66 (15 Dec); share 4.3%. Never emitted |
-| 24 | **Muse Ember 1.1** | n/p | n/p | n/p | 41 (0.08) | 60 | 2000 | **B** | `muse-ember-1.1` (Meta), not trained on, 1M, `minimal`…`max` → `low`/`max`; AA v5 40.8 (TTFT 22.5 s), Vals 45.96, Omni hall 24.2%, Arena p50 0.03 (share 0.05%; §37). Meta geographic regions |
-| 25 | **Step 5** | n/p | n/p | n/p | 40 (1.48) | 60 | 76 | **B** | `step-5`, 1M, 0 days, not trained on; Go USD 60/180 limited-time promo (proxy figures here: Arena Preview p50 0.79, 12 Dec; Vals Preview 31.82); Omni hall 36.1% |
-| 26 | **Hy4 flash** | n/p | n/p | n/p | 24 (0.06) | 100 | 3333 | **B** | `hy4-flash`, 1M, 0 days, not trained on; `none`/`high`; Vals TB 4.0 15.15, Arena p50 0.03 (12 Dec); Omni hall 92.39% (>60% gated) |
+| 16 | Claude Haiku 5.5 | 43 | 33 | 0.21 | 37 (0.41) | 15 | 107 | D | Dominated on Go (E9); home is Claude line (H1) |
+| 17 | **Gemini 4 Argon** | **53** (High) | 57 | 1.99 | 51 (7.06) | 15 | 12 | **G** | `opencode-go/gemini-4-argon`, not trained on; Omni hall 4.3%; `high` (GM1; API deprecated 15 Dec, Go unverified §13) |
+| 18 | Gemini 3.8 Flash | 41 (High) | 20 | 1.24 | 31 (n/p) | — | — | D | Dominated (E10); not on Go |
+| 19 | **Kimi K3.1 Pro** | n/p | 67 | n/p | 47 (3.68) | 60 | 40 | **P** | `kimi-k3.1-pro`, not trained on, 1M, images; `max`; TB 4.0 67; Arena USD 1.51. A1-OC only |
+| 20 | **Qwen4 Max** | n/p | 48 | n/p | 43 (3.27) | 15 | 8 | **P** | `qwen4-max`, 1M, text+image+video; `xhigh`; Arena USD 1.91. Never emitted |
+| 21 | **Hy4** | n/p | 37 | n/p | 35 (1.03) | 60 | 105 | **B** | `hy4`, not trained on, 1M, text+image; `none`/`high` → `high`; Arena USD 0.57 |
+| 22 | **GLM-5.4** | n/p | n/p | n/p | 42 (5.08) | 15 | 15 | **P** | `glm-5.4`, 1M, text+image; `max`; Arena USD 0.99 (share 6.7%). Never emitted |
+| 23 | **MiniMax M4** | n/p | n/p | n/p | 47 (1.74) | 15 | 23 | **P** | `minimax-m4`, 1M, text+image; `max`; Arena USD 0.66 (share 4.3%). Never emitted |
+| 24 | **Muse Ember 1.1** | n/p | n/p | n/p | 41 (0.08) | 60 | 2000 | **B** | `muse-ember-1.1`, not trained on, 1M, `low`/`max`; AA v5 40.8 (TTFT 22.5 s), Vals 45.96, hall 24.2%, Arena 0.03 (§37) |
+| 25 | **Step 5** | n/p | n/p | n/p | 40 (1.48) | 60 | 76 | **B** | `step-5`, 1M, not trained on; Go promo (proxy figures here: Arena Preview 0.79, Vals 31.82); hall 36.1% |
+| 26 | **Hy4 flash** | n/p | n/p | n/p | 24 (0.06) | 100 | 3333 | **B** | `hy4-flash`, 1M, not trained on; `none`/`high`; Vals 15.15, Arena 0.03; hall 92.39% (>60% gated) |
 
 <!-- rule:VR1 -->
 **VR1 · value-ratio selection.** Candidates are the rated Go models that pass the Step 1 gates and whose share of the shared monthly allowance — `100 ÷ tasks_mo` — is at or below the 2% ceiling; a model above the ceiling or with no `tasks_mo` is never `#1` or `#2` and keeps only its A1-OC escalation role (Argon keeps GM1). `share_eff = max(share, 0.40)` (a model buying 250+ tasks a month is not allowance-bound). `perf` = the mean, over the row's anchors that rate the model, of its score ÷ the best candidate's on that anchor (Elo rows GDPval-AA / AA-Briefcase: `2 ÷ (1 + 10^((best−m)/400))`; lower-better rows best ÷ score; Arena Agent and the Omniscience INDEX, v1 and v1.1, never feed perf; versions never mix). `E = perf ÷ share_eff`; a candidate is eligible only at `F`% of the best candidate's perf — `F = 50` in the left column (`D ≤ 2 ∧ R ≤ 2`), `70` in the right (`D = 3` or `R = 3`) — and takes `#1` only if rated on at least `min(N_row, 2)` of the row's anchors (it may still take `#2`). Sorted by E, the top two are tied when `E1 ÷ E2 < 1.5`: the right column takes the higher perf, the left the lower `share_eff` (equal `share_eff`: the higher E stays first); otherwise the higher E wins; `#2` = the same test among the rest. Today that makes tier **B** (routable): Muse Ember 1.1 (share 0.05%), Hy4 flash (share 0.03%), MiMo-V2.6-Pro, GLM-5.3-Flash, MiMo-V2.6-Flash, DeepSeek V4.1 Flash, Hy4, GLM-5.3 (share 0.63%), GPT 6 Luna (share 0.67%) and Step 5 (promo, share 1.32%); tier **P** (above the ceiling — A1-OC only): Kimi K3, Kimi K3.1 Pro, Grok 4.7, Qwen3.8 Max, Qwen4 Max, GLM-5.4, MiniMax M4; Gemini 4 Argon where Rule GM1 allows it, and, under NC1, Muse Spark 1.3 Contributor. Qwen3.8 Flash is unrated — no independent row for the served model — so it is never `#1` or `#2` either.
 <!-- /rule:VR1 -->
 
 <!-- rule:FR1 -->
-**FR1 · free lane.** A free twin never gets its own pair slot: where its paid twin is already in the pair, one auto line (Step 7 rules 10 and 16) says to use the free twin while the offer lasts — zero allowance, does not train on prompts, free for a limited time with no end date published, context 200k / output 32k (Ember 1M / 270k) — and the paid model when the task exceeds those limits or the offer ends. Zen's proven twins: `opencode/deepseek-v4.1-flash-free` is `DeepSeek V4.1 Flash 1214 Free` (the same build Go serves; 1214 where AA/Vals publish it, 1017 fallback elsewhere) and `opencode/muse-ember-1.1-free` is Muse Ember 1.1 (same canonical id, 1M / 270k, not trained on). `opencode/mimo-v2.6-flash-free` is unverified on training (docs say "collect feedback") so Rule 15 is withdrawn; `opencode/hy4-flash-free` (0 days, no training) gets an auto line only if Hy4 flash enters a pair. Every other free model is never selected: unmeasured (SubQ Savant 1.4 Free, no paid twin), trains on prompts (Beam Contributor, Iceman Contributor Free, Big Pickle, Iceman Free, Flint 1.1 Free 262k/262k, Seaglass, Tidepool Alpha Free — absent from `/zen/v1/models` 17 Dec), or NVIDIA trial terms (Nemotron 3.5 free endpoints); Jev 1.13 Free is a decision endpoint. MiniMax M3.1 Flash has an AA v5 row (29 @ USD 0.49/task, hall 93.69%) but no Arena cost (still unrated).
+**FR1 · free lane.** A free twin never takes a paid `#1`/`#2` pair slot — it appears on its own `OpenCode Free:` line (Rule FR2). Proven Zen twins (zero allowance, not trained on, limited-time offer with no published end date): `opencode/deepseek-v4.1-flash-free` (`DeepSeek V4.1 Flash 1214 Free`, same build Go serves, 200k context / 32k output) and `opencode/muse-ember-1.1-free` (`Muse Ember 1.1 Free`, 1M / 270k). Never selected: `mimo-v2.6-flash-free` (training terms unverified; Rule 15 withdrawn), `hy4-flash-free` (>60% hall gated and never ahead on perf), and every other free endpoint (unmeasured, trains on prompts, NVIDIA trial terms, or decision endpoint — list in `opencode-benchmarks.md` §13, §40).
 <!-- /rule:FR1 -->
+
+<!-- rule:FR2 -->
+**FR2 · OpenCode Free line.** Fifth output line, between `OpenCode:` and `Evidence:`: `OpenCode Free: [✅ RECOMMENDED AI · ]<DeepSeek V4.1 Flash 1214 Free | Muse Ember 1.1 Free> · effort: <rung>`; `none usable — <reason, ≤ 12 words>` if both are out; `use Claude — same gate` when OpenCode prints a deciding-gate `use Claude` (offensive security, biology, computer-use, TG1); no line when Step 0 blocks (S0). **(a) Candidates:** only the two proven no-training twins (`opencode/deepseek-v4.1-flash-free`, 200k/32k; `opencode/muse-ember-1.1-free`, 1M/270k), so confidential work is allowed. **(b) Eliminations:** >60% Omniscience v1.1 hallucination (factual recall) removes DeepSeek Free; stated or known context >200k tokens (~500+ pages) removes DeepSeek Free; sub-second latency/bulk removes Ember Free (TTFT 22.5 s); image input uses the paid twin's support (both take images; free-twin modality unverified, §40). **(c) Pick:** VR1 perf, floor, coverage and tie band (`K = 1.5`) on the row's anchors with share ignored (`derive_opencode_rows.py`); ties go to wider limits (`Muse Ember 1.1 Free`). Efforts match the paid twin (`D ≤ 1` `low`, `D ≥ 2` `max`; free-twin variants unverified, §40). **(d) Badge:** fourth CF1 candidate (`FR`), scored on its model's anchors; ties and `D ≤ 1` order `FR › OC › AG › CL`. Go limit reached/near removes only paid `OpenCode` (FR stays); stated free-quota/rate-limit problem removes FR; stated OpenCode shortfall (A1-OC) bars FR from taking the badge (prints without it).
+<!-- /rule:FR2 -->
 
 <!-- rule:GM1 -->
 **GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on; Google deprecated API 15 Dec — Go equivalence unverified) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1): a request draws about 23× a MiMo-V2.6-Pro one and the whole allowance spent on Argon buys about 12 real agent tasks (~8.3% share), so it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.
@@ -217,7 +220,7 @@ availability do not trade against efficiency.
 | Sub-second latency / high-volume bulk (one labelling or parsing job applied to hundreds of items — redoing such a batch included) | Deciding | **DeepSeek V4.1 Flash #1 · GPT 6 Luna #2**, effort `low` |
 
 <!-- rule:TG1 -->
-**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`, preview-tool screenshots). Either gate (computer-use, or this one) fires when any phase needs its means — even a small sub-phase, such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.
+**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`, preview-tool screenshots). Either gate (computer-use, or this one) fires when any phase needs its means — even a small sub-phase, such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, `OpenCode Free: use Claude — same gate`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.
 <!-- /rule:TG1 -->
 
 <!-- rule:NC1 -->
@@ -494,21 +497,21 @@ Each row's `#1` / `#2` are the **VR1 selection over the row's independent anchor
 (`opencode-evidence.json`)** — perf ÷ share_eff, tie band 1.5
 (`scripts/derive_opencode_rows.py` reproduces every cell) — not one benchmark.
 
-| Dominant capability | `R ≤ 2` → `#1` · `#2` | `D = 3` or `R = 3` → `#1` · `#2` | Evidence (independent anchors, VR1) |
-|---|---|---|---|
-| **any tag, `D ≤ 1`** | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | VR1 on Index v5.0.2 (Ember 40.8 @ share 0.05%, DeepSeek 40.6); research-synthesis gates > 60% v1.1 hall → Muse Ember 1.1 · GLM-5.3-Flash |
-| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | VR1 on TB 4.0, Vals TB 4.0, DeepSWE, FrontierSWE, FrontierCode 2.0 (§29, §37); Argon `#1` at `D = 3` / `R = 3` (GM1; Ember → `#2`) |
-| `terminal-tool` | GLM-5.3-Flash · Muse Ember 1.1 | same | VR1 on TB 4.0 (AA and Vals, one version); Ember has Vals 45.96 only (1/2 → `#2`); Argon `#1` at `D = 3` / `R = 3` (GM1; GLM-5.3-Flash → `#2`) |
-| `deep-reasoning` | **DeepSeek V4.1 Flash · Muse Ember 1.1** | same | VR1 on HLE-Diamond, CritPt v2, ARC-AGI-2 (1214 HLE-D 33.1 / CritPt2 42.0, ARC 1017 78.1; §29, §37); Argon `#1` at `D = 3` / `R = 3` (GM1; DeepSeek → `#2`) |
-| `knowledge-work` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | VR1 on GDPval-AA (1017 1746) and AA-Briefcase (1214 1636 vs Ember 1568; §29, §37) |
-| `workflow-automation` | GLM-5.3-Flash · **DeepSeek V4.1 Flash** | same | VR1 on AutomationBench-AA (1214 73.4 vs Ember 71.6), ITBench, EnterpriseOps-Gym (§29, §37); Argon `#1` at `D = 3` / `R = 3` (GM1) |
-| `long-context` | DeepSeek V4.1 Flash · Muse Ember 1.1 | **DeepSeek V4.1 Flash · GPT 6 Luna** | VR1 on AA-LCR (1017 82.7) and MLCR-AA (1214 32.2 vs Ember 22.8; §29, §37); Kimi K3 sits above the share ceiling (VR1) |
-| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | **Muse Ember 1.1 · GLM-5.3** | Omniscience v1.1 only (Ember hall 24.2%, acc 25.0%); > 60% hall gated (Hy4 flash, Hy4, Luna, DeepSeek, MiMo-Pro); Argon `#1` at `D = 3` / `R = 3` (GM1; Ember → `#2`) |
-| `science` | **DeepSeek V4.1 Flash · Muse Ember 1.1** | **same** | VR1 on HLE-Diamond, CritPt v2, TB-Science (1214 33.1 / 42.0 / 30.5; §29, §37); GM1 makes Argon `#1` on the right (DeepSeek → `#2`) |
-| `doc-data-understanding` | DeepSeek V4.1 Flash · Muse Ember 1.1 | **same** | VR1 on MMMU-Pro (1017 80.6) and GDP.pdf (1214 22.8 vs Ember 27.4); Kimi K3.1 Pro sits above the share ceiling (VR1) |
-| `latency-volume` | DeepSeek V4.1 Flash · GPT 6 Luna | same | 230 tok/s (DeepSeek 1214) / 147 tok/s (GPT 6 Luna, effort `low`; Ember TTFT 22.5 s is not sub-second) |
-| `orchestration`, `parallel-independent` | by the *underlying* tag | | `ultracode` lives on the Claude line |
-| anything else | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | no row → VR1 on Index v5.0.2: Muse Ember 1.1 40.8 (E 2.50) · DeepSeek 32.4 (E 1.99) |
+| Dominant capability | `R ≤ 2` → `#1` · `#2` | `D = 3` or `R = 3` → `#1` · `#2` | Free (FR2) | Evidence (VR1 / FR2) |
+|---|---|---|---|---|
+| **any tag, `D ≤ 1`** | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | VR1 on Index v5.0.2; factual recall (>60% hall) → Ember · GLM-5.3-Flash |
+| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | TB 4.0, Vals, DeepSWE, FrontierSWE, FC 2.0 (§29, §37); GM1 Argon `#1` right |
+| `terminal-tool` | GLM-5.3-Flash · Muse Ember 1.1 | same | DeepSeek V4.1 Flash 1214 Free | AA & Vals TB 4.0 (Ember 1/2 → `#2`, FR2 DeepSeek 2/2); GM1 Argon `#1` right |
+| `deep-reasoning` | **DeepSeek V4.1 Flash · Muse Ember 1.1** | same | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 tie <1.5 → Ember); GM1 Argon `#1` right |
+| `knowledge-work` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | DeepSeek V4.1 Flash 1214 Free | GDPval-AA & AA-Briefcase (Ember 1/2 → DeepSeek 2/2) |
+| `workflow-automation` | GLM-5.3-Flash · **DeepSeek V4.1 Flash** | same | Muse Ember 1.1 Free | AutomationBench-AA, ITBench, EnterpriseOps (FR2 tie <1.5 → Ember); GM1 Argon right |
+| `long-context` | DeepSeek V4.1 Flash · Muse Ember 1.1 | **DeepSeek V4.1 Flash · GPT 6 Luna** | DeepSeek V4.1 Flash 1214 Free | AA-LCR & MLCR-AA (>200k removes DeepSeek Free → Muse Ember 1.1 Free) |
+| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | **Muse Ember 1.1 · GLM-5.3** | Muse Ember 1.1 Free | Omniscience v1.1 only (>60% hall removes DeepSeek); GM1 Argon `#1` right |
+| `science` | **DeepSeek V4.1 Flash · Muse Ember 1.1** | **same** | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 tie <1.5 → Ember); GM1 Argon `#1` right |
+| `doc-data-understanding` | DeepSeek V4.1 Flash · Muse Ember 1.1 | **same** | DeepSeek V4.1 Flash 1214 Free | MMMU-Pro & GDP.pdf (Ember 1/2 → DeepSeek 2/2) |
+| `latency-volume` | DeepSeek V4.1 Flash · GPT 6 Luna | same | DeepSeek V4.1 Flash 1214 Free | 230 / 147 tok/s (`low`; Ember TTFT 22.5 s fails sub-second) |
+| `orchestration`, `parallel-independent` | by the *underlying* tag | | by the *underlying* tag | `ultracode` lives on the Claude line |
+| anything else | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | Index v5.0.2: Ember 40.8 · DeepSeek 40.6 |
 
 **Two dominant tags:** `#1` from the row whose tag decided the badge (if both cells fell
 to efficiency, PO1); `#2` = the other row's `#1` (its `#2` if that is the same model); with Argon at `#1` (GM1), PO1 picks `#2`.
@@ -518,11 +521,11 @@ to efficiency, PO1); `#2` = the other row's `#1` (its `#2` if that is the same m
 <!-- /rule:PO1 -->
 
 <!-- rule:CAP1 -->
-**CAP1 · shared allowance.** Go's paid models share one allowance, counted over 5-hour, weekly and monthly windows; a model's monthly limit is its weight on it. The USD 15 budget models (MiMo-V2.6-Pro, GPT 6 Luna) are kept for `D ≥ 2`; `D ≤ 1` goes to the USD 60–100 Flash tier (`latency-volume` exempt). Switching paid models never gets past a Go limit: when the user says one is reached or near, keep the pair, say in `Evidence:` that the allowance is shared, and name what helps — a Zen free twin (FR1), Extra Usage (paid from credit) or the Claude line. The OpenCode arm leaves the badge comparison (Rule CF1 b).
+**CAP1 · shared allowance.** Go's paid models share one allowance, counted over 5-hour, weekly and monthly windows; a model's monthly limit is its weight on it. The USD 15 budget models (MiMo-V2.6-Pro, GPT 6 Luna) are kept for `D ≥ 2`; `D ≤ 1` goes to the USD 60–100 Flash tier (`latency-volume` exempt). Switching paid models never gets past a Go limit: when the user says one is reached or near, keep the pair, say in `Evidence:` that the allowance is shared, and name what helps — the `OpenCode Free:` line (FR2), Extra Usage (paid from credit) or the Claude line. Only paid OpenCode leaves the badge comparison (zero-allowance FR stays, CF1 b).
 <!-- /rule:CAP1 -->
 
 <!-- rule:A1-OC -->
-**A1-OC · escalation rung.** When the user states that an earlier OpenCode run fell short, `#2` becomes the premium model with the best consensus for the dominant capability — **GLM-5.3** for `agentic-code`, `terminal-tool`, `workflow-automation` and `research-synthesis` (on the `agentic-code` and `research-synthesis` right-hand columns where Argon is already `#1`, `#2` stays the row's former `#1` or GLM-5.3; no other premium model is named for that family); **Kimi K3.1 Pro** for `deep-reasoning`, `science`, `long-context` and `doc-data-understanding` (Kimi K3 has no AA v5 row, so there is no same-version comparison and `Evidence:` says `low-confidence`); **Qwen3.8 Max** for `knowledge-work` — except that **Gemini 4 Argon** takes `#2` on the six GM1 rows at `D = 2` with `R ≤ 2` (at `D = 3` or `R = 3` it is already `#1`), and **Grok 4.7** comes in elsewhere — and `Evidence:` names its cost (share of the monthly allowance per real agent task: about 10% for Kimi K3 and Qwen3.8 Max, Grok about 25%, Argon about 8.3%; Kimi K3.1 Pro about 2.5%). After a shortfall at `D ≥ 2` on `agentic-code`, `terminal-tool`, `deep-reasoning` or `knowledge-work` a cell whose first arm is OpenCode moves its badge to Claude — whatever the task's own depth; where Antigravity or Claude already leads, the shortfall changes nothing — and `Evidence:` carries no `low-confidence`, because the earlier run already showed the task is harder than the OpenCode pair handles; at `D = 3` also say the Claude line is stronger.
+**A1-OC · escalation rung.** When the user states that an earlier OpenCode run fell short, `#2` becomes the premium model with the best consensus for the dominant capability — **GLM-5.3** for `agentic-code`, `terminal-tool`, `workflow-automation` and `research-synthesis` (on the `agentic-code` and `research-synthesis` right-hand columns where Argon is already `#1`, `#2` stays the row's former `#1` or GLM-5.3; no other premium model is named for that family); **Kimi K3.1 Pro** for `deep-reasoning`, `science`, `long-context` and `doc-data-understanding` (Kimi K3 has no AA v5 row, so there is no same-version comparison and `Evidence:` says `low-confidence`); **Qwen3.8 Max** for `knowledge-work` — except that **Gemini 4 Argon** takes `#2` on the six GM1 rows at `D = 2` with `R ≤ 2` (at `D = 3` or `R = 3` it is already `#1`), and **Grok 4.7** comes in elsewhere — and `Evidence:` names its cost (share of the monthly allowance per real agent task: about 10% for Kimi K3 and Qwen3.8 Max, Grok about 25%, Argon about 8.3%; Kimi K3.1 Pro about 2.5%). After a shortfall at `D ≥ 2` on `agentic-code`, `terminal-tool`, `deep-reasoning` or `knowledge-work` a cell whose first arm is OpenCode or OpenCode Free moves its badge to Claude — whatever the task's own depth; FR cannot take the badge after an OpenCode shortfall either (FR2 d, prints without it); where Antigravity or Claude already leads, the shortfall changes nothing — and `Evidence:` carries no `low-confidence`, because the earlier run already showed the task is harder than the OpenCode pair handles; at `D = 3` also say the Claude line is stronger.
 <!-- /rule:A1-OC -->
 
 
@@ -594,7 +597,7 @@ down when the next rung is inside the band, never when the low→high gap is rea
 
 ## Step 6 — `✅ RECOMMENDED AI`
 
-Compare the three lines that name a model — the **Claude line**, the **Antigravity line** and **OpenCode `#1`** — and mark exactly one ecosystem: the one whose model works best for this prompt (Rule CF1). Quota never sets the badge, and a tie goes by a fixed order, never by price.
+Compare the four lines that name a model — **Claude**, **Antigravity**, **OpenCode `#1`** and **OpenCode Free** (`FR`, Rule FR2) — and mark exactly one ecosystem: the one whose model works best for this prompt (Rule CF1). Quota never sets the badge, and a tie goes by a fixed order, never by price.
 
 <!-- rule:B1 -->
 **B1 · evidence applicability.** A benchmark row takes part in the badge decision only if the capability it measures is one of the dominant tags named for this prompt in Step 2. Applicability is checked before evidence quality and before any tie-break, and a row that is not applicable does not enter the comparison at all, however strong its number.
@@ -609,7 +612,7 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 <!-- /rule:MECH1 -->
 
 <!-- rule:CF1 -->
-**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1` at their run rungs. **(a)** Declining (Step 1), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a pairwise clean lead: perf ≥ 1.05 × every other AND against every other rated candidate, ≥ 2 agreeing anchors (BD1) that rate both, with no shared anchor led by that rival by 1.05. At `R = 3`, a single unopposed measurement (every rival trailed on ≥ 1 shared anchor by 1.05, none opposing) still decides (`low-confidence`). **(d)** Within 1.05, an unrated candidate, or lacking ≥ 2 shared agreeing anchors against any rival at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. "Hydrogen leads TB 4.0 alone"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.
+**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1`, OpenCode Free (`FR`, FR2) at their run rungs. **(a)** Declining (Step 1), `none usable` (FR2), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it; a stated Go limit removes only paid `OpenCode` (zero-allowance FR stays), while a stated free-quota/rate-limit problem removes FR. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a pairwise clean lead: perf ≥ 1.05 × every other AND against every other rated candidate, ≥ 2 agreeing anchors (BD1) that rate both, with no shared anchor led by that rival by 1.05. At `R = 3`, a single unopposed measurement (every rival trailed on ≥ 1 shared anchor by 1.05, none opposing) still decides (`low-confidence`). Where FR and OpenCode `#1` run the exact same model and rung, FR inherits the twin's mark directly in front of OC. **(d)** Within 1.05, an unrated candidate, or lacking ≥ 2 shared agreeing anchors against any rival at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode Free, OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. "Hydrogen leads TB 4.0 alone"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC, which also bars FR from taking the badge); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.
 <!-- /rule:CF1 -->
 
 <!-- rule:TL1 -->
@@ -628,28 +631,28 @@ Compare the three lines that name a model — the **Claude line**, the **Antigra
 
 | Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` | Anchors (B1) |
 |---|---|---|---|---|---|
-| `agentic-code` | AG = › OC = › CL | AG = › CL † › OC | AG = › OC = › CL | AG = › CL † › OC | TB 4.0 · FrontierCode-AA 2.0 |
-| `terminal-tool` | OC = › AG = › CL | OC = › CL † › AG | OC = › AG = › CL | AG † › OC = › CL | TB 4.0 |
-| `deep-reasoning` | AG › OC = › CL | OC = › AG › CL | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · ARC-AGI-2 |
-| `knowledge-work` | OC = › AG = › CL | OC † › CL † › AG | OC = › AG = › CL | CL † › AG † › OC | AA-Briefcase · GDPval-AA |
-| `workflow-automation` | OC = › AG › CL | AG † › OC › CL | OC = › AG › CL | AG † › OC › CL | AutomationBench-AA · Zapier 1.5.3 pass^5 |
-| `long-context` | OC = › AG = › CL | OC † › AG † › CL | OC = › AG = › CL | OC = › AG † › CL | MLCR-AA |
-| `research-synthesis` | OC = › AG = › CL | OC † › AG † › CL | OC = › AG › CL | OC = › AG › CL | Omniscience accuracy · Omniscience hallucination |
-| `science` | AG › CL › OC | OC = › AG › CL | AG = › CL › OC | AG = › CL › OC | HLE-Diamond · CritPt v2 · TB-Science |
-| `doc-data-understanding` | OC = › AG = › CL | AG † › CL † › OC | OC = › AG = › CL | AG † › CL † › OC | GDP.pdf |
-| anything else | OC = › AG = › CL | AG † › OC = › CL | AG = › OC = › CL | AG † › CL † › OC | Index v5.0.2 |
+| `agentic-code` | AG = › FR = › OC = › CL | AG = › CL † › FR † › OC | AG = › FR = › OC = › CL | AG = › CL † › FR † › OC | TB 4.0 · FrontierCode-AA 2.0 |
+| `terminal-tool` | FR = › OC = › AG = › CL | OC = › CL † › AG † › FR | OC = › AG = › CL = › FR | AG † › OC = › CL † › FR | TB 4.0 |
+| `deep-reasoning` | AG › OC = › CL › FR | OC = › AG › CL › FR | AG = › CL › OC › FR | AG = › CL › OC › FR | HLE-Diamond · CritPt v2 · ARC-AGI-2 |
+| `knowledge-work` | FR = › OC = › AG = › CL | FR † › OC † › CL † › AG | FR = › OC = › AG = › CL | CL † › AG † › FR = › OC | AA-Briefcase · GDPval-AA |
+| `workflow-automation` | FR = › OC = › AG › CL | FR = › AG † › OC › CL | FR = › OC = › AG › CL | AG † › OC † › FR † › CL | AutomationBench-AA · Zapier 1.5.3 pass^5 |
+| `long-context` | FR = › OC = › AG = › CL | FR † › OC † › AG † › CL | FR = › OC = › AG = › CL | FR = › OC = › AG † › CL | MLCR-AA |
+| `research-synthesis` | FR = › OC = › AG = › CL | OC † › AG † › FR = › CL | OC = › AG › FR = › CL | OC = › AG › FR = › CL | Omniscience accuracy · Omniscience hallucination |
+| `science` | AG › CL › FR = › OC | OC = › AG › CL › FR | AG = › CL › OC › FR | AG = › CL › OC › FR | HLE-Diamond · CritPt v2 · TB-Science |
+| `doc-data-understanding` | FR = › OC = › AG = › CL | AG † › CL † › FR = › OC | FR = › OC = › AG = › CL | AG † › CL † › FR = › OC | GDP.pdf |
+| anything else | FR = › OC = › AG = › CL | AG † › FR = › OC = › CL | AG = › FR = › OC = › CL | AG † › CL † › FR = › OC | Index v5.0.2 |
 
-`OC` OpenCode · `AG` Antigravity · `CL` Claude. **First arm takes the badge** (right-hand column of the six GM1 rows already reflects Gemini 4 Argon `#1` `high`); later arms are what remains when one drops out (CF1 a, b; without Claude: `research-synthesis` `D = 2, R ≤ 2` gives AG cleanly, `knowledge-work` `D = 3, R ≤ 2` gives AG under TL1, `agentic-code` `D = 2` ties so OC). `†`: `R = 3` single unopposed anchor lead (`low-confidence`); `=`: tie — within 1.05, unrated, or single-anchor/disagreeing at `R ≤ 2` (`tie`, name any single-anchor leader in ≤ 12 words); unmarked: clean lead. Last arm is unmarked. Only OpenCode `#1` enters. **`D = 3` read-only analysis on a flagship tag** (Sonnet 5.5 `xhigh`): same first arm, leading `=` is clean (on `deep-reasoning` and `science`, runner-up flips to `OC = › CL`). `max` under M1 moves no badge or arm order.
+`FR` OpenCode Free · `OC` OpenCode · `AG` Antigravity · `CL` Claude. **First arm takes the badge** (right-hand column of the six GM1 rows already reflects Argon `#1` `high`); later arms are what remains when one drops out (CF1 a, b; masking exceptions: without Claude `research-synthesis` `D=2, R≤2` gives AG cleanly and `agentic-code` `D=2`/`D=3, R≤2` gives FR; without AG `workflow-automation` `D=2, R=3` gives OC `†`). `†`: `R=3` single unopposed lead (`low-confidence`); `=`: tie (`tie`, name single-anchor leader in ≤ 12 words); unmarked: clean lead (last arm unmarked). **`D=3` read-only analysis on a flagship tag** (Sonnet 5.5 `xhigh`): same first arm except `agentic-code D=3, R≤2` (`FR =`); full variants in §31. `max` under M1 moves no badge or arm order.
 
-**`D ≤ 1`:** no capability row decides, so the three lines tie and the order is `OC › AG › CL` — whatever the Claude pick (Haiku 5.5 included); the Claude line still names what to run. **`latency-volume`** (first-token bound): `OC › CL` — Antigravity is not recommended (AG1); figures live in the `latency-volume` tag row (Step 2). **`orchestration`, or a task routed to `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
+**`D ≤ 1`:** no capability row decides, so the four lines tie: `FR › OC › AG › CL` (Haiku 5.5 included). **`latency-volume`** (first-token bound): `FR › OC › CL` (Antigravity not recommended, AG1). **`orchestration`, or `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
 
-`Evidence:` names the arm that leads, the anchor(s) from the table's last column and `tie` or `low-confidence` as marked (for a `=` tie with a single-anchor leader, name that leader in ≤ 12 words, e.g. "Hydrogen leads TB 4.0 alone"), and when an arm dropped out says which and why. It quotes a figure only when this file prints one — never invent a number. Both arms gated alike or Step 0 blocked → no badge.
+`Evidence:` names ≤ 2 signals (leading arm, anchor(s) from the table's last column, `tie` or `low-confidence` as marked, and any arm that dropped out). Quote a figure only when printed here — never invent one. All arms gated alike or Step 0 blocked → no badge.
 
 ---
 
 ## Step 7 — Quota-protection and accuracy rules
 
-Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12, 13, 14 and 16.
+Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12, 13, 14 and 17.
 
 1. **R=3 → human-review note** ("Do not apply without human review."). Model and
    effort unchanged. One shared note, not one per arm.
@@ -665,8 +668,8 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
 7. **Auto-accept warning:** if R≥2, suggest turning auto-accept off.
 8. **Alias safety:** `/model opus` → Opus 5.5 on Claude Code v2.1.280+; `/model sonnet` → Sonnet 5.5 on v2.1.284+; `/model haiku` → Haiku 5.5 on v2.1.293+.
 9. **Data-policy line (auto).** If **Muse Spark 1.3 Contributor** is on the OpenCode line (NC1 only): `Data: Muse Spark 1.3 Contributor trains on your prompts.` Never name Muse Spark when the work is confidential.
-10. **DeepSeek line (auto).** If **DeepSeek V4.1 Flash** is on the OpenCode line:
-    `DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.`
+10. **DeepSeek line (auto).** If **DeepSeek V4.1 Flash** is on the paid `OpenCode:` line:
+    `DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).`
 11. **Gemini line (auto).** If **Gemini 4 Argon** is on the OpenCode line:
     `Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.`
 12. **Ultracode line (auto).** If the Claude line carries `ultracode`:
@@ -677,8 +680,9 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
     biology-adjacent gate fired in Step 1:
     `Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.`
 15. **MiMo line (withdrawn).** MiMo-V2.6-Flash Free docs say "collect feedback" with no no-training guarantee, so the free-twin line is withdrawn.
-16. **Ember line (auto).** If **Muse Ember 1.1** is on the OpenCode line:
-    `Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.`
+16. **Ember line (withdrawn).** Replaced by the `OpenCode Free:` line (FR2) and rule 17.
+17. **Free-lane line (auto).** If `OpenCode Free:` names a model:
+    `Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.`
 
 ### Speed line
 
@@ -689,12 +693,13 @@ Only when the Claude line is `Opus 5.5` / `Fable 5.2` and **not** `opusplan` (`O
 
 ## Output format
 
-Four lines — or the single `Clarify:` line when Step 0 blocks (Rule S0). **Every other answer prints all four, in this order, and always in English** (never translate the labels, `✅ RECOMMENDED AI`, or ` — not recommended:` even for a non-English prompt); CF1 only decides which arm carries the badge, it never removes a line. OpenCode gated prints `OpenCode: use Claude — <reason>`. The Antigravity line always names a Gemini 4 model and rung (AG1), with ` — not recommended: <reason, ≤ 12 words>` where AG1 says so; only TG1 prints `Antigravity: use Claude — <reason, ≤ 20 words>`. An arm that loses the badge prints its models without it.
+Five lines — or the single `Clarify:` line when Step 0 blocks (Rule S0). **Every other answer prints all five, in this order, and always in English** (never translate the labels, `✅ RECOMMENDED AI`, ` — not recommended:`, or `none usable`); CF1 only decides which arm carries the badge, it never removes a line. OpenCode gated prints `OpenCode: use Claude — <reason>` and `OpenCode Free: use Claude — same gate`; when no free twin is usable print `OpenCode Free: none usable — <reason, ≤ 12 words>`. Antigravity always names a Gemini 4 model and rung (AG1), with ` — not recommended: <reason, ≤ 12 words>` where AG1 says so; only TG1 prints `Antigravity: use Claude — <reason, ≤ 20 words>`.
 
 ```
 Claude: [✅ RECOMMENDED AI · ]<Model> · effort: <level>[ · ultracode][ · subagents: Haiku 5.5 medium]
 Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 model> · effort: <rung>[ · Orchestrator: planner Neon high, executor Hydrogen high][ — not recommended: <reason>]
 OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <level> · #2 <Model> · effort: <level>
+OpenCode Free: [✅ RECOMMENDED AI · ]<DeepSeek V4.1 Flash 1214 Free | Muse Ember 1.1 Free> · effort: <rung>
 Evidence: <one sentence, ≤ 30 words>
 ```
 
@@ -703,9 +708,8 @@ Rule OUT1 (at the top): the answer block only — print the lines, then stop.
 - Exactly one badge, right after the ecosystem label. `Evidence:` names ≤ 2 signals;
   a `†` lead (`R = 3`) must say `low-confidence`, a `=` tie must say `tie` (and name any single-anchor leader in ≤ 12 words).
 - Write `default` where OpenCode offers no variant (MiMo-V2.6).
-- Extras, own line each, in order: `opusplan` ⚠️ (directly under the Claude line) ·
-  data / DeepSeek / Ember / Gemini / Ultracode / Subagents / Fable-biology lines (Step 7) · speed line · `R=3` → `Do not apply without human
-  review.` last.
+- Extras, own line each, in order: `opusplan` ⚠️ (directly under Claude) ·
+  data / DeepSeek / Gemini / Free lane / Ultracode / Subagents / Fable-biology lines (Step 7) · speed line · `R=3` → `Do not apply without human review.` last.
 
 ### Examples
 
@@ -713,9 +717,11 @@ Rule OUT1 (at the top): the answer block only — print the lines, then stop.
 ```
 Claude: Haiku 5.5 · effort: low
 Antigravity: Gemini 4 Hydrogen · effort: low
-OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
-Evidence: Labelling is D=0 bulk work: no capability row decides, so the three lines tie and the fixed order puts OpenCode first.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
+OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
+OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low
+Evidence: D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 *"Cold-run our 49 router evals in batches on fresh Claude Sonnet 5.5 subagents through the Agent tool, then grade the results"*
@@ -723,6 +729,7 @@ DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri
 Claude: ✅ RECOMMENDED AI · Sonnet 5.5 · effort: high
 Antigravity: use Claude — the work needs Claude-only means (TG1).
 OpenCode: use Claude — Go serves Claude Haiku 5.5 only, so no Sonnet 5.5 subagent can start.
+OpenCode Free: use Claude — same gate
 Evidence: The work needs Claude-only means (TG1): OpenCode declines, Claude takes the badge.
 ```
 
@@ -736,9 +743,10 @@ Clarify: which file or function is broken, what does it do now, and what should 
 Claude: Sonnet 5.5 · effort: xhigh
 Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
-Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 *"Find the race condition that flakes in prod sometimes"*
@@ -746,9 +754,11 @@ Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero
 Claude: Opus 5.5 · effort: xhigh
 Antigravity: Gemini 4 Carbon · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
-Evidence: Tie on TB 4.0 (Carbon high leads TB 4.0 alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
+OpenCode Free: DeepSeek V4.1 Flash 1214 Free · effort: max
+Evidence: Tie on TB 4.0 (Carbon high leads TB 4.0 alone; OpenCode Free trails by more than 1.5x): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 
@@ -757,9 +767,10 @@ Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; li
 Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
-Evidence: Printing cannot be undone (R=3); Argon high leads on Omniscience v1.1 hallucination (4.3% vs Hydrogen 8.7% and Sonnet 63.6%) while accuracy is within 1.05: low-confidence.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Printing cannot be undone (R=3); Argon high leads on Omniscience v1.1 hallucination (4.3% vs Hydrogen 8.7%, Ember 24.2%, Sonnet 63.6%) while accuracy is within 1.05: low-confidence.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Do not apply without human review.
 ```
 
@@ -767,10 +778,11 @@ Do not apply without human review.
 ```
 Claude: Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium
 Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
-Evidence: Tie within 1.05 on MLCR-AA: the fixed order OpenCode, Antigravity, Claude gives OpenCode (OpenCode `#1`).
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
+Evidence: Context >200k removes DeepSeek Free; tie on MLCR-AA (DeepSeek V4.1 Flash max leads MLCR-AA alone): fixed order gives OpenCode Free.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
 ```
 
@@ -778,20 +790,22 @@ Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku pe
 ```
 Claude: Sonnet 5.5 · effort: high
 Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: ✅ RECOMMENDED AI · #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
-Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Claude vs GDPval-AA OpenCode): the fixed order OpenCode, Antigravity, Claude gives OpenCode.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: max
+Evidence: Tie on AA-Briefcase and GDPval-AA (DeepSeek V4.1 Flash max leads GDPval-AA alone): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 *"Bump `MAX_RETRIES` from 3 to 5 in the prod config"*
 ```
 Claude: Sonnet 5.5 · effort: low
 Antigravity: Gemini 4 Hydrogen · effort: low
-OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: low · #2 DeepSeek V4.1 Flash · effort: low
-Evidence: D=0: no capability row decides, so the three lines tie and the fixed order puts OpenCode first.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri); its Zen free twin opencode/deepseek-v4.1-flash-free (DeepSeek V4.1 Flash 1214 Free, same build Go serves; zero allowance, 200k / 32k) stands in while the offer lasts.
-Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while the offer lasts.
+OpenCode: #1 Muse Ember 1.1 · effort: low · #2 DeepSeek V4.1 Flash · effort: low
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low
+Evidence: D=0: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Do not apply without human review.
 ```
 
@@ -800,13 +814,14 @@ Do not apply without human review.
 Claude: ✅ RECOMMENDED AI · Opus 4.8 · effort: xhigh
 Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security
 OpenCode: use Claude — the only open-model offensive evidence is vendor-reported and no pool model's safeguards are verified.
-Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so OpenCode declines and Antigravity is not recommended.
+OpenCode Free: use Claude — same gate
+Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so OpenCode declines, Antigravity is not recommended and Claude takes the badge.
 ```
 
 ---
 
 ## If detail is needed
 
-`reference.md` §8 examples · §10 edge cases · §11–§14 evidence maps · §17 Claude 5.5 · §19 Haiku 5.5 · §23 Claude 5.2 generation
-`opencode-benchmarks.md` — the 26-model evidence, variants, rung curves, sources (§13 Argon and the free models · §14 AA v5 anchors · §17 Qwen4 Max, Hy4, Arena · §25 the `#2` slot · §28 the 8 Dec console · §29 the Step 4-OC evidence column · §30 the Antigravity rows · §31 the badge table's figures · §32 external sources · §33 revision watch · §37 the 16 Dec refresh & Muse Ember 1.1).
+`reference.md` §8 examples · §10 edge cases · §11–§14 evidence maps · §17 Claude 5.5 · §19 Haiku 5.5 · §23 Claude 5.2 generation · §28 iteration-67 FR2
+`opencode-benchmarks.md` — the 26-model evidence, variants, rung curves, sources (§13 Argon and free models · §14 AA v5 · §17 Qwen4/Hy4/Arena · §25 `#2` slot · §28 console · §29 Step 4-OC · §30 AG · §31 badge table · §32 sources · §33 revisions · §37–§40 Ember, DeepSeek 1214 & FR2 free lane).
 **Never load them to route a prompt.**
