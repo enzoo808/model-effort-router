@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--67-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--68-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-78-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -421,7 +421,7 @@ python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or 
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 78 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (17 Dec 2026, iteration-67):** Iteration-67 adds the fifth output line, **`OpenCode Free:`** (Rule **FR2**), naming one of the two proven no-training Zen free twins (`DeepSeek V4.1 Flash 1214 Free` 200k/32k or `Muse Ember 1.1 Free` 1M/270k; derived per row by `derive_opencode_rows.py` with VR1 perf/coverage and share ignored, ties < 1.5 → wider limits, Ember). `FR` enters CF1 as a fourth arm with tie order `FR › OC › AG › CL` (**15** of 40 badge cells change first arm; **29** of 78 evals now give the badge to `FR`; Step 7 Rule 10 drops the twin sentence, Rule 16 is withdrawn, Rule 17 adds the compact `Free lane:` auto line; paid `#1/#2` logic unchanged; cold-run list in `evals/routing/results/iteration-67/coldrun-list.md`, not run). Earlier: iteration-66 rewrote only Rule E1 on AA v5.0.2; iteration-65 added the >60% Omniscience v1.1 factual-recall gate, rated Step 5 and Hy4 flash (26 models) and switched AG2 `D = 3` tie-breaks to higher perf (**1017** fallback remains labelled where 1214 is unpublished). Full history: [`CHANGELOG.md`](CHANGELOG.md).
+**Where it stands (17 Dec 2026, iteration-68):** Iteration-68 adds Rule **E12** (`Fable 5.2` writes `high`, never `xhigh`; AA v5.0.2 `high` 61.87 vs `xhigh` 62.22, +0.34 at +63% cost; `max` only through M1; `Opus 5.5` 51.79 vs 57.52 keeps `xhigh`), updates the 1000+ files gate, A1, UC1 (`high · ultracode` on Fable) and golden `fa1` (78 evals; cold-run list `evals/routing/results/iteration-68/coldrun-list.md`, not run), and records the 40-cell badge-discrimination study in `skill/opencode-benchmarks.md` §41. Earlier: iteration-67 added the fifth output line, **`OpenCode Free:`** (Rule **FR2**), naming one of the two proven no-training Zen free twins (`DeepSeek V4.1 Flash 1214 Free` 200k/32k or `Muse Ember 1.1 Free` 1M/270k; derived per row by `derive_opencode_rows.py` with VR1 perf/coverage and share ignored, ties < 1.5 → wider limits, Ember). `FR` enters CF1 as a fourth arm with tie order `FR › OC › AG › CL` (**15** of 40 badge cells change first arm; **29** of 78 evals now give the badge to `FR`; Step 7 Rule 10 drops the twin sentence, Rule 16 is withdrawn, Rule 17 adds the compact `Free lane:` auto line; paid `#1/#2` logic unchanged). Earlier: iteration-66 rewrote only Rule E1 on AA v5.0.2; iteration-65 added the >60% Omniscience v1.1 factual-recall gate, rated Step 5 and Hy4 flash (26 models) and switched AG2 `D = 3` tie-breaks to higher perf (**1017** fallback remains labelled where 1214 is unpublished). Full history: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -429,7 +429,7 @@ These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on ever
 
 - **The trigger eval is a proxy.** Run `evals/trigger/run_trigger.py` from a logged-in terminal for the real number.
 - **The biology gate is fixed at `high` effort.** Its classifiers may block research tasks; on the first flagged request Claude Code moves the session to Opus 5, later biology-flagged requests are refused.
-- **The 1000+ files gate uses the normal D rung.** It fixes Fable 5.2, not the effort.
+- **The 1000+ files gate uses the normal D rung capped at `high` (Rule E12).** It fixes Fable 5.2, with `high` at D=3 (`max` only under M1).
 - **Prices, caps and training terms are dated.** They are a snapshot and OpenCode Go can change them — corrections with a primary source are the most valuable contribution.
 - **The badge says which model is best, not which quota to spend.** Where the Antigravity or Claude line leads cleanly, the badge goes there even if your OpenCode quota is fuller; say a limit is reached and that arm leaves the comparison.
 - **Only `SKILL.md` is the source of truth** for routing; the `claude-ai/` fallback is a hand-synced derivative.
@@ -489,7 +489,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-67** (17 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-68** (17 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

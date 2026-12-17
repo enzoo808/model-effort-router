@@ -11,7 +11,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-67 -->
+<!-- routing-policy-version: iteration-68 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
@@ -203,7 +203,7 @@ availability do not trade against efficiency.
 | Sub-second latency **or** high-volume classification/parsing (at `D ≤ 1`) | Deciding | **Haiku 5.5**, effort `low`. Stop (Rule H2 overrides it after a Haiku shortfall) |
 | **Offensive security:** exploit generation, penetration testing, binary-based vulnerability scanning | Deciding | **Opus 4.8**, effort floor `xhigh` (W/duration can still add `ultracode`) — with Cyber Verification Program access, **Mythos 5.2** |
 | **Biology-adjacent R&D:** genomics, protein/chemistry-heavy pipeline, bio-CTF | Deciding | **Fable 5.2**, effort `high` (fixed; D table does not raise it; separate weekly limit) — with Life Sciences Verification Program access, **Mythos 5.2**. Biology classifiers may fall back to Opus 5 and refuse later flagged requests (Step 7; same on Opus 5.5) |
-| **1000+ files / whole-codebase scale** | Deciding | **Fable 5.2**, effort ← D (the D=3 rung is `xhigh`; `max` only under M1; `ultracode` as a flag when the session runs over 30 minutes) — this is a scale gate, not a classifier carve-out, so a mechanical 1000-file rename stays at its own D rung |
+| **1000+ files / whole-codebase scale** | Deciding | **Fable 5.2**, effort ← D with `high` at D=3 (E12; D=2 `high`, D≤1 as the D table; `max` only under M1; `ultracode` as a flag when the session runs over 30 minutes) — this is a scale gate, not a classifier carve-out, so a mechanical 1000-file rename stays at its own D rung |
 
 ### OpenCode arm
 
@@ -438,10 +438,10 @@ shows its top rung loses on index and cost to the next tier.
 **H2 · Haiku escalation.** When the user says an earlier Haiku 5.5 run fell short, or asks for more care on work H1 would give Haiku, the Claude line becomes Sonnet 5.5 at its own `D` rung. Haiku's effort is never raised instead.
 <!-- /rule:H2 -->
 <!-- rule:A1 -->
-**A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.
+**A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 (written at `high`, E12; `max` only under M1) only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.
 <!-- /rule:A1 -->
 
-> Fable 5.2 vs Opus 5.5 is unresolved (FrontierCode vendor-only; AA v5 `62` vs `59`, no interval; Vals TB 4.0 `65.15 = 65.15`; `reference.md` §23) and Fable draws a separate weekly limit, so only a stated `xhigh`/`max` shortfall switches.
+> Fable 5.2 vs Opus 5.5 is unresolved (FrontierCode vendor-only; AA v5 `62` vs `59`, no interval; Vals TB 4.0 `65.15 = 65.15`; `reference.md` §23) and Fable draws a separate weekly limit, so only a stated `xhigh`/`max` shortfall switches (Fable line written at `high`, E12).
 
 #### Claude arm modifiers
 
@@ -452,7 +452,7 @@ shows its top rung loses on index and cost to the next tier.
 > **Phases (glossary in `reference.md` §10.5):** **Research** = before shape is known (finding files to edit is not research). **Implementation** (`locate → edit → test → fix`, CI, e2e/eval runs, README/CHANGELOG/mirrors) = **one** phase regardless of file count ("port 25 files, run CI, update README/CHANGELOG" = 1). **Independent verification** = check against something other than edited code (traffic replay, deployed smoke, data checksums). **Packaging / Migration / Triage**, or **Documentation** only when a later phase works from it.
 
 <!-- rule:UC1 -->
-**UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh`. Never on Haiku 5.5.
+**UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh` (on Fable, ceiling `high` per E12, so `high · ultracode`). Never on Haiku 5.5.
 <!-- /rule:UC1 -->
 
 > `ultracode` buys **workflow orchestration**: the width limb (`100+` units that each need judgement — 180-service audit) and the O limb for deliverables that feed each other, kept narrow by O1; no measurement backs it (`D ≤ 1` width buys nothing: 150-file rename is `medium`). Since v2.1.284 `ultracode` does not force `xhigh`; `high` is the floor because 30-min unattended Sonnet `low`/`medium` stops to check in. Same indivisible-chain guard as M1 (`max` and `ultracode` never pair).
@@ -589,6 +589,7 @@ pressure** (cost/task ÷ cap, then the 5-hour output-token budget) → reasoning
 - **E9** Claude Haiku 5.5 is never emitted on Go: High 38 @ USD 0.08 (USD 15 cap) is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60), Max 43 by GLM-5.3-Flash (42, USD 60). Use it on the Claude line.
 - **E10** Gemini 3.8 Flash is never emitted (41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not on Go).
 - **E11** Gemini 4 Argon writes `high` only (every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026).
+- **E12** Fable 5.2 writes `high`, never `xhigh`: AA v5.0.2 high 61.87 (USD 9.08, 15.2 min) vs xhigh 62.22 (USD 14.83, 24.9 min), +0.34 with no published interval and +63% cost, so the next rung sits inside the band. Opus 5.5 differs (51.79 vs 57.52) and keeps `xhigh`; `max` only through M1.
 
 **Effort rung:** the lowest rung that reaches the capability the task needs; round
 down when the next rung is inside the band, never when the low→high gap is real.
@@ -823,5 +824,5 @@ Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 fo
 ## If detail is needed
 
 `reference.md` §8 examples · §10 edge cases · §11–§14 evidence maps · §17 Claude 5.5 · §19 Haiku 5.5 · §23 Claude 5.2 generation · §28 iteration-67 FR2
-`opencode-benchmarks.md` — the 26-model evidence, variants, rung curves, sources (§13 Argon and free models · §14 AA v5 · §17 Qwen4/Hy4/Arena · §25 `#2` slot · §28 console · §29 Step 4-OC · §30 AG · §31 badge table · §32 sources · §33 revisions · §37–§40 Ember, DeepSeek 1214 & FR2 free lane).
+`opencode-benchmarks.md` — the 26-model evidence, variants, rung curves, sources (§13 Argon and free models · §14 AA v5 · §17 Qwen4/Hy4/Arena · §25 `#2` slot · §28 console · §29 Step 4-OC · §30 AG · §31 badge table · §32 sources · §33 revisions · §37–§41 Ember, DeepSeek 1214, FR2 free lane & E12 study).
 **Never load them to route a prompt.**

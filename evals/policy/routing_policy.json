@@ -1,6 +1,6 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-67",
+  "policy_version": "iteration-68",
   "compiled": "2026-12-17",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
@@ -254,7 +254,7 @@
     "claude_ultracode": {
       "kind": "flag after the effort, not an effort level (Claude Code v2.1.284+)",
       "format": "effort: <level> · ultracode",
-      "level": "Effort <- D with a floor of high and a ceiling of xhigh; never max (M1 and UC1 are mutually exclusive)",
+      "level": "Effort <- D with a floor of high and a ceiling of xhigh (on Fable, ceiling high per E12); never max (M1 and UC1 are mutually exclusive)",
       "never": [
         "Haiku 5.5"
       ],
@@ -628,9 +628,9 @@
       "SX1": "**SX1 · Sonnet 5.5 `xhigh` at `D = 2` on three rows.** When the dominant capability is `agentic-code`, `terminal-tool` or `workflow-automation` (either tag, if two are dominant) and `D = 2`, the Sonnet 5.5 line is written at `xhigh`, not `high`. Every other tag at `D = 2` stays `high`; `D ≤ 1`, `D = 3`, Haiku 5.5 and Opus rules stay as they are (`max` still only through M1).",
       "M1": "**M1 · `max`.** Emit `max` only when `D = 3` and `R = 3` and the model is a flagship (Opus 5.5 / Opus 4.8 / Fable 5.2 / Mythos 5.2) and the difficulty is one indivisible novel-design or formal decision. Otherwise `xhigh`.",
       "H2": "**H2 · Haiku escalation.** When the user says an earlier Haiku 5.5 run fell short, or asks for more care on work H1 would give Haiku, the Claude line becomes Sonnet 5.5 at its own `D` rung. Haiku's effort is never raised instead.",
-      "A1": "**A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.",
+      "A1": "**A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 (written at `high`, E12; `max` only under M1) only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.",
       "O1": "**O1 · orchestration load.** `O = high` when the session must run three or more distinct phases, where a phase is a stretch of work that produces a different kind of deliverable and whose output is consumed by a later phase. The phases that count are research, implementation, independent verification, packaging, data or schema migration, documentation that a later phase works from, and triage. The whole edit-run-repair implementation loop is one phase: tests you write for your own change, the repo's own checks run on it (build, lint, CI, an e2e or eval suite, fresh-agent eval runs included) and the docs, README, changelog or mirrored copies that describe it are all inside it.",
-      "UC1": "**UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh`. Never on Haiku 5.5.",
+      "UC1": "**UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh` (on Fable, ceiling `high` per E12, so `high · ultracode`). Never on Haiku 5.5.",
       "SUB1": "**SUB1 · read-only exploration split.** On Sonnet 5.5 or Opus 5.5 (`D>=2`, `R<=2`, `W>=2`, `C>=2`), if `agentic-code`, `long-context` or `research-synthesis` dominates with a read-only exploration phase (find, read, map, summarise, no edits), append ` · subagents: Haiku 5.5 medium` (E8). Never at `D<=1`, `R=3`, `opusplan`, or for edits, diagnosis, verifying edited artefacts or judgement; main keeps those.",
       "PO1": "**PO1 · pair order.** Each row's pair and its order come from Rule VR1, derived in `scripts/derive_opencode_rows.py`. With two dominant tags, `#1` comes from the row whose tag decided the badge (if both rows' cells are ties, the more cap-efficient of the two rows' `#1`s goes first); `#2` = the other row's `#1` (its `#2` if that is the same model). With two dominant tags and Argon at `#1` (GM1), `#2` is the more cap-efficient of the two rows' former `#1`s, whichever row decided the badge. Cap-efficient means the higher raw `tasks/mo`, never the floored `share_eff`. This orders the pair only — the badge follows CF1.",
       "CAP1": "**CAP1 · shared allowance.** Go's paid models share one allowance, counted over 5-hour, weekly and monthly windows; a model's monthly limit is its weight on it. The USD 15 budget models (MiMo-V2.6-Pro, GPT 6 Luna) are kept for `D ≥ 2`; `D ≤ 1` goes to the USD 60–100 Flash tier (`latency-volume` exempt). Switching paid models never gets past a Go limit: when the user says one is reached or near, keep the pair, say in `Evidence:` that the allowance is shared, and name what helps — the `OpenCode Free:` line (FR2), Extra Usage (paid from credit) or the Claude line. Only paid OpenCode leaves the badge comparison (zero-allowance FR stays, CF1 b).",
@@ -880,7 +880,7 @@
     },
     "frontier_scale_1000_files": {
       "result": "Fable 5.2",
-      "effort": "by D (the D=3 rung is xhigh; max only under M1; ultracode as a flag when the session runs over 30 minutes)",
+      "effort": "by D with high at D=3 (E12; D=2 high, D<=1 per D table; max only under M1; ultracode as a flag when the session runs over 30 minutes)",
       "effort_reason": "The 1000+ files gate fixes the model, not the effort: it is a scale gate, not a classifier carve-out, so a mechanical 1000-file rename stays at its own D rung."
     }
   },

@@ -4,6 +4,15 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-68 (17 Dec 2026): Rule E12 (`Fable 5.2` effort ceiling `high`) + badge-discrimination study
+
+- **New Rule E12 (`skill/SKILL.md` Step 5):** `Fable 5.2` writes `high`, never `xhigh` (AA v5.0.2 `high` **61.87** at `USD 9.08`/task, `15.2` min vs `xhigh` **62.22** at `USD 14.83`/task, `24.9` min: **+0.34** with no published interval and **+63%** cost, so the next rung sits inside the band; `Opus 5.5` **51.79** vs **57.52** keeps `xhigh`; `max` only through **M1**).
+- **Consistent E12 updates (no other behaviour changes):** Step 1 `1000+ files / whole-codebase scale` gate uses `high` at `D = 3` (`D = 2` `high`, `D ≤ 1` per D table, `M1` `max` unchanged); Rule **A1** / Fable-vs-Opus note writes Fable at `high`; Rule **UC1** caps Fable at `high` (`high · ultracode`); biology gate unchanged at `high`.
+- **Badge-discrimination study (`skill/opencode-benchmarks.md` §41):** recorded the 40-cell CF1 breakdown (**2** clean BD1 leads, **10** `R = 3` `†`, **28** ties; **15** `OpenCode Free` leads), `1.03`/`1.10` bar sensitivity, official Terminal-Bench 4.1 (`tbench.ai` with 95% CIs, **0** flips, **22** overlapping pairs), Vals no-rung rows (`n/p` under Step 6), E12 figures, and 5 evaluated-and-not-adopted report proposals.
+- **Evals & mirrors:** golden `fa1` updated (`Fable 5.2 · effort: high`) and regenerated via `derive_goldens.py` (**78** evals unchanged); synced `routing_policy.json`, `reference.md` (§23, §29), `claude-ai/instructions.tr.md`, READMEs, `docs/index.html`, `docs/social-preview.html`, hero SVGs, `docs/evidence.html`, `dist/model-secici.zip`. Cold-run list (78 evals, not run): `evals/routing/results/iteration-68/coldrun-list.md`.
+
+---
+
 ## iteration-67 (17 Dec 2026): fifth output line `OpenCode Free:` (Rule FR2)
 
 - **New fifth line (`OpenCode Free:`, Rule FR2):** output is now five lines in order (`Claude:`, `Antigravity:`, `OpenCode:`, `OpenCode Free:`, `Evidence:`; Step 0 `Clarify:` unchanged). Grammar: `OpenCode Free: [✅ RECOMMENDED AI · ]<DeepSeek V4.1 Flash 1214 Free | Muse Ember 1.1 Free> · effort: <rung>`, `none usable — <reason, ≤ 12 words>`, or `use Claude — same gate` on OpenCode deciding gates (`offensive`, `biology`, `computer-use`, `TG1`).

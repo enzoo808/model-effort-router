@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--67-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/politika-iteration--68-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-78-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
@@ -422,7 +422,7 @@ python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe 
 
 Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 78 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (17 Aralık 2026, iteration-67):** Iteration-67 beşinci çıktı satırını, **`OpenCode Free:`** (Kural **FR2**), ekler: iki kanıtlanmış eğitim-yok Zen ücretsiz ikizinden birini (`DeepSeek V4.1 Flash 1214 Free` 200k/32k veya `Muse Ember 1.1 Free` 1M/270k; `derive_opencode_rows.py` tarafından VR1 perf/kapsam ile pay yok sayılarak türetilir, eşitlik < 1.5 → geniş sınırlı Ember) adlandırır. `FR`, CF1'e dördüncü kol olarak girer; sabit sıra `FR › OC › AG › CL` olur (**40** rozet hücresinin **15**'inde ilk kol değişti; **78** eval'in **29**'unda rozet `FR`'de; Adım 7 Kural 10 ikiz cümlesini çıkardı, Kural 16 geri çekildi, Kural 17 kompakt `Free lane:` otomatik satırını ekledi; ücretli `#1/#2` mantığı değişmedi; soğuk koşu listesi `evals/routing/results/iteration-67/coldrun-list.md`, çalıştırılmadı). Önceki: iteration-66 yalnızca E1 gerekçesini AA v5.0.2 ile yeniledi; iteration-65 >%60 Omniscience v1.1 halüsinasyon kapısını, Step 5 ile Hy4 flash'ı (26 model) ve AG2 `D = 3` yüksek-perf eşitlik bozmasını ekledi (1214 yayımlanmayan çıpalarda **1017** yedekleme etiketli kalır). Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
+**Durum (17 Aralık 2026, iteration-68):** Iteration-68 Kural **E12**'yi ekler (`Fable 5.2` `high` yazar, asla `xhigh` yazmaz; AA v5.0.2 `high` 61.87 vs `xhigh` 62.22, +%63 maliyetle +0.34; `max` yalnız M1 ile; `Opus 5.5` 51.79 vs 57.52 ile `xhigh` korur), 1000+ dosya kapısını, A1'i, UC1'i (Fable'da `high · ultracode`) ve altın örnek `fa1`'i günceller (78 eval; soğuk koşu listesi `evals/routing/results/iteration-68/coldrun-list.md`, çalıştırılmadı) ve 40 hücreli rozet ayrım çalışmasını `skill/opencode-benchmarks.md` §41'e kaydeder. Önceki: iteration-67 beşinci çıktı satırını, **`OpenCode Free:`** (Kural **FR2**), ekledi: iki kanıtlanmış eğitim-yok Zen ücretsiz ikizinden birini (`DeepSeek V4.1 Flash 1214 Free` 200k/32k veya `Muse Ember 1.1 Free` 1M/270k; `derive_opencode_rows.py` tarafından VR1 perf/kapsam ile pay yok sayılarak türetilir, eşitlik < 1.5 → geniş sınırlı Ember) adlandırır. `FR`, CF1'e dördüncü kol olarak girer; sabit sıra `FR › OC › AG › CL` olur (**40** rozet hücresinin **15**'inde ilk kol değişti; **78** eval'in **29**'unda rozet `FR`'de; Adım 7 Kural 10 ikiz cümlesini çıkardı, Kural 16 geri çekildi, Kural 17 kompakt `Free lane:` otomatik satırını ekledi; ücretli `#1/#2` mantığı değişmedi). Önceki: iteration-66 yalnızca E1 gerekçesini AA v5.0.2 ile yeniledi; iteration-65 >%60 Omniscience v1.1 halüsinasyon kapısını, Step 5 ile Hy4 flash'ı (26 model) ve AG2 `D = 3` yüksek-perf eşitlik bozmasını ekledi (1214 yayımlanmayan çıpalarda **1017** yedekleme etiketli kalır). Tam geçmiş: [`CHANGELOG.md`](CHANGELOG.md).
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -430,7 +430,7 @@ Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her 
 
 - **Tetikleme değerlendirmesi bir vekildir.** Gerçek sayı için `evals/trigger/run_trigger.py` betiğini oturum açmış bir terminalden çalıştır.
 - **Biyoloji kapısı `high` efora sabittir.** Sınıflandırıcıları araştırma görevlerini engelleyebilir; ilk işaretlenen istekte Claude Code oturumu Opus 5'e taşır, sonraki biyoloji işaretli istekler reddedilir.
-- **1000+ dosya kapısı normal D basamağını kullanır.** Fable 5.2'yi sabitler, eforu değil.
+- **1000+ dosya kapısı normal D basamağını `high` tavanıyla kullanır (Kural E12).** Fable 5.2'yi sabitler, `D=3`'te `high` verir (`max` yalnız M1 ile).
 - **Fiyatlar, limitler ve eğitim koşulları tarihlidir.** Bir anlık görüntüdür ve OpenCode Go bunları değiştirebilir — birincil kaynaklı düzeltmeler en değerli katkıdır.
 - **Rozet hangi modelin en iyi olduğunu söyler, hangi kotayı harcayacağını değil.** Antigravity veya Claude satırı temiz önde gidiyorsa, OpenCode kotan daha dolu olsa bile rozet oraya gider; limitin dolduğunu söyle, o kol karşılaştırmadan çıkar.
 - **Yönlendirme için yalnızca `SKILL.md` doğruluk kaynağıdır**; `claude-ai/` yedeği elle eşitlenen bir türevdir.
@@ -490,7 +490,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-67** (17 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 17 Ara 2026'da yenilendi); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-68** (17 Aralık 2026) ve AA Intelligence Index sütunu **v5.0.2** (24 Kas 2026, 17 Ara 2026'da yenilendi); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası
