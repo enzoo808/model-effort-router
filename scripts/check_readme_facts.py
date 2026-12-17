@@ -13,6 +13,13 @@ What is checked (stdlib only, no network):
   * policy iteration   routing_policy.json, skill/SKILL.md, CHANGELOG.md and both
                        README badges / status lines must name the same iteration
   * tier tables        every pool model must appear in the README row of its tier
+  * DeepSeek revision  the 1214 served-build wording is present and every 1017
+                       mention is labelled as a fallback (READMEs, docs, llms.txt)
+  * Ember availability Ember is verified working from Türkiye, the stale
+                       unverified-region phrase is absent, and its Zen free twin
+                       (Rule 16) is named in the public pages
+  * retention absence  provider prompt-storage / retention wording is absent from
+                       the public pages (iteration-62 removed it)
 
 Every pattern must match at least once in its file, so rewording a sentence cannot
 silently switch a check off - it fails with "pattern not found" until the guard is
@@ -61,6 +68,35 @@ def main() -> int:
             if value != want:
                 errors.append(f"{rel}: {what} says {value}, data says {want}")
 
+    def require(rel: str, pattern: str, what: str, flags: int = 0) -> None:
+        nonlocal checks
+        if not re.search(pattern, read(rel), flags):
+            errors.append(f"{rel}: pattern not found for {what}: /{pattern}/ (update this guard if the wording changed)")
+        else:
+            checks += 1
+
+    def forbid(rel: str, pattern: str, what: str, flags: int = 0) -> None:
+        nonlocal checks
+        m = re.search(pattern, read(rel), flags)
+        if m:
+            errors.append(f"{rel}: forbidden {what}: matched {m.group(0)!r}")
+        else:
+            checks += 1
+
+    def lines_with_1017_must_label(rel: str, must_exist: bool = True) -> None:
+        nonlocal checks
+        found = False
+        for n, line in enumerate(read(rel).splitlines(), 1):
+            if "1017" not in line:
+                continue
+            found = True
+            if not re.search(r"fallback|yedek", line, re.I):
+                errors.append(f"{rel}:{n}: 1017 is not labelled as a fallback: {line.strip()[:120]!r}")
+            else:
+                checks += 1
+        if must_exist and not found:
+            errors.append(f"{rel}: no 1017 fallback label found (update this guard if the wording changed)")
+
     # eval count
     expect("README.md", r"regression_evals-(\d+)", n_evals, "eval badge")
     expect("README.md", r"(\d+) deterministic regression prompts", n_evals, "eval count (features)")
@@ -89,6 +125,38 @@ def main() -> int:
         errors.append(f"CHANGELOG.md: newest entry is iteration-{first.group(1)}, policy is iteration-{it}")
     else:
         checks += 1
+
+    # DeepSeek V4.1 Flash served build is 1214; 1017 appears only as a labelled fallback.
+    require("README.md", r"both serve the \*\*1214\*\* build", "DeepSeek 1214 served-build wording")
+    require("README.tr.md", r"ikisi de \*\*1214\*\* sürümünü sunuyor", "DeepSeek 1214 served-build wording (tr)")
+    require("docs/index.html", r"both serve the <strong>1214</strong> build", "DeepSeek 1214 served-build wording (index)")
+    for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md", "llms.txt"):
+        lines_with_1017_must_label(rel)
+    for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md",
+                "docs/LAUNCH.md", "llms.txt"):
+        forbid(rel, r"deepseek-v4-1-flash-1214", "the 404 DeepSeek watch slug")
+
+    # Muse Ember 1.1 region wording: verified working from Türkiye; no stale caveat.
+    require("README.md", r"Muse Ember 1\.1 is verified working from Türkiye", "Ember availability wording")
+    require("README.tr.md", r"Muse Ember 1\.1 Türkiye'den çalışır durumda doğrulandı", "Ember availability wording (tr)")
+    require("docs/index.html", r"Muse Ember 1\.1 is verified working from Türkiye", "Ember availability wording (index)")
+    require("docs/how-it-works.md", r"Muse Ember 1\.1 is verified working from Türkiye", "Ember availability wording (how-it-works)")
+    for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md"):
+        require(rel, r"opencode/muse-ember-1\.1-free", "Ember Zen free-twin line (Rule 16)")
+    for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md",
+                "docs/evidence.html"):
+        forbid(rel, r"(?i)availability in Türkiye unverified|Türkiye availability unverified|Türkiye erişimi doğrulanmadı",
+               "the stale Ember unverified-region caveat")
+
+    # Data retention / prompt-storage gates were removed in iteration-62.
+    for rel in ("README.md", "README.tr.md", "docs/index.html", "docs/how-it-works.md",
+                "docs/LAUNCH.md", "llms.txt", "docs/evidence.html", "docs/social-preview.html"):
+        for pattern, what in (
+            (r"(?i)\bretention\b", "retention wording"),
+            (r"(?i)\b30[- ]day\b|\b55[- ]day\b", "30/55-day retention wording"),
+            (r"(?i)prompt[- ]storage", "prompt-storage wording"),
+        ):
+            forbid(rel, pattern, what)
 
     # tier tables: every pool model sits in the row of its tier
     rows = {

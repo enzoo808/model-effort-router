@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="657" viewBox="0 0 1100 657" role="img" aria-labelledby="t d">
   <title id="t">Two real golden answers: OpenCode badge and Antigravity badge</title>
-  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short.</desc>
+  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode (Muse Ember 1.1 max, GLM-5.3-Flash max); p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short; both include their automatic Zen free-twin lines.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #e6edf3; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -15,35 +15,37 @@
     .surface { fill: #161b22; }
     .code { fill: #010409; }
     .bg { fill: #0d1117; }
-    
-    .fade { animation: show .01s linear backwards; }
-    @keyframes show { from { opacity: 0; } }
-    .f1 { animation-delay: .2s; } .f2 { animation-delay: .7s; }
-    @media (prefers-reduced-motion: reduce) { .fade { animation: none; } }
     </style></defs>
-  <rect x="0.5" y="0.5" width="1099" height="509" rx="16" class="bg border" stroke-width="1.2"/>
+  <rect x="0.5" y="0.5" width="1099" height="656" rx="16" class="bg border" stroke-width="1.2"/>
   <text x="40" y="44" font-size="22" font-weight="700">Two real goldens — current output, verbatim</text>
   <text x="40" y="68" font-size="13.5" class="muted">From evals/routing/evals.json · every answer is one code block and nothing after it (Rule OUT1).</text>
-  <rect x="40" y="84" width="1020" height="193" rx="12" class="surface border" stroke-width="1.2"/>
+  <rect x="40" y="84" width="1020" height="243" rx="12" class="surface border" stroke-width="1.2"/>
   <text x="60" y="108" font-size="13" font-weight="700" class="blue">eval x1</text>
-  <text x="120" y="108" font-size="13" class="muted">· OpenCode takes the badge</text>
-  <text x="60" y="128" font-size="13.5" class="muted">Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and</text>
-  <text x="60" y="148" font-size="13.5" class="muted">summarise each source's position side by side</text>
-  <rect x="60" y="168" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
-  <text x="74" y="188" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: high</text>
-  <text x="74" y="207" font-size="12.8" class="mono">Antigravity: Gemini 4 Hydrogen · effort: high</text>
-  <text x="74" y="226" font-size="12.8" class="mono">OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max</text>
-  <text x="74" y="245" font-size="12.8" class="mono">Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination</text>
-  <text x="74" y="264" font-size="12.8" class="mono">alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</text>
-  <rect x="40" y="293" width="1020" height="193" rx="12" class="surface border" stroke-width="1.2"/>
-  <text x="60" y="317" font-size="13" font-weight="700" class="blue">eval p1</text>
-  <text x="120" y="317" font-size="13" class="muted">· Antigravity takes the badge</text>
-  <text x="60" y="337" font-size="13.5" class="muted">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — redo it and make the</text>
-  <text x="60" y="357" font-size="13.5" class="muted">test suite pass</text>
-  <rect x="60" y="377" width="980" height="109" rx="8" class="code border" stroke-width="1"/>
-  <text x="74" y="397" font-size="12.8" class="mono">Claude: Sonnet 5.5 · effort: xhigh</text>
-  <text x="74" y="416" font-size="12.8" class="mono">Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high</text>
-  <text x="74" y="435" font-size="12.8" class="mono">OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high</text>
-  <text x="74" y="454" font-size="12.8" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (~8.3% share); the badge does not move:</text>
-  <text x="74" y="473" font-size="12.8" class="mono">Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so fixed order gives Antigravity.</text>
+  <text x="130" y="108" font-size="13" class="muted">· OpenCode takes the badge</text>
+  <text x="60" y="132" font-size="13.5" class="muted">Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each</text>
+  <text x="60" y="152" font-size="13.5" class="muted">source's position side by side</text>
+  <rect x="60" y="168" width="980" height="143" rx="8" class="code border" stroke-width="1"/>
+  <text x="74" y="188" font-size="12.2" class="mono">Claude: Sonnet 5.5 · effort: high</text>
+  <text x="74" y="205" font-size="12.2" class="mono">Antigravity: Gemini 4 Hydrogen · effort: high</text>
+  <text x="74" y="222" font-size="12.2" class="mono">OpenCode: ✅ RECOMMENDED AI · #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max</text>
+  <text x="74" y="239" font-size="12.2" class="mono">Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination</text>
+  <text x="74" y="256" font-size="12.2" class="mono">alone): the fixed order OpenCode, Antigravity, Claude gives OpenCode.</text>
+  <text x="74" y="273" font-size="12.2" class="mono">Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while</text>
+  <text x="74" y="290" font-size="12.2" class="mono">the offer lasts.</text>
+  <rect x="40" y="343" width="1020" height="294" rx="12" class="surface border" stroke-width="1.2"/>
+  <text x="60" y="367" font-size="13" font-weight="700" class="blue">eval p1</text>
+  <text x="130" y="367" font-size="13" class="muted">· Antigravity takes the badge</text>
+  <text x="60" y="391" font-size="13.5" class="muted">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async</text>
+  <text x="60" y="411" font-size="13.5" class="muted">semantics so each caller needs a judgement call — redo it and make the test suite pass</text>
+  <rect x="60" y="427" width="980" height="194" rx="8" class="code border" stroke-width="1"/>
+  <text x="74" y="447" font-size="12.2" class="mono">Claude: Sonnet 5.5 · effort: xhigh</text>
+  <text x="74" y="464" font-size="12.2" class="mono">Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high</text>
+  <text x="74" y="481" font-size="12.2" class="mono">OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high</text>
+  <text x="74" y="498" font-size="12.2" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance);</text>
+  <text x="74" y="515" font-size="12.2" class="mono">the badge does not move: Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0, so the fixed order</text>
+  <text x="74" y="532" font-size="12.2" class="mono">gives Antigravity (Hydrogen high).</text>
+  <text x="74" y="549" font-size="12.2" class="mono">Muse Ember 1.1: its Zen free twin opencode/muse-ember-1.1-free (same model, zero allowance, 1M / 270k) stands in while</text>
+  <text x="74" y="566" font-size="12.2" class="mono">the offer lasts.</text>
+  <text x="74" y="583" font-size="12.2" class="mono">Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if</text>
+  <text x="74" y="600" font-size="12.2" class="mono">it errors or is overloaded, run the row's other model.</text>
 </svg>
