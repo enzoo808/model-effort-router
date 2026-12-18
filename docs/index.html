@@ -85,7 +85,7 @@
       <div class="answer-card" aria-label="Example router answer for golden eval p1">
         <div class="card-top">
           <span class="tag">Golden eval p1 · current output</span>
-          <span class="tag">Policy iteration-68</span>
+          <span class="tag">Policy iteration-69</span>
         </div>
         <p class="prompt">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass</p>
 <pre><code><span class="c-claude">Claude:</span> Sonnet 5.5 · effort: xhigh
@@ -143,7 +143,7 @@
           <p>One Gemini 4 model and picker rung — Neon, Carbon or Hydrogen — always named as the arm's best pick.</p>
           <ul>
             <li>The router only recommends, so the line never reads as if the prompt cannot run there.</li>
-            <li><code>opusplan</code> tasks append <code>· Orchestrator: planner Neon high, executor Hydrogen high</code> (Rule SUB3).</li>
+            <li><code>opusplan</code> tasks, and Carbon/Neon lines without <code>— not recommended</code>, append <code>· Orchestrator: planner Neon high, executor Hydrogen high</code> (Rule SUB3; Hydrogen/TG1 get none).</li>
           </ul>
         </article>
         <article class="card arm-green">
@@ -347,11 +347,11 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
         </details>
         <details>
           <summary>Does it recommend subagents or the Orchestrator?</summary>
-          <div class="details-body"><p>Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.5 or Opus 5.5 (<code>D ≥ 2</code>, <code>R ≤ 2</code>, <code>W ≥ 2</code>, <code>C ≥ 2</code>) on <code>agentic-code</code>, <code>long-context</code> or <code>research-synthesis</code> with a read-only exploration phase, it appends <code>· subagents: Haiku 5.5 medium</code> and an auto <code>Subagents:</code> line. When a task routes to <code>opusplan</code>, the Antigravity line appends <code>· Orchestrator: planner Neon high, executor Hydrogen high</code> without changing the AG2 model or rung. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or <code>Evidence:</code>.</p></div>
+          <div class="details-body"><p>Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.5 or Opus 5.5 (<code>D ≥ 2</code>, <code>R ≤ 2</code>, <code>W ≥ 2</code>, <code>C ≥ 2</code>) on <code>agentic-code</code>, <code>long-context</code> or <code>research-synthesis</code> with a read-only exploration phase, it appends <code>· subagents: Haiku 5.5 medium</code> and an auto <code>Subagents:</code> line. When a task routes to <code>opusplan</code>, or whenever the Antigravity line names Gemini 4 Carbon or Neon without <code>— not recommended</code>, the Antigravity line appends <code>· Orchestrator: planner Neon high, executor Hydrogen high</code> without changing the AG2 model or rung; Hydrogen and TG1 lines get none. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or <code>Evidence:</code>.</p></div>
         </details>
         <details>
           <summary>How current is the benchmark data?</summary>
-          <div class="details-body"><p>The routing policy is <strong>iteration-68</strong> (17 Dec 2026), and the AA Intelligence Index column is <strong>v5.0.2</strong> (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row.</p></div>
+          <div class="details-body"><p>The routing policy is <strong>iteration-69</strong> (18 Dec 2026), and the AA Intelligence Index column is <strong>v5.0.2</strong> (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row.</p></div>
         </details>
         <details>
           <summary>My chat adds its own recommendation after the router's answer. What do I do?</summary>

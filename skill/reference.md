@@ -3100,6 +3100,13 @@ order. Claude models inside Antigravity draw on the separate Claude-and-GPT quot
 - **SUB3 (narrow):** On `opusplan` tasks, append ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line (Settings > Models > Orchestrator; single-agent handoff, not parallel; AG2 pick unchanged).
 - **SUB4:** Suffixes are quota/mechanism hints only and never alter CF1 perf, ties, the badge or `Evidence:`. **SUB2** (Opus + Sonnet mechanical fan-out under `ultracode`) is parked for lack of independent evidence (`opencode-benchmarks.md` §34).
 
+### iteration-69 SUB3 widening (18 December 2026)
+
+- **Old trigger:** `opusplan` tasks only ("No other trigger").
+- **New trigger:** also whenever the Antigravity line names Gemini 4 Carbon or Neon with no ` — not recommended`.
+- **Why only D = 3:** Carbon/Neon are the D = 3 picks (AG2); Hydrogen (D ≤ 2) and TG1 `use Claude` lines get no suffix.
+- **Evidence:** no independent benchmark measures the Orchestrator pair; vendor statement only — a larger planner with a faster executor (§26).
+- **Unchanged:** suffix text, model/rung before it (AG2), the `opusplan` trigger, and SUB4 (the suffix decides nothing; CF1 perf, ties, the badge and `Evidence:` never cite or depend on it).
 
 ## 28. OpenCode Free fifth line — iteration-67 (17 December 2026)
 

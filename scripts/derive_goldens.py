@@ -48,7 +48,7 @@ SUB1_LINE = (
 SUB3_SUF = " · Orchestrator: planner Neon high, executor Hydrogen high"
 
 
-def derive_suffixes(item: dict, spec: dict) -> tuple[bool, bool]:
+def derive_suffixes(item: dict, spec: dict, dec: dict | None = None) -> tuple[bool, bool]:
     """Derive (want_sub1, want_sub3) from the eval's tags, D, W, C, R and Claude pick."""
     sub = item.get("subagents") or {}
     base_claude = item["expected_claude"].split(" · subagents:")[0]
@@ -66,7 +66,9 @@ def derive_suffixes(item: dict, spec: dict) -> tuple[bool, bool]:
         and any(t in SUB1_TAGS for t in rows)
         and bool(sub.get("read_only_explore"))
     )
-    want_sub3 = base_claude.startswith("opusplan") and d == 3 and "deep-reasoning" in rows and w >= 2
+    ag_kind, ag_val = (dec or {}).get("ag", (None, ()))
+    want_sub3 = (base_claude.startswith("opusplan") and d == 3 and "deep-reasoning" in rows and w >= 2) or (
+        ag_kind == "model" and ag_val[0] in ("Carbon", "Neon") and not (dec or {}).get("np"))
     return want_sub1, want_sub3
 
 
@@ -422,7 +424,7 @@ def build() -> tuple[dict, list[str]]:
         if item.get("blocked") or spec is None:
             continue
         dec = decide(spec, bundle)
-        want_sub1, want_sub3 = derive_suffixes(item, spec)
+        want_sub1, want_sub3 = derive_suffixes(item, spec, dec)
         base_claude = item["expected_claude"].split(" · subagents:")[0]
         item["expected_claude"] = base_claude + (SUB1_SUF if want_sub1 else "")
         notes = list(item.get("expected_notes") or [])

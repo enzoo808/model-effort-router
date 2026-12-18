@@ -53,8 +53,10 @@ MODEL_LINE = re.compile(
 
 def ag_line_errors(raw: str, ag: dict) -> list[str]:
     """Rule AG1 (iteration-48): only TG1 prints `use ...` (as `use Claude — <reason, <= 20 words>`); every other
-    Antigravity line names a Gemini 4 model at a picker rung, optionally ` · Orchestrator: ...` (Rule SUB3) and/or
-    ` — not recommended: <reason, <= 12 words>`; a line marked not recommended carries no badge."""
+    Antigravity line names a Gemini 4 model at a picker rung; Rule SUB3 (iteration-69) appends the fixed
+    ` · Orchestrator: planner Neon high, executor Hydrogen high` exactly on Carbon/Neon lines with no
+    ` — not recommended` (never Hydrogen, TG1 or NP lines); ` — not recommended: <reason, <= 12 words>`
+    where a gate fires; a line marked not recommended carries no badge."""
     body = raw.replace("✅ RECOMMENDED AI · ", "")
     if body.startswith("use "):
         if not re.match(r"use Claude — \S", body) or len(body.split(" — ", 1)[1].split()) > 20 or "TG1" not in body:
@@ -64,7 +66,14 @@ def ag_line_errors(raw: str, ag: dict) -> list[str]:
     if not mm or mm.group(2) not in ag["models"][mm.group(1)]["picker_rungs"]:
         return ["Antigravity line is not a Gemini 4 model at a picker rung (only TG1 may print `use ...`): %r" % body]
     errs = []
+    want_orch = mm.group(1) in ("Gemini 4 Carbon", "Gemini 4 Neon") and mm.group(7) is None
+    if want_orch and mm.group(3) is None:
+        errs.append("Carbon/Neon line without ` — not recommended` must carry the SUB3 Orchestrator suffix: %r" % body)
     if mm.group(3) is not None:
+        if not want_orch:
+            errs.append("Orchestrator suffix only on Carbon/Neon lines with no ` — not recommended` (SUB3): %r" % body)
+        if (mm.group(3), mm.group(4), mm.group(5), mm.group(6)) != ("Neon", "high", "Hydrogen", "high"):
+            errs.append("Orchestrator suffix must be exactly `planner Neon high, executor Hydrogen high` (SUB3): %r" % body)
         for role, model_short, rung in (("planner", mm.group(3), mm.group(4)), ("executor", mm.group(5), mm.group(6))):
             full = "Gemini 4 " + model_short
             allowed = ag["models"][full]["picker_rungs"] if full in ag["models"] else ("low", "medium", "high")

@@ -11,7 +11,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-68 -->
+<!-- routing-policy-version: iteration-69 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
@@ -542,7 +542,7 @@ has one rung to write (Gemini 4 Argon: `high`).
 <!-- /rule:AG2 -->
 
 <!-- rule:SUB3 -->
-**SUB3 · Orchestrator on the Antigravity line.** When a task routes to `opusplan` (Step 4), append ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line (Settings > Models > Orchestrator; pairs two models in one conversation, not parallel). Model and rung before the suffix stay unchanged (AG2). No other trigger.
+**SUB3 · Orchestrator on the Antigravity line.** Append ` · Orchestrator: planner Neon high, executor Hydrogen high` on `opusplan` tasks (Step 4) and whenever the line names Gemini 4 Carbon or Neon with no ` — not recommended` (D = 3, AG2). Hydrogen/TG1 lines get none. Model/rung unchanged (AG2). Vendor statement only: a larger planner with a faster executor (Settings > Models > Orchestrator; no independent benchmark).
 <!-- /rule:SUB3 -->
 
 `D ≤ 1`, any tag: **Hydrogen** `low`. `orchestration` and `parallel-independent`: the underlying tag.
@@ -753,7 +753,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 *"Find the race condition that flakes in prod sometimes"*
 ```
 Claude: Opus 5.5 · effort: xhigh
-Antigravity: Gemini 4 Carbon · effort: high
+Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Hydrogen high
 OpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
 OpenCode Free: DeepSeek V4.1 Flash 1214 Free · effort: max
 Evidence: Tie on TB 4.0 (Carbon high leads TB 4.0 alone; OpenCode Free trails by more than 1.5x): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode.
