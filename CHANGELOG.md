@@ -4,6 +4,14 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-69 (18 Dec 2026): Rule SUB3 widening (Orchestrator hint also on Carbon/Neon lines)
+
+- **Widened Rule SUB3 (`skill/SKILL.md` Step 4-AG):** the `· Orchestrator: planner Neon high, executor Hydrogen high` suffix was appended to the Antigravity line on `opusplan` tasks only ("No other trigger"); it is now also appended whenever the Antigravity line names Gemini 4 Carbon or Neon (the `D = 3` picks under AG2) and carries no ` — not recommended`. Hydrogen lines (`D ≤ 2`) and `Antigravity: use Claude` (TG1) get no suffix.
+- **Unchanged:** suffix text, the AG2 model/rung before it, the `opusplan` trigger, and Rule SUB4 (the suffix decides nothing: CF1 perf, ties, the badge and `Evidence:` never cite or depend on it). No independent benchmark measures the Orchestrator pair, so the suffix remains a vendor statement only — a larger planner with a faster executor (`skill/reference.md` §26, §27).
+- **Evals & mirrors:** goldens regenerated via `scripts/derive_goldens.py` — **19** of 78 goldens gain the suffix (`c2, d1, g1, t1, sc1, dr1, da1, dg1, v1, fa1, ar1, ag1, ag5, ag8, ag3tr, lim1, lim1tr, kw2, kw2tr`; only the `Antigravity:` line changes in each); synced `evals/policy/routing_policy.json` (`routing-policy-version: iteration-69`), `skill/reference.md`, `claude-ai/instructions.tr.md`, `README.md`, `README.tr.md`, `docs/index.html`, and rebuilt `docs/evidence.html` / `docs/gallery.html`. Cold-run list (78 evals, not run): `evals/routing/results/iteration-69/coldrun-list.md`.
+
+---
+
 ## presentation-refresh-3 (17 Dec 2026): facts pass, example gallery page, social preview refresh
 
 - **No policy change; `routing-policy-version` stays `iteration-68`.** Presentation-only refresh across the READMEs, landing page, docs, plugin manifest and fallback mirror intro.
