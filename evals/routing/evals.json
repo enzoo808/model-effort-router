@@ -617,22 +617,25 @@
     },
     {
       "id": "l1",
-      "eval_name": "GUI driving (computer-use gate)",
+      "eval_name": "Browser driving, D=1 (BR1): Antigravity by the fixed order",
       "prompt": "Open the supplier portal in the browser, log in with my saved session and download last month's invoices — the same documented click-through I run every month",
       "expected_claude": "Sonnet 5.6 · effort: medium",
       "expected_opencode": "unverified — use Claude",
-      "expected_recommended": "claude",
+      "expected_recommended": "antigravity",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | Step 1 computer-use gate on the OpenCode arm only | Iteration-27 Stage 3: prompt sharpened after the cold run scored GUI driving D=2 (effort high); 'the same documented click-through I run every month' pins the routine D=1 path. | iteration-48 (Rule AG1: the router only recommends): the Antigravity line names the AG2 pick and ends '— not recommended: <reason>' where the gate fires; only TG1 prints 'use Claude'.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium\nAntigravity: Gemini Helium · effort: low — not recommended: no verified evidence for computer-use on this arm\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Driving a GUI is computer-use: no pool model has a published OSWorld row, so OpenCode declines, Antigravity is not recommended and Claude takes the badge.",
+      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | Step 1 computer-use gate on the OpenCode arm only | Iteration-27 Stage 3: prompt sharpened after the cold run scored GUI driving D=2 (effort high); 'the same documented click-through I run every month' pins the routine D=1 path. | iteration-48 (Rule AG1: the router only recommends): the Antigravity line names the AG2 pick and ends '— not recommended: <reason>' where the gate fires; only TG1 prints 'use Claude'. | iteration-72 (Rule BR1): browser-only work, so Antigravity is no longer marked not recommended; with OpenCode gated and no comparable benchmark the tie goes to Antigravity by the fixed order.",
+      "golden_output": "Claude: Sonnet 5.6 · effort: medium\nAntigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: low\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Browser work: OpenCode is gated and no comparable benchmark rates both remaining arms, so they tie; the fixed order gives Antigravity.\nAntigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.",
       "cf1": {
-        "gate": "computer-use",
-        "d": 1,
-        "evidence": "Driving a GUI is computer-use: no pool model has a published OSWorld row, so OpenCode declines, Antigravity is not recommended and Claude takes the badge."
+        "gate": "browser",
+        "d": 1
       },
-      "expected_tie": false,
-      "expected_antigravity": "Gemini Helium · effort: low — not recommended",
-      "expected_opencode_free": "use Claude"
+      "expected_tie": true,
+      "expected_antigravity": "Gemini Helium · effort: low",
+      "expected_opencode_free": "use Claude",
+      "expected_notes": [
+        "Antigravity browser: needs a personal Google account",
+        "no comparable benchmark"
+      ]
     },
     {
       "id": "m1",
@@ -1964,22 +1967,25 @@
     },
     {
       "id": "np3",
-      "eval_name": "Computer-use (AG1): pick Hydrogen low, not recommended",
+      "eval_name": "Browser form filing, D=1 (BR1): Antigravity by the fixed order",
       "prompt": "Open the expenses portal in the browser, log in with my saved session and file this month's taxi receipts through the documented five-step form — the same click-through I run every month",
       "expected_claude": "Sonnet 5.6 · effort: medium",
       "expected_opencode": "unverified — use Claude",
-      "expected_recommended": "claude",
+      "expected_recommended": "antigravity",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-48 AG1: computer-use is not recommended on Antigravity; D=1 so the line names Hydrogen low; Claude Sonnet 5.5 medium takes the badge.",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium\nAntigravity: Gemini Helium · effort: low — not recommended: no verified evidence for computer-use on this arm\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Driving a GUI is computer-use: no pool model has a published OSWorld row, so OpenCode declines, Antigravity is not recommended and Claude takes the badge.",
+      "tests_rule": "iteration-48 AG1: computer-use is not recommended on Antigravity; D=1 so the line names Hydrogen low; Claude Sonnet 5.5 medium takes the badge. | iteration-72 (Rule BR1): browser-only work, so Antigravity is no longer marked not recommended; with OpenCode gated and no comparable benchmark the tie goes to Antigravity by the fixed order.",
+      "golden_output": "Claude: Sonnet 5.6 · effort: medium\nAntigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: low\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Browser work: OpenCode is gated and no comparable benchmark rates both remaining arms, so they tie; the fixed order gives Antigravity.\nAntigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.",
       "cf1": {
-        "gate": "computer-use",
-        "d": 1,
-        "evidence": "Driving a GUI is computer-use: no pool model has a published OSWorld row, so OpenCode declines, Antigravity is not recommended and Claude takes the badge."
+        "gate": "browser",
+        "d": 1
       },
-      "expected_tie": false,
-      "expected_antigravity": "Gemini Helium · effort: low — not recommended",
-      "expected_opencode_free": "use Claude"
+      "expected_tie": true,
+      "expected_antigravity": "Gemini Helium · effort: low",
+      "expected_opencode_free": "use Claude",
+      "expected_notes": [
+        "Antigravity browser: needs a personal Google account",
+        "no comparable benchmark"
+      ]
     },
     {
       "id": "np4",
@@ -2321,6 +2327,172 @@
       "expected_antigravity": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high",
       "expected_opencode_free": "Muse Ember 1.1 Free · effort: max",
       "allow_gemini": true
+    },
+    {
+      "id": "br1",
+      "eval_name": "Browser visual check, D=1 (BR1)",
+      "prompt": "Walk through the sign-up form of our staging site in the browser at 390 px width, once with a valid and once with an invalid e-mail address, take a screenshot of each step and tell me whether the error messages are readable. It is the standard check we do before every release.",
+      "expected_claude": "Sonnet 5.6 · effort: medium",
+      "expected_opencode": "unverified — use Claude",
+      "expected_recommended": "antigravity",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: a plain browser screenshot check at D=1; no Claude Code mechanism is named, so TG1 stays off and Antigravity takes the tie. | Prompt sharpened after the first cold run: one screenshot was D=0 and W=0, where Rule H1 rightly gives Haiku; a standard multi-step walk-through pins D=1.",
+      "golden_output": "Claude: Sonnet 5.6 · effort: medium\nAntigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: low\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Browser work: OpenCode is gated and no comparable benchmark rates both remaining arms, so they tie; the fixed order gives Antigravity.\nAntigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.",
+      "expected_notes": [
+        "Antigravity browser: needs a personal Google account",
+        "no comparable benchmark"
+      ],
+      "cf1": {
+        "gate": "browser",
+        "d": 1
+      },
+      "expected_tie": true,
+      "forbidden": [
+        "not recommended"
+      ],
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "Gemini Helium · effort: low"
+    },
+    {
+      "id": "br2",
+      "eval_name": "Browser driving, D=2 (BR1)",
+      "prompt": "Drive our staging web shop in the browser as a tester: go through checkout with each of the three payment methods and both delivery options, take a screenshot wherever the shown total is wrong, and work out from what the pages show which combination of inputs triggers it. Test data only, no code changes.",
+      "expected_claude": "Opus 5.6 · effort: low",
+      "expected_opencode": "unverified — use Claude",
+      "expected_recommended": "antigravity",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: browser work is the dominant tag at D=2 (a bounded exploration with reactive judgement); Antigravity runs the AG2 `anything else` pick and takes the tie.",
+      "golden_output": "Claude: Opus 5.6 · effort: low\nAntigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: high\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Browser work: OpenCode is gated and no comparable benchmark rates both remaining arms, so they tie; the fixed order gives Antigravity.\nAntigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.",
+      "expected_notes": [
+        "Antigravity browser: needs a personal Google account",
+        "no comparable benchmark"
+      ],
+      "cf1": {
+        "gate": "browser",
+        "d": 2
+      },
+      "expected_tie": true,
+      "forbidden": [
+        "not recommended"
+      ],
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "Gemini Helium · effort: high"
+    },
+    {
+      "id": "br3",
+      "eval_name": "Browser driving, D=3 (BR1)",
+      "prompt": "In our web-based 3D room planner, lay out a 60 m² showroom from scratch. There is no template, and the constraints conflict: 14 displays, a 1.2 m escape route, the daylight side kept free, and the checkout visible from every aisle. Try several different layouts, compare them and keep the best one. All of it happens by dragging objects on the web page and judging the result from screenshots; there is no import, no code and no report to write. It is a draft that I will review.",
+      "expected_claude": "Opus 5.6 · effort: xhigh",
+      "expected_opencode": "unverified — use Claude",
+      "expected_recommended": "antigravity",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: design from scratch under conflicting constraints, done entirely by driving a web page: D=3 with browser work dominant; the pick is Neon xhigh with the SUB3 suffix. | Prompt replaced after the first cold run: the old one was an adversarial diagnosis, which carries deep-reasoning (Rule D3DIAG), so Claude rightly led there.",
+      "golden_output": "Claude: Opus 5.6 · effort: xhigh\nAntigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Browser work: OpenCode is gated and no comparable benchmark rates both remaining arms, so they tie; the fixed order gives Antigravity.\nAntigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.",
+      "expected_notes": [
+        "Antigravity browser: needs a personal Google account",
+        "no comparable benchmark"
+      ],
+      "cf1": {
+        "gate": "browser",
+        "d": 3
+      },
+      "expected_tie": true,
+      "forbidden": [
+        "not recommended"
+      ],
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+    },
+    {
+      "id": "br4",
+      "eval_name": "Browser check as a phase of feature work, D=2 (BR1, not TG1)",
+      "prompt": "Add a dark-mode toggle to our React app: a theme context, a toggle on the settings page, and CSS variables replacing the hard-coded colours across the 14 existing components, then make the test suite pass. The choice must persist across reloads and follow the OS setting until the user picks one. The 14 components use three different styling approaches (plain CSS, CSS modules, inline styles) that must all end up on one set of variables. At the end open the settings page in a browser, take a screenshot in both themes and check that the text is readable.",
+      "expected_claude": "Opus 5.6 · effort: low",
+      "expected_opencode": "unverified — use Claude",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: the tg6 feature with an ordinary browser check instead of a named Claude Code tool: TG1 stays off, OpenCode is still gated by the browser phase, and the agentic-code row decides for Claude between the two arms left. | Prompt sharpened after the first cold run: the shorter feature text was read as D=1; it now uses the tg6 text, which pins D=2.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low\nAntigravity: Gemini Helium · effort: high\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Claude leads on TB 4.1 and FrontierCode-AA 2.0; the browser phase gates OpenCode.\nAntigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.",
+      "expected_notes": [
+        "Antigravity browser: needs a personal Google account"
+      ],
+      "cf1": {
+        "gate": "browser",
+        "rows": [
+          "agentic-code"
+        ],
+        "d": 2
+      },
+      "expected_tie": false,
+      "forbidden": [
+        "not recommended",
+        "TG1"
+      ],
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "Gemini Helium · effort: high"
+    },
+    {
+      "id": "dt1",
+      "eval_name": "Desktop app driving, D=1 (BR1)",
+      "prompt": "Open the SAP GUI desktop client on my PC, go to the stock overview transaction and export this week's list to Excel — the same documented steps I click through every Monday.",
+      "expected_claude": "Sonnet 5.6 · effort: medium",
+      "expected_opencode": "unverified — use Claude",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: desktop control stays not recommended on Antigravity, so Claude is the only arm left.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium\nAntigravity: Gemini Helium · effort: low — not recommended: no official desktop control\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Driving a desktop app is computer-use: OpenCode declines, Antigravity has no official desktop control and Claude takes the badge.",
+      "expected_notes": [],
+      "cf1": {
+        "gate": "computer-use",
+        "d": 1,
+        "evidence": "Driving a desktop app is computer-use: OpenCode declines, Antigravity has no official desktop control and Claude takes the badge."
+      },
+      "expected_tie": false,
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "Gemini Helium · effort: low — not recommended"
+    },
+    {
+      "id": "mx1",
+      "eval_name": "Desktop and browser mixed, D=1 (BR1): counts as desktop",
+      "prompt": "Every month I download the invoice list from the supplier web portal and then type the totals into our Windows accounting program, which has no web version. Do this month's round for me: same documented clicks in both, first in the browser, then in the desktop program.",
+      "expected_claude": "Sonnet 5.6 · effort: medium",
+      "expected_opencode": "unverified — use Claude",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: mixed desktop and browser work counts as desktop.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium\nAntigravity: Gemini Helium · effort: low — not recommended: no official desktop control\nOpenCode: unverified — use Claude\nOpenCode Free: use Claude — same gate\nEvidence: Part of the work drives a desktop app, so all of it counts as desktop: OpenCode declines, Antigravity has no official desktop control, Claude takes the badge.",
+      "expected_notes": [],
+      "cf1": {
+        "gate": "computer-use",
+        "d": 1,
+        "evidence": "Part of the work drives a desktop app, so all of it counts as desktop: OpenCode declines, Antigravity has no official desktop control, Claude takes the badge."
+      },
+      "expected_tie": false,
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "Gemini Helium · effort: low — not recommended"
+    },
+    {
+      "id": "pv1",
+      "eval_name": "Named Claude Code preview tools (TG1, negative case for BR1)",
+      "prompt": "Start the dev server with Claude Code's preview tools, walk through the login form once with a valid and once with a wrong password of the seed account, take a preview screenshot of each step at 375 px and tell me whether the error messages are readable. It is the standard check we do before every release.",
+      "expected_claude": "Sonnet 5.6 · effort: medium",
+      "expected_opencode": "use Claude",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "iteration-72: the user names a Claude Code-only mechanism, so TG1 applies unchanged although the check itself is a browser screenshot. | Prompt sharpened after the first cold run: same D=0 reading as br1; the walk-through pins D=1.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium\nAntigravity: use Claude — the work needs Claude-only means (TG1).\nOpenCode: use Claude — the work names Claude Code's preview tools, which OpenCode does not have.\nOpenCode Free: use Claude — same gate\nEvidence: The named preview tools exist only in Claude Code (TG1): OpenCode and Antigravity decline, Claude takes the badge.",
+      "expected_notes": [],
+      "cf1": {
+        "gate": "tg1",
+        "d": 1,
+        "evidence": "The named preview tools exist only in Claude Code (TG1): OpenCode and Antigravity decline, Claude takes the badge."
+      },
+      "expected_tie": false,
+      "forbidden": [
+        "Antigravity browser:"
+      ],
+      "expected_opencode_free": "use Claude",
+      "expected_antigravity": "use Claude"
     }
   ]
 }

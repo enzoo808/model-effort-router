@@ -1,5 +1,7 @@
 # model-secici eval set
 
+> **iteration-72 (22 Dec 2026): browser and desktop split (Rule BR1), 86 evals.** `cf1.gate: "browser"` derives Antigravity against Claude with both OpenCode arms gated (add `rows` when the browser check is only a phase); `cf1.gate: "computer-use"` now means desktop or mixed work. New: `br1`–`br4`, `dt1`, `mx1`, `pv1`. Changed: `l1`, `np3`. Cold run: `results/iteration-72/`.
+
 > **iteration-67 (17 Dec 2026): fifth output line `OpenCode Free:` (Rule FR2), 78 evals.**
 >
 > - **Five lines mandatory.** Every non-Clarify output prints `Claude:`, `Antigravity:`, `OpenCode:`, `OpenCode Free:`, `Evidence:` in that order with exactly one `✅ RECOMMENDED AI` badge across the four arm lines. `grade_routing.py` adds `grade_opencode_free()` (model + `low`/`max` effort, `none usable — <reason, ≤ 12 words>`, `use Claude — <reason, ≤ 12 words>`, rejecting non-candidate free models and badges on non-model lines) and extends `--selftest` to test all five lines, line swaps and duplicate badges.

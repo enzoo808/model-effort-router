@@ -12,8 +12,8 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--71-8b949e?style=flat-square)](CHANGELOG.md)
-[![Regression evals](https://img.shields.io/badge/regression_evals-79-8b949e?style=flat-square)](#validation)
+[![Policy](https://img.shields.io/badge/policy-iteration--72-8b949e?style=flat-square)](CHANGELOG.md)
+[![Regression evals](https://img.shields.io/badge/regression_evals-86-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
 
@@ -141,12 +141,12 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 | Line | What it tells you |
 |---|---|
 | `Claude:` | The one Claude model and effort to use if you pick Claude — plus `· subagents: Haiku 5.5 medium` under Rule SUB1 when a read-only exploration phase qualifies (`Sonnet 5.6`/`Opus 5.6`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`). |
-| `Antigravity:` | One Gemini 4 model and picker rung (`Neon` / `Carbon` / `Hydrogen` / `Helium`), always — it only recommends, so the line never reads as if the prompt cannot run there. Appends `· Orchestrator: planner Neon high, executor Helium high` on `opusplan` tasks and whenever it names Gemini 4 Carbon or Neon without `— not recommended` (Rule SUB3; Hydrogen/TG1 lines get none). A gate adds `— not recommended: <reason>` and bars the badge; only Claude-only tools (TG1) print `use Claude`. Shipped with `AG-OPT: confirmed`. |
+| `Antigravity:` | One Gemini 4 model and picker rung (`Neon` / `Carbon` / `Hydrogen` / `Helium`), always — it only recommends, so the line never reads as if the prompt cannot run there. Appends `· Orchestrator: planner Neon high, executor Helium high` on `opusplan` tasks and whenever it names Gemini 4 Carbon or Neon without `— not recommended` (Rule SUB3; Hydrogen/TG1 lines get none). A gate adds `— not recommended: <reason>` and bars the badge; only Claude-only tools (TG1) print `use Claude`. Browser work is recommendable (Rule BR1: personal Google account, current app); desktop control is not. Shipped with `AG-OPT: confirmed`. |
 | `OpenCode:` | **Two** Go models in order — `#1` the pick, `#2` the runner-up — each with the effort OpenCode actually offers (`low` / `high` / `max`, `xhigh`, or `default`). |
 | `OpenCode Free:` | **One** proven no-training Zen free twin (`DeepSeek V4.1 Flash 1214 Free` or `Muse Ember 1.1 Free`) with its effort (`low` at `D ≤ 1`, `max` at `D ≥ 2`) — or `none usable — <reason>` / `use Claude — same gate` (Rule FR2). Can take the badge when usable. |
 | `✅ RECOMMENDED AI` | The ecosystem whose model works best for this prompt (Rule CF1). Exactly one badge; **every answer prints all five lines, then stops** (Rule OUT1). |
 | `Evidence:` | One sentence naming the leading arm and benchmark(s), or the tie and fixed order. `low-confidence` = `R = 3` single unopposed anchor; `tie` = within 5%, unrated, or single-anchor/disagreeing at `R ≤ 2` (Rule TL1 filters at `D = 3` by `best / 1.5`; names any single-anchor leader in ≤ 12 words). |
-| *Extra lines* | Added only when they matter: a human-review note at high risk, DeepSeek's peak-hours pricing, `Free lane:` limited-time notice, `/fast` availability, an `Ultracode:` or `Subagents:` hint, data-policy warnings. |
+| *Extra lines* | Added only when they matter: a human-review note at high risk, DeepSeek's peak-hours pricing, `Free lane:` limited-time notice, `/fast` availability, an `Ultracode:` or `Subagents:` hint, the `Antigravity browser:` account condition, data-policy warnings. |
 | `Clarify:` | Instead of everything above, when the prompt is too ambiguous to route. |
 
 > **If the Claude line ends in `· ultracode`**, the router adds an `Ultracode:` line. Start the prompt you then run in Claude Code with `ultracode:` to run *only that task* as a workflow; `/effort ultracode` would keep it on for the whole session and spend your limits faster. It appears only on jobs over 30 minutes where 100+ units each need judgement, or where three workloads feed each other.
@@ -165,7 +165,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 ## Examples
 
-Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language. Browse all 79 goldens in the [example gallery](https://enzoo808.github.io/model-effort-router/gallery.html).
+Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language. Browse all 86 goldens in the [example gallery](https://enzoo808.github.io/model-effort-router/gallery.html).
 
 <details>
 <summary><b>eval x1 — tie on Omniscience; badge goes to OpenCode Free</b></summary>
@@ -406,7 +406,7 @@ Raw numbers live in [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.m
 
 ## Validation
 
-`evals/routing/evals.json` is a deterministic regression set — **79 prompts** — graded by a pure-regex grader (no LLM in the loop). It checks the Claude model and effort, **both OpenCode picks** (model, effort, order), which side holds the badge, a non-trivial `Evidence:` line, required / forbidden text for the prompt-training gate, and the Rule OUT1 trailing-line guard.
+`evals/routing/evals.json` is a deterministic regression set — **86 prompts** — graded by a pure-regex grader (no LLM in the loop). It checks the Claude model and effort, **both OpenCode picks** (model, effort, order), which side holds the badge, a non-trivial `Evidence:` line, required / forbidden text for the prompt-training gate, and the Rule OUT1 trailing-line guard.
 
 ```bash
 python evals/routing/grade_routing.py --selftest --results-dir /tmp/x   # goldens vs grader
@@ -426,9 +426,9 @@ python scripts/build_routing_map.py --check    # the routing map in docs/index.h
 python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or declared in the Turkish mirror (claude-ai/)
 ```
 
-These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 79 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
+These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 86 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (22 Dec 2026, iteration-71):** Cold-run fixes on top of iteration-70 (O1 new-environment example, `tie` on first-token work); no pick or badge cell changed. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
+**Where it stands (22 Dec 2026, iteration-72):** Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. OpenCode rules unchanged. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -496,7 +496,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-71** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-72** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

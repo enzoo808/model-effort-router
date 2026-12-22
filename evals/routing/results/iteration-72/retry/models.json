@@ -1,0 +1,38 @@
+{
+ "l1": {
+  "models": {
+   "claude-sonnet-5-6": 1217
+  },
+  "verified": true
+ },
+ "tg5": {
+  "models": {
+   "claude-sonnet-5-6": 1804
+  },
+  "verified": true
+ },
+ "br1": {
+  "models": {
+   "claude-sonnet-5-6": 1312
+  },
+  "verified": true
+ },
+ "br3": {
+  "models": {
+   "claude-sonnet-5-6": 2201
+  },
+  "verified": true
+ },
+ "br4": {
+  "models": {
+   "claude-sonnet-5-6": 1776
+  },
+  "verified": true
+ },
+ "pv1": {
+  "models": {
+   "claude-sonnet-5-6": 1030
+  },
+  "verified": true
+ }
+}

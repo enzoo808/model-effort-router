@@ -12,8 +12,8 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--71-8b949e?style=flat-square)](CHANGELOG.md)
-[![Regression evals](https://img.shields.io/badge/regresyon_eval-79-8b949e?style=flat-square)](#doğrulama)
+[![Policy](https://img.shields.io/badge/politika-iteration--72-8b949e?style=flat-square)](CHANGELOG.md)
+[![Regression evals](https://img.shields.io/badge/regresyon_eval-86-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
 
@@ -142,7 +142,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 | Satır | Sana ne söyler |
 |---|---|
 | `Claude:` | Claude'u seçersen kullanılacak tek Claude modeli ve eforu — ayrıca salt-okuma keşif aşaması uygunsa (`Sonnet 5.6`/`Opus 5.6`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) Kural SUB1 ile `· subagents: Haiku 5.5 medium`. |
-| `Antigravity:` | Bir Gemini 4 modeli ve seçici basamağı (`Neon` / `Carbon` / `Hydrogen` / `Helium`), her zaman — yalnızca önerir, bu yüzden satır promptun orada çalışamayacağını asla söylemez. `opusplan` görevlerinde ve Gemini 4 Carbon veya Neon adlandıran, `— not recommended` olmayan satırlarda `· Orchestrator: planner Neon high, executor Helium high` ekler (Kural SUB3; Hydrogen/TG1 satırlarında yok). Bir kapı `— not recommended: <reason>` ekler ve rozeti engeller; yalnızca Claude'a özel araçlar (TG1) `use Claude` yazar. `AG-OPT: confirmed` ile gelir. |
+| `Antigravity:` | Bir Gemini 4 modeli ve seçici basamağı (`Neon` / `Carbon` / `Hydrogen` / `Helium`), her zaman — yalnızca önerir, bu yüzden satır promptun orada çalışamayacağını asla söylemez. `opusplan` görevlerinde ve Gemini 4 Carbon veya Neon adlandıran, `— not recommended` olmayan satırlarda `· Orchestrator: planner Neon high, executor Helium high` ekler (Kural SUB3; Hydrogen/TG1 satırlarında yok). Bir kapı `— not recommended: <reason>` ekler ve rozeti engeller; yalnızca Claude'a özel araçlar (TG1) `use Claude` yazar. Tarayıcı işi önerilebilir (Kural BR1: kişisel Google hesabı, güncel uygulama); masaüstü kontrolü önerilmez. `AG-OPT: confirmed` ile gelir. |
 | `OpenCode:` | Sırayla **iki** Go modeli — `#1` seçim, `#2` yedek — her biri OpenCode'un gerçekten sunduğu eforla (`low` / `high` / `max`, `xhigh` veya `default`). |
 | `OpenCode Free:` | **Tek** kanıtlanmış eğitim-yok Zen ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free` veya `Muse Ember 1.1 Free`) ve eforu (`D ≤ 1` `low`, `D ≥ 2` `max`) — ya da `none usable — <gerekçe>` / `use Claude — same gate` (Kural FR2). Kullanılabilirse rozeti alabilir. |
 | `✅ RECOMMENDED AI` | Bu prompt için hangi ekosistemin modelinin en iyi çalıştığı (Kural CF1). Tam olarak bir rozet; **her cevap beş satırın hepsini yazar, sonra durur** (Kural OUT1). |
@@ -166,7 +166,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 ## Örnekler
 
-`evals/routing/evals.json` içinden beş gerçek altın örnek; metin birebir. Çıktı İngilizcedir; promptlar her dilde olabilir. Tüm 79 altın örneği [örnek galerisinde](https://enzoo808.github.io/model-effort-router/gallery.html) incele.
+`evals/routing/evals.json` içinden beş gerçek altın örnek; metin birebir. Çıktı İngilizcedir; promptlar her dilde olabilir. Tüm 86 altın örneği [örnek galerisinde](https://enzoo808.github.io/model-effort-router/gallery.html) incele.
 
 <details>
 <summary><b>eval x1 — Omniscience eşitliği; rozet OpenCode Free'ye gider</b></summary>
@@ -407,7 +407,7 @@ Ham sayılar [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`s
 
 ## Doğrulama
 
-`evals/routing/evals.json` deterministik bir regresyon kümesidir — **79 prompt** — saf regex'li bir değerlendiriciyle notlanır (döngüde LLM yok). Claude modelini ve eforunu, **iki OpenCode seçimini de** (model, efor, sıra), rozetin hangi tarafta olduğunu, anlamlı bir `Evidence:` satırını, prompt-eğitimi kapısı için istenen / yasak metni ve Kural OUT1'in blok sonu korumasını kontrol eder.
+`evals/routing/evals.json` deterministik bir regresyon kümesidir — **86 prompt** — saf regex'li bir değerlendiriciyle notlanır (döngüde LLM yok). Claude modelini ve eforunu, **iki OpenCode seçimini de** (model, efor, sıra), rozetin hangi tarafta olduğunu, anlamlı bir `Evidence:` satırını, prompt-eğitimi kapısı için istenen / yasak metni ve Kural OUT1'in blok sonu korumasını kontrol eder.
 
 ```bash
 python evals/routing/grade_routing.py --selftest --results-dir /tmp/x   # altın örnekler vs değerlendirici
@@ -427,9 +427,9 @@ python scripts/build_routing_map.py --check    # docs/index.html içindeki yönl
 python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe aynada (claude-ai/) taşınır veya beyan edilir
 ```
 
-Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 79 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
+Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 86 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (22 Aralık 2026, iteration-71):** iteration-70 üzerine soğuk koşu düzeltmeleri (O1 yeni ortam örneği, ilk-token işinde `tie`); hiçbir seçim veya rozet hücresi değişmedi. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
+**Durum (22 Aralık 2026, iteration-72):** Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. OpenCode kuralları değişmedi. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -497,7 +497,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-71** (22 Aralık 2026) ve AA Intelligence Index sütunu **v5.1** (22 Ara 2026, çıkış günü tek kaynak); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-72** (22 Aralık 2026) ve AA Intelligence Index sütunu **v5.1** (22 Ara 2026, çıkış günü tek kaynak); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası

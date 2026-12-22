@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Haiku 5.5 · effort: low
+Antigravity: use Claude — the task names Claude Code's preview tools (TG1).
+OpenCode: use Claude — the task names Claude Code's preview tools, a Claude-only mechanism.
+OpenCode Free: use Claude — same gate
+Evidence: Claude Code's preview tools are a Claude-only mechanism (TG1), so the other arms drop out and Claude takes the badge.
+```

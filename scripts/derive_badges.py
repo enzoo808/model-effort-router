@@ -262,6 +262,22 @@ def cell_for(data, policy, ag_res, row, d, r, variant="line", fr_override: str |
     return res
 
 
+def browser_cell(data, ag_res, d: str, r: str) -> dict:
+    """Rule BR1: browser work as the dominant tag. OpenCode and OpenCode Free are gated; Claude and Antigravity (the AG2
+    `anything else` pick) meet on the evidence's `browser` anchors at their run rungs. Nothing published there -> a tie."""
+    cm, cr = claude_line("computer-use", d)
+    agv = ag_res[("other", "le1" if d in ("0", "1") else d)]
+    anc = data["browser"]["anchors"]
+    get = lambda m, g: (lambda a: as_tuple(anc[a]["values"].get(m, {}).get(g)))     # noqa: E731
+    cands = {"Claude": {"label": f"{cm} {cr}", "get": get(cm, cr)},
+             "Antigravity": {"label": f"{dag.SHORT[agv['model']]} {agv['rung']}", "get": get(agv["model"], agv["rung"])}}
+    res = cf1(cands, "computer-use", list(anc), r=r, d=d)
+    first = (res["arm"], "†" if res["low"] else "=" if res["kind"] == "tie" else "")
+    res["rank"] = [first] + [(c, "") for c in cands if c != res["arm"]]
+    res["labels"] = {c: cands[c]["label"] for c in cands}
+    return res
+
+
 def ranking(cands: dict, row: str, r: str = "le2", d: str = "2") -> list[tuple[str, str]]:
     """The full order [(arm, mark)]: the CF1 winner of all three, then the CF1 winner of the two left, then the last
     arm (no mark). An arm that drops out (limit reached, gate) is skipped; the first arm left takes the badge."""
@@ -396,11 +412,17 @@ def check_derived(out, ana, m1) -> list[str]:
             bad.append("empty ranking %s" % (k,))
     return bad
 
-def render_table(out: dict) -> list[str]:
+def browser_cells(data, ag_res) -> dict:
+    return {(d, r): browser_cell(data, ag_res, d, r) for d, r, _ in TABLE_COLS}
+
+
+def render_table(out: dict, browser: dict | None = None) -> list[str]:
     lines = ["| Dominant capability | %s | Anchors (B1) |" % " | ".join(c[2] for c in TABLE_COLS),
              "|---|" + "---|" * len(TABLE_COLS) + "---|"]
     names = {"other": "anything else"}
     for row in ROW_ORDER:
+        if row == "other" and browser is not None:
+            lines.append("| `computer-use` (browser) | %s | none comparable (BR1) |" % " | ".join(rk(browser[(d, r)]) for d, r, _ in TABLE_COLS))
         cells = " | ".join(rk(out[(row, d, r)]) for d, r, _ in TABLE_COLS)
         lines.append("| %s | %s | %s |" % (names.get(row, "`%s`" % row), cells, anchors_text(row)))
     return lines
@@ -528,6 +550,15 @@ def selftest() -> list[str]:
     for row in ("research-synthesis", "doc-data-understanding", "other"):
         if claude_line(row, "3") != ("Claude Opus 5.6", "high"):
             fails.append("sb2: %s at D=3 should be Opus 5.6 high, got %s" % (row, claude_line(row, "3")))
+    # BR1 (iteration-72): nothing published at the run rungs -> tie, Antigravity first; a comparable row would decide
+    ag_fake = {("other", "3"): {"model": "Gemini 4 Neon", "rung": "xhigh"}}
+    fake = lambda v: {"browser": {"anchors": {"x": {"values": v}}}}                              # noqa: E731
+    r = browser_cell(fake({}), ag_fake, "3", "3")
+    if r["rank"] != [("Antigravity", "="), ("Claude", "")] or r["labels"]["Claude"] != "Claude Opus 5.6 xhigh":
+        fails.append("br1_empty: want AG = then CL at Opus 5.6 xhigh; got %s" % r)
+    r = browser_cell(fake({"Claude Opus 5.6": {"xhigh": 90}, "Gemini 4 Neon": {"xhigh": 60}}), ag_fake, "3", "3")
+    if r["rank"][0] != ("Claude", "†"):
+        fails.append("br1_rated: a comparable R=3 lead must decide; got %s" % r)
     # TL1 (iteration-55): at D=3, rated candidates with perf < best / 1.5 (strict <) cannot take tie/fixed order
     r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {"x": t(40)}}), "r", ["x"], r="le2", d="3")
     if (r["arm"], r["kind"], r.get("trailed")) != ("Antigravity", "tie", ["OpenCode"]):
@@ -609,7 +640,7 @@ def main() -> int:
     out, ag_res, data, policy = derive()
     base, ana, m1 = variants(data, policy, ag_res)
     if "--table" in sys.argv:
-        print("\n".join(render_table(out)))
+        print("\n".join(render_table(out, browser_cells(data, ag_res))))
         return 0
     if "--markdown" in sys.argv:
         print("\n".join(markdown(out, ag_res, data, policy)))
@@ -617,7 +648,7 @@ def main() -> int:
     if "--json" in sys.argv:
         print(json.dumps(mirror(out), indent=2, ensure_ascii=False))
         return 0
-    print("\n".join(render_table(out)))
+    print("\n".join(render_table(out, browser_cells(data, ag_res))))
     for e in check_derived(out, ana, m1):
         print("CHECK", e)
     for k, v in out.items():

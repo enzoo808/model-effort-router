@@ -2301,3 +2301,22 @@ Offloaded record for iteration-68 (Rule E12 + CF1/Step 6 badge-discrimination st
 - **Badge derivation (S-B2 + AG+H, TB 4.1, Zapier/ARC out) vs iteration-69:** 32 of 40 cells change, first arm in 23 (Claude 14, OpenCode Free 14, Antigravity 10, OpenCode 2). Goldens (derived fields): 63 of 76 live cases change (29 badge flips, 57 Antigravity lines); grader self-test 78/78. Per-cell orders are generated into §31 by `scripts/derive_badges.py --sync`; the structural exceptions (analysis variant, Rule M1, arm-dropping) are enumerated in `check_derived` and the `SKILL.md` badge-table footnote.
 - **Rule AG2 is AG+H:** `D <= 1` Helium `low`; `D = 2` Helium `high` except research-synthesis, doc-data-understanding and long-context (Hydrogen `high`); `D = 3` unchanged except knowledge-work (Helium `xhigh`). Helium dominates Hydrogen at the same rung on list price (USD 1.50/7.50), Index and reasoning tokens, with the three §42.1 exceptions.
 - **A1-OC premium names unchanged** (GLM-5.3 / Kimi K3.1 Pro / Qwen3.8 Max). Open work recorded, not applied: v5.1 candidates Kimi K3.1 Pro (strong), Qwen4 Max for knowledge-work in place of Qwen3.8 Max, GLM-5.3 weak as an agentic/terminal premium (MiniMax M4 / GLM-5.4 score higher on TB).
+
+## 43. Iteration-72 — computer-use rows for Claude and Antigravity (22 December 2026)
+
+No row is comparable at the rungs the router writes, so Rule BR1 treats browser work as a tie. Data: `opencode-evidence.json` → `browser`.
+
+| Model | OSWorld 2.1 | Mode | Rung | Quote | Source |
+|---|---|---|---|---|---|
+| Gemini 4 Carbon | 81.5% | offline subset | n/p | "Offline subset" | https://deepmind.google/models/model-cards/gemini-4-carbon/ |
+| Gemini 4 Hydrogen | 77.6% | offline subset | n/p | "Offline subset" | https://deepmind.google/models/model-cards/gemini-4-hydrogen/ |
+| Claude Opus 5.6 | 89.9% | offline set, partial | n/p | "OSWorld 2.1 offline set, partial" | https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch |
+| Claude Sonnet 5.6 | 89.1% | offline set, partial | n/p | "OSWorld 2.1 offline set, partial" | https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch |
+| Claude Opus 5.6 | 57.6% | offline, strict | n/p | "OSWorld 2.1 offline, strict" | https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch |
+| Claude Sonnet 5.6 | 56.1% | offline, strict | n/p | "OSWorld 2.1 offline, strict" | https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch |
+| Gemini 4 Neon | n/p | — | — | no OSWorld row on the card | https://deepmind.google/models/model-cards/gemini-4-neon/ |
+| Gemini Helium | n/p | — | — | no OSWorld row on the card | https://deepmind.google/models/model-cards/gemini-helium/ |
+
+- **Why excluded:** all are vendor self-reported; no row states its rung (Anthropic's page only says scores are "at each model's highest effort setting where reported"); Google does not say whether "Offline subset" is partial or strict; the two models the browser cell runs on Antigravity (Helium, Neon) have no row at all.
+- **Secondary source:** the Claude 5.6 figures come from llm-stats, which cites Anthropic's system card (Table 8.1.A, §8.13.3). The card itself was not read (PDF over the fetch limit). The OSWorld leaderboard was not read (TLS certificate error).
+- **OSWorld is a desktop benchmark:** it covers desktop applications as well as a browser, so even a comparable row would be indirect evidence for browser-only work.

@@ -4,6 +4,20 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-72 (22 Dec 2026): browser work can be recommended on Antigravity (Rule BR1)
+
+Owner decision. Computer-use is split into browser work and desktop work; the OpenCode rules are unchanged.
+
+- **Browser** (driving a web page, screenshots, visual checks): the Antigravity line no longer says `not recommended` and competes for the badge. No comparable benchmark rates both arms at the rungs they run, so when browser work dominates, the cell is a tie at every depth and risk and the fixed order gives **Antigravity**; `Evidence:` says so. When the browser check is only a phase of other work, the dominant row decides between Antigravity and Claude.
+- **Desktop** apps, alone or mixed with a browser: Antigravity stays `not recommended: no official desktop control`; Claude takes the badge.
+- **TG1:** a browser screenshot alone no longer makes Antigravity print `use Claude`. Naming a Claude Code mechanism (Agent, `ultracode`, `/ultrareview`, the preview tools) still does.
+- **Condition line (Step 7 rule 18):** personal Google account, app v2.30.0+, and a reminder to name the model, because Antigravity's browser agent defaults to Gemini Flash. Source: https://antigravity.google/docs/browser.md.
+- **Evidence:** OSWorld 2.1 rows found for Carbon, Hydrogen, Opus 5.6 and Sonnet 5.6 are vendor figures without a stated rung; Neon and Helium have none. All stay out of the badge (`opencode-benchmarks.md` §43, `opencode-evidence.json` `browser`).
+- **Derivation:** `derive_badges.browser_cell()` runs CF1 on that evidence, so a comparable row would change the cell. The badge table, policy mirror and routing map carry the browser row.
+- **Evals 79 → 86:** new `br1`–`br4`, `dt1`, `mx1`, `pv1`; `l1` and `np3` (browser, `D = 1`) move from Claude to Antigravity. Some figures moved from `SKILL.md` to `reference.md` §31 to stay under 79,000 bytes.
+
+---
+
 ## iteration-71 (22 Dec 2026): cold-run fixes after iteration-70
 
 Fixes the seven findings of the iteration-70 cold run (`evals/routing/results/iteration-70/README.md`). No model, effort, pair or badge cell changed.

@@ -1,0 +1,68 @@
+{
+ "br1": {
+  "models": {
+   "claude-sonnet-5-6": 1138
+  },
+  "verified": true
+ },
+ "br2": {
+  "models": {
+   "claude-sonnet-5-6": 1593
+  },
+  "verified": true
+ },
+ "br3": {
+  "models": {
+   "claude-sonnet-5-6": 1586
+  },
+  "verified": true
+ },
+ "br4": {
+  "models": {
+   "claude-sonnet-5-6": 1292
+  },
+  "verified": true
+ },
+ "dt1": {
+  "models": {
+   "claude-sonnet-5-6": 1198
+  },
+  "verified": true
+ },
+ "mx1": {
+  "models": {
+   "claude-sonnet-5-6": 1340
+  },
+  "verified": true
+ },
+ "pv1": {
+  "models": {
+   "claude-sonnet-5-6": 829
+  },
+  "verified": true
+ },
+ "l1": {
+  "models": {
+   "claude-sonnet-5-6": 1137
+  },
+  "verified": true
+ },
+ "np3": {
+  "models": {
+   "claude-sonnet-5-6": 1374
+  },
+  "verified": true
+ },
+ "tg5": {
+  "models": {
+   "claude-sonnet-5-6": 959
+  },
+  "verified": true
+ },
+ "np7": {
+  "models": {
+   "claude-sonnet-5-6": 840
+  },
+  "verified": true
+ }
+}

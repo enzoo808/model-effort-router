@@ -49,8 +49,8 @@ body:
     id: policy-version
     attributes:
       label: Policy version
-      description: "The value from the marker in skill/SKILL.md (routing-policy-version), e.g. iteration-71."
-      placeholder: "iteration-71"
+      description: "The value from the marker in skill/SKILL.md (routing-policy-version), e.g. iteration-72."
+      placeholder: "iteration-72"
     validations:
       required: true
   - type: textarea
