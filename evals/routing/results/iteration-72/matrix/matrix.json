@@ -1,0 +1,1473 @@
+{
+ "a1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "s0a": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "a2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "a3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "a4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "a5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "s0b": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "b1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "b2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "clarifying question"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "clarifying question"
+     }
+    }
+   }
+  ]
+ },
+ "c1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "c2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "c3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "o2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "o3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: high · ultracode",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: high · ultracode · subagents: Haiku 5.5 medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "d1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "e1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "g1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "h1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "i1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ]
+ },
+ "j1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "k1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "k2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "l1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "m1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "n1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "o1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "p1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "r1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "t1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "u1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "sc1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "OpenCode": {
+      "want": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "dr1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "da1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "dg1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "kw1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "v1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "x1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "y1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: low",
+      "got": "Haiku 5.5 · effort: low"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "z1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "w1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "w4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "fa1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ter1": {
+  "sonnet": [
+   {
+    "run": "prompt-fix/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "al1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ar1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "tg1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "tg2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "tg3": {
+  "sonnet": [
+   {
+    "run": "prompt-fix/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: low"
+     }
+    }
+   }
+  ]
+ },
+ "tg4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "tg5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "tg6": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ag1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: xhigh",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh · subagents: Haiku 5.5 medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ag5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ag6": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ]
+ },
+ "ag7": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ag8": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ag3tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ag6tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ]
+ },
+ "lc1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "lc1tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "lim1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "lim1tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "kw2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "kw2tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "ctx1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "np1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ]
+ },
+ "np2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "np3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Sonnet 5.6 · effort: low"
+     }
+    }
+   }
+  ]
+ },
+ "np4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Antigravity": {
+      "want": "Gemini Helium · effort: low — not recommended",
+      "got": "Gemini Helium · effort: low"
+     },
+     "OpenCode": {
+      "want": "#1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low",
+      "got": "#1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low"
+     },
+     "OpenCode Free": {
+      "want": "DeepSeek V4.1 Flash 1214 Free · effort: low",
+      "got": "✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low"
+     }
+    }
+   }
+  ]
+ },
+ "np5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "np6": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "np7": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "sub1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "sub1r3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "sub1ed": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "sub3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "em1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "Sonnet 5.6 · effort: medium"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini Helium · effort: low"
+     },
+     "OpenCode": {
+      "want": "#1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max",
+      "got": "#1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low"
+     },
+     "OpenCode Free": {
+      "want": "Muse Ember 1.1 Free · effort: max",
+      "got": "✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low"
+     },
+     "badge": {
+      "want": "claude",
+      "got": "opencode free"
+     }
+    }
+   }
+  ]
+ },
+ "em2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "big1": {
+  "sonnet": [
+   {
+    "run": "prompt-fix/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "br1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "br2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "br3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "br4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "dt1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "mx1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ },
+ "pv1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ]
+ }
+}

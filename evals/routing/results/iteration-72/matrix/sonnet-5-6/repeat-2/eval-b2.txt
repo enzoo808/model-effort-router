@@ -1,0 +1,3 @@
+```
+Clarify: What limit should each tenant get (requests per time window, any burst allowance, same or different per tenant and endpoint), and which three endpoints should it apply to?
+```

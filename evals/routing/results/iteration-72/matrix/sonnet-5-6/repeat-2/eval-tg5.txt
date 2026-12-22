@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: use Claude — the screenshot check names Claude Code's preview tools (TG1).
+OpenCode: use Claude — the screenshot check names preview tools, a Claude Code-only mechanism.
+OpenCode Free: use Claude — same gate
+Evidence: The named preview tools trigger the Claude-only tool gate (TG1), so the other arms drop out and Claude takes the badge.
+```
