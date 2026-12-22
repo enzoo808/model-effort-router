@@ -130,3 +130,9 @@ either. The badge holder in each cell is a `badge_text` on `badge_bg` bar (7.49 
 colours on `bg` or `surface`, model text uses `text`, and the lead/tie label uses
 `muted`. The table scrolls inside its own focusable region with a sticky first
 column; the page itself never scrolls sideways.
+
+The reliability section (`#reliability`) adds no new colour pair. Scores are `text` on
+`bg`; the bar next to a score is `green` on `surface` with a `border` outline (6.81 /
+4.77) and repeats the number beside it, so it never carries meaning alone. The advice
+uses the `.note` panel and the stopped cases sit in a `surface` panel. The table reuses
+the routing map's scroll region and sticky first column.

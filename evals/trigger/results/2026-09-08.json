@@ -132,7 +132,7 @@
       "query": "bu kod tabanında hangi tasarım deseni kullanılmış, analiz eder misin?",
       "should_trigger": false,
       "triggered": false,
-      "why": "first tool=Bash({\"command\": \"cd \\\"D:/Users/26127996/OneDrive - AR\\u00c7EL\\u0130K A.\\u015e/Deskto)",
+      "why": "first tool=Bash({\"command\": \"cd \\\"<local path>)",
       "pass": true
     },
     {

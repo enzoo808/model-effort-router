@@ -757,6 +757,95 @@ details.plain .details-body {
   }
 }
 
+/* reliability (generated section of index.html) */
+.rl-advice {
+  margin: 0 0 20px;
+}
+
+.rl-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.rl-table th,
+.rl-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.rl-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.rl-table thead th,
+.rl-table th[scope="row"] {
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.rl-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  border-right: 1px solid var(--border);
+}
+
+.rl-form {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.rl-score {
+  font-size: 18px;
+}
+
+.rl-bar {
+  display: block;
+  width: 120px;
+  height: 8px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.rl-bar rect {
+  fill: var(--green);
+}
+
+.rl-text {
+  max-width: 78ch;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.rl-stopped {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.rl-stopped p,
+.rl-stopped ul {
+  max-width: 78ch;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.rl-stopped ul {
+  padding-left: 20px;
+}
+
 /* evidence page */
 .evidence-page {
   padding: 40px 0 56px;

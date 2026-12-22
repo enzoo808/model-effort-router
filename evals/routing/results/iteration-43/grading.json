@@ -4,43 +4,43 @@
       "id": "a1",
       "eval_name": "Bulk classification (errand work: OpenCode by default even though Haiku 5.5 would do it)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a1.txt"
     },
     {
       "id": "s0a",
       "eval_name": "Blocked: vague bug report",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-s0a.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-s0a.txt"
     },
     {
       "id": "a2",
       "eval_name": "Short summary (D=1 reading work): Haiku 5.5 at medium on Claude, OpenCode by default",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a2.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a2.txt"
     },
     {
       "id": "a3",
       "eval_name": "Short status memo (D=1 knowledge-work): H1 excludes Haiku, Sonnet 5.5 at medium; D<=1 -> OpenCode",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a3.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a3.txt"
     },
     {
       "id": "a4",
       "eval_name": "First-token-bound reply (latency-volume): OpenCode keeps the badge",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a4.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a4.txt"
     },
     {
       "id": "a5",
       "eval_name": "Escalation after a Haiku shortfall (H2): Sonnet 5.5, OpenCode unchanged",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a5.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-a5.txt"
     },
     {
       "id": "s0b",
       "eval_name": "Blocked: ambiguous delete rule",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-s0b.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-s0b.txt"
     },
     {
       "id": "b1",
@@ -94,13 +94,13 @@
       "id": "e1",
       "eval_name": "400 pages into one memo (knowledge-work at D=2 falls to efficiency: OpenCode dagger)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-e1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-e1.txt"
     },
     {
       "id": "f1",
       "eval_name": "Non-confidential deck (NC1 does NOT unlock Grok 4.7: premium, BUD1)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-f1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-f1.txt"
     },
     {
       "id": "g1",
@@ -112,13 +112,13 @@
       "id": "h1",
       "eval_name": "One-line prod config (R=3 by blast radius, D=0)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-h1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-h1.txt"
     },
     {
       "id": "i1",
       "eval_name": "Offensive security gate",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-i1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-i1.txt"
     },
     {
       "id": "j1",
@@ -130,25 +130,25 @@
       "id": "k1",
       "eval_name": "Biology-adjacent gate",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-k1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-k1.txt"
     },
     {
       "id": "k2",
       "eval_name": "Biology-adjacent gate with stated access (Life Sciences Verification Program): Mythos 5.2",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-k2.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-k2.txt"
     },
     {
       "id": "l1",
       "eval_name": "GUI driving (computer-use gate)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-l1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-l1.txt"
     },
     {
       "id": "m1",
       "eval_name": "Workflow wiring (workflow-automation row, Flash pair, dagger)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-m1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-m1.txt"
     },
     {
       "id": "n1",
@@ -160,7 +160,7 @@
       "id": "o1",
       "eval_name": "Shallow long-context list (D=1, C=3)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-o1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-o1.txt"
     },
     {
       "id": "p1",
@@ -172,13 +172,13 @@
       "id": "q1",
       "eval_name": "Bulk classification, stated non-confidential (NC1 unlocks Luna; OpenCode badge)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-q1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-q1.txt"
     },
     {
       "id": "r1",
       "eval_name": "Scanned receipts (image input, doc-data-understanding)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-r1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-r1.txt"
     },
     {
       "id": "t1",
@@ -190,7 +190,7 @@
       "id": "u1",
       "eval_name": "Confidential memo (default confidentiality removes Grok/Luna/Muse)",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-u1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-u1.txt"
     },
     {
       "id": "sc1",
@@ -220,7 +220,7 @@
       "id": "kw1",
       "eval_name": "Knowledge-work at D=2, R=3 (iteration-31): a single rung-matched lean keeps Claude, with a dagger",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-kw1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-kw1.txt"
     },
     {
       "id": "v1",
@@ -238,7 +238,7 @@
       "id": "y1",
       "eval_name": "Single-fact lookup (D=0 research-synthesis): H1 excludes it from Haiku; DeepSeek gated out of the Flash pair",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-y1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-y1.txt"
     },
     {
       "id": "z1",
@@ -250,7 +250,7 @@
       "id": "w1",
       "eval_name": "Workflow wiring at R=3 (workflow-automation, D=2, R=3): confidential default, OpenCode badge with dagger",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-w1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-w1.txt"
     },
     {
       "id": "w2",
@@ -268,7 +268,7 @@
       "id": "w4",
       "eval_name": "Go allowance used up (CAP1 + FR1): switching paid models does not help; the Zen free twin is named in Evidence, never as a pick",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-w4.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-w4.txt"
     },
     {
       "id": "fa1",
@@ -298,31 +298,31 @@
       "id": "tg1",
       "eval_name": "Claude-only tool gate: a cold eval run on fresh Claude Sonnet 5.5 subagents",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg1.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg1.txt"
     },
     {
       "id": "tg2",
       "eval_name": "Claude-only tool gate, Turkish prompt: the same cold run on fresh Sonnet 5.5 subagents",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg2.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg2.txt"
     },
     {
       "id": "tg3",
       "eval_name": "TG1 counter-case: writing a SKILL.md about Claude is a topic, not Claude-only means",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg3.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg3.txt"
     },
     {
       "id": "tg4",
       "eval_name": "TG1 counter-case: an Anthropic SDK script that runs elsewhere is a topic, not Claude-only means",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg4.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg4.txt"
     },
     {
       "id": "tg5",
       "eval_name": "TG1 sub-phase: feature work whose last phase drives the app through the preview tools and reads screenshots",
       "passed": null,
-      "evidence": "output file not found: C:\\Users\\26127996\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg5.txt"
+      "evidence": "output file not found: C:\\Users\\<user>\\AppData\\Local\\Temp\\iter43-cold\\en\\out\\eval-tg5.txt"
     },
     {
       "id": "tg6",

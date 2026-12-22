@@ -4,6 +4,16 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## presentation-refresh-5 (22 Dec 2026): reliability section, local-path guard
+
+- **No policy change; `routing-policy-version` stays `iteration-73`.** No rule, golden, evidence row or `skill/` file changed.
+- **Haiku 5.5 cold run completed:** 48/86. The badge is on the wrong line in 6 cases, another line is wrong in 17, and 15 got a needless `Clarify:`.
+- **Reliability section (`docs/index.html#reliability`):** cold-run results per model: Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86, with the 4 exploit-code prompts a classifier stopped listed apart. Run the router with Opus 5.6 or Sonnet 5.6. Built by `scripts/build_reliability.py` from the result files; `--check` runs in `checks.yml`, and `check_readme_facts.py` compares the copied figures.
+- **Local paths:** 16 old result files carried a home-directory path; each is now `<local path>` or `<user>`. `scripts/check_local_paths.py` rejects new ones in CI, with a negative self-test.
+- **Facts pass:** browser work (Rule BR1), Rule IN1 and the model to run the router with, in the READMEs, FAQ, `docs/`, `llms.txt` and the plugin manifest. Social preview re-rendered.
+
+---
+
 ## iteration-73 (22 Dec 2026): cold-run matrix fixes
 
 Findings of the 86-case matrix on Sonnet 5.6, Opus 5.6 and Haiku 5.5 (`evals/routing/results/iteration-72/matrix/`). No badge cell, OpenCode pair or Antigravity cell changed.

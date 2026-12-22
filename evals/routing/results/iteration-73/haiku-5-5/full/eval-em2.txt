@@ -1,0 +1,3 @@
+```
+Clarify: Which webhook provider or signature scheme do the 12 handlers use (header name, HMAC algorithm, and signed-payload format), and what replay-window tolerance should be enforced (for example 5 minutes)?
+```

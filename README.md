@@ -15,7 +15,7 @@
 [![Policy](https://img.shields.io/badge/policy-iteration--73-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-86-8b949e?style=flat-square)](#validation)
 
-**[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
+**[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Reliability](https://enzoo808.github.io/model-effort-router/#reliability)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
 
 </div>
 
@@ -423,12 +423,15 @@ python scripts/check_readme_facts.py     # counts, pool size, iteration, tier ta
 python scripts/build_evidence_page.py --check  # docs/evidence.html matches opencode-evidence.json and the derive scripts
 python scripts/build_gallery_page.py --check   # docs/gallery.html matches evals/routing/evals.json
 python scripts/build_routing_map.py --check    # the routing map in docs/index.html matches the derive scripts
+python scripts/build_reliability.py --check    # the reliability table in docs/index.html matches the cold-run result files
 python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or declared in the Turkish mirror (claude-ai/)
+python scripts/check_local_paths.py      # no file carries a home-directory path or a local account name
+python scripts/check_local_paths.py --selftest # negative self-test of that guard
 ```
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 86 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (22 Dec 2026, iteration-73):** Fixes from the 86-case cold-run matrix: the incoming message is always the prompt to route (Rule IN1); filling a template you supply goes to Haiku 5.5; a choice you hand over no longer blocks; the `subagents:` hint needs a read-only stage the prompt asks for. No badge cell changed. Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
+**Where it stands (22 Dec 2026, iteration-73):** Fixes from the 86-case cold-run matrix: the incoming message is always the prompt to route (Rule IN1); filling a template you supply goes to Haiku 5.5; a choice you hand over no longer blocks; the `subagents:` hint needs a read-only stage the prompt asks for. No badge cell changed. Cold run: Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Reliability](https://enzoo808.github.io/model-effort-router/#reliability)). Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -470,9 +473,21 @@ Rule CF1 compares the Claude line, the Antigravity line, OpenCode `#1` and OpenC
 </details>
 
 <details>
+<summary><b>Which model should I run the router with?</b></summary>
+<br>
+Opus 5.6 or Sonnet 5.6. In the iteration-73 cold run (22 Dec 2026, one run per case) both gave the expected answer on every case they ran: Opus 5.6 **82/82**, Sonnet 5.6 **82/82**. A safety classifier stopped the other 4 cases, all exploit-code prompts, so they are not graded. Haiku 5.5 passed **48/86** and put the badge on the wrong line in 6 cases; use it for the tasks the router sends it, not to run the router. Details: [Reliability](https://enzoo808.github.io/model-effort-router/#reliability).
+</details>
+
+<details>
 <summary><b>Which models does it cover?</b></summary>
 <br>
 Six Claude models (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), 26 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in [The model pool](#the-model-pool).
+</details>
+
+<details>
+<summary><b>Can it send browser work to Antigravity?</b></summary>
+<br>
+Yes. When driving or checking a web page is the main work, no comparable benchmark separates Claude and Antigravity, so the cell is a tie and the fixed order gives Antigravity the badge (Rule BR1). It needs a personal Google account and a current app. Desktop apps, alone or mixed with a browser, go to Claude, and OpenCode is gated for both.
 </details>
 
 <details>

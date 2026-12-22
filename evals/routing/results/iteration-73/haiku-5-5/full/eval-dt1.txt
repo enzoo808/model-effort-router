@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Haiku 5.5 · effort: low
+Antigravity: Gemini Helium · effort: low — not recommended: no official desktop control
+OpenCode: use Claude — no independent GUI-driving benchmark exists for any pool model
+OpenCode Free: use Claude — same gate
+Evidence: Desktop GUI driving is a deciding gate: OpenCode declines, Antigravity is not recommended, and Claude takes the badge on a fixed, repeated export at D=0.
+```

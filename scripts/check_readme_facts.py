@@ -18,6 +18,8 @@ What is checked (stdlib only, no network):
   * Ember availability Ember is verified working from Türkiye, the stale
                        unverified-region phrase is absent, and its Zen free twin
                        (Rule 16) is named in the public pages
+  * cold-run figures   passed/run per model, from the result files (build_reliability.py),
+                       vs the READMEs, llms.txt, LAUNCH.md and the social preview
   * retention absence  provider prompt-storage / retention wording is absent from
                        the public pages (iteration-62 removed it)
 
@@ -111,6 +113,23 @@ def main() -> int:
     checks += 1
     if gallery_cards != n_evals:
         errors.append(f"docs/gallery.html: card count is {gallery_cards}, evals.json has {n_evals}")
+
+    # cold-run figures: the result files are graded again by build_reliability.summary()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from build_reliability import summary
+    cold = summary()
+    for rel in ("README.md", "README.tr.md", "llms.txt", "docs/LAUNCH.md"):
+        for model, r in cold.items():
+            expect(rel, rf"{re.escape(model)} (?:passed )?\**(\d+)/\d+", len(r["passed"]), f"{model} cold-run passes")
+            expect(rel, rf"{re.escape(model)} (?:passed )?\**\d+/(\d+)", r["ran"], f"{model} cold-run cases")
+    expect("README.md", r"wrong line in (\d+) cases", len(cold["Haiku 5.5"]["badge"]), "Haiku 5.5 wrong badges")
+    expect("README.tr.md", r"(\d+) vakada rozeti yanlış", len(cold["Haiku 5.5"]["badge"]), "Haiku 5.5 wrong badges")
+    expect("README.md", r"stopped the other (\d+) cases", len(cold["Opus 5.6"]["stopped"]), "stopped cases")
+    expect("README.tr.md", r"Kalan (\d+) vakayı", len(cold["Opus 5.6"]["stopped"]), "stopped cases")
+    for model in ("Opus 5.6", "Sonnet 5.6"):              # the preview gives both one figure
+        expect("docs/social-preview.html", r"Sonnet 5\.6 pass (\d+)/\d+", len(cold[model]["passed"]), f"{model} cold-run passes")
+        expect("docs/social-preview.html", r"Sonnet 5\.6 pass \d+/(\d+)", cold[model]["ran"], f"{model} cold-run cases")
+        expect("docs/social-preview.html", r"\((\d+) not graded\)", len(cold[model]["stopped"]), f"{model} stopped cases")
 
     # pool size
     expect("README.md", r"\*\*(\d+) rated models\*\*", n_models, "pool size")

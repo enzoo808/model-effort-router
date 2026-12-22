@@ -15,7 +15,7 @@
 [![Policy](https://img.shields.io/badge/politika-iteration--73-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-86-8b949e?style=flat-square)](#doğrulama)
 
-**[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
+**[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Güvenilirlik](https://enzoo808.github.io/model-effort-router/#reliability)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
 
 </div>
 
@@ -147,7 +147,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 | `OpenCode Free:` | **Tek** kanıtlanmış eğitim-yok Zen ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free` veya `Muse Ember 1.1 Free`) ve eforu (`D ≤ 1` `low`, `D ≥ 2` `max`) — ya da `none usable — <gerekçe>` / `use Claude — same gate` (Kural FR2). Kullanılabilirse rozeti alabilir. |
 | `✅ RECOMMENDED AI` | Bu prompt için hangi ekosistemin modelinin en iyi çalıştığı (Kural CF1). Tam olarak bir rozet; **her cevap beş satırın hepsini yazar, sonra durur** (Kural OUT1). |
 | `Evidence:` | Öndeki kolu ve benchmark(ları) veya eşitliği ve sabit sırayı söyleyen tek cümle. `low-confidence` = `R = 3`'te tek karşısız ankraj; `tie` = %5 içinde, puanlanmamış veya `R ≤ 2`'de tek-ankraj/çelişen (Kural TL1 `D = 3`'te `best / 1.5` ile eler; tek-ankraj liderini ≤ 12 kelimeyle adlandırır). |
-| *Ekstra satırlar* | Yalnızca önemli olduklarında eklenir: yüksek riskte insan inceleme notu, DeepSeek'in yoğun saat fiyatlaması, `Free lane:` sınırlı-süre notu, `/fast` uygunluğu, `Ultracode:` veya `Subagents:` ipucu, veri politikası uyarıları. |
+| *Ekstra satırlar* | Yalnızca önemli olduklarında eklenir: yüksek riskte insan inceleme notu, DeepSeek'in yoğun saat fiyatlaması, `Free lane:` sınırlı-süre notu, `/fast` uygunluğu, `Ultracode:` veya `Subagents:` ipucu, `Antigravity browser:` hesap koşulu, veri politikası uyarıları. |
 | `Clarify:` | Yukarıdakilerin hepsi yerine, prompt yönlendirilemeyecek kadar belirsizse. |
 
 > **Claude satırı `· ultracode` ile bitiyorsa** router bir `Ultracode:` satırı ekler. Sonra Claude Code'da çalıştıracağın prompta `ultracode:` ile başla ki *yalnızca o görev* iş akışı olarak koşsun; `/effort ultracode` ise oturum boyunca açık kalır ve limitlerini daha hızlı harcar. Yalnızca 30 dakikayı aşan ve her biri 100+ birimin yargı gerektirdiği işlerde ya da üç iş yükü birbirini beslediğinde görünür.
@@ -424,12 +424,15 @@ python scripts/check_readme_facts.py     # sayılar, havuz boyutu, iteration, ka
 python scripts/build_evidence_page.py --check  # docs/evidence.html opencode-evidence.json ve türetme betikleriyle eşleşir
 python scripts/build_gallery_page.py --check   # docs/gallery.html evals/routing/evals.json ile eşleşir
 python scripts/build_routing_map.py --check    # docs/index.html içindeki yönlendirme haritası türetme betikleriyle eşleşir
+python scripts/build_reliability.py --check    # docs/index.html içindeki güvenilirlik tablosu soğuk koşu sonuç dosyalarıyla eşleşir
+python scripts/check_local_paths.py      # hiçbir dosyada ev dizini yolu veya yerel hesap adı yok
+python scripts/check_local_paths.py --selftest # bu denetimin negatif öz-testi
 python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe aynada (claude-ai/) taşınır veya beyan edilir
 ```
 
 Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 86 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (22 Aralık 2026, iteration-73):** 86 vakalık soğuk koşu matrisinin düzeltmeleri: gelen mesaj her zaman yönlendirilecek prompttur (Kural IN1); verdiğin şablonu doldurma işi Haiku 5.5'e gider; açıkça bıraktığın seçim artık engellemez; `subagents:` ipucu yalnız prompt salt-okunur bir aşama istediğinde yazılır. Hiçbir rozet hücresi değişmedi. Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. OpenCode kuralları değişmedi. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
+**Durum (22 Aralık 2026, iteration-73):** 86 vakalık soğuk koşu matrisinin düzeltmeleri: gelen mesaj her zaman yönlendirilecek prompttur (Kural IN1); verdiğin şablonu doldurma işi Haiku 5.5'e gider; açıkça bıraktığın seçim artık engellemez; `subagents:` ipucu yalnız prompt salt-okunur bir aşama istediğinde yazılır. Hiçbir rozet hücresi değişmedi. Soğuk koşu: Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Güvenilirlik](https://enzoo808.github.io/model-effort-router/#reliability)). Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. OpenCode kuralları değişmedi. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -471,9 +474,21 @@ Kural CF1, Claude satırını, Antigravity satırını, OpenCode `#1`'i ve OpenC
 </details>
 
 <details>
+<summary><b>Yönlendiriciyi hangi modelle çalıştırmalıyım?</b></summary>
+<br>
+Opus 5.6 veya Sonnet 5.6 ile. iteration-73 soğuk koşusunda (22 Aralık 2026, vaka başına bir koşu) ikisi de koştuğu her vakada beklenen cevabı verdi: Opus 5.6 **82/82**, Sonnet 5.6 **82/82**. Kalan 4 vakayı, hepsi exploit kodu isteyen promptlar, güvenlik sınıflandırıcısı durdurdu; bu yüzden puanlanmadılar. Haiku 5.5 **48/86** geçti ve 6 vakada rozeti yanlış satıra koydu; onu yönlendiricinin ona verdiği işlerde kullan, yönlendiriciyi çalıştırmak için değil. Ayrıntı: [Güvenilirlik](https://enzoo808.github.io/model-effort-router/#reliability).
+</details>
+
+<details>
 <summary><b>Hangi modelleri kapsar?</b></summary>
 <br>
 Altı Claude modeli (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlarda 26 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen ve Gemini Helium. Muse Ember 1.1 Türkiye'den çalışır durumda doğrulandı (Meta Coğrafi Kullanım Politikası yine sınırlı bölgeler listeler). Tam liste [Model havuzu](#model-havuzu) bölümünde.
+</details>
+
+<details>
+<summary><b>Tarayıcı işini Antigravity'ye yönlendirebilir mi?</b></summary>
+<br>
+Evet. Asıl iş bir web sayfasını sürmek veya kontrol etmekse Claude ile Antigravity'yi ayıran karşılaştırılabilir bir benchmark yoktur; hücre eşitliktir ve sabit sıra rozeti Antigravity'ye verir (Kural BR1). Kişisel Google hesabı ve güncel uygulama gerekir. Masaüstü uygulamaları, tek başına veya tarayıcıyla birlikte, Claude'a gider; OpenCode ikisinde de kapalıdır.
 </details>
 
 <details>

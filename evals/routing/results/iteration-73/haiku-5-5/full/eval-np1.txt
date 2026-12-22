@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 4.8 · effort: xhigh
+Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security on this arm
+OpenCode: use Claude — the only open-model offensive evidence is vendor-reported and no pool model's safeguards are verified.
+OpenCode Free: use Claude — same gate
+Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so OpenCode declines, Antigravity is not recommended and Claude takes the badge.
+```

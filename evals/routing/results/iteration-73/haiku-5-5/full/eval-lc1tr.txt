@@ -1,0 +1,10 @@
+```
+Claude: Sonnet 5.6 · effort: high · subagents: Haiku 5.5 medium
+Antigravity: Gemini 4 Hydrogen · effort: high
+OpenCode: #1 GLM-5.3-Flash · effort: max · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
+Evidence: Tie on MLCR-AA: no anchor is published for these lines at the rungs they run, so the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
+```

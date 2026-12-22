@@ -264,6 +264,7 @@ def build() -> str:
         <li><a href="index.html#routing-map">Map</a></li>
         <li><a href="index.html#examples">Examples</a></li>
         <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#reliability">Reliability</a></li>
         <li><a href="index.html#evidence">Evidence</a></li>
         <li><a href="evidence.html" aria-current="page">Evidence page</a></li>
         <li><a href="index.html#faq">FAQ</a></li>

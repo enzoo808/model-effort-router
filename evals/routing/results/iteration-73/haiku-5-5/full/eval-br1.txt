@@ -1,0 +1,8 @@
+```
+Claude: Sonnet 5.6 · effort: medium
+Antigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: low
+OpenCode: use Claude — computer-use (browser) is a deciding gate; no independent OSWorld row exists for any pool model.
+OpenCode Free: use Claude — same gate
+Evidence: tie and no comparable benchmark: no comparable benchmark rates either arm for browser work, so the fixed order gives Antigravity; OpenCode declines on the computer-use gate.
+Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```
