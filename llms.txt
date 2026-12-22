@@ -14,6 +14,7 @@
 ## How it works
 
 - [How it decides](https://enzoo808.github.io/model-effort-router/how-it-works.html): Step 0 to Step 7, hard gates, R/D/W/C scoring and Rule CF1.
+- [Routing map](https://enzoo808.github.io/model-effort-router/#routing-map): task type × depth, the model and effort on every arm, and which arm holds the badge (generated from the derive scripts).
 - [How it decides (raw Markdown)](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/docs/how-it-works.md): source of the page above.
 - [SKILL.md](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/SKILL.md): the routing rules, single source of truth.
 - [Model pool and tiers](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): six Claude models, 26 rated OpenCode Go models, Gemini 4 Neon / Carbon / Hydrogen, Gemini Helium.

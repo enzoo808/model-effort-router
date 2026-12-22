@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="657" viewBox="0 0 1100 657" role="img" aria-labelledby="t d">
-  <title id="t">Two real golden answers: OpenCode Free badge and Antigravity badge</title>
+  <title id="t">Two real golden answers: OpenCode Free badge and Claude badge</title>
   <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); p1 gives the badge to Claude (Opus 5.6 low) after an OpenCode attempt fell short; both show all five lines plus the automatic Free lane line.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
@@ -29,12 +29,12 @@
   <text x="74" y="205" font-size="12.2" class="mono">Antigravity: Gemini 4 Hydrogen · effort: high</text>
   <text x="74" y="222" font-size="12.2" class="mono">OpenCode: #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max</text>
   <text x="74" y="239" font-size="12.2" class="mono">OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max</text>
-  <text x="74" y="256" font-size="12.2" class="mono">Evidence: Tie on Omniscience accuracy and Omniscience hallucination (Hydrogen high leads Omniscience hallucination</text>
-  <text x="74" y="273" font-size="12.2" class="mono">alone): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.</text>
+  <text x="74" y="256" font-size="12.2" class="mono">Evidence: Tie on Omniscience accuracy and Omniscience hallucination (anchors disagree: Omniscience accuracy</text>
+  <text x="74" y="273" font-size="12.2" class="mono">Claude vs Omniscience hallucination Antigravity): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.</text>
   <text x="74" y="290" font-size="12.2" class="mono">Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</text>
   <rect x="40" y="343" width="1020" height="294" rx="12" class="surface border" stroke-width="1.2"/>
   <text x="60" y="367" font-size="13" font-weight="700" class="blue">eval p1</text>
-  <text x="130" y="367" font-size="13" class="muted">· Antigravity takes the badge</text>
+  <text x="130" y="367" font-size="13" class="muted">· Claude takes the badge</text>
   <text x="60" y="391" font-size="13.5" class="muted">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async</text>
   <text x="60" y="411" font-size="13.5" class="muted">semantics so each caller needs a judgement call — redo it and make the test suite pass</text>
   <rect x="60" y="427" width="980" height="194" rx="8" class="code border" stroke-width="1"/>

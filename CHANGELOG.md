@@ -4,6 +4,15 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## presentation-refresh-4 (22 Dec 2026): routing map, facts pass after iteration-70
+
+- **No policy change; `routing-policy-version` stays `iteration-70`.** No rule, golden or evidence row changed. The only `skill/` edit is the `SKILL.md` frontmatter description, which now lists Gemini Helium (77,868 bytes).
+- **Routing map (`docs/index.html#routing-map`):** task type × depth × risk, with the model and effort on every arm and the badge holder in each of the 40 cells, plus one `D ≤ 1` strip. Built by `scripts/build_routing_map.py` from the derive scripts (no pick is typed by hand); `--check` runs in `checks.yml`. Static HTML and CSS, light and dark, no JavaScript.
+- **Facts pass:** AA v5.1 / TB 4.1 wording, Zapier and ARC-AGI-2 out of the badge, the 1000+ files gate on Opus 5.6, the withdrawn SX1 text, the `D ≤ 1` OpenCode order, and the FAQ version lines (`README.md`, `README.tr.md`, `docs/`, `llms.txt`). The hero, demo and answer-anatomy figures now match their goldens (the hero and demo named Antigravity where the golden gives Claude the badge). Social preview re-rendered.
+- **Guards:** `check_readme_facts.py` now also checks the light hero, the social preview's policy and pool chips, the FAQ policy version and the Turkish fallback mirror's version stamp.
+
+---
+
 ## iteration-70 (22 Dec 2026): Claude 5.6 roster (S-B2), AA v5.1 image, AG+H, TB 4.1 anchor
 
 - **Roster & Claude mapping (S-B2):** `Sonnet 5.6` / `Opus 5.6` replace 5.5 as the written picks (5.5 rows stay as legacy); `D0` Sonnet `low`, `D1` Sonnet `medium`, `D2` Opus `low` except knowledge-work/long-context Sonnet `high`, `D3` flagship Opus `xhigh` (`max` only under M1), other rows Opus `high` (incl. flagship analysis), knowledge-work/long-context Sonnet `xhigh`. **SX1 removed.** Aliases `opus`/`sonnet` → 5.6 on Claude Code v2.1.354+; Claude Code default effort `medium`; Opus 5.6 prints no speed line (Fable unchanged).

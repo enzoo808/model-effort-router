@@ -3,8 +3,8 @@ name: model-secici
 description: >-
   Routes a prompt: which model + effort on Claude (Haiku 5.5 / Sonnet 5.6 /
   Opus 5.6 / Opus 4.8 / Fable 5.2), on Antigravity (Gemini 4 Neon / Carbon /
-  Hydrogen, when allowed), on OpenCode (two Go models out of the 26 rated) and
-  on OpenCode Free (one proven Zen free twin, Rule FR2), and which ecosystem to
+  Hydrogen, Gemini Helium, when allowed), on OpenCode (two Go models out of the
+  26 rated) and on OpenCode Free (one proven Zen free twin, Rule FR2), and which ecosystem to
   use — the one whose model works best for the prompt. Use for "which model /
   effort / AI should I use" or /model-secici. Reply with the answer block only.
 ---

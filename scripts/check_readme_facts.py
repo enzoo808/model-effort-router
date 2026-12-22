@@ -105,6 +105,7 @@ def main() -> int:
     expect("README.tr.md", r"(\d+) deterministik regresyon", n_evals, "eval count (features)")
     expect("README.tr.md", r"\*\*(\d+) prompt\*\*", n_evals, "eval count (validation)")
     expect("docs/assets/hero.svg", r"(\d+) regression evals", n_evals, "hero chip")
+    expect("docs/assets/hero-light.svg", r"(\d+) regression evals", n_evals, "hero chip (light)")
     expect("docs/social-preview.html", r"(\d+) regression evals", n_evals, "social preview")
     gallery_cards = len(re.findall(r'class="g-card"', read("docs/gallery.html")))
     checks += 1
@@ -115,8 +116,16 @@ def main() -> int:
     expect("README.md", r"\*\*(\d+) rated models\*\*", n_models, "pool size")
     expect("README.tr.md", r"puanlanan (\d+) model", n_models, "pool size")
     expect("docs/assets/hero.svg", r"(\d+) rated models", n_models, "hero chip")
+    expect("docs/assets/hero-light.svg", r"(\d+) rated models", n_models, "hero chip (light)")
+    expect("docs/social-preview.html", r"(\d+) rated models", n_models, "social preview")
 
     # policy iteration
+    for rel in ("docs/assets/hero.svg", "docs/assets/hero-light.svg", "docs/social-preview.html"):
+        expect(rel, r"policy iteration-(\d+)", it, "policy chip")
+    expect("README.md", r"routing policy is \*\*iteration-(\d+)", it, "FAQ policy version")
+    expect("README.tr.md", r"Yönlendirme politikası \*\*iteration-(\d+)", it, "FAQ policy version")
+    expect("docs/index.html", r"routing policy is <strong>iteration-(\d+)", it, "FAQ policy version")
+    expect("claude-ai/instructions.tr.md", r"routing-policy-version: iteration-(\d+)", it, "fallback mirror version")
     expect("README.md", r"policy-iteration--(\d+)", it, "policy badge")
     expect("README.tr.md", r"politika-iteration--(\d+)", it, "policy badge")
     expect("README.md", r"Where it stands \([^)]*iteration-(\d+)\)", it, "status line")
