@@ -61,7 +61,7 @@ ROWS = {
     "other": ["AA Intelligence Index v5.1"],
 }
 NONRATIO = {"AA-Omniscience v1.1 index"}
-FLAGSHIP = {"agentic-code", "terminal-tool", "deep-reasoning", "science", "workflow-automation"}
+FLAGSHIP = {"agentic-code", "terminal-tool", "deep-reasoning", "science", "workflow-automation", "computer-use"}
 COLS = ("le1", "2", "3")
 
 

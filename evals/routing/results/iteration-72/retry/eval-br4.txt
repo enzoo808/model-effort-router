@@ -1,0 +1,8 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: Gemini Helium · effort: high
+OpenCode: use Claude — the browser screenshot check is computer-use, which no pool model has independent evidence for.
+OpenCode Free: use Claude — same gate
+Evidence: Claude leads Antigravity on TB 4.1 and FrontierCode-AA 2.0; both OpenCode lines drop out on the browser check.
+Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```

@@ -22,6 +22,7 @@ Checks (all mechanical):
   6. Rule CF1: the badge table in SKILL.md, the mirror's `badge_cells` and the derived block of
      opencode-benchmarks.md section 31 equal what derive_badges.py computes; its selftest and its structural
      assertions (D=3 column, analysis variant, Rule M1, dropping an arm) pass; SM1 and AG3 are gone.
+     Rule BR1: the browser row, its mirror and the Rule 18 line on browser goldens match browser_cells().
 
     python scripts/check_antigravity.py [--root PATH]
 """
@@ -49,6 +50,9 @@ MODEL_LINE = re.compile(
     r"(?: · Orchestrator: planner (Neon|Carbon|Hydrogen|Helium|Claude Opus 5\.6) (\w+), executor (Helium|Hydrogen|Neon|Claude Sonnet 5\.6) (\w+))?"
     r"(?:" + NP_MARK + r": (.+))?$"
 )
+
+
+BROWSER_LINE = "Antigravity browser:"
 
 
 def ag_line_errors(raw: str, ag: dict) -> list[str]:
@@ -214,6 +218,8 @@ def main() -> int:
         gline = next((ln for ln in it["golden_output"].splitlines() if ln.startswith("Antigravity:")), "")
         for e in ag_line_errors(gline[len("Antigravity:"):].strip(), ag):
             errors.append("eval %s golden: %s" % (it["id"], e))
+        if (spec.get("gate") == "browser") != (BROWSER_LINE in it["golden_output"]):
+            errors.append("eval %s: the Rule 18 browser line belongs on browser cases only (BR1)" % it["id"])
         if spec.get("gate") == "tg1":
             want = exp == "use Claude"
         else:
@@ -241,7 +247,7 @@ def main() -> int:
     out, ag_res, data, policy_d = dbg.derive(evidence, policy)
     base, ana, m1 = dbg.variants(data, policy_d, ag_res)
     errors.extend(dbg.check_derived(out, ana, m1))
-    for what, want_lines in (("badge table", dbg.render_table(out)),):
+    for what, want_lines in (("badge table", dbg.render_table(out, dbg.browser_cells(data, ag_res))),):
         i = skill.find(want_lines[0])
         if i < 0:
             errors.append("the %s header is missing from SKILL.md" % what)
@@ -258,6 +264,9 @@ def main() -> int:
                     errors.append("%s row differs: SKILL.md %r, derived %r" % (what, a_, b_))
             if len(got) != len(want_lines):
                 errors.append("%s has %d lines, derived %d" % (what, len(got), len(want_lines)))
+    want_br = [[[a, k] for a, k in v["rank"]] for v in dbg.browser_cells(data, ag_res).values()]
+    if policy.get("badge_cells", {}).get("browser_br1") != want_br:
+        errors.append("the mirror's badge_cells.browser_br1 differs from derive_badges.browser_cells (BR1)")
     if policy.get("badge_cells", {}).get("rows") != dbg.mirror(out)["rows"] or \
             "nc1_argon_rows" in (policy.get("badge_cells") or {}):
         errors.append("the mirror's badge_cells differ from what derive_badges.py computes")

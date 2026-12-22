@@ -37,7 +37,10 @@ ARM_LINE = {"Claude": "Claude", "Antigravity": "Antigravity", "OpenCode": "OpenC
 FR_NAME = OCR.FREE_DISPLAY
 FREE_LINE = "Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line."
 FREE_NOTE = "Free lane: limited-time offer"
-DECIDING_GATES = ("offensive", "bio", "computer-use", "tg1")
+DECIDING_GATES = ("offensive", "bio", "computer-use", "browser", "tg1")     # computer-use = desktop or mixed (BR1)
+BROWSER_LINE = ("Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business acco"
+                "unts); name the model above in the prompt, the browser agent defaults to Gemini Flash.")
+BROWSER_NOTE = "Antigravity browser: needs a personal Google account"
 
 
 SUB1_TAGS = {"agentic-code", "long-context", "research-synthesis"}
@@ -231,6 +234,9 @@ def decide(spec: dict, bundle) -> dict:
         return {"order": [("Claude", "")], "ag": ("use", "use Claude"), "first_stage": "gate"}
     if gate in ("offensive", "bio", "computer-use"):   # iteration-48: pick + not recommended, never `use ...`
         return {"order": [("Claude", "")], "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate], "first_stage": "gate"}
+    if gate == "browser" and (spec["d"] <= 1 or not spec.get("rows")):      # BR1: browser work is the dominant tag
+        c = B.browser_cell(data, ag_res, str(spec["d"]), "3" if spec.get("r3") else "le2")
+        return {"order": c["rank"], "ag": ag_pick(ag_res, spec), "first_stage": "browser"}
     if gate == "latency":
         order = [("OpenCode Free", "="), ("OpenCode", "="), ("Claude", "")]   # fixed order decides: `tie`
         if spec.get("fr_none"):
@@ -274,6 +280,8 @@ def decide(spec: dict, bundle) -> dict:
             row, c = clean[0]
             order = [tuple(x) for x in c["rank"]]
     drops = list(spec.get("drop", []))
+    if gate == "browser":                              # BR1: a browser phase inside other work; OpenCode is gated
+        drops += ["OpenCode", "OpenCode Free"]
     if spec.get("fr_none") and "OpenCode Free" not in drops:
         drops.append("OpenCode Free")
     for gone in drops:
@@ -302,7 +310,7 @@ NP = " — not recommended"
 # Rule AG1: the true reason, <= 12 words; "no verified evidence" for an evidence gap, the real limit otherwise
 NP_REASON = {"offensive": "no verified evidence for offensive security on this arm",
              "bio": "no verified evidence for biology-adjacent R&D on this arm",
-             "computer-use": "no verified evidence for computer-use on this arm",
+             "computer-use": "no official desktop control",
              "latency": "no verified first-token evidence for latency-bound work",
              "ctx": "context over 512k exceeds Neon's 512k in-harness cap",
              "unconfirmed": "no verified evidence that Antigravity data use is switched off"}
@@ -314,6 +322,14 @@ def evidence(spec: dict, dec: dict) -> str | None:
     """The one-sentence Evidence for a derived cell. Hand-written for gates, mechanism and shortfall cases (spec['evidence'])."""
     if spec.get("evidence"):
         return spec["evidence"]
+    if dec["first_stage"] == "browser":
+        return "Browser work: OpenCode is gated and no comparable benchmark rates both remaining arms, so they tie; the fixed order gives %s." % dec["order"][0][0]
+    if spec.get("gate") == "browser":
+        an = " and ".join(B.SHORT_ANCHOR[a] for a in B.anchors_of(dec["row"]))
+        arm, mark = dec["order"][0]
+        if mark == "=":
+            return "The browser phase gates OpenCode; the two arms left tie on %s, so the fixed order gives %s." % (an, arm)
+        return "%s leads on %s%s; the browser phase gates OpenCode." % (arm, an, ", low-confidence" if mark else "")
     if spec.get("gate"):
         return None
     arm, mark = dec["order"][0]
@@ -356,7 +372,7 @@ def evidence(spec: dict, dec: dict) -> str | None:
 def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, want_sub3: bool = False,
                    oc_changed: bool = False, exp_fr: str = "") -> str:
     lines = [ln for ln in item["golden_output"].strip().splitlines()
-             if not ln.startswith(("Subagents:", "Muse Ember 1.1:", "Free lane:", "OpenCode Free:"))]
+             if not ln.startswith(("Subagents:", "Muse Ember 1.1:", "Free lane:", "OpenCode Free:", "Antigravity browser:"))]
     heads = ("Claude:", "Antigravity:", "OpenCode:", "Evidence:")
     idx = {h: next(i for i, ln in enumerate(lines) if ln.startswith(h)) for h in heads}
     for h in heads[:3]:
@@ -410,6 +426,8 @@ def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, w
     ev = evidence(spec, dec)
     if ev:
         lines[idx["Evidence:"]] = "Evidence: " + ev
+    if spec.get("gate") == "browser":                  # Rule 18
+        lines.insert(idx["Evidence:"] + 1, BROWSER_LINE)
     if want_sub1:
         insert_at = len(lines)
         for pos, ln in enumerate(lines):
@@ -424,7 +442,7 @@ def expectations(spec: dict, dec: dict, want_sub3: bool = False) -> dict:
     arm, mark = dec["order"][0]
     kind, val = dec["ag"]
     low, tie = mark == "†", mark == "="
-    if spec.get("gate") not in (None, "latency") or (spec.get("mech") and arm == "Claude"):
+    if spec.get("gate") not in (None, "latency", "browser") or (spec.get("mech") and arm == "Claude"):
         low = tie = False
     if spec.get("expected_tie") is not None:
         tie = spec["expected_tie"]
@@ -468,6 +486,8 @@ def build() -> tuple[dict, list[str]]:
             notes.append(GM1_NOTE)
         elif "Gemini 4 Argon" not in item["expected_opencode"] and GM1_NOTE in notes:
             notes.remove(GM1_NOTE)
+        if spec.get("gate") == "browser" and BROWSER_NOTE not in notes:
+            notes.append(BROWSER_NOTE)
         # Rule 16 withdrawn: remove old Ember twin note
         if EMBER_NOTE in notes:
             notes.remove(EMBER_NOTE)

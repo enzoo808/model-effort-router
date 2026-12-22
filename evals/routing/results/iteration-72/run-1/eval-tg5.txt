@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium
+Antigravity: use Claude — the work names Claude Code preview tools for the screenshots (TG1).
+OpenCode: use Claude — the screenshot check needs Claude Code preview tools, which OpenCode cannot run.
+OpenCode Free: use Claude — same gate
+Evidence: The preview tools are a Claude-only mechanism (TG1), so the other arms drop out and Claude takes the badge.
+```

@@ -1,0 +1,8 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
+Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high
+OpenCode: use Claude — no independent computer-use benchmark exists for any pool model.
+OpenCode Free: use Claude — same gate
+Evidence: Claude leads on HLE-Diamond and CritPt v2 (deep-reasoning), agreeing anchors; OpenCode is out on the computer-use gate.
+Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```

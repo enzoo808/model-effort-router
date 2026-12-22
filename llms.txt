@@ -19,7 +19,7 @@
 - [SKILL.md](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/SKILL.md): the routing rules, single source of truth.
 - [Model pool and tiers](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): six Claude models, 26 rated OpenCode Go models, Gemini 4 Neon / Carbon / Hydrogen, Gemini Helium.
 - [Worked examples](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): tasks with Claude, Antigravity, OpenCode and OpenCode Free picks and the badge.
-- [Example gallery](https://enzoo808.github.io/model-effort-router/gallery.html): all 79 deterministic regression goldens from evals/routing/evals.json with summary counts and arm/gate filters.
+- [Example gallery](https://enzoo808.github.io/model-effort-router/gallery.html): all 86 deterministic regression goldens from evals/routing/evals.json with summary counts and arm/gate filters.
 
 ## Evidence and history
 
@@ -27,7 +27,7 @@
 - [CHANGELOG](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/CHANGELOG.md): every routing-policy iteration, newest first.
 - [OpenCode benchmarks](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-benchmarks.md): evidence per model, with sources.
 - [Evidence JSON](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-evidence.json): machine-readable rows the checks derive from.
-- [Validation](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): 79 deterministic regression prompts and the CI checks.
+- [Validation](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): 86 deterministic regression prompts and the CI checks.
 - [Design system](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/docs/assets/DESIGN.md): colour, type, spacing tokens and WCAG contrast table.
 
 ## Turkish

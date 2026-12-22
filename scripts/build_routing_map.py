@@ -41,6 +41,7 @@ GLOSS = {
     "science": "scientific work",
     "doc-data-understanding": "PDFs, tables, charts",
     "other": "no dominant type",
+    "browser": "driving or checking web pages",
 }
 ARMS = [("Claude", "Claude", "c-claude"), ("Antigravity", "Antigravity", "c-amber"),
         ("OpenCode", "OpenCode", "c-green"), ("OpenCode Free", "OpenCode Free", "c-green")]
@@ -107,6 +108,15 @@ def section() -> str:
         name = "anything else" if row == "other" else row
         body.append(f'            <tr><th scope="row"><span class="rm-tag">{esc(name)}</span>'
                     f'<span class="rm-gloss">{esc(GLOSS[row])}</span></th>{"".join(tds)}</tr>')
+    browser = db.browser_cells(data, ag_res)               # Rule BR1: OpenCode gated, Claude and Antigravity compared
+    tds = []
+    for d, r, _txt in db.TABLE_COLS:
+        cell = browser[(d, r)]
+        winner, mark = cell["rank"][0]
+        wins[winner] += 1
+        tds.append(f'<td>{cell_html({a: split_label(v) for a, v in cell["labels"].items()}, winner, mark)}</td>')
+    body.append(f'            <tr><th scope="row"><span class="rm-tag">browser work</span>'
+                f'<span class="rm-gloss">{esc(GLOSS["browser"])}</span></th>{"".join(tds)}</tr>')
     heads = "".join(f'<th scope="col">D = {d} · {RISK[r]}</th>' for d, r, _t in db.TABLE_COLS)
     tally = " · ".join(f"{arm} {wins[arm]}" for arm, _s, _c in ARMS)
     total = sum(wins.values())
@@ -132,7 +142,7 @@ def section() -> str:
           </tbody>
         </table>
       </div>
-      <p class="note"><strong>These are the usual picks, not every answer.</strong> Hard gates, a limit or a shortfall you state, two-tag tasks, small jobs that suit Haiku 5.5, and read-only analysis at D = 3 can change a line. OpenCode shows its first pick only. A tie goes to the fixed order OpenCode Free, OpenCode, Antigravity, Claude. The numbers behind each cell are on the <a href="evidence.html">evidence page</a>. Generated for {esc(policy["policy_version"])}.</p>
+      <p class="note"><strong>These are the usual picks, not every answer.</strong> Hard gates, a limit or a shortfall you state, two-tag tasks, small jobs that suit Haiku 5.5, and read-only analysis at D = 3 can change a line. OpenCode shows its first pick only, and is gated for browser work (a desktop app goes to Claude). A tie goes to the fixed order OpenCode Free, OpenCode, Antigravity, Claude. The numbers behind each cell are on the <a href="evidence.html">evidence page</a>. Generated for {esc(policy["policy_version"])}.</p>
     </div>
   </section>
   {END}'''
@@ -153,7 +163,7 @@ def main() -> int:
         if fresh != page:
             print("routing map FAILED: the section in docs/index.html is stale; run python scripts/build_routing_map.py")
             return 1
-        print(f"routing map OK: docs/index.html matches the derive scripts ({len(db.ROW_ORDER) * len(db.TABLE_COLS)} cells + D ≤ 1)")
+        print(f"routing map OK: docs/index.html matches the derive scripts ({(len(db.ROW_ORDER) + 1) * len(db.TABLE_COLS)} cells + D ≤ 1)")
         return 0
     PAGE.write_bytes(fresh.encode("utf-8"))
     print("wrote the routing map section in docs/index.html")

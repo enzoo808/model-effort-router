@@ -9163,5 +9163,81 @@
       }
     ],
     "method": "build_evidence70.py: kanit.csv independent AA rows + Elo intervals from raw AA pages; whatif/_tools/wi.py snapshot logic ported (rungs never interpolated)."
+  },
+  "browser": {
+    "_about": "Rule BR1 (iteration-72, read 22 Dec 2026). `anchors` holds rows comparable across the Claude and Antigravity lines: same version, same scoring mode, at the rung each line writes. None is published, so `values` is empty and browser work ties. `excluded_rows` lists what was found and why it stays out.",
+    "anchors": {
+      "OSWorld 2.1": {
+        "higher_better": true,
+        "values": {}
+      }
+    },
+    "excluded_rows": {
+      "reason": "vendor self-reported, no rung stated on the row, scoring mode not confirmed to match across vendors; no page rates a 5.6 model and a Gemini model together",
+      "rows": [
+        {
+          "model": "Gemini 4 Carbon",
+          "score": 81.5,
+          "version": "OSWorld 2.1",
+          "mode": "offline subset",
+          "rung": "n/p",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+          "quote": "Offline subset"
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "score": 77.6,
+          "version": "OSWorld 2.1",
+          "mode": "offline subset",
+          "rung": "n/p",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+          "quote": "Offline subset"
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "score": 89.9,
+          "version": "OSWorld 2.1",
+          "mode": "offline set, partial",
+          "rung": "n/p",
+          "url": "https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch",
+          "quote": "OSWorld 2.1 offline set, partial"
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "score": 89.1,
+          "version": "OSWorld 2.1",
+          "mode": "offline set, partial",
+          "rung": "n/p",
+          "url": "https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch",
+          "quote": "OSWorld 2.1 offline set, partial"
+        },
+        {
+          "model": "Claude Opus 5.6",
+          "score": 57.6,
+          "version": "OSWorld 2.1",
+          "mode": "offline, strict",
+          "rung": "n/p",
+          "url": "https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch",
+          "quote": "OSWorld 2.1 offline, strict"
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "score": 56.1,
+          "version": "OSWorld 2.1",
+          "mode": "offline, strict",
+          "rung": "n/p",
+          "url": "https://llm-stats.com/blog/research/claude-opus-5-6-sonnet-5-6-launch",
+          "quote": "OSWorld 2.1 offline, strict"
+        }
+      ]
+    },
+    "not_published": {
+      "Gemini 4 Neon": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "Gemini Helium": "https://deepmind.google/models/model-cards/gemini-helium/"
+    },
+    "not_read": [
+      "https://os-world.github.io/ (TLS certificate error)",
+      "Anthropic Opus 5.6 / Sonnet 5.6 system card PDF (over the fetch size limit; its figures above come from llm-stats)"
+    ]
   }
 }

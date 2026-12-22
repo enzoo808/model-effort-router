@@ -1,6 +1,6 @@
 {
   "schema_version": "6",
-  "policy_version": "iteration-71",
+  "policy_version": "iteration-72",
   "compiled": "2026-12-17",
   "purpose": "Machine-readable mirror of skill/SKILL.md for the OpenCode arm. Read by scripts/check_policy_sync.py (rule blocks must equal SKILL.md verbatim) and scripts/check_opencode_pool.py (the 23-model pool with its budget/free/premium/Gemini tiers, the Step 4-OC rows and the CF1 badge cells must match SKILL.md). Not read by the router.",
   "drift_guard": "Change a rule block here and forget SKILL.md, or the reverse, and check_policy_sync.py fails. The iteration-20 mirror, reachability corpus and matrix audited the retired Codex arm; they were removed from the tree and last exist at commit 7c24c81 (archive/iteration-20-codex/).",
@@ -610,9 +610,9 @@
       "FR2": "**FR2 · OpenCode Free line.** Fifth output line, between `OpenCode:` and `Evidence:`: `OpenCode Free: [✅ RECOMMENDED AI · ]<DeepSeek V4.1 Flash 1214 Free | Muse Ember 1.1 Free> · effort: <rung>`; `none usable — <reason, ≤ 12 words>` if both are out; `use Claude — same gate` when OpenCode prints a deciding-gate `use Claude` (offensive security, biology, computer-use, TG1); no line when Step 0 blocks (S0). **(a) Candidates:** only the two proven no-training twins (`opencode/deepseek-v4.1-flash-free`, 200k/32k; `opencode/muse-ember-1.1-free`, 1M/270k), so confidential work is allowed. **(b) Eliminations:** >60% Omniscience v1.1 hallucination (factual recall) removes DeepSeek Free; stated or known context >200k tokens (~500+ pages) removes DeepSeek Free; sub-second latency/bulk removes Ember Free (TTFT 22.5 s); image input uses the paid twin's support (both take images; free-twin modality unverified, §40). **(c) Pick:** VR1 perf, floor, coverage and tie band (`K = 1.5`) on the row's anchors with share ignored (`derive_opencode_rows.py`); ties go to wider limits (`Muse Ember 1.1 Free`). Efforts match the paid twin (`D ≤ 1` `low`, `D ≥ 2` `max`; free-twin variants unverified, §40). **(d) Badge:** fourth CF1 candidate (`FR`), scored on its model's anchors; ties and `D ≤ 1` order `FR › OC › AG › CL`. Go limit reached/near removes only paid `OpenCode` (FR stays); stated free-quota/rate-limit problem removes FR; stated OpenCode shortfall (A1-OC) bars FR from taking the badge (prints without it).",
       "GM1": "**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on; Google deprecated API 15 Dec — Go equivalence unverified) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1): a request draws about 23× a MiMo-V2.6-Pro one and the whole allowance spent on Argon buys about 12 real agent tasks (~8.3% share), so it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.",
       "S0": "**S0 · blocked output.** A prompt blocked at Step 0 emits exactly one line, a `Clarify:` line naming the missing information as a question, and no `Claude:`, `Antigravity:`, `OpenCode:`, `Evidence:` or badge line at all.",
-      "TG1": "**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`, preview-tool screenshots). Either gate (computer-use, or this one) fires when any phase needs its means — even a small sub-phase, such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, `OpenCode Free: use Claude — same gate`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.",
+      "TG1": "**TG1 · Claude-only tool gate.** Fires when the work itself must run on Claude-only means, not merely be about Claude: (a) launching, testing or comparing **on** a Claude model Go does not serve — Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2 (Go serves Claude Haiku 5.5 only, 19 Nov) — e.g. fresh Claude subagents through the Agent tool or a cold eval run on them; or (b) a Claude Code-only mechanism the user names as the tool (Agent-tool fan-out, `ultracode` runs, `/ultrareview`, the preview tools). A browser screenshot or visual check with no such mechanism named is browser work (BR1), not TG1. Either gate (computer-use, or this one) fires when any phase needs its means — even a small sub-phase, such as driving the app with preview tools and reading screenshots; it need not be the dominant tag. Writing or debugging a file *about* Claude (a SKILL.md, a prompt, an SDK integration that runs elsewhere), asking which model, or Claude as topic do **not** fire it. Then: `OpenCode: use Claude — <reason, ≤ 25 words>`, `OpenCode Free: use Claude — same gate`, no models even after a shortfall (A1-OC); the Claude line scores normally and takes the badge.",
       "NC1": "**NC1 · non-confidential unlock.** Only when the user says the work is non-confidential or personal: models that train on prompts — **Muse Spark 1.3 Contributor** (USD 60 cap) — return to the pool (VR1 still keeps it out of the pairs on data: it has no Omniscience v1.1 row and the pool orders on v1.1), and Antigravity opens if `AG-OPT` is `unconfirmed`. Never infer non-confidentiality from the prompt's tone.",
-      "AG1": "**AG1 · Antigravity line.** The router only recommends, so the Antigravity line never reads as if the prompt cannot run there: it always names the arm's best model and rung — the AG2 pick for the prompt's row, depth and rung rules (no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline prints the pick plus ` — not recommended: <true reason, ≤ 12 words>`: offensive security, biology-adjacent R&D, computer-use and `AG-OPT` `unconfirmed` say `no verified evidence`; `latency-volume` (no first-token row) and a context over 512k name the limit (Neon's 512k in-harness cap; Carbon's and Hydrogen's are n/p). Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so confidential work — the default — is not recommended **while `AG-OPT` is `unconfirmed`**; `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. A line marked not recommended cannot take the badge and leaves the CF1 comparison like a declining arm.",
+      "AG1": "**AG1 · Antigravity line.** The router only recommends, so the Antigravity line never reads as if the prompt cannot run there: it always names the arm's best model and rung — the AG2 pick for the prompt's row, depth and rung rules (no capability row, as in offensive security: the `anything else` cell). One exception, **TG1** (the work needs Claude-only means Antigravity cannot start, e.g. fresh Claude subagents through the Agent tool): `Antigravity: use Claude — <reason, ≤ 20 words>`. Every other former decline prints the pick plus ` — not recommended: <true reason, ≤ 12 words>`: offensive security, biology-adjacent R&D and `AG-OPT` `unconfirmed` say `no verified evidence`; desktop computer-use follows BR1; `latency-volume` (no first-token row) and a context over 512k name the limit (Neon's 512k in-harness cap; Carbon's and Hydrogen's are n/p). Google uses Antigravity interactions to improve its products and its staff may read them (Terms §5; opt-out in Settings), so confidential work — the default — is not recommended **while `AG-OPT` is `unconfirmed`**; `AG-OPT: confirmed` (the user says data use is switched off — the shipped value) or Rule NC1 lifts it; never infer either from tone. A line marked not recommended cannot take the badge and leaves the CF1 comparison like a declining arm.",
       "D3DIAG": "**D3DIAG · diagnosis.** The coding column is written for building, so debugging scores on its own test: bounded diagnosis is `D=2`, and adversarial diagnosis is `D=3` when at least two of these hold — the root cause is non-local or depends on timing or ordering; reproduction is intermittent or environment-dependent; several plausible causes must be ruled out by constructing competing hypotheses; a local-looking fix could mask a deeper invariant violation. Diagnosis that bisects, reproduces or runs the system drives the artefact and stays on the flagship list; only diagnosis read from code, logs or a write-up alone is analysis. An adversarial `D = 3` diagnosis carries `deep-reasoning` as a dominant tag, with `terminal-tool` when the diagnosis bisects, reproduces or runs the system without changing code, `agentic-code` only when it also edits code across files; the `D = 3` deep-reasoning cell then decides the badge. A diagnosis that only reproduces an environment-dependent failure and fixes it, with no competing hypotheses or invariant risk, is `terminal-tool` alone; add `deep-reasoning` only when hypotheses must be ruled out or proved.",
       "H1": "**H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following`, `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.",
       "M1": "**M1 · `max`.** Emit `max` only when `D = 3` and `R = 3` and the model is a flagship (Opus 5.6 / Opus 4.8 / Fable 5.2 / Mythos 5.2) and the difficulty is one indivisible novel-design or formal decision. Otherwise `xhigh`.",
@@ -631,7 +631,8 @@
       "MECH1": "**MECH1 · mechanism rows.** `ultracode` driven by `O = high`, or a task routed to `opusplan`, names something OpenCode does not have, so it decides the badge for Claude unless the other capability row carries a benchmark direction under BD1, which wins. When MECH1 decides, `Evidence:` names the mechanism and says neither `tie` nor `low-confidence`: the table's marks describe a CF1 result, which MECH1 replaced.",
       "CF1": "**CF1 · capability-first badge.** Candidates: Claude, Antigravity, OpenCode `#1`, OpenCode Free (`FR`, FR2) at their run rungs. **(a)** Declining (Step 1), `none usable` (FR2), not-recommended (AG1) or context-short arms drop out; one arm left takes the badge (MECH1 and `D ≤ 1` still apply). **(b)** A user-stated reached/near limit removes that arm (its line prints without the badge) and `Evidence:` names it; a stated Go limit removes only paid `OpenCode` (zero-allowance FR stays), while a stated free-quota/rate-limit problem removes FR. **(c)** On the row's Step 2 anchors (B1) published by ≥ 2 candidates at those rungs, same version only, score each against the best (Elo `2 ÷ (1 + 10^((best − m)/400))`, lower-better best ÷ score; non-ratio indices excluded); perf = mean ratio. A candidate takes the badge only on a pairwise clean lead: perf ≥ 1.05 × every other AND against every other rated candidate, ≥ 2 agreeing anchors (BD1) that rate both, with no shared anchor led by that rival by 1.05. At `R = 3`, a single unopposed measurement (every rival trailed on ≥ 1 shared anchor by 1.05, none opposing) still decides (`low-confidence`). Where FR and OpenCode `#1` run the exact same model and rung, FR inherits the twin's mark directly in front of OC. **(d)** Within 1.05, an unrated candidate, or lacking ≥ 2 shared agreeing anchors against any rival at `R ≤ 2` (or disagreeing at `R = 3`), ties: fixed order OpenCode Free, OpenCode, Antigravity, Claude; `Evidence:` says `tie` and names any single-anchor leader in ≤ 12 words (e.g. \"Hydrogen leads TB 4.0 alone\"). **(e)** A stated shortfall sends the badge from the arm that fell short to the Claude line (OpenCode: Rule A1-OC, which also bars FR from taking the badge); a Claude shortfall escalates Claude (Step 7 rule 2), n/p at the new rung, so the badge goes to the first other arm of the cell's order with its mark.",
       "TL1": "**TL1 · trail guard (D = 3).** At D = 3 (any R), a rated arm with perf < best / 1.5 cannot take the badge by fixed order or single-anchor tie; order runs among arms within 1.5× of best, marks unchanged (`=`, `†`). Unrated arms and D ≤ 2 unchanged. Evidence: `<arm> trails by more than 1.5x`.",
-      "SUB4": "**SUB4 · suffixes decide nothing.** A `subagents:` or `Orchestrator:` suffix is a quota or mechanism hint only and decides nothing: CF1 perf, ties, the badge and `Evidence:` ignore both, `Evidence:` never cites them as a reason, and no suffix replaces a line's model or rung. No independent quality measurement exists; only documented behaviour may carry a suffix."
+      "SUB4": "**SUB4 · suffixes decide nothing.** A `subagents:` or `Orchestrator:` suffix is a quota or mechanism hint only and decides nothing: CF1 perf, ties, the badge and `Evidence:` ignore both, `Evidence:` never cites them as a reason, and no suffix replaces a line's model or rung. No independent quality measurement exists; only documented behaviour may carry a suffix.",
+      "BR1": "**BR1 · browser or desktop.** Computer-use splits in two; OpenCode stays gated on both. **Browser** (drive a web page, screenshots, visual check): Antigravity prints the plain AG2 pick, never ` — not recommended`, and competes for the badge. When browser work is the dominant tag, no comparable benchmark rates both arms, so they tie at every `D` and `R`: the fixed order gives **Antigravity**, and `Evidence:` says `tie` and `no comparable benchmark`. When it is only a phase, the dominant tag's row decides without the two OpenCode arms (`D ≤ 1`: the same tie). Condition: a personal Google account and an up-to-date app; business accounts have no built-in browser agent (Step 7 rule 18). **Desktop** app, alone or mixed with a browser: ` — not recommended: no official desktop control`; Claude takes the badge."
     }
   },
   "skill_md_must_not_appear": [
@@ -898,6 +899,10 @@
     "ember_line": {
       "status": "withdrawn",
       "reason": "Replaced by OpenCode Free line (FR2) and Rule 17"
+    },
+    "browser": {
+      "trigger": "BR1's browser case applies and TG1 did not fire (Rule 18)",
+      "text": "Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash."
     }
   },
   "antigravity": {
@@ -961,7 +966,7 @@
       "confidential default (AG-OPT unconfirmed and no NC1)",
       "offensive security",
       "biology-adjacent R&D",
-      "computer-use",
+      "computer-use on a desktop app, alone or mixed with browser work (BR1; browser work alone is not gated)",
       "TG1 (Claude-only tools)",
       "latency-volume (no first-token row)",
       "context over 512k tokens (Neon's in-harness cap; Carbon and Hydrogen n/p)"
@@ -1830,7 +1835,49 @@
           ]
         ]
       }
-    }
+    },
+    "browser_br1": [
+      [
+        [
+          "Antigravity",
+          "="
+        ],
+        [
+          "Claude",
+          ""
+        ]
+      ],
+      [
+        [
+          "Antigravity",
+          "="
+        ],
+        [
+          "Claude",
+          ""
+        ]
+      ],
+      [
+        [
+          "Antigravity",
+          "="
+        ],
+        [
+          "Claude",
+          ""
+        ]
+      ],
+      [
+        [
+          "Antigravity",
+          "="
+        ],
+        [
+          "Claude",
+          ""
+        ]
+      ]
+    ]
   },
   "date": "2026-12-22"
 }

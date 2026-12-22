@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium
+Antigravity: Gemini Helium · effort: low — not recommended: no verified evidence for computer-use on this arm
+OpenCode: use Claude — unverified: no independent computer-use evidence for any pool model.
+OpenCode Free: use Claude — same gate
+Evidence: Computer-use gate: OpenCode declines and Antigravity is not recommended, so Claude takes the badge.
+```

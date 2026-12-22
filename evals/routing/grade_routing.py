@@ -10,7 +10,7 @@ else -- don't include your own commentary in the file).
 
 Since iteration-46 a third line sits between them: "Antigravity: <Gemini 4 model> . effort: <rung>".
 Since iteration-48 (Rule AG1: the router only recommends) that line ALWAYS names a Gemini 4 model and
-rung; where a gate fires (offensive security, biology, computer-use, latency-volume, context over 512k,
+rung; where a gate fires (offensive security, biology, desktop computer-use (BR1), latency-volume, context over 512k,
 AG-OPT unconfirmed) it ends " -- not recommended: <reason, <= 12 words>" and cannot carry the badge;
 only TG1 prints "Antigravity: use Claude -- <reason>". Every non-blocked eval carries "expected_antigravity"
 ("<model> . effort: <rung>", plus " -- not recommended" where the gates fire, or "use Claude" for TG1);
@@ -91,7 +91,7 @@ MIN_EVIDENCE_CHARS = 20
 
 # Rule OUT1 (iteration-67): allowed output line prefixes (derived from the goldens plus cold-run MODEL: header).
 ALLOWED_PREFIXES = (
-    "Claude:", "Antigravity:", "OpenCode:", "OpenCode Free:", "Evidence:", "Clarify:", "Data:",
+    "Claude:", "Antigravity:", "OpenCode:", "OpenCode Free:", "Evidence:", "Clarify:", "Data:", "Antigravity browser:",
     "DeepSeek V4.1 Flash:", "Gemini 4 Argon:", "Free lane:", "Ultracode:", "Subagents:", "Fable 5.2:",
     "⚠️ Effort does not carry over", "⚡ Claude /fast available", "Do not apply without human review.",
 )

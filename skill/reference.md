@@ -3159,3 +3159,20 @@ Iteration-70 freed SKILL.md space without changing any result: every block below
 - **E11** Gemini 4 Argon writes `high` only (every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026).
 - **E12** Fable 5.2 writes `high`, never `xhigh`: AA v5.0.2 high 61.87 (USD 9.08, 15.2 min) vs xhigh 62.22 (USD 14.83, 24.9 min), +0.34 with no published interval and +63% cost, so the next rung sits inside the band. Opus 5.5 differs (51.79 vs 57.52) and keeps `xhigh`; `max` only through M1.
 
+## 31. Iteration-72 — browser work on Antigravity (Rule BR1, 22 December 2026)
+
+Owner decision (22 Dec 2026): the Antigravity line may be recommended for browser computer-use. Desktop control stays not recommended.
+
+- **Product source:** https://antigravity.google/docs/browser.md (read 22 Dec 2026). Built-in browser agent: "Antigravity App `v2.30.0+`", "Rolling out on macOS, Windows, and Linux for **personal Google Accounts**" on the Free, Plus, Google AI Pro and Google AI Ultra plans; "Not yet available for business or enterprise accounts or SSH workspace windows". Those accounts use the Chrome DevTools subagent (`/browser`) with a local Google Chrome. The rollout may not have reached every personal account: Settings > Browser shows which backend is active.
+- **Model:** "Browser subagents run on a Gemini Flash model by default"; another picker model has to be asked for in the prompt. Hence the Rule 18 line.
+- **Limits:** the agent does not enter credentials, payments or CAPTCHAs; the user signs in inside the built-in browser, whose cookie profile is separate from Chrome.
+- **Benchmark:** none is comparable (`opencode-benchmarks.md` §43), so CF1's fixed order decides and the cell is a tie.
+
+**Moved out of SKILL.md to make room (kept verbatim):**
+
+- AA v4.3.2: High 38, Max 43 (E8) against Sonnet 5.5 High 47; v5: Haiku medium 25, Sonnet low 26 |
+- (Haiku 5.5's 72.4 is Anthropic's own, on Claude's harness)
+- (Z.ai's GLM-5.3 ExploitBench 54.4 vs Kimi K3 32.2, no independent row)
+- Anthropic's Sonnet 5.5 start points were `medium` for well-specified agentic coding, `high` for harder or longer work (5.6 start points n/p).
+- — TB 4.1 23 vs 57, AutomationBench 34 vs 79, GDPval 1427 vs 1709, Omniscience 5 vs 59
+- Haiku 4.5: still Active; the "not sooner than 15 Oct 2026" floor has passed, no retirement announced.
