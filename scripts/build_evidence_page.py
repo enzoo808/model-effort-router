@@ -261,6 +261,7 @@ def build() -> str:
         <li><a href="index.html#demo">Demo</a></li>
         <li><a href="index.html#arms">Arms</a></li>
         <li><a href="how-it-works.html">How it decides</a></li>
+        <li><a href="index.html#routing-map">Map</a></li>
         <li><a href="index.html#examples">Examples</a></li>
         <li><a href="gallery.html">Gallery</a></li>
         <li><a href="index.html#evidence">Evidence</a></li>

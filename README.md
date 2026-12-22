@@ -61,7 +61,7 @@ Then open a **new** Claude Code session and ask:
 
 | Claude | Antigravity | OpenCode Go &amp; Free |
 |---|---|---|
-| **One model × effort** inside the Claude 5-hour window. Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2. Adds `· subagents: Haiku 5.5 medium` on qualifying read-only exploration tasks (Rule SUB1). | **One Gemini 4 model and picker rung** (Neon, Carbon or Hydrogen); the arm's best pick, always. Adds `· Orchestrator: planner Neon high, executor Helium high` on `opusplan` tasks and on Carbon/Neon lines without `— not recommended` (Rule SUB3). Gates end the line `— not recommended: <reason>`. | **Two ordered Go picks** `#1` and `#2` (shared allowance; premium models are escalation only) plus one `OpenCode Free:` Zen twin (Rule FR2), each with an effort OpenCode actually offers. Use `#2` if `#1` errors or is overloaded. |
+| **One model × effort** inside the Claude 5-hour window. Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2. Adds `· subagents: Haiku 5.5 medium` on qualifying read-only exploration tasks (Rule SUB1). | **One Gemini 4 model and picker rung** (Neon, Carbon, Hydrogen or Helium); the arm's best pick, always. Adds `· Orchestrator: planner Neon high, executor Helium high` on `opusplan` tasks and on Carbon/Neon lines without `— not recommended` (Rule SUB3). Gates end the line `— not recommended: <reason>`. | **Two ordered Go picks** `#1` and `#2` (shared allowance; premium models are escalation only) plus one `OpenCode Free:` Zen twin (Rule FR2), each with an effort OpenCode actually offers. Use `#2` if `#1` errors or is overloaded. |
 
 **The badge is computed, not guessed.** The Claude line, the Antigravity line, OpenCode `#1` and OpenCode Free (`FR`, Rule FR2) are compared on the task's own benchmarks at the rung each runs (Rule CF1): a clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at `R = 3` (`low-confidence`); any other tie goes by the fixed order OpenCode Free, OpenCode, Antigravity, Claude — never by price. **No prompt training by default**: the router never emits models that train on prompts (Go blocks training endpoints by default; both FR2 free twins — `opencode/deepseek-v4.1-flash-free` and `opencode/muse-ember-1.1-free` — are documented as not trained on) and keeps the Antigravity data-use opt-out note. **Risk raises human oversight, not model tier.** No API key, no Python or Node — the skill is a folder of text and JSON files.
 
@@ -85,7 +85,7 @@ Then open a **new** Claude Code session and ask:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/demo.svg">
-  <img src="docs/assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); eval p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short; both print all five lines plus their automatic Free lane line." width="860">
+  <img src="docs/assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); eval p1 gives the badge to Claude (Opus 5.6 low) after an OpenCode attempt fell short; both print all five lines plus their automatic Free lane line." width="860">
 </picture>
 
 </div>
@@ -116,6 +116,8 @@ The decision principle, in one sentence:
 - **Rule OUT1 (answer block only):** reply with the answer lines in **one** code block and nothing before or after it — no advice, second recommendation, translation, summary or question.
 - **Stated limits:** say "my Antigravity quota is used up" (or Claude, or Go) and that arm leaves the comparison; a stated Go limit drops only paid `OpenCode` (zero-allowance `OpenCode Free` stays).
 - **Subagent / Orchestrator hints** (`· subagents: …`, `· Orchestrator: …`) are optional suffixes; Rule SUB4 bars them from affecting perf, ties, the badge or `Evidence:`.
+
+The [routing map](https://enzoo808.github.io/model-effort-router/#routing-map) shows the usual pick on every arm, and who holds the badge, for each task type and depth.
 
 Step-by-step detail, with every gate and rule — Step 0 to Step 7: **[docs/how-it-works.md](docs/how-it-works.md)** (or the [Pages version](https://enzoo808.github.io/model-effort-router/how-it-works.html)).
 
@@ -368,10 +370,10 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 | Model | Role |
 |---|---|
 | **Haiku 5.5** | The light-quota pick for small, shallow work (`D ≤ 1` reading and transform tasks) |
-| **Sonnet 5.6** | Daily work, the default start |
-| **Opus 5.6** | Flagship for hard agentic code |
+| **Sonnet 5.6** | Daily work (`D ≤ 1`), and `knowledge-work` / `long-context` at every depth |
+| **Opus 5.6** | Flagship: every other row from `D = 2` up, and the 1000+ files gate |
 | **Opus 4.8** | Legacy — kept only for the offensive-security gate (fast mode removed 30 Nov 2026) |
-| **Fable 5.2** | Frontier scale (1000+ files) and biology-adjacent R&D (`/fast` available) |
+| **Fable 5.2** | Biology-adjacent R&D, and the last escalation after an Opus `max` shortfall on `deep-reasoning` / `science` (`/fast` available) |
 | **Mythos 5.2** | Fable 5.2 with permissive safeguards — Life Sciences Verification Program only |
 
 **OpenCode Go arm** — the **26 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by data** (Rule VR1: share = `100 ÷ tasks_mo` at or below the 2% ceiling); the task counts below are from the 15 Dec 2026 HF snapshot plus 12 Dec Arena pages (Step 5 Preview proxy, Hy4 flash, DeepSeek 1214 p50 USD 0.15):
@@ -385,20 +387,20 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 | **Unrated** — never selected | Qwen3.8 Flash | Every row under that name is "Qwen3.8-Flash-Next", a different open-weights model; `n/p` |
 | **Dominated** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Rated and tracked; no row ever emits them |
 
-> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash and Muse Ember 1.1 write `D ≤ 1` `low` and `D ≥ 2` `max` (DeepSeek `high` is offered but never emitted). DeepSeek's cap is USD 100 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go and Zen's free twin (`DeepSeek V4.1 Flash 1214 Free`, zero allowance, 200k / 32k) both serve the **1214** build (console + `models.dev`, 17 Dec 2026): AA's `/models/deepseek-v4-1-flash` (`Max`, II 40.6 @ USD 0.86 AA list price, TB 4.1 53.0%, Omni v1.1 hall 64.2%), Vals TB 4.1 (44.95%) and official TB 4.1 (57.0%) use **1214**, while AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier and Arena Agent (`667 tasks/mo` at 15 Dec p50 USD 0.15) stay on **1017** fallback (nearest same-family measurement).
+> Effort is the variant OpenCode *actually offers for that model* (`low` / `high` / `max`, `xhigh`, or `default`), never a value it would reject. DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flash and Muse Ember 1.1 write `D ≤ 1` `low` and `D ≥ 2` `max` (DeepSeek `high` is offered but never emitted). DeepSeek's cap is USD 100 (Go's page also says to select **Global** under Settings → Privacy → Regions for DeepSeek; the default regions are Europe & United States). Go and Zen's free twin (`DeepSeek V4.1 Flash 1214 Free`, zero allowance, 200k / 32k) both serve the **1214** build (console + `models.dev`, 17 Dec 2026): AA's `/models/deepseek-v4-1-flash` (`Max`, II v5.1 37.7 @ USD 0.97, TB 4.1 53.0%, Omni v1.1 hall 64.2%), Vals TB 4.1 (44.95%) and official TB 4.1 (57.0%) use **1214**, while AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, ARC-AGI-2, Zapier and Arena Agent (`667 tasks/mo` at 15 Dec p50 USD 0.15) stay on **1017** fallback (nearest same-family measurement).
 
 ## Evidence you can check
 
 > **Evidence sets the direction and the equivalence band; the capability profile decides which evidence applies; efficiency breaks the ties capability leaves open. A leaderboard position on its own decides nothing.**
 
-- **Artificial Analysis — Intelligence Index v5.0.2** (24 Nov 2026; read 1 Dec 2026; refreshed 16–17 Dec 2026; USD/task in parentheses re-read 1 Dec — only Gemini 4 Argon moved). AA Intelligence Index v5 lives in its own column; every v4.3.2 II / TB / USD-per-task figure stays **frozen**; the two versions are never compared. MLCR-AA was re-read on the new scale for all three arms on 15 Dec 2026 (old-scale rows retired); AA-Briefcase / GDPval Elo drift and precision updates were applied.
-- **Vals — Terminal-Bench 4.0 / 4.1.** Vals' TB 4.0 rows share the version the TB column uses; its effort chart separates DeepSeek `max` from `high`. GLM-5.4 and MiniMax M4 TB 4.0 rows were added on 15 Dec 2026; TB 4.1 carries DeepSeek V4.1 Flash **1214** at 44.95% (read 17 Dec 2026).
-- **Official Terminal-Bench 4.1.** AA's data now carries TB 4.1 (same 66 tasks, updated verifiers, scores moved ≤ 3 points), but per-vendor agent harnesses differ per arm and Claude is listed at `max` only, so official 4.1 serves only as a within-arm sanity check — never a second measurement of a TB 4.0 row.
+- **Artificial Analysis — Intelligence Index v5.1** (read 22 Dec 2026). The badge, the Antigravity line and the pool are derived from this one-version image, with **Terminal-Bench 4.1** as the terminal anchor. It is a launch-day, single-source read for Sonnet 5.6 and Opus 5.6, so leads inside the 1.05 band stay provisional; rows AA does not publish are `n/p`. Every v4.3.2 II / USD-per-task figure stays **frozen** and the two versions are never compared.
+- **Vals — Terminal-Bench 4.0 / 4.1.** Vals' TB 4.0 rows are a side anchor (the main terminal anchor is AA's TB 4.1); its effort chart separates DeepSeek `max` from `high`. GLM-5.4 and MiniMax M4 TB 4.0 rows were added on 15 Dec 2026; TB 4.1 carries DeepSeek V4.1 Flash **1214** at 44.95% (read 17 Dec 2026).
+- **Official Terminal-Bench 4.1.** AA's data now carries TB 4.1 (same 66 tasks, updated verifiers, scores moved ≤ 3 points), but per-vendor agent harnesses differ per arm and Claude is listed at `max` only, so official 4.1 serves only as a within-arm sanity check — never a cross-arm anchor for the badge.
 - **ARC Prize — ARC-AGI-2.** Router-rung rows (read 15 Dec 2026) were wired into `deep-reasoning` CF1 where all three arms have a row; **out of the badge since iteration-70** until 5.6 rows publish; Arena Agent stays non-decisive because its signed, non-ratio score is excluded from performance.
-- **Zapier AutomationBench 1.5.3 (`pass^5`).** Captured 9 Dec 2026; the second `workflow-automation` anchor. Sonnet 5.5 `pass^5`: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).
+- **Zapier AutomationBench 1.5.3 (`pass^5`).** Captured 9 Dec 2026; **out of the badge since iteration-70** until 5.6 rows publish (formerly the second `workflow-automation` anchor). Legacy Sonnet 5.5 `pass^5`: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).
 - **Arena — Agent Arena, 12–15 Dec 2026** (HF dataset + Arena pages, cost p50): refreshes the informational `tasks/mo` column for all 26 rated models (including `Step 5` Preview proxy at USD 0.79 → 76 tasks/mo on promo USD 60, `Hy4 flash` at USD 0.03 → 3,333 tasks/mo, and `DeepSeek 1214` p50 USD 0.15 → 667 tasks/mo); no existing tier flipped, Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.
 - **Independent sources set the direction:** Artificial Analysis, DeepSWE v1.1 (with error margins), Agent Arena, Vals, FrontierSWE v2, ARC-AGI, Gray Swan. One vendor re-citing the same figure is one number, not two. **A direction needs two independent measurements that agree**; a single one decides only at `R = 3`. No interpolation between effort rungs; `n/p` is an answer; AA Elo intervals decide ties; the aggregate index only licenses the efficiency tie-break.
-- **Revision watch:** Go console and Zen's `DeepSeek V4.1 Flash 1214 Free` twin both serve the **1214** build (verified 17 Dec 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 and official TB 4.1 now use **1214** where published; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, MMMU-Pro, ARC-AGI-2, Zapier and Arena Agent keep **1017** fallbacks (`scripts/revision_watch.py` tracks missing 1214 anchors, networked, not in CI). Per-anchor revision tags are on the [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html).
+- **Revision watch:** Go console and Zen's `DeepSeek V4.1 Flash 1214 Free` twin both serve the **1214** build (verified 17 Dec 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 and official TB 4.1 now use **1214** where published; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, ARC-AGI-2, Zapier and Arena Agent keep **1017** fallbacks (`scripts/revision_watch.py` tracks missing 1214 anchors, networked, not in CI). Per-anchor revision tags are on the [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html).
 
 Raw numbers live in [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`skill/opencode-evidence.json`](skill/opencode-evidence.json) and [`skill/reference.md`](skill/reference.md); the [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html) lays out every capability row's compared models, VR1 perf/E and badge cells. They are audit data and are **never loaded to route**, which keeps the token cost of a routing call low.
 
@@ -418,6 +420,7 @@ python scripts/check_examples.py         # every worked example agrees with its 
 python scripts/check_readme_facts.py     # counts, pool size, iteration, tier tables and hero/social figures match the data
 python scripts/build_evidence_page.py --check  # docs/evidence.html matches opencode-evidence.json and the derive scripts
 python scripts/build_gallery_page.py --check   # docs/gallery.html matches evals/routing/evals.json
+python scripts/build_routing_map.py --check    # the routing map in docs/index.html matches the derive scripts
 python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or declared in the Turkish mirror (claude-ai/)
 ```
 
@@ -431,7 +434,7 @@ These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on ever
 
 - **The trigger eval is a proxy.** Run `evals/trigger/run_trigger.py` from a logged-in terminal for the real number.
 - **The biology gate is fixed at `high` effort.** Its classifiers may block research tasks; on the first flagged request Claude Code moves the session to Opus 5, later biology-flagged requests are refused.
-- **The 1000+ files gate uses the normal D rung capped at `high` (Rule E12).** It fixes Fable 5.2, with `high` at D=3 (`max` only under M1).
+- **The 1000+ files gate fixes the model, not the effort.** It selects Opus 5.6 at the task's own D rung: `high` at `D = 2`, `xhigh` at `D = 3` (`max` only under M1).
 - **Prices, caps and training terms are dated.** They are a snapshot and OpenCode Go can change them — corrections with a primary source are the most valuable contribution.
 - **The badge says which model is best, not which quota to spend.** Where the Antigravity or Claude line leads cleanly, the badge goes there even if your OpenCode quota is fuller; say a limit is reached and that arm leaves the comparison.
 - **Only `SKILL.md` is the source of truth** for routing; the `claude-ai/` fallback is a hand-synced derivative.
@@ -473,7 +476,7 @@ Six Claude models (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 
 <details>
 <summary><b>Does it recommend subagents or the Orchestrator?</b></summary>
 <br>
-Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.5 or Opus 5.5 (`D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) on `agentic-code`, `long-context` or `research-synthesis` with a read-only exploration phase, it appends `· subagents: Haiku 5.5 medium` and an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL`. When a task routes to `opusplan`, or whenever the Antigravity line names Gemini 4 Carbon or Neon without `— not recommended`, the Antigravity line appends `· Orchestrator: planner Neon high, executor Helium high` without changing the AG2 model or rung; Hydrogen and TG1 lines get none. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or `Evidence:`; Opus-plus-Sonnet fan-out (`SUB2`) remains parked until independent benchmarks exist.
+Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.6 or Opus 5.6 (`D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) on `agentic-code`, `long-context` or `research-synthesis` with a read-only exploration phase, it appends `· subagents: Haiku 5.5 medium` and an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL`. When a task routes to `opusplan`, or whenever the Antigravity line names Gemini 4 Carbon or Neon without `— not recommended`, the Antigravity line appends `· Orchestrator: planner Neon high, executor Helium high` without changing the AG2 model or rung; Hydrogen and TG1 lines get none. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or `Evidence:`; Opus-plus-Sonnet fan-out (`SUB2`) remains parked until independent benchmarks exist.
 </details>
 
 <details>
@@ -491,7 +494,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-69** (18 Dec 2026), and the AA Intelligence Index column is **v5.0.2** (24 Nov 2026, refreshed 17 Dec 2026); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-70** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

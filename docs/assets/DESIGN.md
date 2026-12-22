@@ -123,3 +123,10 @@ The evidence page adds no new colour pair: `1214` revision tags use green on
 `surface`, and the inline SVG bars use green on `surface`; all are covered by
 the pairs above (green on surface 6.81 / 4.77, amber on bg 9.72 / 4.87, green on
 bg 7.45 / 5.08, blue on surface 6.85 / 4.88, border on bg/surface as listed).
+
+The routing map (`#routing-map` on the landing page) adds no new colour pair
+either. The badge holder in each cell is a `badge_text` on `badge_bg` bar (7.49 /
+5.19) plus a "✓", so it never depends on colour alone; arm names use the arm
+colours on `bg` or `surface`, model text uses `text`, and the lead/tie label uses
+`muted`. The table scrolls inside its own focusable region with a sticky first
+column; the page itself never scrolls sideways.
