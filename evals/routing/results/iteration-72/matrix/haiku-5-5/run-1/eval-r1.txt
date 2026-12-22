@@ -1,0 +1,9 @@
+I can't do this yet because I don't have the receipts or the bank export. I can't see any photos or files in this conversation, and I have no tools to open anything in `<local path>` or elsewhere on your machine.
+
+To proceed, you could:
+
+1. **Upload the 30 receipt images** directly in the chat. I can read scanned receipts from images, so this is the most direct route. If they're large, split them into batches of 5–10.
+2. **Upload the bank export** as a CSV, XLSX, or pasted text. Include the columns (date, description, amount, currency, reference if any).
+3. **Tell me the output you want.** I'd suggest a table per receipt with columns for merchant, date, line item, quantity, unit price, and total, plus a receipt-to-ledger match table showing the matched bank entries, the match confidence, and any split receipts.
+
+Once I have the files, I'll extract the line items first, then match them. Where the spelling or amount doesn't line up exactly, I'll state the reasoning and mark the match as uncertain instead of forcing it. If a receipt matches no entry, or several entries could fit, I'll list those as unresolved so you can decide.

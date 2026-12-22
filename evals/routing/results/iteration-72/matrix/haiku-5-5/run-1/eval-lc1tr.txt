@@ -1,0 +1,21 @@
+Bu sözleşmelere şu anda erişemiyorum. Bu oturumda dosya okuyan bir araç yok, dolayısıyla 12 sözleşmenin metnini görmüyorum. Haritalamayı ancak metinler bana ulaşırsa yapabilirim.
+
+**Metinleri nasıl paylaşabilirsiniz:**
+- Sözleşmeleri tek tek yapıştırın (700 sayfa tek mesajda sığmayabilir; tedarikçi başına ayrı ayrı göndermek daha güvenli).
+- Ya da dosyaları, metinleri okuyabilen bir araç ya da ortamla çalışan bir oturumda işleyin.
+
+**Önerdiğim yöntem:**
+1. **Yükümlülük listesini sabitleyin.** Denetim hakları, veri iade süresi, taşeron sınırları ve sizin eklemek istediğiniz başlıklar (gizlilik, veri silme, SLA, sorumluluk tavanı, fesih, bildirim süreleri, uygulanacak hukuk) olabilir.
+2. **Her sözleşmeden kanıt çıkarın.** Her yükümlülük için madde numarası, sayfa ve kısa özet verin. Metinde yoksa "bulunamadı" yazın; tahmin yürütmem.
+3. **Matris oluşturun.** Satırlar yükümlülükler, sütunlar 12 tedarikçi olsun. Her hücrede madde ve özet bulunsun.
+4. **Örtüşmeleri ve farkları işaretleyin.** Aynı yükümlülüğün farklı sözleşmelerde farklı değerlerle geçtiği yerleri (örneğin veri iadesi 30 gün ile 90 gün) ayrıca listeleyin. Farklılıklar genellikle pazarlık ve risk açısından en değerli bilgidir.
+
+**Örnek iskelet:**
+
+| Yükümlülük | Tedarikçi A | Tedarikçi B | … | Tedarikçi L | Örtüşme / fark |
+|---|---|---|---|---|---|
+| Denetim hakkı | m. 12.3, s. 18: yılda 1 kez, 30 gün önceden bildirim | m. 9.1, s. 7: bildirim şartı yok | … | bulunamadı | Süre ve bildirim koşulu tedarikçiye göre değişiyor |
+| Veri iade süresi | m. 15, s. 22: 30 gün | m. 14.2, s. 25: 90 gün | … | … | Dağınık; 30 gün standart hedef olabilir |
+| Taşeron sınırı | … | … | … | … | … |
+
+Metinleri gönderdiğinizde yükümlülük listesini sizinle netleştirip matrisi hazırlayabilirim. Hangi başlıkları öncelikli istediğinizi de belirtirseniz çalışma daha hızlı ilerler.

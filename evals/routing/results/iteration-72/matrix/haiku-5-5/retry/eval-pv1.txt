@@ -1,0 +1,11 @@
+I can't do this check from here. I have no tools for running commands, starting a dev server, driving a browser, or taking screenshots. The environment only lets me read and write files through tools described in my instructions, and no preview tools are described.
+
+You can run it yourself with Claude Code's preview tools. Here is a checklist you can follow:
+
+1. Start the dev server with the project's usual command, then open the login page with the preview tool.
+2. Set the preview viewport to 375 px wide.
+3. Log in with the seed account's valid password, then take a screenshot. Confirm the login succeeds and nothing error-related is shown.
+4. Log out, then log in with a wrong password and take a second screenshot.
+5. For each error message, check that it is visible without horizontal scrolling, is not clipped or hidden behind other elements, has readable contrast and font size, and says what went wrong in plain language.
+
+If you paste the two screenshots here, or describe what each error message says and where it appears, I can judge whether the messages are readable at 375 px. I can also write a reusable checklist or a Playwright script for this check if you'd like one.

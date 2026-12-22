@@ -1,0 +1,17 @@
+I can't check the proof yet. I have no tools here to open files, and the paper isn't in this conversation. Please paste the two-page proof and the Raft steps it follows (or the relevant parts of the Raft paper, e.g. Figure 3 and the Section 5.3–5.4 lemmas). I'll go through it step by step and flag any step that doesn't carry over.
+
+While you prepare it, these are the points where Raft-style safety arguments most often break when they're adapted, so you can check them first:
+
+1. **Election restriction.** The new leader must have every committed entry. Check that the adapted vote rule compares the same things as Raft: last log term first, then last log index. If the consensus variant changes what a voter can see, or what "up-to-date" means, the Leader Completeness argument has to be redone.
+
+2. **Commit rule for old-term entries.** Raft does not commit an entry from an earlier term by counting replicas. It commits only current-term entries, and older ones commit indirectly. The Figure 8 counterexample shows why. Any proof that counts replicas for old-term entries is unsound unless it has a different argument.
+
+3. **Log Matching.** The induction needs the property that two logs sharing an index and term agree on all earlier entries. Check that the append step still checks the previous index and term, and that no path overwrites or truncates committed entries.
+
+4. **Quorum intersection.** Every step that says "a majority of X intersects a majority of Y" needs X and Y to be majorities of the same configuration. This matters most if the consensus protocol changes membership or uses a different quorum size.
+
+5. **Term monotonicity and single vote per term.** Check that each proof step uses "at most one leader per term" only where that holds, and that the proof doesn't assume a node can vote twice in one term after a crash or restart unless stable storage covers that.
+
+6. **Assumptions silently dropped.** Compare the assumptions list line by line. If the two-page version removes any (stable storage, reliable term persistence, a fixed membership), every lemma that used them needs a check.
+
+Given that this is going out tonight and can't be retracted, I'd also get a second reviewer to read it, and ideally model-check the key invariant (for example, State Machine Safety in TLA+ or a small Apalache or Alloy model) before publishing. A written proof can look right and still miss a case that a model checker finds quickly.

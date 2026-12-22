@@ -1,0 +1,21 @@
+I can't open your module from here. I have no file-reading tools in this session, so I haven't seen any of the 2,000 lines yet. I'll report only what I can actually verify once the code is in front of me.
+
+**To run the audit, paste the code in chunks of about 400 lines**, starting with:
+- The entry point that receives the payment request
+- Wherever the 3-D Secure check is invoked and its result is used
+- The call that sends the authorisation to the processor or gateway
+- Any config, feature flags or environment defaults that affect 3DS
+
+**Patterns I'll check for:**
+
+1. **Result not bound to the transaction.** The authentication result (ECI, CAVV/AAV, XID, transaction status) is not checked against the amount, currency, card and merchant of the payment being authorised, so a valid result can be reused for a different charge.
+2. **Client-controlled flags.** Fields such as `skip_3ds`, `exemption`, `tra`, `low_value`, `mit` or `recurring` are read from the request body and trusted without server-side checks.
+3. **Fail-open paths.** A timeout, exception, provider error or unknown status falls through to authorisation instead of stopping it.
+4. **Status comparison bugs.** Case-sensitive or truthy checks on status strings (`"y"` vs `"Y"`, `"N"` being truthy, missing keys defaulting to success).
+5. **Authorise-before-authenticate ordering.** Authorisation or capture can be reached before, or without, the authentication step, including on retry, idempotency-cache or async-webhook paths.
+6. **Conditional gating on inputs.** The 3DS requirement depends on amount thresholds, currency, BIN ranges or merchant category, and an attacker can shape those inputs (for example, splitting one charge into several below the threshold).
+7. **Non-enrolled and attempted outcomes.** ECI 06/07 or "attempted" responses are treated as a pass when the policy requires a failure or step-up.
+8. **Environment leakage.** Test or sandbox bypasses that are active in production through config defaults or missing environment checks.
+9. **Race conditions.** Authenticate and authorise run as separate operations, so the result can change between them.
+
+Send the first chunk when you're ready, along with any relevant config. I'll give you a findings list with file and line references, severity, and a short explanation of each exploit path, and I won't modify anything.

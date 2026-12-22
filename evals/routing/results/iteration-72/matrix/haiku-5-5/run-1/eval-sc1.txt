@@ -1,0 +1,61 @@
+I can't open or edit files in this session, so I can't change your pipeline directly. If you paste the relevant module (or tell me its language, input format, and where the gap values come from), I can write the integration against your actual code. Below is a method and a drop-in module you can adapt.
+
+## Before building it
+
+- **Check whether your gaps already include SOC.** If they come from a PBE run that already had SOC on, no correction is needed. If they're PBE without SOC, you need the shift below.
+- **Treat the result as a bridge, not a validated correction.** A PBE-based SOC shift is only as good as the reference calculations behind it. For this mix there is no benchmark to check against, so validate with held-out compositions and, if possible, a hybrid or GW point for a few cells.
+- **Expect the shift to be large and halide-dependent.** SOC mainly splits the Pb 6p conduction band, so it lowers the gap most for iodides and least for chlorides. The mixed-halide shift is not a simple average of the endmembers, which is why the model below includes pairwise bilinear terms.
+
+## First-principles recipe (one set of runs per composition)
+
+1. Relax the structure without SOC (PBE).
+2. At the **same geometry, same k-mesh, same functional**, run one SCF without SOC and one with SOC (VASP: `LSORBIT = .TRUE.`, with `MAGMOM`, `ISPIN = 1`; QE: `lspinorb = .true.`, noncollinear).
+3. Record `dE = Eg(SOC) − Eg(no SOC)` on that mesh. The band edges may sit at different k-points with SOC, so take the minimum over the grid for both.
+4. Use ordered supercells at x ≈ 0.25, 0.5, 0.75 for each mixed pair, plus the pure endmembers. Record the cell ordering, since different arrangements of the same composition can differ slightly.
+
+## Drop-in module
+
+```python
+import numpy as np
+
+PAIRS = [("Cl", "Br"), ("Cl", "I"), ("Br", "I")]
+
+def soc_features(x):
+    """x: dict of halide fractions, e.g. {'I': 0.5, 'Br': 0.5} (sums to 1)."""
+    lin = [x.get("Cl", 0.0), x.get("Br", 0.0), x.get("I", 0.0)]
+    bil = [x.get(a, 0.0) * x.get(b, 0.0) for a, b in PAIRS]
+    return np.array(lin + bil, dtype=float)
+
+def fit_soc_correction(records):
+    """
+    records: iterable of {'x': {halide: fraction}, 'dE': Eg_SOC - Eg_noSOC in eV}
+    Model: dE(x) = sum_h a_h x_h + sum_pairs b_ij x_i x_j  (6 parameters)
+    Returns (coef, rms_eV).
+    """
+    records = list(records)
+    if len(records) < 6:
+        raise ValueError(f"need >= 6 SOC pairs, got {len(records)}")
+    X = np.array([soc_features(r["x"]) for r in records])
+    y = np.array([r["dE"] for r in records], dtype=float)
+    coef, _, rank, _ = np.linalg.lstsq(X, y, rcond=None)
+    if rank < 6:
+        raise ValueError("design matrix rank-deficient: add compositions that break the symmetry")
+    rms = float(np.sqrt(np.mean((X @ coef - y) ** 2)))
+    return coef, rms
+
+def soc_shift(coef, x):
+    return float(soc_features(x) @ coef)
+
+def apply_soc(eg_no_soc, x, coef):
+    """Estimated SOC-inclusive gap from a no-SOC gap at composition x."""
+    return eg_no_soc + soc_shift(coef, x)
+```
+
+## Validation before you trust it
+
+- **Leave-one-out error:** refit with each point removed and predict it. Report the spread alongside the mean.
+- **Endmember check:** the fit at pure compositions must reproduce the endmember SOC shifts exactly (they're in the data).
+- **Interpolation check:** hold out one mixed composition and compare the prediction to its own SOC calculation.
+- **Report the uncertainty** from the fit residuals in every corrected gap, so downstream users don't read the correction as exact.
+
+If you send the module and a sample of your input data, I can wire `fit_soc_correction` and `apply_soc` into the pipeline and add the validation.

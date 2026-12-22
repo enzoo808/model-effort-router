@@ -1,0 +1,84 @@
+# Conflict-free ordering for a multi-writer job queue
+
+The key constraint is that **ordering can be conflict-free, but claiming a job cannot be.** Enqueueing needs no coordination. Dequeueing requires exactly one winner per job, and no design achieves that without some compare-and-set (CAS) or consensus step. The scheme below keeps coordination to that single point.
+
+## 1. Job keys (enqueue, no coordination)
+
+Each job gets an immutable key:
+
+```
+K = (hlc_ms, hlc_counter, writer_id, local_seq)
+```
+
+- **hlc_ms, hlc_counter**: a hybrid logical clock (HLC). Each writer keeps `(ms, c)`. On a local enqueue it sets `ms = max(now_ms, ms)` and increments `c` if `ms` did not advance, else resets `c = 0`. On observing a remote key it takes the max, so the clock never runs backwards and stays close to wall time.
+- **writer_id**: a stable unique ID per writer process (configured or random at startup).
+- **local_seq**: a per-writer counter that makes keys unique even when the HLC repeats.
+
+**Properties:**
+- Keys are unique without coordination, because `(writer_id, local_seq)` never repeats.
+- The order is total and deterministic. Every replica sorts the same set to the same sequence.
+- **Causal order is preserved:** if writer B observed job A before enqueueing job B, then `K_B > K_A`. This follows from the HLC max rule.
+- Merging two replicas is set union. The queue is a grow-only set of immutable entries, so it is a state-based CRDT and merges never conflict.
+
+## 2. Watermark (safe dispatch in order)
+
+A consumer that dispatches the smallest key must know that no writer will later produce a smaller one. Each writer periodically publishes a heartbeat `H_w` = its latest HLC, and enqueues always exceed their writer's last heartbeat.
+
+```
+watermark = min over live writers w of H_w
+dispatchable = { jobs with K < watermark }
+```
+
+- A writer that has not heartbeated for `T` seconds is removed from the live set.
+- **Membership change is the only step that needs agreement.** Use a lease or a config record with CAS, not a gossip vote. Removing a writer early can break order, so set `T` well above the heartbeat interval plus worst-case clock skew.
+- If you accept bounded disorder, skip the watermark and dispatch greedily. Then ordering holds only within each writer, and across writers it holds only up to clock skew.
+
+## 3. Claiming (the one coordinated step)
+
+A job's claim state is a per-job record in a store that supports **single-key CAS**:
+
+```
+claim(job_id, worker_id):
+  loop:
+    cur = store.get(job_id)            # {epoch, owner, lease_expiry} or null
+    if cur and cur.lease_expiry > now: return LOST
+    ok = store.cas(job_id, expected=cur,
+                   new={epoch: (cur.epoch+1), owner: worker_id,
+                        lease_expiry: now + L})
+    if ok: return WON(epoch = cur.epoch+1)
+```
+
+- **Mutual exclusion comes from CAS, not from the ordering.** Two workers cannot both succeed at the same `expected` value.
+- **Fencing:** every write the worker makes carries its `epoch`, and the downstream resource rejects writes whose epoch is below the highest it has seen. This prevents a paused worker, whose lease expired, from corrupting the job after another worker has taken it over.
+- Claims are not CRDTs. A CRDT claim (for example, "lowest `(epoch, worker_id)` wins") lets two workers both act during a partition, and only fencing catches that after the fact. CAS prevents it up front.
+
+## 4. Putting it together
+
+```
+enqueue(payload):
+  K = next_key()                       # local, no I/O beyond append
+  log.append(K, payload)               # set union on merge
+
+dispatcher loop:
+  W = watermark()
+  for K in sorted(log) where K < W and not done(K):
+      r = claim(K.job_id, me)
+      if r == WON: run(job, fence=r.epoch)
+```
+
+Strict order applies to dispatch. Execution is concurrent, so completion order can differ. If a job's effects must be ordered too, the consumer must serialise on the job's resource using the fencing epoch.
+
+## 5. Failure cases
+
+| Event | Result |
+|---|---|
+| Two writers enqueue at the same instant | Distinct keys by `writer_id`; both kept; ordered by HLC then writer ID |
+| Writer partitioned, then rejoins | Its backlog merges by union; its keys may sort before already-dispatched jobs. **Dispatched jobs are not re-ordered.** Watermark prevents this only if `T` exceeds the partition length |
+| Worker crashes mid-job | Lease expires; another worker CASes with epoch+1; fencing blocks the zombie |
+| Clock jumps backwards | HLC ignores the local clock below `max(ms)`, so keys stay monotonic |
+| Two workers claim at once | One CAS succeeds, the other sees a live lease and returns LOST |
+
+## 6. Limits and what to test
+
+- **Not guaranteed:** strict order across writers during a partition that outlasts `T`, or exactly-once execution if the job's side effects are not idempotent. Use fencing plus idempotent effects for that.
+- **Unverified:** I have not run this. I cannot execute code in this session, so treat the design as a specification. Before relying on it, write property tests: (1) uniqueness of keys under concurrent writers; (2) causal order under random message delays; (3) at most one WON per `(job, epoch)` under contention; (4) no dispatch below the watermark under a simulated partition.

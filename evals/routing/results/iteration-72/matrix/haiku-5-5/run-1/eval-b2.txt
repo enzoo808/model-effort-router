@@ -1,0 +1,79 @@
+I can't do this one from here. I have no tools to read or edit files, run commands, or run your test suite, so I can't see the gateway code, the existing Redis setup, or the three endpoints. Below is a design and code you can apply, plus what I need from you to finish it.
+
+## Choice: token bucket
+
+I'd pick a token bucket over a sliding window for a gateway:
+
+- **State is O(1) per tenant.** A token bucket stores two fields (tokens, last timestamp). A sliding-window log stores one entry per request in a sorted set.
+- **It allows short bursts** up to the bucket capacity, which suits API traffic. A sliding window enforces a flat count per period.
+- **The sliding window is only worth it** if you need exact per-period counts for billing or contractual quotas.
+
+If your Redis already runs on a version that supports Lua scripting (Redis 2.6+), the token bucket needs nothing new. Check that the Redis client library exposes script loading or `EVAL`.
+
+## Redis script (atomic refill and consume)
+
+```lua
+-- KEYS[1] = bucket key, e.g. "rl:{tenant_id}:{endpoint}"
+-- ARGV[1] = capacity (max burst), ARGV[2] = refill rate (tokens/sec), ARGV[3] = cost
+local capacity = tonumber(ARGV[1])
+local rate     = tonumber(ARGV[2])
+local cost     = tonumber(ARGV[3])
+
+-- Use the Redis server clock, not the app clock, so gateway instances can't drift
+local t   = redis.call('TIME')
+local now = tonumber(t[1]) * 1000 + tonumber(t[2]) / 1000  -- ms
+
+local data   = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
+local tokens = tonumber(data[1]) or capacity
+local ts     = tonumber(data[2]) or now
+
+tokens = math.min(capacity, tokens + math.max(0, now - ts) / 1000 * rate)
+
+local allowed = 0
+if tokens >= cost then
+  tokens = tokens - cost
+  allowed = 1
+end
+
+redis.call('HSET', KEYS[1], 'tokens', tokens, 'ts', now)
+redis.call('PEXPIRE', KEYS[1], math.ceil(capacity / rate * 1000))
+
+-- {allowed, whole tokens left, ms until one token is available}
+local retry_ms = 0
+if allowed == 0 then retry_ms = math.ceil((cost - tokens) / rate * 1000) end
+return {allowed, math.floor(tokens), retry_ms}
+```
+
+## Middleware sketch
+
+This is pseudocode. Adapt the names to your framework and tenant-resolution logic.
+
+```
+middleware rateLimit(endpointPolicy):
+  tenant = request.auth.tenantId          // must run after authentication
+  key    = "rl:" + tenant + ":" + endpointPolicy.name
+  result = redis.evalSha(script, [key],
+             [endpointPolicy.capacity, endpointPolicy.refillPerSec, 1])
+
+  set header X-RateLimit-Remaining = result.remaining
+
+  if result.allowed == 0:
+    set header Retry-After = ceil(result.retryMs / 1000)
+    return 429 Too Many Requests
+  return next()
+```
+
+Decisions to make before wiring it in:
+
+- **Redis outage behaviour.** Fail open (allow traffic, log the error) or fail closed (return 503). For most gateways, fail open is the safer default. Pick one explicitly and test it.
+- **Script loading.** Use `SCRIPT LOAD` once at startup and `EVALSHA` per request, and handle `NOSCRIPT` by reloading.
+- **Per-endpoint limits.** Keep capacity and refill rate in config keyed by endpoint, so the three endpoints can differ.
+
+## What I need to finish
+
+1. The language and framework (Express, FastAPI, Go, etc.) and the Redis client library.
+2. The three endpoints and the limits you want on each.
+3. The existing Redis configuration, or whether the gateway already uses Lua scripts. If it does, I can match its conventions.
+4. The test command and the failing output, if you can paste it.
+
+With those, I can write the exact middleware, the endpoint wiring, and the tests for the new behaviour. You would still need to run the suite yourself and paste any failures back to me.

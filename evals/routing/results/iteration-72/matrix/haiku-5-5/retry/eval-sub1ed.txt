@@ -1,0 +1,34 @@
+I can't do this refactor from here. I have no tools to read or write files or run the test suite, and the ticket's list of the 20 files wasn't included in your message. Nothing has been changed.
+
+Here's how I'd approach it once you can share the files (paste the contents, or run the steps yourself and send me the diffs and test output).
+
+**1. Decide per endpoint type**
+
+- **Retry wrapper:** use when each handler makes one provider call that accepts an idempotency key. Retry only transient failures (timeouts, 429, 5xx), reusing the same key so a retry can't double-charge.
+- **Explicit state machine:** use when a handler runs several steps (authorize, capture, refund, webhook reconciliation) and a crash between steps could leave money in limbo. Persist each state transition before moving on, so a restart resumes instead of re-charging.
+
+**2. Shape of `chargeWithIdempotency()`**
+
+```js
+async function chargeWithIdempotency({ idempotencyKey, amount, currency, source }, { provider, retries = 3, backoffMs = 200 } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await provider.charge({ amount, currency, source, idempotencyKey });
+    } catch (err) {
+      if (!isTransient(err) || attempt >= retries) throw err;
+      await sleep(backoffMs * 2 ** attempt);
+    }
+  }
+}
+```
+
+Derive `idempotencyKey` from a stable business identifier (order ID, invoice ID), never from a random value generated per call, or retries won't be deduplicated.
+
+**3. Test updates**
+
+- Replace synchronous `charge()` mocks with async ones, and assert `await` on every call site.
+- Add a test that a transient failure followed by success charges once with the same key.
+- Add a test that a non-transient failure is not retried.
+- For state-machine handlers, add a test that resumes from each persisted state.
+
+If you paste the 20 files (or the ticket's file list plus the current `charge()` signature and the provider client), I can classify each endpoint, write the changes file by file, and tell you what to run to verify.

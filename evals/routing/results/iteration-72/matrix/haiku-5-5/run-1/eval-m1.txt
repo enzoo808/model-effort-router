@@ -1,0 +1,68 @@
+I can't set this up directly. I have no access to your n8n instance, Jira, Slack or Google Sheets, and I can't create files here. Below is a build plan you can implement in n8n, with the one non-trivial piece, the rota logic, written out.
+
+## Assumptions to confirm
+
+- **Rota sheet** (Google Sheets) has columns: `order`, `name`, `active`, `slack_id`, `jira_account_id`. Rows are read in `order`.
+- **Acknowledgment** means the engineer posts a reply in the Slack thread or adds a reaction to the root message. Replies from anyone else don't count.
+- **Slack channel** for the thread is `#incidents` (or whichever you use).
+- **Credentials** for Jira Cloud, Slack and Google Sheets are already configured in n8n.
+
+## Node chain
+
+1. **Jira Trigger**: event `Issue created`, for your project.
+2. **IF**: `{{ $json.issue.fields.labels.includes('urgent') }}`. Only the true branch continues.
+3. **Google Sheets (Read rows)**: read the rota sheet.
+4. **Slack (Post message)**: open the thread on the root message, e.g. "🚨 *{{ issue key }}* urgent: {{ summary }}. On-call is being paged." Store the returned `ts` as the thread ID.
+5. **Code (Pick next engineer)**: see below. It sets the current engineer and advances the index.
+6. **Jira (Update issue)**: set assignee to `jiraAccountId`.
+7. **Slack (Post message)** in the thread: "<@slackId> you're on call for this. Reply or react to acknowledge within 30 minutes."
+8. **Wait**: 30 minutes.
+9. **Slack (Get thread replies)**: fetch replies after the root `ts`.
+10. **Code (Check ack)**: true if any reply or reaction is from the current engineer's `slackId`.
+11. **IF (Acknowledged?)**:
+    - **Yes** → go to step 14.
+    - **No** → **IF (Rota exhausted?)** `{{ $json.index >= $json.rotaLength }}`:
+        - **No** → post "Escalating to the next engineer" in the thread and loop back to step 5. The Wait node keeps the item's data across the loop.
+        - **Yes** → post "Rota exhausted, no acknowledgment" in the thread, then go to step 14 with owner `unassigned`.
+14. **Jira (Add comment + update)**: comment "Owner: {{ engineer or 'none (rota exhausted)' }}, acknowledged at {{ time }}", and set assignee to the owner if there is one.
+
+## Pick-next-engineer logic (Code node)
+
+```javascript
+const rota = $('Read rota').all()
+  .map(i => i.json)
+  .filter(r => r.active === true || String(r.active).toUpperCase() === 'TRUE')
+  .sort((a, b) => Number(a.order) - Number(b.order));
+
+const state = $input.first().json;
+const i = state.index ?? 0;
+
+if (i >= rota.length) {
+  return [{ json: { ...state, exhausted: true, rotaLength: rota.length } }];
+}
+
+const eng = rota[i];
+return [{
+  json: {
+    ...state,
+    index: i + 1,
+    rotaLength: rota.length,
+    engineer: eng.name,
+    slackId: eng.slack_id,
+    jiraAccountId: eng.jira_account_id,
+    exhausted: false
+  }
+}];
+```
+
+Be sure the first pass through starts with `index` at 0 (for example, by setting it in a Set node before step 5).
+
+## Things to handle
+
+- **Empty or inactive rota**: check that the rota has at least one active row before step 4. If not, post an alert and stop.
+- **Ticket already assigned**: decide whether the rota overrides an existing assignee. The plan above overrides it.
+- **Wait node durability**: waits survive n8n restarts, but check that your instance has enough executions retained to inspect loops.
+- **Duplicate triggers**: if a ticket is relabelled to `urgent` later, it won't fire on creation. Add an `Issue updated` trigger if you need that.
+- **Retry on API failures**: enable retry on the Slack and Jira nodes so one transient error doesn't stall the escalation.
+
+If you tell me your rota sheet's actual columns, your Slack channel and whether you're on n8n Cloud or self-hosted, I can adjust the Code nodes and give you an exact node-by-node configuration.

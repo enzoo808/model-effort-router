@@ -1,0 +1,61 @@
+I don't have your template or the ticket, so the file below uses a standard SKILL.md layout with three steps I've assumed. Send me the template and the ticket and I'll reshape it to match exactly.
+
+````markdown
+---
+name: pr-audit
+description: >-
+  Audits a pull request for correctness, tests, security and maintainability,
+  then reports findings ranked by severity. Use when the user asks to review,
+  audit or check a PR, or runs /pr-audit.
+---
+
+# Pull Request Audit
+
+Audit one pull request and report findings. Do not modify the code, push
+commits or post comments unless the user asks for that separately.
+
+## Step 1 — Collect the change
+
+1. Identify the PR: use the number or URL the user gives. If none is given, ask for it.
+2. Fetch the metadata (title, description, base and head branches, linked ticket)
+   and the full diff.
+3. Record the scope: number of files changed, lines added and removed, and any
+   files outside the stated purpose of the PR.
+4. If the diff is larger than about 100 files, say so and audit the highest-risk
+   files first (auth, data access, configuration, migrations, public interfaces).
+
+## Step 2 — Check the change
+
+Review each changed file against this checklist. Record only findings you can
+point to in the diff, with file and line.
+
+- **Correctness:** logic errors, off-by-one errors, unhandled null or empty
+  inputs, wrong error handling, behaviour that differs from the PR description.
+- **Tests:** new behaviour has tests; changed behaviour has updated tests; tests
+  assert the outcome rather than only running the code.
+- **Security:** unvalidated input, secrets or credentials in code or config,
+  injection risks (SQL, shell, HTML), missing authorisation checks, unsafe
+  deserialisation.
+- **Compatibility:** breaking changes to public APIs, schemas or config keys
+  without a migration path.
+- **Maintainability:** duplicated logic, unclear names, dead code, missing
+  comments where the logic is not obvious.
+
+Do not report style preferences the project's linter already enforces.
+
+## Step 3 — Report
+
+Write the report in this order:
+
+1. **Summary:** one or two sentences stating whether the PR is ready to merge,
+   with the main reason.
+2. **Findings:** a list grouped by severity.
+   - **Blocker:** must be fixed before merge (security issue, data loss, broken behaviour).
+   - **Major:** should be fixed before merge (missing tests for new logic, likely bug).
+   - **Minor:** optional improvement.
+   Each finding gives the file and line, what is wrong, and why it matters.
+3. **Not checked:** anything you could not review (for example, generated files
+   or binary assets) and why.
+
+If there are no findings, say so explicitly and list what was checked.
+````

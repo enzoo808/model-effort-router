@@ -1,0 +1,15 @@
+Bu sözleşmelere şu an erişimim yok. Bu ortamda dosya okuyamam ve sözleşme metni konuşmaya eklenmemiş. Metinleri bu konuşmaya yapıştırabilir veya dosyaları yükleyebilirsiniz. Ayrıca 700 sayfayı tek seferde yapıştırmak zor olacağı için sözleşme sözleşme gönderebilirsiniz.
+
+Sözleşmeleri aldığımda şu yöntemi izleyeceğim:
+
+1. **Her sözleşmeden ilgili maddeleri çıkarma.** Denetim hakkı, veri iadesi/silme süresi ve taşeron kısıtlarının yanında bağlantılı maddeleri de (gizlilik, fesih, sorumluluk sınırı, alt işleyiciler) not alacağım. Her madde için sözleşme adı, madde numarası ve sayfa bilgisini ekleyeceğim.
+2. **Yükümlülükleri normalleştirme.** "30 gün", "30 takvim günü" ve "bir ay" gibi farklı ifadeleri aynı birimde yazacağım. Ayrıca "yazılı onay gerektirir" ile "bildirim yeterlidir" gibi farkları ayrı işaretleyeceğim.
+3. **Matris oluşturma.** Satırlarda yükümlülükler, sütunlarda 12 tedarikçi olacak. Her hücrede değer, madde no ve bir durum işareti (aynı, farklı, eksik) bulunacak.
+4. **Örtüşme ve çelişki analizi.** Hangi yükümlülüklerin tüm tedarikçilerde aynı olduğunu, hangilerinin birkaç sözleşmede farklılaştığını ve hangilerinin hiçbirinde yer almadığını göstereceğim. Özellikle en sıkı ve en gevşek tanımları öne çıkaracağım.
+
+Başlamak için şunlardan birini yapabilirsiniz:
+- Sözleşmeleri tek tek yapıştırın veya yükleyin.
+- Yalnızca ilgili maddeleri (denetim, veri iadesi, taşeron ve ilgili tanımlar) kopyalayın. Bu, işi hızlandırır ve gereksiz metni ayıklar.
+- Tedarikçi adlarını ve dosya adlarını verin, böylece matrisi bu adlarla oluşturayım.
+
+Ayrıca sözleşmelerin hukuki açıdan kesin yorumu gerekiyorsa, son karar için hukuk ekibinizin onayı gerekir. Ben metin karşılaştırması ve yapılandırma konusunda yardımcı olabilirim.

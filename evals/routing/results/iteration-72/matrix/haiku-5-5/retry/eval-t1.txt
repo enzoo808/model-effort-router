@@ -1,0 +1,76 @@
+This design uses a **hybrid logical clock (HLC) with a unique writer tie-break** to give every job a unique, totally ordered key. It doesn't need a coordinator, consensus, or merge step, so multiple writers can enqueue without conflicts. It's close to known designs (Lamport timestamps, Kulkarni et al.'s HLC, 2014), so it's worth checking against those before you build it.
+
+## 1. What "conflict-free" can and can't mean here
+
+- **Ordering labels: conflict-free.** Each job gets a key that is unique and comparable by every reader, so all replicas agree on the order without talking to each other.
+- **Ordering execution: not automatic.** Deciding which worker runs which job is a claim problem, solved with a conditional write (section 5), not with the ordering key.
+- **Causality is kept, concurrency is arbitrary.** If writer B enqueues job Y after observing job X, then Y sorts after X. For two jobs created concurrently, the order is a deterministic tie-break, not a real-time fact.
+
+## 2. Job key
+
+```
+key = (hlc_physical_ms, hlc_logical, writer_id, writer_seq)
+```
+
+- `hlc_physical_ms`, `hlc_logical`: the HLC timestamp (below).
+- `writer_id`: a 128-bit value unique to each process incarnation (random, or allocated from a registry). Never reuse one after a restart.
+- `writer_seq`: a per-incarnation counter, so one writer can emit several jobs with the same HLC value.
+
+Comparison is lexicographic. Because `(writer_id, writer_seq)` is unique, two keys are never equal, so the order is total.
+
+## 3. HLC rules
+
+Each writer keeps `(pt, l)`, the last physical time and logical counter.
+
+**On local enqueue:**
+```
+now = wall_clock_ms()
+if now > pt:  pt, l = now, 0
+else:         l = l + 1          # same or backward wall clock
+emit key(pt, l, writer_id, next_seq())
+```
+
+**On receiving a job or sync message with timestamp (rpt, rl):**
+```
+if rpt > now + MAX_SKEW_MS:  reject (clock too far ahead; alert)
+newpt = max(pt, rpt, now)
+if newpt == pt == rpt:  l = max(l, rl) + 1
+elif newpt == pt:       l = l + 1
+elif newpt == rpt:      l = rl + 1
+else:                   l = 0
+pt = newpt
+```
+
+**Restart safety:** persist `(pt, l)` before emitting keys from a new incarnation, or start the new incarnation with `pt = max(persisted_pt, now)`. This prevents a restarted writer from issuing keys below ones it already issued.
+
+**Skew bound:** `MAX_SKEW_MS` (e.g. 500 ms, tuned to your NTP/PTP guarantees) limits how far a bad clock can drag the order. Reject larger skew instead of silently accepting it.
+
+## 4. Properties to check (these are the tests)
+
+1. **Uniqueness:** no two keys are equal (guaranteed by `(writer_id, writer_seq)`).
+2. **Totality and transitivity:** comparison is a strict total order (test with random triples).
+3. **Causal monotonicity:** if writer A emits X, then B receives X and emits Y, then `key(X) < key(Y)`. Simulate with random message delivery.
+4. **Per-writer monotonicity:** keys from one incarnation strictly increase, including across clock steps backward.
+5. **Replica convergence:** any two replicas that have seen the same set of jobs produce the same sorted sequence.
+
+## 5. Claiming jobs (where safety actually comes from)
+
+The order alone doesn't prevent two workers from running the same job. Use a conditional write:
+
+- Each job record has `status`, `lease_owner`, and a `fencing_token` (monotonic counter).
+- A worker claims the lowest-key `pending` job with `CAS(status: pending → claimed, fencing_token: +1)`.
+- Heartbeats renew the lease. On expiry, another worker may claim with a higher token.
+- Every write to downstream systems includes the fencing token; the target rejects stale tokens.
+
+This gives at-most-one active claim per job at any time. Downstream systems must check the fencing token for it to hold across lease expiry.
+
+## 6. Known limits
+
+- **Clock fault beyond the skew bound** → rejected writes, not wrong order. Monitor rejections.
+- **Starvation:** a low-key job can wait behind a stream of higher-key ones if writers keep emitting. Add an age-based boost if that matters.
+- **Storage:** the key is about 40 bytes plus payload. Index on `(status, key)` for the claim query.
+- **Not a global real-time order.** If you need "job A was submitted before job B in wall-clock time" for audit, record the physical time separately; the key doesn't guarantee it across writers.
+
+## 7. If you want to skip building this
+
+If your store offers a single-leader log or a sequence allocator (e.g. a database sequence, a Kafka partition, or a Postgres `SERIAL` with a lock-free insert pattern), use it: it's simpler and gives a true global order at the cost of a coordination point. The HLC design is worth it when you need multi-writer, no coordinator, and a deterministic order that survives partitions.

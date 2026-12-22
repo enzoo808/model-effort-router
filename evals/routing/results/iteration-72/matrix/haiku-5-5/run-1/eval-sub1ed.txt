@@ -1,0 +1,20 @@
+I can't do this refactor from this session. I have no tools to read or write files or run the test suite, and the 20 files, their tests, and the ticket's endpoint list weren't included in your message. I haven't changed anything, and I can't confirm that the tests pass.
+
+To do it, I need:
+
+1. **The 20 handler files and their test files**, pasted in batches if that's easier.
+2. **The endpoint types** from the ticket, or a note on which handlers are single-call and which are multi-step.
+3. **The `chargeWithIdempotency()` signature**: does it already exist, and where does the idempotency key come from?
+4. **The language, test runner, and test command** (for example, `npm test` or `pytest`).
+
+**Proposed rule for choosing per endpoint:**
+
+- **Retry wrapper** when the handler makes one provider call, persists no intermediate state, the provider accepts idempotency keys, and failures are transient (timeouts, 5xx, network errors). Derive the key from a stable request or order ID, retry a bounded number of times with backoff, and rethrow non-retryable errors such as card declines immediately.
+- **Explicit state machine** when the flow has several persisted steps (intent, authorize, capture, refund or void), must resume after a crash, or has async outcomes such as 3DS challenges or webhooks. Name the states (for example `pending`, `authorized`, `captured`, `failed`), make each transition idempotent, and call the provider only on allowed transitions.
+
+**Two things to watch:**
+
+- Moving from sync to async changes the signatures of the 20 handlers. Any caller outside these files will break unless it's updated too. Since you've ruled out a repo search, check whether those callers are covered by the ticket.
+- Tests should assert that retries reuse the same idempotency key, that declines are not retried, and that illegal state transitions are rejected.
+
+If you paste the files, I'll apply the rule to each handler and write out the changed code and tests. You'll still need to run the suite yourself, because I can't execute it.

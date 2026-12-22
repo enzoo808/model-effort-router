@@ -1,0 +1,11 @@
+I can't open files from this session. I have no tool to read your contract bundle, and nothing was attached to your message. A 600-page bundle is also more than I can usually take in one paste, so here's how we can do it.
+
+**Option 1: Paste the text in chunks.** Copy 50 to 100 pages at a time, making sure each chunk keeps its page markers (for example "Page 47" or the footer numbers). For each chunk I'll list every termination clause with its page number, the section heading, and a one-line summary. I'll also keep a running list across chunks.
+
+**Option 2: Narrow it first.** If your PDF is searchable, search for "terminat" and "cancel", "expir", "notice of", and "breach". Then paste only the sections that come up. This is faster, but it can miss clauses that use other wording, such as "may end this Agreement" or "right to withdraw."
+
+**Things that will help:**
+- Tell me whether the page numbers are printed on the pages or are PDF page indices. If a bundle contains several agreements, the numbering often restarts, so I'll record which agreement each clause belongs to.
+- Termination clauses are often spread across several sections, such as term, termination for cause, termination for convenience, and effects of termination. I'll flag all of them, including the survival and notice provisions that go with each.
+
+Would you like to start with Option 1 or Option 2?

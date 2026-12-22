@@ -1,0 +1,58 @@
+I can't wire this into your staging n8n. I have no tool that can reach n8n, your ERP, or the warehouse API, so nothing has been created or tested. Below is the design, plus the build steps you can follow in n8n. If you share the ERP and warehouse API docs and your n8n version, I can write an importable workflow JSON.
+
+## 1. Who wins each conflict
+
+Don't sync absolute quantities in both directions. Each kind of number has one owner, and the other system receives movements, not overwrites.
+
+| Data | Owner | Why |
+|---|---|---|
+| Physical on-hand count | **Warehouse** | Scans and cycle counts describe the shelf. |
+| Open-order allocations / reservations | **ERP** | Orders originate there. |
+| Inbound (expected) | **ERP** | The PO lives there. |
+| Inbound (received) | **Warehouse** | Receipt is confirmed at the dock. |
+| Write-offs, damage, adjustments | **Whichever side recorded the movement, as a movement** | Never as an overwrite. |
+
+Resolution rules:
+
+1. **Movements, not balances.** Each system exports stock movements with stable IDs. On-hand is the last verified physical count plus movements since. Replaying the same movement ID twice is a no-op.
+2. **A count beats movements.** If the warehouse reports a cycle count newer than the ERP's last sync for that SKU, the count sets the baseline and older unmatched movements are discarded with a log entry.
+3. **Unexplained differences are quarantined, not overwritten.** If the two sides disagree and no movement explains the gap, classify it as a discrepancy. Auto-apply only when the gap is within a tolerance (e.g. ≤ 2 units and ≤ 1%). Anything larger goes to a review queue and that SKU is frozen for sync until someone resolves it.
+4. **Never push a balance the warehouse cannot prove.** Freezing is cheaper than shipping stock you don't have.
+
+## 2. Retries without double shipments
+
+The danger is not the first request. It's a retry after a timeout where the first request actually succeeded.
+
+- **Every shipment or allocation request carries an idempotency key** derived from `ERP order id + line id + allocation version`, stored in your n8n data table before the call.
+- **Turn off n8n's "Retry On Fail" on non-idempotent POST nodes.** Retrying a create blindly is how duplicates happen. Retry in your own logic instead.
+- **After a timeout or 5xx on a create, look before you retry.** Query the warehouse for a shipment with that external reference. If it exists, record success. If not, retry with the same key. If the API has no idempotency or external-reference lookup, treat that as a blocker for shipment creation, not a detail.
+- **Split errors:** 4xx (other than 429) never retries; it goes to review. 429 and 5xx retry with backoff, up to a small cap, then escalate.
+- **Single writer per order.** Only one workflow may create shipments for a given order, enforced by a row lock or a status transition (`PENDING → SENT`) that the update checks atomically.
+
+## 3. Rolling back a half-applied update
+
+A sync touches several systems (reserve in WMS, update ERP, notify), so a crash between steps leaves them disagreeing. Use an outbox with explicit states:
+
+- Each unit of work is a row: `id`, `sku` or `order`, `step`, `status` (`PENDING`, `APPLIED_WMS`, `APPLIED_ERP`, `DONE`, `FAILED`), `idempotency_key`, `compensation`.
+- Before a step, write the intended change. After it succeeds, mark the step applied. Compensation is stored with the row.
+- **On failure after step k, run compensations for applied steps in reverse order.** Example: if the ERP update fails after the WMS reservation succeeded, release the reservation with the stored key.
+- **Where a system has no reversal** (e.g. a shipment already created), don't compensate. Mark `NEEDS_RECONCILE` and let a reconciler decide. Forward recovery is safer than guessing an undo.
+- **A nightly reconciler** compares both sides for rows in non-terminal states and either completes or compensates them, then alerts on anything it cannot resolve.
+
+## 4. n8n build outline
+
+1. **Schedule Trigger** every 15 minutes, plus a **Webhook** for ERP change events.
+2. **HTTP Request** nodes fetch ERP and warehouse movements since a stored cursor (use the cursor only after successful processing).
+3. **Code node** matches movements, detects counts, and classifies each SKU: `MATCH`, `AUTO_APPLY` (within tolerance), `REVIEW` (quarantine).
+4. **Data Table / Postgres** writes outbox rows before any write call.
+5. **Switch** routes `AUTO_APPLY` to the apply branch; `REVIEW` goes to Slack or email with the SKU and both numbers.
+6. **Apply branch:** HTTP Request nodes with retry off, a status update after each call, and compensation on error.
+7. **Error Trigger workflow** marks the outbox row `NEEDS_RECONCILE` and sends an alert. Don't rely on the failed execution's own state.
+8. **Daily reconcile workflow** on a Schedule Trigger, as described in section 3.
+9. **Staging first:** run against a sandbox warehouse account, then replay a day of real movements in dry-run mode (apply branch disabled) and check the classification counts before enabling writes.
+
+## Things I need to know before building
+
+- Which ERP, and does it expose stock movements with IDs and a changed-since filter?
+- Does the warehouse API support idempotency keys or an external-reference lookup on shipments? If not, shipment creation should stay manual until it does.
+- Your n8n version and whether staging can reach both APIs from the same network.

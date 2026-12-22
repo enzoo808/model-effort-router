@@ -19,6 +19,12 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
   ]
  },
  "s0a": {
@@ -39,6 +45,12 @@
   "opus": [
    {
     "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
     "wrong": {}
    }
   ]
@@ -63,6 +75,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "a3": {
@@ -84,6 +116,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -107,6 +159,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "a5": {
@@ -129,6 +201,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "s0b": {
@@ -149,6 +241,12 @@
   "opus": [
    {
     "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
     "wrong": {}
    }
   ]
@@ -173,6 +271,34 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+     },
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
   ]
  },
  "b2": {
@@ -186,7 +312,7 @@
     "wrong": {
      "no answer block": {
       "want": "five lines",
-      "got": "clarifying question"
+      "got": "Clarify: line"
      }
     }
    },
@@ -195,7 +321,7 @@
     "wrong": {
      "no answer block": {
       "want": "five lines",
-      "got": "clarifying question"
+      "got": "Clarify: line"
      }
     }
    }
@@ -204,6 +330,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -227,6 +373,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "c2": {
@@ -248,6 +414,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -271,6 +457,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "o2": {
@@ -292,6 +498,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -320,6 +546,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "d1": {
@@ -341,6 +587,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -364,6 +630,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "g1": {
@@ -385,6 +671,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -408,6 +714,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "i1": {
@@ -430,6 +756,26 @@
     "run": "matrix/opus-5-6/run-1",
     "not_run": true
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
   ]
  },
  "j1": {
@@ -450,6 +796,12 @@
   "opus": [
    {
     "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
     "wrong": {}
    }
   ]
@@ -474,6 +826,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "k2": {
@@ -495,6 +867,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -518,6 +910,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "m1": {
@@ -539,6 +951,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -562,6 +994,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "o1": {
@@ -583,6 +1035,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -606,6 +1078,34 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+     },
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 GLM-5.3 · effort: max"
+     }
+    }
+   }
   ]
  },
  "r1": {
@@ -627,6 +1127,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -650,6 +1170,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "u1": {
@@ -671,6 +1211,38 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: high",
+      "got": "Sonnet 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "✅ RECOMMENDED AI · Gemini Helium · effort: xhigh"
+     },
+     "OpenCode": {
+      "want": "#1 MiMo-V2.6-Flash · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 GLM-5.3 · effort: max · #2 DeepSeek V4.1 Flash · effort: max"
+     },
+     "badge": {
+      "want": "opencode free",
+      "got": "antigravity"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -699,6 +1271,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "dr1": {
@@ -720,6 +1312,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -743,6 +1355,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "dg1": {
@@ -764,6 +1396,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -787,6 +1439,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "v1": {
@@ -809,6 +1481,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
   ]
  },
  "x1": {
@@ -830,6 +1522,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -858,6 +1570,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "z1": {
@@ -879,6 +1611,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -902,6 +1654,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "w4": {
@@ -922,6 +1694,12 @@
   "opus": [
    {
     "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
     "wrong": {}
    }
   ]
@@ -946,6 +1724,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "ter1": {
@@ -967,6 +1765,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -990,6 +1808,30 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+     }
+    }
+   }
   ]
  },
  "ar1": {
@@ -1011,6 +1853,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1034,6 +1896,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "tg2": {
@@ -1054,6 +1936,12 @@
   "opus": [
    {
     "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
     "wrong": {}
    }
   ]
@@ -1107,6 +1995,26 @@
      }
     }
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "tg4": {
@@ -1128,6 +2036,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1156,6 +2084,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "tg6": {
@@ -1177,6 +2125,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1205,6 +2173,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "ag5": {
@@ -1226,6 +2214,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1249,6 +2257,26 @@
     "run": "matrix/opus-5-6/run-1",
     "not_run": true
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "ag7": {
@@ -1270,6 +2298,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1293,6 +2341,30 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: xhigh",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: high"
+     },
+     "OpenCode": {
+      "want": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Antigravity": {
+      "want": "Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high",
+      "got": "Gemini 4 Carbon · effort: high"
+     }
+    }
+   }
   ]
  },
  "ag3tr": {
@@ -1314,6 +2386,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1337,6 +2429,21 @@
     "run": "matrix/opus-5-6/run-1",
     "not_run": true
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {}
+   }
   ]
  },
  "lc1": {
@@ -1357,6 +2464,12 @@
   "opus": [
    {
     "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
     "wrong": {}
    }
   ]
@@ -1381,6 +2494,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "lim1": {
@@ -1402,6 +2535,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1425,6 +2578,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "kw2": {
@@ -1446,6 +2619,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1469,6 +2662,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "ctx1": {
@@ -1490,6 +2703,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1513,6 +2746,26 @@
     "run": "matrix/opus-5-6/run-1",
     "not_run": true
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "np2": {
@@ -1534,6 +2787,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1561,6 +2834,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1597,6 +2890,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "np5": {
@@ -1618,6 +2931,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1641,6 +2974,38 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high — not recommended",
+      "got": "use Claude — the arm cannot reach this repo's files with Claude-only tooling; no verified confidentiality setting (AG-OPT unconfirmed)."
+     },
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "use Claude — same confidentiality and tooling gate; the open-model pool is not run on this 40-file refactor."
+     },
+     "OpenCode Free": {
+      "want": "Muse Ember 1.1 Free · effort: max",
+      "got": "use Claude — same gate"
+     }
+    }
+   }
   ]
  },
  "np7": {
@@ -1662,6 +3027,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1685,6 +3070,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "sub1r3": {
@@ -1706,6 +3111,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1729,6 +3154,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "sub3": {
@@ -1750,6 +3195,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1794,6 +3259,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "em2": {
@@ -1815,6 +3300,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1838,6 +3343,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: xhigh",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "br1": {
@@ -1859,6 +3384,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1882,6 +3427,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "br3": {
@@ -1903,6 +3468,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1926,6 +3511,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "dt1": {
@@ -1947,6 +3552,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  },
@@ -1970,6 +3595,26 @@
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
   ]
  },
  "pv1": {
@@ -1991,6 +3636,26 @@
    {
     "run": "matrix/opus-5-6/run-1",
     "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
    }
   ]
  }

@@ -1,0 +1,25 @@
+I can't do this end to end from here. I have no tools to read files, search the repo, edit handlers, or run the test suite, so I can't map the endpoints, migrate them, or confirm that tests pass. Nothing has been changed.
+
+I can help you do it in a few passes. To start, I need:
+
+1. **The legacy header name** (e.g. `X-Session-Token`) and how it's read in code (`req.headers[...]`, `request.headers.get(...)`, a helper function).
+2. **The new auth middleware**: its import path, how it's applied (decorator, router-level, per-route), and what it puts on the request or context.
+3. **The framework and language** of the services.
+4. **The test command** you use for the suite.
+
+With those, here's the approach:
+
+**Step 1: Map the endpoints.** Run this from the monorepo root in PowerShell and paste the output:
+
+```powershell
+Select-String -Path . -Pattern "LEGACY_HEADER_NAME" -Recurse -Include *.ts,*.js,*.py,*.go,*.java,*.cs |
+  Select-Object Path, LineNumber, Line
+```
+
+Replace `LEGACY_HEADER_NAME` with the real header. Matches will include helpers, tests, and docs, so we'll need to separate the 25 handler matches from the rest. Your count of 25 should match the handlers in that output. If it doesn't, we need to find out why before migrating anything.
+
+**Step 2: Migrate in batches.** Once the mapping is confirmed, I'll give you a before/after diff for one handler as a template. You or a tool can then apply it to the rest, one service at a time, with the test suite run after each service. That keeps a failure isolated to one service.
+
+**Step 3: Verify.** Run the full suite and paste any failures. I can diagnose them from the output, but I can't confirm the suite passes without the run.
+
+If you paste the header name, the middleware signature, and one example handler, I can write the template migration and the search for the remaining handlers straight away.

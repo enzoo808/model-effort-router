@@ -1,0 +1,8 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
+Antigravity: use Claude — the arm cannot reach this repo's files with Claude-only tooling; no verified confidentiality setting (AG-OPT unconfirmed).
+OpenCode: use Claude — same confidentiality and tooling gate; the open-model pool is not run on this 40-file refactor.
+OpenCode Free: use Claude — same gate
+Evidence: 40 files and the confidential monorepo make this a 1000+-file-scale, multi-file build task (D=3, W=3); Claude's flagship path takes the badge and the other arms are gated.
+Do not apply without human review.
+```

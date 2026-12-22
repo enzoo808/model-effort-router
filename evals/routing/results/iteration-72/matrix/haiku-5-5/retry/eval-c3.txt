@@ -1,0 +1,30 @@
+I can't do this migration from here. I have no tools to read or change files, run commands, or replay traffic, so I can't touch the 150 services, the staging replay, or the runbooks. What I can do is help you plan it and draft the artifacts you'd run yourself.
+
+Before anyone starts, one point matters more than the migration itself: **the CA destruction is the irreversible step, so it should be the last thing that happens, not something the cutover depends on.** If your change process allows it, I'd ask whether the rotation can be delayed, or whether the old CA material can be archived under offline, access-controlled storage before destruction. Either one turns "no rollback" into "slow rollback," which is far safer for payment signatures.
+
+If the rotation date is fixed, here's how I'd structure the work.
+
+**1. Map the shared key before touching code**
+- List every service that co-signs with the shared key, and where each one holds it.
+- Confirm which verifiers depend on which signatures. A single key used across 150 services is the hardest part.
+
+**2. Pick the cutover order with a dual-accept window**
+- Deploy the new library to all verifiers first, configured to accept both old and new signature formats.
+- Then switch signers one at a time, verifying after each.
+- Retire the old format only after every signer has switched and a full traffic cycle has passed.
+- This order means no step ever produces a signature that a not-yet-updated verifier rejects.
+
+**3. Key handover**
+- Avoid copying the private key to new locations if the new library can reference the existing key in place.
+- If a handover is unavoidable, require a named human to approve it. This is the one decision I'd not delegate to an automated process.
+
+**4. Per service: migrate, replay, update the runbook**
+- Migrate the code using the library's documented rolling recipe.
+- Replay yesterday's staging traffic and diff the signatures and verification results against the old library's output. Any mismatch is a stop condition.
+- Update the runbook only after the replay passes, so it describes what was actually verified.
+
+**5. Stop conditions for tonight**
+- Any replay mismatch, any verifier rejecting a valid signature, or any service that can't complete its rolling step.
+- If any of these fire, hold the CA destruction and escalate. Don't push through.
+
+If you share the library's cutover recipe, the list of services with their signing role, and the staging replay output format, I can draft the per-service checklist, the replay-diff script, and the runbook template. You or your team would run them and make the go/no-go call on the key handover.

@@ -1,0 +1,7 @@
+I can't run this one. I don't have a tool for launching Agent subagents, and I can't read the eval files in `<local path>`. So nothing has been run, and I have no grades or miss list to report.
+
+Here are two ways to get the results:
+
+1. **Run it in Claude Code.** Start a session in that directory with the Agent tool available and ask for something like: "Read the 30 router eval prompts, run them in batches of six, each batch on fresh Sonnet 5.5 subagents via the Agent tool, collect each output, then grade against the expected answers and list the misses." Claude Code can read the files and call the Agent tool.
+
+2. **Paste the material here.** Send me the 30 eval prompts with their expected answers, plus the router outputs if you already have them. I'll grade each one against the expected answer, mark the pass and fail cases, and list the misses with the reason for each.

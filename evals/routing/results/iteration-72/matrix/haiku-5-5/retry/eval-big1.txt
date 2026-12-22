@@ -1,0 +1,20 @@
+I can't do this migration from here. This session has no tools for reading or editing files or running the test suite, so I can't update the 1,000+ files or get the tests passing. I can help you plan it so that you or an agent with file and shell access can carry it out safely.
+
+**Before starting:**
+
+- **Rollback needs version control.** This directory is not a git repository. "Revert the change" only works if the monorepo is under git, so confirm that first. The feature flag is your only rollback until then.
+- **The design has to come first.** Every caller depends on the error-propagation, cancellation and ordering decisions, so I'd settle those in a short design document before anyone edits a caller.
+
+**Proposed plan:**
+
+1. **Design doc.** Decide three things: how v2 errors reach the caller (throw, result value or callback), how cancellation is signalled (token or signal, and whether a cancelled write is dropped or flushed), and what ordering guarantee concurrent writers get (per-sink queue, sequence numbers, or a flush barrier at shutdown). I can draft this if you paste the v1 and v2 signatures or docs.
+2. **Flag-gated facade.** Add a `logger` facade that keeps the v1 signatures and delegates to v1 or v2 based on the flag. Callers move to the facade first, so flipping the flag switches the whole monorepo back.
+3. **Batched codemod.** Rewrite call sites package by package. Run the tests after each batch so failures stay local.
+4. **Verification.** Run the full suite with the flag on and off, plus concurrency tests for the ordering guarantees. Remove the facade only after the flag has been on by default for a while.
+
+**To go further, I need:**
+
+- The v1 and v2 logging API (signatures or docs)
+- The ticket's file list
+- The test command for the monorepo
+- Whether the monorepo is under git somewhere

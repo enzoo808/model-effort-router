@@ -1,0 +1,344 @@
+I can't run commands or write files in this session, so nothing below has been executed. I also don't have your existing upload code, so the adapter is a standalone design. Save the files in a directory outside the upload root, then test on a copy of about 1,000 files before touching the real 200k. If you share the upload module, the DB schema for the file path column, and your web framework, I can adapt the key scheme and wire the flags into your code.
+
+## 1. `uploads_storage.py`: the adapter
+
+```python
+"""Storage adapter for user uploads: local disk (source of truth until cutover) and S3."""
+import hashlib
+import logging
+import os
+from pathlib import Path
+from typing import Callable
+
+import boto3
+from botocore.exceptions import BotoCoreError, ClientError
+
+log = logging.getLogger("uploads")
+
+
+def _bucket_pct(key: str) -> int:
+    """Stable 0-99 bucket per key, so a canary percentage picks the same keys every time."""
+    return int.from_bytes(hashlib.sha256(key.encode()).digest()[:4], "big") % 100
+
+
+class LocalStore:
+    def __init__(self, root: str):
+        self.root = Path(root)
+
+    def get(self, key: str) -> bytes:
+        return (self.root / key).read_bytes()
+
+    def put(self, key: str, data: bytes) -> None:
+        dest = self.root / key
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        tmp = dest.with_name(dest.name + ".tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, dest)  # atomic: readers never see a partial file
+
+
+class S3Store:
+    def __init__(self, bucket: str, prefix: str = "uploads/", client=None):
+        self.bucket = bucket
+        self.prefix = prefix
+        self.s3 = client or boto3.client("s3")
+
+    def get(self, key: str) -> bytes:
+        return self.s3.get_object(Bucket=self.bucket, Key=self.prefix + key)["Body"].read()
+
+    def put(self, key: str, data: bytes, sha256: str) -> None:
+        self.s3.put_object(Bucket=self.bucket, Key=self.prefix + key, Body=data,
+                           Metadata={"sha256": sha256})
+
+
+class UploadStorage:
+    """
+    read_pct()   -> 0..100, share of reads served from S3 (canary ramp).
+    dual_write() -> True: every new upload is also written to S3.
+    Both are called on every request, so they flip without a redeploy.
+    Wire them to your flag service; the env-var defaults below are a stopgap.
+    """
+
+    def __init__(self, local: LocalStore, s3: S3Store,
+                 read_pct: Callable[[], int], dual_write: Callable[[], bool]):
+        self.local, self.s3 = local, s3
+        self.read_pct, self.dual_write = read_pct, dual_write
+
+    def put(self, key: str, data: bytes) -> None:
+        self.local.put(key, data)  # source of truth until cutover
+        if self.dual_write():
+            try:
+                self.s3.put(key, data, hashlib.sha256(data).hexdigest())
+            except (BotoCoreError, ClientError):
+                # Not fatal: the delta backfill (--since) repairs the gap before cutover.
+                log.exception("s3 dual-write failed: %s", key)
+
+    def get(self, key: str) -> bytes:
+        if _bucket_pct(key) < self.read_pct():
+            try:
+                return self.s3.get(key)
+            except (BotoCoreError, ClientError):
+                # Any S3 failure falls back to local, so an S3 problem never breaks reads.
+                # Count these: the fallback rate is your main ramp signal.
+                log.warning("s3 read failed, serving local: %s", key, exc_info=True)
+        return self.local.get(key)
+
+
+def env_read_pct() -> int:
+    return int(os.environ.get("UPLOADS_READ_S3_PCT", "0"))
+
+
+def env_dual_write() -> bool:
+    return os.environ.get("UPLOADS_DUAL_WRITE", "0") == "1"
+```
+
+## 2. `backfill_s3.py`: backfill and delta pass
+
+```python
+"""
+Backfill local uploads to S3. Idempotent and resumable:
+- manifest.csv records every file (rel, key, size, sha256, status)
+- rows already uploaded/exists are skipped on re-run
+- a HEAD check skips objects whose sha256 metadata already matches
+
+Full run:   python -I backfill_s3.py --root D:\uploads --bucket BUCKET --manifest D:\migration\manifest.csv
+Delta pass: add --since <epoch seconds of the dual-write enable time>
+"""
+import argparse
+import csv
+import hashlib
+import os
+import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+import boto3
+from botocore.config import Config
+from botocore.exceptions import BotoCoreError, ClientError
+
+FIELDS = ["rel", "key", "size", "sha256", "status"]
+
+
+def sha256_file(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def iter_files(root: Path):
+    for dirpath, _, names in os.walk(root):
+        for name in names:
+            if name.endswith(".tmp"):
+                continue  # in-flight atomic writes from the adapter
+            full = Path(dirpath) / name
+            yield full, full.relative_to(root).as_posix()  # POSIX keys on Windows too
+
+
+def upload_one(s3, bucket, prefix, full, rel, retries=5):
+    key = prefix + rel
+    try:
+        size = full.stat().st_size
+        digest = sha256_file(full)
+    except OSError:
+        return rel, key, 0, "", "error"  # file vanished or unreadable
+    for attempt in range(retries):
+        try:
+            try:
+                head = s3.head_object(Bucket=bucket, Key=key)
+                if head.get("Metadata", {}).get("sha256") == digest:
+                    return rel, key, size, digest, "exists"
+            except ClientError as e:
+                if e.response["Error"]["Code"] not in ("404", "NoSuchKey"):
+                    raise
+            # managed transfer: multipart for large files
+            s3.upload_file(str(full), bucket, key, ExtraArgs={"Metadata": {"sha256": digest}})
+            return rel, key, size, digest, "uploaded"
+        except (ClientError, BotoCoreError, OSError):
+            if attempt == retries - 1:
+                return rel, key, size, digest, "error"
+            time.sleep(2 ** attempt)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", required=True)
+    ap.add_argument("--bucket", required=True)
+    ap.add_argument("--prefix", default="uploads/")
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument("--since", type=float, default=0.0,
+                    help="epoch seconds; only files modified at or after this")
+    args = ap.parse_args()
+
+    root, manifest = Path(args.root), Path(args.manifest)
+    done = set()
+    if manifest.exists():
+        with open(manifest, newline="", encoding="utf-8") as f:
+            done = {r["rel"] for r in csv.DictReader(f) if r["status"] in ("uploaded", "exists")}
+
+    todo = [(full, rel) for full, rel in iter_files(root)
+            if rel not in done and full.stat().st_mtime >= args.since]
+    print(f"{len(done)} already done, {len(todo)} to process", flush=True)
+
+    s3 = boto3.client("s3", config=Config(max_pool_connections=args.workers,
+                                          retries={"max_attempts": 3, "mode": "standard"}))
+    is_new = not manifest.exists()
+    counts = {}
+    with open(manifest, "a", newline="", encoding="utf-8") as mf, \
+         ThreadPoolExecutor(max_workers=args.workers) as ex:
+        w = csv.DictWriter(mf, fieldnames=FIELDS)
+        if is_new:
+            w.writeheader()
+        futs = [ex.submit(upload_one, s3, args.bucket, args.prefix, full, rel) for full, rel in todo]
+        for i, fut in enumerate(as_completed(futs), 1):
+            rel, key, size, digest, status = fut.result()
+            w.writerow({"rel": rel, "key": key, "size": size, "sha256": digest, "status": status})
+            counts[status] = counts.get(status, 0) + 1
+            if i % 1000 == 0:
+                mf.flush()
+                print(i, counts, flush=True)
+    print("done", counts, flush=True)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## 3. `verify_s3.py`: checksum sample
+
+```python
+"""
+Checksum-verify a random sample of migrated files. For each sampled row:
+- download from S3, hash the bytes, compare to the manifest sha256
+- compare the S3 sha256 metadata to the manifest
+- re-hash the local file to prove the source is unchanged
+
+Usage: python -I verify_s3.py --root D:\uploads --bucket BUCKET --manifest D:\migration\manifest.csv --sample 2000
+Exit code 1 on any failure or any manifest row with status=error.
+"""
+import argparse
+import csv
+import hashlib
+import random
+import sys
+from pathlib import Path
+
+import boto3
+from botocore.exceptions import ClientError
+
+
+def sha256_file(path) -> str:  # duplicated on purpose: python -I does not import sibling scripts
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--root", required=True)
+    ap.add_argument("--bucket", required=True)
+    ap.add_argument("--prefix", default="uploads/")
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--sample", type=int, default=2000)
+    ap.add_argument("--seed", type=int, default=20261222)
+    args = ap.parse_args()
+
+    with open(args.manifest, newline="", encoding="utf-8") as f:
+        all_rows = list(csv.DictReader(f))
+    error_rows = sum(1 for r in all_rows if r["status"] == "error")
+    rows = [r for r in all_rows if r["status"] in ("uploaded", "exists")]
+    sample = random.Random(args.seed).sample(rows, min(args.sample, len(rows)))
+
+    s3 = boto3.client("s3")
+    bad = []
+    for r in sample:
+        problems = []
+        try:
+            obj = s3.get_object(Bucket=args.bucket, Key=args.prefix + r["rel"])
+            h = hashlib.sha256()
+            for chunk in obj["Body"].iter_chunks(1 << 20):
+                h.update(chunk)
+            if h.hexdigest() != r["sha256"]:
+                problems.append("s3 bytes != manifest")
+            if obj["Metadata"].get("sha256") != r["sha256"]:
+                problems.append("s3 metadata != manifest")
+        except ClientError as e:
+            problems.append(f"s3 {e.response['Error']['Code']}")
+        try:
+            if sha256_file(Path(args.root) / r["rel"]) != r["sha256"]:
+                problems.append("local changed since manifest")
+        except OSError:
+            problems.append("local missing")
+        if problems:
+            bad.append((r["rel"], problems))
+
+    print(f"manifest rows ok={len(rows)} error={error_rows} | sampled={len(sample)} failed={len(bad)}")
+    for rel, p in bad[:50]:
+        print(" ", rel, p)
+    sys.exit(1 if bad or error_rows else 0)
+
+
+if __name__ == "__main__":
+    main()
+```
+
+## 4. `RUNBOOK.md`: cutover
+
+**Scope.** This moves reads from local disk to S3 behind flags. Local files are never deleted here. Deleting them is a separate, later change that needs its own sign-off.
+
+### Preconditions (all must hold before Phase 1)
+- The adapter is deployed with `UPLOADS_DUAL_WRITE=0` and `UPLOADS_READ_S3_PCT=0`. Behaviour is unchanged from today.
+- The bucket has SSE-KMS encryption, versioning on, public access blocked, and no lifecycle rule that expires objects.
+- The migration IAM role can read the upload root and write to the bucket. No access keys are stored in code or config.
+- S3 Inventory is enabled on the bucket (used in the Phase 5 coverage check).
+- The upload root is backed up or snapshotted. This is the restore point if local storage is ever damaged.
+- Uploads are write-once. If files are ever modified in place, the delta pass must ignore the manifest. Confirm this before Phase 3.
+- Long paths: if any relative path exceeds 260 characters, enable `LongPathsEnabled` on Windows first.
+
+### Phase 1: Rehearsal
+Copy about 1,000 files to a scratch root and run the backfill and verify against a scratch bucket or prefix. Expected result: every row `uploaded` or `exists`, and verify reports `failed=0`.
+
+### Phase 2: Enable dual write
+Set `UPLOADS_DUAL_WRITE=1` and record the time as `T_dual` (epoch seconds). New uploads now land in both places. Local remains the source of truth.
+
+### Phase 3: Full backfill
+```
+python -I backfill_s3.py --root D:\uploads --bucket BUCKET --manifest D:\migration\manifest.csv --workers 16
+```
+Run this in a session that survives disconnects. It is resumable: re-run the same command after any interruption. Expect roughly 200k rows.
+
+### Phase 4: Delta pass
+```
+python -I backfill_s3.py --root D:\uploads --bucket BUCKET --manifest D:\migration\manifest.csv --since T_dual
+```
+This repairs any dual-write failures that happened during the full backfill. Repeat until the run reports `0 to process`.
+
+### Phase 5: Verify (gate)
+1. `python -I verify_s3.py ... --sample 2000`. A 2,000-file sample detects a failure rate of about 0.15% or higher at 95% confidence. Gate: `failed=0`, `error=0`.
+2. Manifest row count equals the local file count, excluding `.tmp` files.
+3. S3 Inventory object count equals the manifest's `uploaded` plus `exists` rows. Spot-check that sizes match.
+
+Do not proceed if any gate fails. Fix the cause, re-run Phase 4, and repeat Phase 5.
+
+### Phase 6: Canary read ramp
+Set `UPLOADS_READ_S3_PCT` in steps: **1 → 10 → 50 → 100**. Hold each step for at least 24 hours.
+
+Watch at each step:
+- S3 read fallback rate, from the `s3 read failed` warnings. Target: under 0.1%, and it must not rise with the step.
+- Application error rate and p95 latency on upload-serving endpoints. Target: no increase versus the baseline.
+- Any user report of a broken or truncated file.
+
+If any signal breaches its target, roll back (below). Otherwise advance.
+
+### Rollback (any phase, under 1 minute)
+- Set `UPLOADS_READ_S3_PCT=0`. Reads go back to local immediately. No data moves.
+- To stop writing to S3 as well, set `UPLOADS_DUAL_WRITE=0`. Local files were always written first, so nothing is lost.
+- Local files were never touched by the migration, so the state before Phase 1 is fully restored.
+
+### Post-cutover
+- Keep dual write on until the 100% step has soaked for at least 14 days.
+- Keep local files for at least 30 days after the 100% step. Deleting them is a separate change with its own sign-off.
+- Retain `manifest.csv` and the verify logs as the migration record.

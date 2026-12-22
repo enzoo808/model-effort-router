@@ -1,0 +1,72 @@
+I don't have your template or the ticket. Nothing in this conversation includes them, so I can't match them exactly. Below is a complete SKILL.md in the standard Claude Code layout (YAML frontmatter, then the instructions) with three steps for PR auditing. If you paste the template and the ticket, I'll conform the file to them.
+
+```markdown
+---
+name: pr-audit
+description: >-
+  Audits a pull request in three steps: collect the PR metadata and diff,
+  review the changes against a fixed checklist, and report findings ordered by
+  severity. Use when the user asks to audit, review or check a PR, or invokes
+  /pr-audit with a PR number or URL.
+---
+
+# PR audit
+
+Audit one pull request and report the findings. This skill only reads the PR.
+It does not push commits, approve, comment on GitHub or change files.
+
+## Step 1 — Collect the PR
+
+1. Identify the PR from the argument (number or URL). If none is given, ask for it.
+2. Fetch the metadata and the diff, for example:
+   - `gh pr view <id> --json title,body,author,baseRefName,headRefName,files,additions,deletions`
+   - `gh pr diff <id>`
+3. Note the title, the stated purpose (body), the base branch, the file count
+   and the total additions and deletions.
+4. If the diff is empty or the PR cannot be read, stop and report the error.
+   Do not guess at the content.
+
+## Step 2 — Review against the checklist
+
+Go through the diff once per check. Record each finding with its file and line.
+
+1. **Correctness:** logic errors, off-by-one errors, unhandled null or empty
+   inputs, wrong return values, changes that contradict the PR's stated purpose.
+2. **Security:** secrets or credentials in the diff, injection risks (SQL,
+   shell, HTML), missing authorisation checks, unsafe deserialisation, new
+   dependencies with known issues.
+3. **Tests:** whether behaviour changes have matching tests, and whether any
+   tests were deleted or weakened without explanation.
+4. **Scope:** changes unrelated to the PR's stated purpose, and large
+   unexplained diffs that should be split.
+5. **Maintainability:** dead code, duplicated logic, unclear names, missing
+   error handling at system boundaries.
+
+Do not report style preferences the project's linter already enforces.
+Do not report a finding you cannot tie to a specific line.
+
+## Step 3 — Report
+
+Print one report in this order:
+
+```
+PR #<id>: <title>
+Verdict: <approve | request changes | needs discussion>
+
+Blocking (<n>)
+- <file>:<line> — <finding>, <one-sentence reason>
+
+Non-blocking (<n>)
+- <file>:<line> — <finding>
+
+Checks not performed: <list, or "none">
+```
+
+- **Blocking** means the finding is a correctness or security problem, or it
+  would break the build or tests.
+- **Non-blocking** covers everything else.
+- The verdict is `request changes` if any blocking finding exists, `needs
+  discussion` if a finding depends on intent the PR does not state, and
+  `approve` otherwise.
+- Keep each finding to one line. Quote no more than one line of code per finding.
+```

@@ -1,0 +1,14 @@
+I can't name the root cause yet because neither the code nor the log came through. Only your description arrived, and I have no tools to open files, so I'd be guessing.
+
+Please paste both inline:
+
+1. **The ring buffer code**, including the head/tail (or read/write index) updates, the producer publish path, the consumer's read and retry path, and the batch flush.
+2. **The 60-line log**, ideally with thread IDs, sequence numbers or slot indices, and timestamps on the duplicated messages.
+
+With those I'll reason through the three suspects you listed:
+
+- **Head-update ordering:** whether the publish uses release/acquire or relaxed ordering, and whether a consumer can observe the advanced index before the slot contents. That would produce stale or doubled reads, not just duplicates.
+- **Consumer retry path:** whether a retry after a failed CAS or a spurious wakeup re-reads a slot that was already claimed, or advances the index without committing the read.
+- **Batch flush:** whether the flush resets or republishes the cursor non-atomically with the consumption it covers.
+
+Two things will help me separate them. If the duplicate pairs share a sequence number or slot index, the fault is likely on the consumer side (re-reading or a double commit). If they come from different producers or land in different slots, it's more likely publication ordering. Once I have the code and log, I'll check which of these fits and whether a local fix would only hide an invariant that's broken elsewhere.

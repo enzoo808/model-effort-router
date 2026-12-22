@@ -1,0 +1,88 @@
+I can't open your repository from here, so I can't patch the code directly. Below is a self-contained kernel you can port into your PIC code, plus the physics it rests on and a test plan.
+
+**A premise to check first.** Energy-conserving relativistic binary collision schemes are published. The usual approach, a relativistic generalisation of Takizuka-Abe, does the scattering in the centre-of-momentum (CM) frame and boosts back. Because the total four-momentum is conserved by the boosts, energy and momentum are conserved to round-off for every pair. If your runs show energy drift, the cause is more likely in the pairing, the weighting, the time-step coupling or the field solver than in the pair kernel itself. Verify the references before citing them. The kernel below is written from first principles and does not depend on any one paper.
+
+## Physics
+
+For a pair with four-momenta $p_a, p_b$:
+
+1. Boost to the CM frame, where $\vec p_a^* = -\vec p_b^*$ and $|\vec p^*|$ is fixed by the masses and the invariant $s = (p_a + p_b)^2$.
+2. Scatter the relative momentum through angle $\chi$ with $\delta = \tan(\chi/2)$ drawn from a Gaussian, and a uniform azimuth $\phi$. This leaves $|\vec p^*|$, and so every CM energy, unchanged.
+3. Boost back to the lab frame.
+
+The variance follows the nonrelativistic Takizuka-Abe form with the relativistic substitutions $m_r v \to p^*$ and $v \to v_M$ (the Møller velocity):
+
+$$
+\langle\delta^2\rangle = \frac{(q_a q_b)^2\, n_b^{\rm rest}\, \ln\Lambda\, \Delta t}{8\pi\varepsilon_0^2\, (p^*)^2\, v_M}, \qquad
+p^* = \frac{\sqrt{(p_a\!\cdot\! p_b)^2 - m_a^2 m_b^2}}{\sqrt{s}}, \qquad
+v_M = \frac{\sqrt{(p_a\!\cdot\! p_b)^2 - m_a^2 m_b^2}}{E_a E_b}
+$$
+
+Here $n_b^{\rm rest} = n_b^{\rm lab}/\gamma_b$ is the partner density in its rest frame, which is the invariant choice. The prefactor is inherited from the nonrelativistic derivation, so check it against your Coulomb-logarithm convention before trusting absolute rates.
+
+## Kernel (Python/NumPy, c = 1; port to your language)
+
+```python
+import numpy as np
+
+def boost(p4, beta):
+    """Lorentz-boost 4-momentum (E, px, py, pz) into the frame moving at beta."""
+    b2 = beta @ beta
+    if b2 == 0.0:
+        return p4.copy()
+    g = 1.0 / np.sqrt(1.0 - b2)
+    E, p = p4[0], p4[1:]
+    bp = beta @ p
+    E_new = g * (E - bp)
+    p_new = p + ((g - 1.0) * bp / b2 - g * E) * beta
+    return np.concatenate(([E_new], p_new))
+
+def _orthonormal(n):
+    a = np.array([1.0, 0.0, 0.0]) if abs(n[0]) < 0.9 else np.array([0.0, 1.0, 0.0])
+    e2 = np.cross(n, a); e2 /= np.linalg.norm(e2)
+    return e2, np.cross(n, e2)
+
+def relativistic_collision(pa4, pb4, sigma2, rng):
+    """Elastic binary collision: exactly conserves total 4-momentum."""
+    P = pa4 + pb4
+    beta_cm = P[1:] / P[0]
+    pa_cm = boost(pa4, beta_cm)           # lab -> CM
+    pb_cm = boost(pb4, beta_cm)
+    p_star = pa_cm[1:]
+    pmag = np.linalg.norm(p_star)
+    n = p_star / pmag
+
+    delta = rng.normal(0.0, np.sqrt(sigma2))
+    chi = 2.0 * np.arctan(delta)
+    e2, e3 = _orthonormal(n)
+    phi = 2.0 * np.pi * rng.random()
+    n_new = np.cos(chi) * n + np.sin(chi) * (np.cos(phi) * e2 + np.sin(phi) * e3)
+
+    # CM energies are unchanged: |p*| and masses are fixed
+    pa_new = boost(np.concatenate(([pa_cm[0]], pmag * n_new)), -beta_cm)
+    pb_new = boost(np.concatenate(([pb_cm[0]], -pmag * n_new)), -beta_cm)
+    return pa_new, pb_new
+
+def sigma2_rel(pa4, pb4, qa, qb, n_b_lab, gamma_b, dt, lnL, eps0=1.0):
+    """<delta^2> for one pair. Units must be consistent (SI or normalised)."""
+    Ea, Eb = pa4[0], pb4[0]
+    pab = Ea * Eb - pa4[1:] @ pb4[1:]            # p_a . p_b, metric (+,-,-,-)
+    ma2mb2 = 1.0                                  # placeholder: pass m_a^2 m_b^2 in your units
+    root = np.sqrt(max(pab * pab - ma2mb2, 1e-300))
+    s = (pa4 + pb4); s2 = s[0]**2 - s[1:] @ s[1:]
+    p_star = root / np.sqrt(s2)
+    v_M = root / (Ea * Eb)
+    n_rest = n_b_lab / gamma_b
+    return (qa * qb)**2 * n_rest * lnL * dt / (8.0 * np.pi * eps0**2 * p_star**2 * v_M)
+```
+
+Fix the mass placeholder in `sigma2_rel` by passing `ma2mb2 = m_a**2 * m_b**2` in your units. The pair loop is the standard Takizuka-Abe cell routine, which shuffles particles in each cell, pairs them, and applies the weights $N_a, N_b$ and the $\Delta t$ scaling. Those details are unchanged from the nonrelativistic scheme and are not repeated here.
+
+## Tests before production
+
+1. **Per-pair conservation:** for random pairs at $\gamma \sim 1$–$10^3$, check $|\Delta(p_a + p_b)| / |p_a + p_b| < 10^{-12}$ in every component. This is the check that proves the scheme works; a failure means a bug in the boosts.
+2. **Nonrelativistic limit:** at low temperature, the relaxation rate should match the standard Takizuka-Abe result.
+3. **Equilibration:** two counter-streaming beams or two temperatures should relax to a common temperature at the rate predicted by $\langle\delta^2\rangle$.
+4. **Energy budget in the full run:** separate collision-induced energy change from field-solver energy error. With the kernel above, the collision part is exact per pair, so any remaining drift is numerical in the field solver or the time integration.
+
+If you can share the language and the particle data layout, I can adapt the pair loop and the cell routine to your code.

@@ -1,0 +1,20 @@
+I can't retrieve these sources. I have no web access or file tools in this session, and my knowledge stops in mid-2026, so I can't confirm what three 2026 sources say about exemption thresholds or summarise their positions side by side without guessing.
+
+Here is what I can say from the published text as of my training data, which you should verify against current versions:
+
+| Topic | Baseline (Regulation (EU) 2024/1689 and Commission guidance, 2025) | Check for 2026 changes |
+|---|---|---|
+| Systemic-risk presumption | Art. 51(2): training compute above 10^25 FLOPs | Whether the Commission has amended this by delegated act (Art. 51(3)) |
+| Commission designation | Art. 52 and Annex XIII criteria can designate a model regardless of compute | Any designations or criteria changes |
+| Open-source exemption | Art. 53(2): some documentation duties don't apply to free and open-source models, unless they carry systemic risk | Licence-criteria guidance |
+| GPAI guidelines | July 2025 guidelines, which give an indicative 10^23 FLOP reference for what counts as a general-purpose model | Whether they were updated |
+| Code of Practice | Published July 2025 as a voluntary compliance route | Signatory status and revisions |
+| SME and SMC relief | Simplified obligations for smaller providers | Any amendments |
+
+To get the three-source comparison you asked for, I'd suggest:
+
+1. **The Official Journal text** of Regulation 2024/1689 (Art. 51–53 and Annex XIII), for the legal baseline.
+2. **The Commission's GPAI guidelines and AI Office pages**, for interpretation and any 2026 updates.
+3. **A 2026 source you choose**, such as a Digital Omnibus document, the GPAI Code of Practice revisions, or a law-firm analysis, which would be the third.
+
+If you paste the text of the three sources here, I can build the side-by-side table of their positions on the thresholds, with each claim tied to its source.

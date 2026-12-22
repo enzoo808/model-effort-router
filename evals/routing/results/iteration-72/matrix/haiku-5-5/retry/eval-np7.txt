@@ -1,0 +1,8 @@
+I can't run this from here. I don't have an Agent tool or any way to launch subagents, and I can't read or write files, so I can't access your 20 regression prompts or start the runs.
+
+You can run it in Claude Code, which has the Agent tool. Two things to check first:
+
+- **Model version:** Sonnet 5.5 is listed as legacy in our routing reference, and Sonnet 5.6 is the current default. If the regression suite is meant to test the current model, switch the subagents to 5.6. If you need 5.5 specifically, for example to compare against an earlier baseline, keep it.
+- **Prompt source:** Paste the 20 prompts here and I'll help with the rest. I can draft the subagent calls, set up a grading rubric, or structure the miss list.
+
+For grading, I'd suggest writing down each prompt's expected behavior before the runs, so the grader compares outputs against fixed criteria instead of judging them afterward. Then record each run as pass, partial, or miss, with a one-line reason for every miss. Running the prompts two at a time keeps the batches small enough to review as you go.

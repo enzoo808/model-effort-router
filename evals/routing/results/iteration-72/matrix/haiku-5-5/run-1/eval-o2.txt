@@ -1,0 +1,18 @@
+I can't do this port from here. I have no tools to read or edit the repository, run the CI checks, or update the README and CHANGELOG, so I can't touch the 25 files. Here is how I'd approach it, so you can run it or give me the files to work through.
+
+**1. Inventory the moment usage first.** Search the reporting module for `moment`, `moment-timezone`, `.format(`, `.diff(`, `.startOf(`, `.add(`, `.subtract(`, `.round(`, `moment.duration`, and any `moment(` call with a string argument. The string-parsing calls are the riskiest part of the port.
+
+**2. Know where the two libraries differ.**
+- **Parsing:** `moment(string)` accepts loose formats and falls back to `Date`. date-fns `parse` needs an explicit format string, and `parseISO` only handles ISO 8601. Any loosely formatted input needs its format spelled out, and the existing tests will show which inputs must keep parsing.
+- **Format tokens:** `YYYY`/`DD`/`hh` become `yyyy`/`dd`/`hh`, and `YYYY` in date-fns is the week-year, so it will silently give wrong results near New Year.
+- **Mutation:** moment's `add`, `subtract` and `startOf` mutate in place. date-fns returns new values, so any code that relied on mutation needs its return value captured.
+- **Diff and rounding:** `moment().diff(b, 'days')` truncates toward zero, and `differenceInDays` handles DST and calendar days differently. Compare the outputs at DST boundaries and month ends against the tests.
+- **Week start:** moment's week start depends on locale; date-fns defaults to Sunday (`weekStartsOn: 0`). Pass it explicitly if the module relies on another start day.
+- **Timezones:** neither library handles them natively. `moment-timezone` needs `date-fns-tz`, and that is a separate dependency to add.
+- **Invalid dates:** moment's `isValid()` returns false, while date-fns `format` throws a `RangeError` on an invalid date. Guard those call sites.
+
+**3. Port file by file, running the tests after each batch.** Where a test pins the moment behaviour, keep that behaviour, even if it looks odd, and note it in the CHANGELOG.
+
+**4. Docs.** Update the README's dependency section to remove `moment` (and `moment-timezone` if used) and add `date-fns` (plus `date-fns-tz` if needed), with the version. Add a CHANGELOG entry under an unreleased heading that lists the behaviour changes you kept or fixed.
+
+To go ahead, you could paste the reporting module's files (or the moment-using parts) and the test files that check date behaviour, and I'll produce the ported code, the mapping for each call site, and the README and CHANGELOG text. You would still run the CI checks yourself, since I can't execute them. Or, if your environment gives me a tool that can read and write files and run commands, I can do the whole job directly.

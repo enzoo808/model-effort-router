@@ -1,0 +1,63 @@
+# Event-sourced ledger: shadow-mode design for 40 services
+
+I can't run code or read files in this environment, so this is a design only. Nothing has been written to the working directory or checked against your systems.
+
+The design is reversible only while the legacy ledger remains the system of record. Once any service's balances are read from the new ledger, dropping it loses data. Treat that as the one-way door and gate it explicitly.
+
+## 1. Shadow topology
+
+- **Feed the new ledger from the legacy ledger's committed changes, not from the request path.** A transactional outbox or CDC stream from the legacy ledger supplies facts. Dual-writing from request handlers can make the two ledgers diverge on partial failure, and that divergence is exactly what shadow mode is meant to detect.
+- **Reconcile continuously.** Per account, per day, compare the legacy balance with the fold of the new ledger. Log mismatches with the event IDs involved. Nothing customer-facing reads the new ledger in this phase.
+- **Rollout gate for each service:** zero unexplained mismatches for N consecutive closes, plus a tested kill switch that stops the consumer and leaves the legacy path untouched.
+
+## 2. Event schema
+
+Every event is immutable and stored in an envelope:
+
+| Field | Rule |
+|---|---|
+| `event_id` | UUIDv7. Unique. Consumers dedupe on it |
+| `stream_id` | `{aggregate_type}:{aggregate_id}` |
+| `stream_version` | Dense integer, starts at 1. Unique on `(stream_id, stream_version)` |
+| `event_type`, `schema_version` | Versioned name, e.g. `PostingRecorded` v2 |
+| `occurred_at` (business time), `recorded_at` (system time) | Both stored, UTC |
+| `causation_id`, `correlation_id` | Traceability |
+| `idempotency_key`, `request_hash` | Set on the command that produced the event |
+| `prev_hash`, `event_hash` | Per-stream hash chain for tamper evidence |
+| `payload` | Money as integer minor units plus ISO 4217 code. No floats anywhere. Personal data in a separately keyed, crypto-shreddable field |
+
+**Schema evolution:** never rewrite stored events. Add a pure upcaster per `(event_type, schema_version)` step that lifts old payloads to the current shape at read time. An event whose upcast is ambiguous is a defect, not something to guess at.
+
+**Double-entry invariant:** every transaction event's postings sum to zero per currency. Reject at append, not at reconciliation.
+
+## 3. Idempotency
+
+Three layers, each with a different job:
+
+1. **Command idempotency.** Key scoped to `(tenant, command_type, idempotency_key)`. Store `request_hash` alongside. Same key and same hash returns the original result. Same key with a different hash is a hard error, never a silent replay. The key record is written in the same transaction as the events, and kept for at least the longest client retry horizon.
+2. **Append concurrency.** Optimistic: append with `expected_version`. A unique constraint on `(stream_id, stream_version)` is the final arbiter. A conflict retries the command against the fresh state, so the idempotency key is still checked first.
+3. **Consumer idempotency.** Delivery is at-least-once. Each consumer keeps an inbox table keyed by `event_id`, written in the same transaction as its side effects.
+
+## 4. Snapshot and compaction invariants
+
+Snapshots are a cache, never the source of truth:
+
+- **S1.** A snapshot at version `N` is valid only if its `state_hash` equals the fold of events `1..N` under the snapshot's recorded `fold_schema_version`. Verify on load. On mismatch, fall back to full replay and raise an alert.
+- **S2.** Snapshots are written after commit and are monotonic: an upsert never replaces a snapshot with a lower version.
+- **S3.** Compaction never deletes events. Old segments move to cold storage under a signed manifest whose hash chain matches the per-stream `prev_hash` chain. Financial retention obligations apply, so deletion is out of scope and needs its own decision.
+- **S4.** Rebuilding every snapshot from events must produce identical hashes. Run this as a scheduled check, since it is the cheapest proof the invariants hold.
+- **S5.** A balance must equal the sum of its postings. Enforce in the fold, and reconcile against the legacy balance.
+
+## 5. Rollout across 40 services
+
+The adapter is not fully mechanical, and you should not assume 40 identical copies. Each service's commands, idempotency keys and currency rules differ. The plan:
+
+- **Generate** the adapter skeleton from one template.
+- **Write per-service contract tests** that replay that service's real command log through both ledgers. This is the step that catches semantic differences.
+- **Roll out in rings** behind a per-service flag, starting with the lowest-risk service. Each ring has a reconciliation gate before the next starts.
+
+## Decisions I would flag
+
+- **Which event is the boundary of truth:** the legacy outbox or a service's own command. This determines the shadow feed in §1.
+- **Retention and erasure rules** for personal data in events, since immutable logs and erasure requests conflict. Crypto-shredding is one route; confirm with compliance.
+- **The go-live criterion** that turns the new ledger into a system of record. Once met, the design is no longer reversible in the sense you described.

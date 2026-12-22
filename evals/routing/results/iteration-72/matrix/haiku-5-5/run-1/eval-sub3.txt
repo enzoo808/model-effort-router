@@ -1,0 +1,96 @@
+# Event-sourced ledger design for 40 financial services
+
+I haven't seen your existing ledger or service contracts, so the design below states its assumptions. The three hard parts are the event schema, idempotency and snapshot invariants. Those are settled first, and the rollout comes after.
+
+## 1. Core model
+
+- **Stream = one ledger account** (`account_id`, scoped by legal entity). Each account's balance is a fold over its stream.
+- **Transactions are journal entries.** One business transaction writes one atomic batch of legs that sum to zero per currency. Each leg is an event on its own account stream, and the batch shares a `transaction_id`.
+- **Money is integer minor units** (`amount_minor`, `int64`) plus an ISO 4217 `currency`. Floats are forbidden, and no arithmetic crosses currencies.
+- **Events are immutable facts**, written in past tense. Corrections are new events (reversals), never updates or deletes.
+
+## 2. Event schema
+
+Envelope (one per event):
+
+```json
+{
+  "event_id": "UUIDv7",
+  "stream_id": "acct:LE01:000123",
+  "stream_version": 42,
+  "event_type": "LegPosted",
+  "schema_version": 2,
+  "transaction_id": "txn:...",
+  "idempotency_key": "svc-payments:req-9f3...",
+  "causation_id": "event_id of the command or event that caused this",
+  "correlation_id": "business flow id",
+  "occurred_at": "business time, UTC",
+  "recorded_at": "system time, UTC",
+  "value_date": "accounting date, LE calendar",
+  "legal_entity": "LE01",
+  "payload": {
+    "direction": "DEBIT | CREDIT",
+    "amount_minor": 1250,
+    "currency": "EUR",
+    "reference": "invoice/...",
+    "reversal_of": null
+  },
+  "prev_hash": "sha256 of previous event in stream",
+  "hash": "sha256 of this envelope"
+}
+```
+
+Rules for the schema:
+
+- **Versioned, upcast on read.** Old events are never rewritten. An upcaster turns `schema_version` N into the current in-memory shape. Breaking changes need a new event type.
+- **Hash chain per stream** (`prev_hash`). This makes tampering and silent gaps detectable, which matters for audit.
+- **Balanced batches are enforced at write time.** The append rejects any transaction whose legs do not net to zero per currency.
+- **Times are split.** `occurred_at` and `value_date` are business time. `recorded_at` is system time. Never mix them in a fold.
+
+## 3. Idempotency guarantees
+
+Idempotency lives in the write path, not in consumers alone.
+
+- **Key scope:** `(legal_entity, idempotency_key)`, unique in a dedupe table written in the same database transaction as the event append. That single transaction is what makes it atomic.
+- **Request fingerprint:** store a hash of the canonical command. Same key, same fingerprint → return the original result (no new events). Same key, different fingerprint → reject with a conflict. Silent divergence is the failure to prevent.
+- **Retention:** keep dedupe keys at least as long as the longest possible client retry window, plus margin. Expiring them early reopens double-posting.
+- **Optimistic concurrency:** append with `expected_version`. A unique constraint on `(stream_id, stream_version)` is the final guard.
+- **Consumers are idempotent too.** Each projection or shadow consumer records processed `event_id`s in the same transaction as its state change. At-least-once delivery is fine only with this.
+- **Outbound publishing** uses a transactional outbox. Publishing cannot happen outside the commit.
+
+## 4. Snapshots and compaction
+
+Snapshots are **disposable caches**. They are never the source of truth.
+
+Invariants (each one checked by a test or a job):
+
+1. **Equivalence:** `fold(snapshot_at_v) + fold(events v+1..head) == fold(events 1..head)`, for every snapshot.
+2. **Version binding:** a snapshot records the exact `stream_version` and `hash` it covers. It is valid only if the stream's hash chain passes through that point.
+3. **Read rule:** a read may use a snapshot only when its version ≤ head and its hash matches the stored chain. Otherwise it falls back to a full replay. A mismatch raises an alert, never a silent correction.
+4. **Compaction is archival, not deletion.** Old events move to cold storage. They stay replayable and are retained for the regulatory period. Deleting them is forbidden in this design.
+5. **Rebuildability:** every snapshot can be deleted and regenerated from events. If that ever changes a balance, that is a defect.
+6. **Sealing:** a periodic job writes a signed checkpoint (stream head hash plus balance) per account. Balances are checked against it.
+
+## 5. Shadow mode and reversibility
+
+- **The existing ledger stays authoritative.** The new ledger only consumes. Writes flow one way, existing → new, so nothing in the new store can alter the old.
+- **Capture:** the existing write path emits a change event through an outbox or CDC. The new ledger maps that into its event schema. Reading the old ledger's tables directly is an option only if CDC is not possible.
+- **Shadow compare:** the new ledger projects balances and compares them against the existing ledger per account, per day, and at transaction level. Every mismatch is recorded with both sides.
+- **Reads:** no production read path uses the new ledger until the mismatch rate is zero for an agreed window.
+- **Reversal:** disable the flag, stop the consumers, and the old system is unaffected. Keep or archive the new event store per policy. No legacy data is touched in either direction, so dropping it loses nothing that the system of record holds.
+
+## 6. Rollout across 40 services
+
+The adapter is not really boilerplate. Each service has its own posting semantics, currencies, idempotency-key sources and reversal rules, and those differences are where errors hide. Treat the mapping as the reviewed part:
+
+- **Per-service mapping spec**, reviewed like a contract: which existing events become which `LegPosted` / reversal events, and how keys are derived.
+- **Contract tests** that replay a recorded sample of each service's real transactions and compare the new ledger's balances with the old ledger's.
+- **Feature flag per service**, ramped by stage: shadow-only → shadow with mismatch alerting → read-cutover on a small percentage → full. Advance a service only when its mismatch rate is zero over the agreed window.
+- **Start with 2–3 services** of different types (payments, fees, refunds) to prove the pattern before scaling. Roll the rest out in parallel once that pass is clean.
+
+## 7. What I would verify before go-live
+
+- Load-test the dedupe-plus-append transaction under retry storms, not just at steady state.
+- Confirm your jurisdictions' retention and audit requirements for the event store, and whether the hash chain satisfies your audit team.
+- Confirm that `value_date` and FX rules match what finance reconciles against.
+- Run a full replay-from-events restore drill, comparing balances to the old ledger, before any read cutover.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Per-case matrix over all runs. Lists EVERY wrong field (grade_routing.py stops at the first one).
 
-    python analyze.py        # writes matrix.json, prints markdown tables
+    python analyze.py        # writes matrix.json and cases.md, prints totals
 """
-import json, sys
+import json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +26,7 @@ def wrong(item, out):
     if ok:
         return {}
     if not any(g.extract_line(out, x) for x in ("Claude", "Antigravity", "OpenCode")) and item.get("expected_recommended"):
-        return {"no answer block": {"want": "five lines", "got": "clarifying question" if "?" in out else "other text"}}
+        return {"no answer block": {"want": "five lines", "got": "Clarify: line" if re.match(r"\W*Clarify", out) else "not routed (did or answered the task itself)"}}
     bad = {}
     for label, key, fn in (("Claude", "expected_claude", g.grade_claude), ("Antigravity", "expected_antigravity", g.grade_antigravity),
                            ("OpenCode", "expected_opencode", g.grade_opencode), ("OpenCode Free", "expected_opencode_free", g.grade_opencode_free)):
@@ -65,7 +65,12 @@ def main():
             ran = [r for r in rs if "wrong" in r]
             if rs:
                 print(f"{d}: {sum(not r['wrong'] for r in ran)}/{len(ran)} passed, {len(rs) - len(ran)} not run, badge wrong {sum('badge' in r['wrong'] for r in ran)}")
-    print("\n| case | sonnet | opus | haiku | wrong fields |\n|---|---|---|---|---|")
+    for model in RUNS:
+        bad = [(i, r["wrong"]) for i, c in res.items() for r in c.get(model, []) if r.get("wrong")]
+        full = [i for i, c in res.items() if [r for r in c.get(model, []) if "wrong" in r] and all(not r.get("wrong") for r in c[model])]
+        none = [w["no answer block"]["got"] for _, w in bad if "no answer block" in w]
+        print(f"{model}: always passed {len(full)}; wrong runs {len(bad)}; no block {({x: none.count(x) for x in set(none)})}; badge wrong {[i for i, w in bad if 'badge' in w]}; ONLY badge wrong {[i for i, w in bad if list(w) == ['badge']]}")
+    rows = ["# Vaka tablosu (`analyze.py` üretir)", "", "Hücre: geçen / puanlanan koşu. S = Sonnet 5.6, O = Opus 5.6, H = Haiku 5.5.", "", "| case | sonnet | opus | haiku | wrong fields |", "|---|---|---|---|---|"]
     for e in evals:
         c = res.get(e["id"], {})
         cells, notes = [], []
@@ -76,9 +81,9 @@ def main():
             for r in ran:
                 for k, v in r["wrong"].items():
                     notes.append(f"{model[0].upper()} {k}: {v['got']} (want {v['want']})")
-        if notes or "not run" in cells:
-            uniq = [f"{x} ×{notes.count(x)}" for x in dict.fromkeys(notes)]
-            print(f"| {e['id']} | " + " | ".join(cells) + " | " + "<br>".join(uniq) + " |")
+        uniq = [f"{x} ×{notes.count(x)}" for x in dict.fromkeys(notes)]
+        rows.append(f"| {e['id']} | " + " | ".join(cells) + " | " + "<br>".join(uniq) + " |")
+    (HERE / "cases.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 
 
 main()

@@ -1,0 +1,42 @@
+I can't do this as asked. I don't have file access or the ability to run commands in this environment, so I can't open the export. Even with access, 900k tokens is well beyond what I can hold at once, so the work has to be split up.
+
+Here's a workable approach:
+
+**1. Extract candidate metric definitions mechanically.** Run this from your repo root (PowerShell, Python 3):
+
+```powershell
+python -I -c "
+import re, pathlib, json
+pat = re.compile(r'(?is)(sum|count|avg|count\(distinct|max|min)\s*\(.*?\)\s*(?:as\s+)?(\w+)')
+out = []
+for p in pathlib.Path('.').rglob('*.sql'):
+    txt = p.read_text(errors='ignore')
+    for m in pat.finditer(txt):
+        out.append({'file': str(p), 'alias': m.group(2), 'expr': ' '.join(m.group(0).split())})
+for p in pathlib.Path('.').rglob('*.yml'):
+    if 'metric' in p.read_text(errors='ignore').lower():
+        out.append({'file': str(p), 'alias': 'YAML_METRIC_BLOCK', 'expr': ''})
+json.dump(out, open('../metric_candidates.json', 'w'), indent=1)
+print(len(out), 'candidates')
+"
+```
+
+Adjust the regex to your dialect. For dbt, also pull the `metrics:` blocks from `schema.yml` files directly, since those are the authoritative definitions.
+
+**2. Group by normalized metric name.** Group rows by alias (lowercased, with prefixes like `total_`/`n_` stripped). Any alias that appears in more than one file is a candidate duplicate.
+
+**3. Compare logic within each group.** For each group, check whether the expressions differ in:
+- the aggregation (`SUM` vs `COUNT DISTINCT`)
+- filters (`WHERE status = ...`, soft-delete handling, date windows)
+- join keys or grain
+- time zone or date truncation
+- null handling (`COALESCE`, inner vs left join)
+
+Differences in only formatting or aliasing don't count.
+
+**4. Rank for retirement.** Retire first the definitions that:
+- are used by the most downstream models or dashboards,
+- disagree on a filter or grain (these produce wrong numbers, not just different ones),
+- are in models with no tests.
+
+**How to get help with the results:** Send me the `metric_candidates.json` output, or the grouped tables for one metric family at a time. I can then reason about which definitions are semantically the same and which actually differ, and draft the retirement order. Keep each batch to a few dozen definitions so the comparison stays accurate. Please remove any credentials or customer data from the excerpts before pasting them.

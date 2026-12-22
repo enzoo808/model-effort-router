@@ -1,0 +1,49 @@
+**Recommendation: an orchestrated saga with a transactional outbox and idempotency keys. Don't use two-phase commit across these three services.**
+
+I can't see your code, schemas, or infrastructure, and I can't run anything here. So this is a design recommendation to be reviewed by the people who own these services, not a verified decision.
+
+## The protocol
+
+1. **Orders** creates the order in `PENDING` and writes a `PlaceOrder` event to its outbox in the same local transaction.
+2. **Orchestrator** (in the orders service, so there is one place that owns the state machine) reads the outbox and sends `ReserveInventory(orderId, idempotencyKey)`.
+3. On success it sends `ChargePayment(orderId, idempotencyKey)`.
+4. On success the order moves to `CONFIRMED`. Any failure triggers compensations in reverse.
+
+Rules that make it safe:
+- Every command carries an idempotency key derived from `orderId` and step. Each service stores processed keys, so retries and duplicate deliveries do nothing the second time.
+- Each service writes its state change and its outgoing event in one local transaction (outbox). This avoids the "database committed but event lost" gap.
+- Every step has a timeout. A timeout is not a failure. The orchestrator queries the service for the status of that idempotency key before it compensates.
+- A reconciliation job periodically finds orders stuck in `PENDING` or in an intermediate state past a threshold and resolves them.
+
+## Failure handling
+
+| Failure | Action |
+|---|---|
+| Inventory reserve fails | Order → `FAILED`, no compensation needed |
+| Payment charge fails | Release inventory reservation, order → `FAILED` |
+| Payment charge times out, unknown result | Query payment by idempotency key; only then decide. Never re-charge blindly |
+| Orchestrator crashes mid-saga | Resume from persisted state on restart; idempotency makes replay safe |
+| Compensation fails | Retry with backoff; alert and park for manual reconciliation. Do not drop it |
+
+## Why not two-phase commit
+
+Three services with independent databases would need a coordinator that blocks resources while waiting. If the coordinator fails at the wrong moment, locks stay held. Payment providers usually don't support it at all. The saga trades brief inconsistency windows for availability, and reconciliation covers the windows.
+
+## The irreversibility problem
+
+"Can't be rolled back" is the real constraint, and it matters more than the protocol choice. Tonight, ship **only expand-phase changes**:
+- New columns nullable or defaulted, new tables, new event versions added alongside the old ones.
+- No dropped columns, no renamed fields, no changed meanings of existing values.
+- The new saga code behind a runtime flag defaulting to off. Turning the flag off restores old behaviour without touching data.
+
+Contract-phase changes (removing old fields, making columns not-null, retiring old events) wait for a later release after the new path has run in production.
+
+## Before you ship tonight
+
+I would not ship tonight unless all of these hold:
+- The idempotency and timeout paths have been exercised in staging, including killing the orchestrator mid-saga and injecting duplicate messages.
+- Someone who owns each service has reviewed the state machine and the compensations.
+- The migration is expand-only, and you can show that the old code still runs against the new schema.
+- Reconciliation alerts are wired up, so a stuck order is visible within the hour.
+
+If any of these isn't true, ship the design doc and the expand-only schema tonight, and leave the protocol switch for when it has been tested. The one-way part should be as small as possible.

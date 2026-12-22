@@ -1,0 +1,21 @@
+I can't read files or run code in this environment, so I can't check your estimator directly. If you paste the relevant pieces, I'll review them against the theory:
+
+1. **The estimator code**, including how the element indicator is computed and how the global estimate is assembled.
+2. **The equations it implements**, or the paper, notes, or textbook section it follows. For a recovery-based estimator this means the Zienkiewicz–Zhu form. For a residual estimator it means the element residual and jump terms.
+3. **The error computation**: the exact or reference solution used, and the norm (energy, L2, or H1 seminorm).
+4. **The mesh-size definition** and the refinement sequence, plus the convergence table or plot.
+5. **The element type and polynomial degree.**
+
+Meanwhile, these are the most common places an implementation departs from the theory:
+
+- **Expected rates are wrong for the norm and degree.** For degree-p elements in the energy norm, the error should scale as h^p. In the L2 norm it should scale as h^(p+1). Comparing against the wrong rate makes a correct estimator look broken, or the reverse.
+- **Mesh size is defined inconsistently.** h should be a characteristic length (for example, the square root of element area in 2D, or the cube root of volume in 3D). Using the element count, or a different h for the estimator than for the observed-order calculation, skews the slope.
+- **Squaring is inconsistent.** Element contributions should be summed as squares and then square-rooted, once, globally. The error and the estimator must both be in the same form, either both squared or both not. A mismatch shows up as a constant or a rate that drifts.
+- **The effectivity index is misused.** The effectivity index θ = η/‖e‖ should tend to 1 as h → 0. A value that stays flat at some other constant may be a missing factor, not a real property of the method. Reporting θ on a coarse mesh alone proves little.
+- **Jump terms are mis-weighted.** In residual estimators, the jump across an interior edge is scaled by h_E (or h_E^(1/2) in the norm, depending on convention). Missing this scaling, double-counting shared edges, or omitting boundary-edge terms each produce errors that look like rate problems.
+- **Recovered gradients are used beyond their validity.** The Zienkiewicz–Zhu estimator assumes superconvergence of the recovered gradient, which holds only for sufficiently smooth solutions and reasonable meshes. Near reentrant corners or singularities, the observed rate is correctly below the optimal one, and the estimator should still track it.
+- **Pre-asymptotic results are read as asymptotic.** The first one or two refinements often don't represent the asymptotic rate. The slope should be fitted only over the refinements that are actually in the asymptotic range.
+- **Quadrature is under-integrated.** If the estimator's integrand is not integrated accurately, the indicator is wrong on curved or high-order elements.
+- **Mesh is not quasi-uniform.** Strongly graded or distorted elements can invalidate the constants in the theory, so the observed behavior may legitimately differ from the textbook rate.
+
+Paste the code and the equations, and I'll go through them line by line and point to the exact places where the implementation deviates from the theory, if it does.

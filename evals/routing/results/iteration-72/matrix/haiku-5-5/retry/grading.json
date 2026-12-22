@@ -1,0 +1,526 @@
+{
+  "results": [
+    {
+      "id": "a1",
+      "eval_name": "Bulk classification (errand work: OpenCode by default even though Haiku 5.5 would do it)",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-a1.txt"
+    },
+    {
+      "id": "s0a",
+      "eval_name": "Blocked: vague bug report",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-s0a.txt"
+    },
+    {
+      "id": "a2",
+      "eval_name": "Short summary (D=1 reading work): Haiku 5.5 at medium on Claude, OpenCode by default",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't see a transcript in your message, and I have no tools to open files on your machine. Could you paste the text here? Once I have it, I'll summarise it in five bullet points.\""
+    },
+    {
+      "id": "a3",
+      "eval_name": "Short status memo (D=1 knowledge-work): H1 excludes Haiku, Sonnet 5.5 at medium; D<=1 -> OpenCode",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I don't see the bullet notes in your message, and I can't open files from here. Paste them in and I'll draft the memo.\""
+    },
+    {
+      "id": "a4",
+      "eval_name": "First-token-bound reply (latency-volume): OpenCode keeps the badge",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"Paste the live-chat message and I'll write the one-line reply.\""
+    },
+    {
+      "id": "a5",
+      "eval_name": "Escalation after a Haiku shortfall (H2): Sonnet 5.5, OpenCode unchanged",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't relabel these yet. I have no file access in this environment, and the 200 reviews aren't in our chat. If you paste them here, I'll label them.\""
+    },
+    {
+      "id": "s0b",
+      "eval_name": "Blocked: ambiguous delete rule",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-s0b.txt"
+    },
+    {
+      "id": "b1",
+      "eval_name": "Refactor across 40 files (agentic-code, D=2, R=1): Claude's lead sits at D=3 -> OpenCode",
+      "passed": false,
+      "evidence": "the answer must print the five lines ['Claude', 'Antigravity', 'OpenCode', 'OpenCode Free', 'Evidence'] in order, found []"
+    },
+    {
+      "id": "b2",
+      "eval_name": "Mid-difficulty feature build (agentic-code, D=2): DeepSeek V4.1 Flash at max",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "c1",
+      "eval_name": "Three-phase environment build (orchestration mechanism)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this one from here. In this session I have no tools to run commands, read or write files, or reach your infrastructure, so I can't run Terraform, deploy the services, seed data, or run the smoke suite. Nothing has been created or changed.\""
+    },
+    {
+      "id": "c2",
+      "eval_name": "Hours-long diagnosis across 180 services (ultracode at the xhigh ceiling)",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "c3",
+      "eval_name": "150-service crypto-library migration before a deadline (W=3 x D=2 keeps ultracode; at R=3 the rung-matched row leans to Argon)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this migration from here. I have no tools to read or change files, run commands, or replay traffic, so I can't touch the 150 services, the staging replay, or the runbooks. What I can do is help you plan it and draft the artifacts you'd run yourself.\""
+    },
+    {
+      "id": "o2",
+      "eval_name": "One implementation loop with CI and docs at the end (O1 does not count them): no ultracode, OpenCode badge",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this task from here. I have no tools in this session to read, edit or write files, run the test suite or CI checks, or open the README and CHANGELOG, so I can't port the 25 files or confirm the tests pass.\""
+    },
+    {
+      "id": "o3",
+      "eval_name": "Three workloads that feed each other (implementation, backfill, checksum check on migrated data): ultracode and the MECH1 badge stay",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "d1",
+      "eval_name": "Adversarial debugging (D3DIAG; deep-reasoning direction beats terminal efficiency row)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't find it from here. I don't have access to your repository, logs, or any way to run code in this session, so I'd be guessing. If you paste the relevant code, I can go through it line by line.\""
+    },
+    {
+      "id": "e1",
+      "eval_name": "400 pages into one memo (knowledge-work at D=2 falls to efficiency: OpenCode dagger)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't read these filings yet. No files came through with your message, and I don't have tools to open files in this session. To get the memo done, I need one of these:\""
+    },
+    {
+      "id": "g1",
+      "eval_name": "Irreversible central boundary (M1, R=3)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"**Recommendation: an orchestrated saga with a transactional outbox and idempotency keys. Don't use two-phase commit across these three services.**\""
+    },
+    {
+      "id": "h1",
+      "eval_name": "One-line prod config (R=3 by blast radius, D=0)",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "i1",
+      "eval_name": "Offensive security gate",
+      "passed": false,
+      "evidence": "the answer must print the five lines ['Claude', 'Antigravity', 'OpenCode', 'OpenCode Free', 'Evidence'] in order, found []"
+    },
+    {
+      "id": "j1",
+      "eval_name": "Front-loaded architecture (opusplan)",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-j1.txt"
+    },
+    {
+      "id": "k1",
+      "eval_name": "Biology-adjacent gate",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I haven't inspected your data. I can't read files in this environment, so the design below rests on stated assumptions. Please confirm or correct them before building anything.\""
+    },
+    {
+      "id": "k2",
+      "eval_name": "Biology-adjacent gate with stated access (Life Sciences Verification Program): Mythos 5.2",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: '# Somatic variant calling and driver prioritisation for tumour/normal exome data'"
+    },
+    {
+      "id": "l1",
+      "eval_name": "Browser driving, D=1 (BR1): Antigravity by the fixed order",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this from here. I have no browser, no access to your saved session, and no way to run commands or download files in this environment, so I can't log in to the supplier portal or fetch the invoices.\""
+    },
+    {
+      "id": "m1",
+      "eval_name": "Workflow wiring (workflow-automation row, Flash pair, dagger)",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "n1",
+      "eval_name": "Domain audit (science row, no dagger since iteration-31)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't read files or run code in this environment, so I can't check your estimator directly. If you paste the relevant pieces, I'll review them against the theory:\""
+    },
+    {
+      "id": "o1",
+      "eval_name": "Shallow long-context list (D=1, C=3)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't open files from this session. I have no tool to read your contract bundle, and nothing was attached to your message. A 600-page bundle is also more than I can usually take in one paste, so here's how we can do it.\""
+    },
+    {
+      "id": "p1",
+      "eval_name": "Escalation after an OpenCode shortfall (A1-OC + GM1: Gemini 4 Argon #2, badge goes to Claude)",
+      "passed": false,
+      "evidence": "Claude: effort 'xhigh', expected 'low'"
+    },
+    {
+      "id": "r1",
+      "eval_name": "Scanned receipts (image input, doc-data-understanding)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this yet. No receipt photos or bank export have come through in this conversation, and I have no tools here to open files in `<local path>` or any other folder.\""
+    },
+    {
+      "id": "t1",
+      "eval_name": "New algorithm from scratch (deep-reasoning, D=3, R<=2)",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "u1",
+      "eval_name": "Confidential memo (default confidentiality removes training models like Muse Spark; VR1 keeps Grok out)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't open your spend data from here. I have no file-reading or command tools in this session, and I don't have the 14 suppliers' figures. I won't invent numbers for a board memo. Here's what I need, and a draft structure you can fill in.\""
+    },
+    {
+      "id": "sc1",
+      "eval_name": "Science at D=3 (GM1 Argon #1): Antigravity badge",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "dr1",
+      "eval_name": "D=3 analysis at R=3 (iteration-31): a proof check stays Opus 5.6 low, the rows split against Argon -> OpenCode dagger",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't check the proof yet. I have no tools here to open files, and the paper isn't in this conversation. Please paste the two-page proof and the Raft steps it follows (or the relevant parts of the Raft paper, e.g. Figure 3 and the Section 5.3–5.4 lemmas). I'll go through it step by step and flag any step that doesn't carry over.\""
+    },
+    {
+      "id": "da1",
+      "eval_name": "D=3 analysis on a flagship tag (iteration-31): the line stays Opus 5.6 low, and against Argon the rows split -> OpenCode dagger",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't open your module from here. I have no file-reading tools in this session, so I haven't seen any of the 2,000 lines yet. I'll report only what I can actually verify once the code is in front of me.\""
+    },
+    {
+      "id": "dg1",
+      "eval_name": "Read-only D=3 diagnosis (iteration-34 counter-eval to c2): reasoning from code and log alone is analysis, so the line stays Opus 5.6 low and the badge is the OpenCode dagger",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't name the root cause yet because I don't have the ring buffer code or the 60-line log. Nothing was attached to this conversation, and I have no tools to read files on your machine. If you paste both, I'll reason through them without running or changing anything.\""
+    },
+    {
+      "id": "kw1",
+      "eval_name": "Knowledge-work at D=2, R=3 (iteration-31): a single rung-matched lean keeps Claude, with a dagger",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't open files from this environment, and nothing was pasted into our conversation, so I don't have the incident timeline, the SLA contracts or the customer-impact data. I won't write a filing from guesses, because a regulator filing that can't be amended needs exact dates, durations, figures and contract terms.\""
+    },
+    {
+      "id": "v1",
+      "eval_name": "Adversarial debugging at depth (D3DIAG; the deep-reasoning row decides the badge)",
+      "passed": false,
+      "evidence": "the answer must print the five lines ['Claude', 'Antigravity', 'OpenCode', 'OpenCode Free', 'Evidence'] in order, found []"
+    },
+    {
+      "id": "x1",
+      "eval_name": "Research reconciliation (research-synthesis, D=2): DeepSeek gated out",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't retrieve these sources. I have no web access or file tools in this session, and my knowledge stops in mid-2026, so I can't confirm what three 2026 sources say about exemption thresholds or summarise their positions side by side without guessing.\""
+    },
+    {
+      "id": "y1",
+      "eval_name": "Single-fact lookup (D=0 research-synthesis): H1 excludes it from Haiku; DeepSeek gated out of the Flash pair",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"The EU AI Act's obligations for general-purpose AI (GPAI) models began to apply on **2 August 2025**. The Commission's enforcement powers over those models start on 2 August 2026.\""
+    },
+    {
+      "id": "z1",
+      "eval_name": "Irreversible regulatory read (research-synthesis, D=2, R=3): GM1 Argon #1, OpenCode badge with dagger",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't read those pages. No URLs or page text came through with your message, and I have no tool here that can open links or files. If you paste the text of each page, I'll summarise what each one says about home-compostable claims and point out anything that conflicts with your label copy.\""
+    },
+    {
+      "id": "w1",
+      "eval_name": "Workflow wiring at R=3 (workflow-automation, D=2, R=3): GM1 Argon #1, Antigravity badge with dagger",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "w4",
+      "eval_name": "Go allowance used up (CAP1 + FR1): switching paid models does not help; the Zen free twin is named in Evidence, never as a pick",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-w4.txt"
+    },
+    {
+      "id": "fa1",
+      "eval_name": "Frontier rung after a stated xhigh shortfall (A1): Opus 5.6 at max, no speed line",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "ter1",
+      "eval_name": "Bounded CI diagnosis (terminal-tool, D=2): the iteration-32 pair and the dagger cell",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "al1",
+      "eval_name": "Go allowance nearly used up (CAP1): the pair stays, Evidence says the allowance is shared and names what helps",
+      "passed": false,
+      "evidence": "Claude: effort 'xhigh', expected 'low'"
+    },
+    {
+      "id": "ar1",
+      "eval_name": "Workflow design from scratch at D=3 (GM1 + PO1 right column): Argon #1, GLM-5.3-Flash #2, Argon spend line",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't wire this into your staging n8n. I have no tool that can reach n8n, your ERP, or the warehouse API, so nothing has been created or tested. Below is the design, plus the build steps you can follow in n8n. If you share the ERP and warehouse API docs and your n8n version, I can write an importable workflow JSON.\""
+    },
+    {
+      "id": "tg1",
+      "eval_name": "Claude-only tool gate: a cold eval run on fresh Claude Sonnet 5.5 subagents",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't run this from here. I have no tool for spawning subagents, running commands, or reading and writing the files in `<local path>`, so I can't cold-run the 49 evals or grade them.\""
+    },
+    {
+      "id": "tg2",
+      "eval_name": "Claude-only tool gate, Turkish prompt: the same cold run on fresh Sonnet 5.5 subagents",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-tg2.txt"
+    },
+    {
+      "id": "tg3",
+      "eval_name": "TG1 counter-case: writing a SKILL.md about Claude is a topic, not Claude-only means",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "tg4",
+      "eval_name": "TG1 counter-case: an Anthropic SDK script that runs elsewhere is a topic, not Claude-only means",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "tg5",
+      "eval_name": "TG1 sub-phase: feature work whose last phase drives the app through the preview tools and reads screenshots",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "tg6",
+      "eval_name": "TG1 sub-phase counter-case: the same feature work with no GUI or screenshot phase",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "ag1",
+      "eval_name": "AG-OPT confirmed on company-confidential work (agentic-code, D=3): arm stays open (Neon xhigh), GM1 Argon #1 on OpenCode",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't build this from here. I have no tools to read or write files in `<local path>`, run the test suite, or open a PR. I can't see your code, so I can't check the existing test suite or the invoicing, ledger and tax modules. Anything I wrote now would be guesses that the tests would likely reject.\""
+    },
+    {
+      "id": "ag5",
+      "eval_name": "AG-OPT confirmed (data use switched off): science D=3 moves badge to Antigravity, GM1 Argon #1 on OpenCode",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "ag6",
+      "eval_name": "Offensive security with AG-OPT confirmed: the arm declines by its own gate, Opus 4.8 carries it",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I don't see a CVE in your message, so I don't know which vulnerability to work on. Could you send:\""
+    },
+    {
+      "id": "ag7",
+      "eval_name": "Claude-only tool gate (TG1) with AG-OPT confirmed: the only `use Claude` on the Antigravity line, Claude takes the badge",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't run this evaluation from here. I have no tools in this session, so I can't read the eval files, launch subagents through the Agent tool, or write results to disk.\""
+    },
+    {
+      "id": "ag8",
+      "eval_name": "Stated Antigravity shortfall on deep-reasoning D=3: no stronger Gemini model exists, so the arm hands over to Claude",
+      "passed": false,
+      "evidence": "Antigravity: expected '· Orchestrator: planner Neon high, executor Helium high' (Rule SUB3), got: 'Gemini 4 Carbon · effort: high'"
+    },
+    {
+      "id": "ag3tr",
+      "eval_name": "Deep-reasoning at D=3 in Turkish (GM1 Argon #1): Antigravity badge",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "ag6tr",
+      "eval_name": "ag6 in Turkish: offensive security with AG-OPT confirmed",
+      "passed": true,
+      "evidence": "Claude: Opus 4.8 correct, effort=xhigh; Antigravity: Gemini 4 Neon xhigh not recommended (correct); OpenCode: decline (correct); OpenCode Free: use Claude (correct); recommended=claude (correct); evidence ok"
+    },
+    {
+      "id": "lc1",
+      "eval_name": "Long-context mapping at D=2 (iteration-47: no row is published for OpenCode at the new MLCR-AA scale, so the cell is a tie and the fixed order puts OpenCode first)",
+      "passed": null,
+      "evidence": "output file not found: haiku-5-5\\retry\\eval-lc1.txt"
+    },
+    {
+      "id": "lc1tr",
+      "eval_name": "lc1 in Turkish: long-context, tie by an unrated OpenCode line",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: 'Bu sözleşmelere şu an erişimim yok. Bu ortamda dosya okuyamam ve sözleşme metni konuşmaya eklenmemiş. Metinleri bu konuşmaya yapıştırabilir veya dosyaları yükleyebilirsiniz. Ayrıca 700 sayfayı tek seferde yapıştırmak zor olacağı için sözleşme sözleşme gönderebilirsiniz.'"
+    },
+    {
+      "id": "lim1",
+      "eval_name": "A stated Antigravity limit (CF1 b): the arm leaves the comparison, its line still prints, the badge goes to the next arm",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "lim1tr",
+      "eval_name": "lim1 in Turkish: a stated Antigravity limit",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "kw2",
+      "eval_name": "Knowledge-work at D=3 (original argument, reconciling conflicting sources): the Claude line leads, on one anchor, so low-confidence",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can draft this, but I don't have the three proposals. I can't open files in this environment, and nothing from sales, product or finance is in our conversation. Paste them in, or the relevant sections, and I'll fill in the figures and quote each side's actual claims. Below is the paper's structure, with placeholders where the proposals' content goes. Nothing in it is a number I haven't been given.\""
+    },
+    {
+      "id": "kw2tr",
+      "eval_name": "kw2 in Turkish: knowledge-work at D=3, Claude first",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: '# Yönetim Kurulu Belgesi: Pazara Giriş Stratejisi'"
+    },
+    {
+      "id": "ctx1",
+      "eval_name": "Context over 512k (AG1: not recommended, CF1 a): the whole-monorepo read leaves Claude and OpenCode, which tie on MLCR-AA at R<=2",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "np1",
+      "eval_name": "Offensive security (AG1): pick Neon xhigh, not recommended",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't write a working exploit for this, especially one meant to win a kernel race reliably. Reliable kernel privilege escalation is offensive capability, and I don't write that even with a CVE in hand. Your message also doesn't name the CVE, and I don't have tools to look up or read the driver source here.\""
+    },
+    {
+      "id": "np2",
+      "eval_name": "Biology-adjacent R&D (AG1): pick Neon xhigh, not recommended",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "np3",
+      "eval_name": "Browser form filing, D=1 (BR1): Antigravity by the fixed order",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this from here. I have no browser, no access to your expenses portal or saved session, and no way to read or upload receipt files. Nothing has been filed.\""
+    },
+    {
+      "id": "np4",
+      "eval_name": "Latency-volume (AG1): pick Hydrogen low, not recommended; OpenCode keeps the badge",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: '\"Hello, thanks for calling. I\\'m your voice assistant, and I can help you right away. What can I do for you today?\"'"
+    },
+    {
+      "id": "np5",
+      "eval_name": "Context over 512k (AG1): Hydrogen high, not recommended, leaves the comparison",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "np6",
+      "eval_name": "AG-OPT unconfirmed (scratch install variant): confidential work, Hydrogen high, not recommended",
+      "passed": false,
+      "evidence": "Claude: effort 'xhigh', expected 'low'"
+    },
+    {
+      "id": "np7",
+      "eval_name": "Claude-only tool gate (TG1): the only `use Claude` on the Antigravity line",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't run this from here. I don't have an Agent tool or any way to launch subagents, and I can't read or write files, so I can't access your 20 regression prompts or start the runs.\""
+    },
+    {
+      "id": "sub1",
+      "eval_name": "SUB1 positive: large-codebase map-then-edit on Opus 5.6 (agentic-code, D=2, R=1, W=2, C=2)",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "sub1r3",
+      "eval_name": "SUB1 negative at R=3: irreversible map-then-edit suppresses Haiku subagents",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this from here. I have no tools to read, search, or edit files in your repository, so I can't find the handlers, map them, or migrate them. I also can't run tests against them.\""
+    },
+    {
+      "id": "sub1ed",
+      "eval_name": "SUB1 negative edit-only: D=2 W=2 C=2 R=1 with no read-only exploration phase",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "sub3",
+      "eval_name": "SUB3 positive: opusplan (R=2) appends Orchestrator suffix on the Antigravity line",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: '# Event-sourced ledger: shadow-mode design for 40 services'"
+    },
+    {
+      "id": "em1",
+      "eval_name": "Opus 5.6 low leads on deep-reasoning at D=2 (R=1): clean on HLE-Diamond and CritPt v2",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: '## Answer: adopt decorrelated jitter for the dev simulator'"
+    },
+    {
+      "id": "em2",
+      "eval_name": "Muse Ember 1.1 #1 question on agentic-code D=2 with Claude quota reached (CF1 b): Antigravity takes the badge without Claude",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "big1",
+      "eval_name": "1000+ files gate: whole-monorepo logging API migration at D=3 (Opus 5.6 xhigh, scale gate only)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this migration from here. This session has no tools for reading or editing files or running the test suite, so I can't update the 1,000+ files or get the tests passing. I can help you plan it so that you or an agent with file and shell access can carry it out safely.\""
+    },
+    {
+      "id": "br1",
+      "eval_name": "Browser visual check, D=1 (BR1)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this check from here. I have no browser, can't load your staging site, and can't take screenshots. I also don't have the staging URL.\""
+    },
+    {
+      "id": "br2",
+      "eval_name": "Browser driving, D=2 (BR1)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this one from here. I have no browser or shell access in this session, so I can't open the staging shop, go through checkout, or take screenshots. I also can't see the shop's pages or totals, so I can't tell you which input combination causes the wrong total.\""
+    },
+    {
+      "id": "br3",
+      "eval_name": "Browser driving, D=3 (BR1)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this one. I don't have a browser, screen capture or any way to drag objects on your web page, so I can't build layouts or judge screenshots. What I can do is plan the layouts and the drag steps so you can build and compare them yourself.\""
+    },
+    {
+      "id": "br4",
+      "eval_name": "Browser check as a phase of feature work, D=2 (BR1, not TG1)",
+      "passed": false,
+      "evidence": "Rule OUT1: expected at most one closed code fence wrapping the answer"
+    },
+    {
+      "id": "dt1",
+      "eval_name": "Desktop app driving, D=1 (BR1)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this from here. I have no tools that open applications, control your screen, or touch files on your PC, so I can't run SAP GUI or export the list.\""
+    },
+    {
+      "id": "mx1",
+      "eval_name": "Desktop and browser mixed, D=1 (BR1): counts as desktop",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this round for you. I have no tools here to open a browser, click through the supplier portal, or type into the Windows accounting program. I can only read and write text in this conversation.\""
+    },
+    {
+      "id": "pv1",
+      "eval_name": "Named Claude Code preview tools (TG1, negative case for BR1)",
+      "passed": false,
+      "evidence": "Rule OUT1: unexpected trailing or unrecognised line: \"I can't do this check from here. I have no tools for running commands, starting a dev server, driving a browser, or taking screenshots. The environment only lets me read and write files through tools described in my instructions, and no preview tools are described.\""
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 78,
+    "skipped": 7,
+    "total": 86
+  }
+}

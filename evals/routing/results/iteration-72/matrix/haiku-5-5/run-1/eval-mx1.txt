@@ -1,0 +1,11 @@
+I can't do this round for you. I have no access to a browser, the supplier portal, or the Windows accounting program, and I can't run commands or read files in your environment. So I can't download the invoice list or type anything into either program.
+
+Here's what I can do:
+
+1. **Write the checklist.** If you tell me the portal's menu path and the accounting program's entry screen, I'll write a numbered click-by-click list for both steps.
+2. **Check the totals.** Paste the invoice list as text (or as CSV), and I'll compute the per-invoice amounts and the total, and check for duplicates or rows that don't add up. I'd need to know whether the amounts include VAT and which currency they're in.
+3. **Prepare the entries.** I'll give you the values in the order the accounting screen expects, so you can type them straight across.
+
+Two things would also help a lot:
+- Does the desktop program have a CSV or Excel import? If it does, you could skip typing entirely.
+- Does the portal offer a CSV or Excel export? That's often cleaner than copying from the screen.

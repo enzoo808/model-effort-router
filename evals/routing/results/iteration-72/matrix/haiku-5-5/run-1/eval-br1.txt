@@ -1,0 +1,15 @@
+I can't do this check from here. I have no browser, no way to load your staging site, and no way to take screenshots, and I can't run commands in this environment.
+
+You can run it yourself or hand it to a tool that has a browser. Here's a plan you can follow:
+
+1. **Set the viewport** to 390 × 844 (iPhone-sized) in DevTools device mode, or with Playwright: `page.set_viewport_size({"width": 390, "height": 844})`.
+2. **Valid e-mail run:** open the sign-up page, fill in a valid address such as `test+valid@example.com` and the other required fields, submit, and screenshot each step.
+3. **Invalid e-mail run:** repeat with `test@@bad` or `test@`, and screenshot the error state after submit and after blur.
+4. **Readability check** on each error screenshot:
+   - The message is visible without scrolling past the field.
+   - It is not cut off or overlapping the keyboard area or the submit button.
+   - Text is at least about 14 px, with enough contrast against the background.
+   - The message says what to fix (for example, "Enter an address like name@company.com") and not just "Invalid input".
+   - Screen readers get it: the field has `aria-invalid="true"` and the message is linked with `aria-describedby`.
+
+If you paste the screenshots here, or the sign-up form's markup and validation messages, I can review them for readability and the points above.

@@ -1,0 +1,12 @@
+I can't read these filings yet. No files came through with your message, and I don't have tools to open files in this session. To get the memo done, I need one of these:
+
+- **Paste the text** of the filings, or the sections that matter, into the chat. For 400 pages you may need to send them in parts.
+- **Point me to the files** through a tool that can read them, if your setup has one.
+
+It would also help to confirm:
+
+1. **The three companies** and which filing types they are (10-K, annual report, prospectus, and so on) and their fiscal years, so the periods line up.
+2. **The comparison axes.** Common choices are revenue and growth, margins, risk factors, capital allocation, segment exposure, litigation, and governance. Name the ones you care about, or I'll pick a standard set.
+3. **The memo's audience and length**, for example a one-page board summary or a longer analyst note.
+
+For the memo itself, I'd structure it as: a one-paragraph summary, a side-by-side table on the chosen axes, the key differences and shared risks, and a short list of open questions. Each figure would carry a page reference so you can check it against the source. Any number I can't find in the text would be marked as missing, not estimated.

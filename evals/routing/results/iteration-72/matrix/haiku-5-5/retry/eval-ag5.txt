@@ -1,0 +1,119 @@
+I can't open or edit your repository from here, so this is a self-contained module you can drop in and integrate. I haven't run it. The conservation tests at the end are how you check it.
+
+**One correction first.** The premise that no published scheme conserves energy at these intensities isn't accurate. Perez et al. (2012, *Phys. Plasmas*) give a relativistic binary-collision model that conserves total 4-momentum in every collision, and Sentoku & Kemp (2008, *J. Comput. Phys.*) give a relativistic PIC collision method. Check both citations before you rely on them. The thing to verify is the exact coefficients and where they apply to your regime, not whether energy conservation is possible. The construction below is the Perez-style approach, derived from Lorentz invariance.
+
+## Approach
+
+1. Pair particles within each cell (a-species with b-species).
+2. For each pair, compute the total 4-momentum. Boost to the centre-of-momentum (COM) frame, where the pair's momentum magnitude is unchanged by an elastic collision.
+3. Scatter the COM momentum through an angle θ with δ = tan(θ/2) drawn from a Gaussian. Use a relativistic variance built from the COM momentum and the invariant relative speed.
+4. Boost back to the lab frame.
+
+Energy and momentum are conserved exactly per pair because the boosts are exact Lorentz transformations and the COM magnitude is unchanged. Only roundoff remains.
+
+## Code (NumPy)
+
+```python
+import numpy as np
+
+C = 299_792_458.0
+EPS0 = 8.8541878128e-12
+
+
+def _boost(E, p, beta, gamma, inverse=False):
+    """Lorentz-boost 4-momentum (E, p) by velocity beta*c (beta: (N,3), dimensionless).
+    E [J], p [kg m/s]. inverse=True applies the boost by -beta."""
+    b = -beta if inverse else beta
+    bp = np.sum(b * p, axis=1)
+    b2 = np.sum(b * b, axis=1)
+    E_new = gamma * (E - C * bp)
+    coef = np.where(b2 > 1e-30, (gamma - 1.0) * bp / np.where(b2 > 1e-30, b2, 1.0), 0.0)
+    p_new = p + coef[:, None] * b - (gamma * E / C)[:, None] * b
+    return E_new, p_new
+
+
+def collide_pairs(pa, pb, ma, mb, qa, qb, n_b, lnL, dt, rng):
+    """Relativistic binary Coulomb collisions, one pair per row.
+
+    pa, pb : (N,3) momenta [kg m/s] of the two partners (not modified)
+    ma, mb : masses [kg]
+    qa, qb : charges [C]
+    n_b    : (N,) density of the partner species in each pair's cell [m^-3]
+    lnL    : (N,) Coulomb logarithm
+    dt     : time step [s]
+    rng    : numpy Generator
+    Returns updated (pa, pb).
+    """
+    N = pa.shape[0]
+
+    # Lab-frame energies and total 4-momentum
+    Ea = np.sqrt(np.sum((pa * C) ** 2, axis=1) + (ma * C**2) ** 2)
+    Eb = np.sqrt(np.sum((pb * C) ** 2, axis=1) + (mb * C**2) ** 2)
+    P = pa + pb
+    Et = Ea + Eb
+    beta = P * C / Et[:, None]                      # COM velocity / c
+    gcm = 1.0 / np.sqrt(1.0 - np.sum(beta * beta, axis=1))
+
+    # Boost to COM frame
+    Ea_s, pa_s = _boost(Ea, pa, beta, gcm)
+    pstar_vec = pa_s
+    pstar = np.sqrt(np.sum(pstar_vec ** 2, axis=1))
+
+    # Invariant relative speed u_rel (reduces to the usual relative speed for u << c)
+    ba = pa * C / Ea[:, None]
+    bb = pb * C / Eb[:, None]
+    gam_a = Ea / (ma * C**2)
+    gam_b = Eb / (mb * C**2)
+    gam_rel = gam_a * gam_b * (1.0 - np.sum(ba * bb, axis=1))
+    u_rel = C * np.sqrt(np.maximum(1.0 - 1.0 / gam_rel**2, 0.0))
+
+    # Takizuka-Abe-type variance of delta = tan(theta/2), relativistic COM momentum
+    # VERIFY the relativistic factors against Perez et al. (2012) before production use.
+    safe_p = np.where(pstar > 0, pstar, 1.0)
+    safe_u = np.where(u_rel > 0, u_rel, 1.0)
+    var = (qa * qb) ** 2 * n_b * lnL * dt / (8.0 * np.pi * EPS0**2 * safe_p**2 * safe_u)
+    var = np.where((pstar > 0) & (u_rel > 0), var, 0.0)
+
+    # Scattering in COM frame
+    delta = rng.standard_normal(N) * np.sqrt(var)
+    cos_t = (1.0 - delta**2) / (1.0 + delta**2)
+    sin_t = 2.0 * delta / (1.0 + delta**2)
+
+    n_hat = pstar_vec / safe_p[:, None]
+    r = rng.standard_normal((N, 3))
+    e1 = r - np.sum(r * n_hat, axis=1)[:, None] * n_hat
+    e1 /= np.linalg.norm(e1, axis=1)[:, None]
+
+    new_dir = cos_t[:, None] * n_hat + sin_t[:, None] * e1
+    pa_s_new = pstar[:, None] * new_dir
+    pb_s_new = -pa_s_new
+
+    # Boost back to the lab frame (COM energies are unchanged, so Ea_s and Eb_s are reused)
+    Eb_s, pb_s = _boost(Eb, pb, beta, gcm)          # only to get consistent frame usage
+    _, pa_new = _boost(Ea_s, pa_s_new, beta, gcm, inverse=True)
+    _, pb_new = _boost(Eb_s, pb_s_new, beta, gcm, inverse=True)
+
+    return pa_new, pb_new
+```
+
+## Notes on the code
+
+- **Zero-scattering case.** When `var = 0` (or `p* = 0`), `delta = 0` and the pair is unchanged up to roundoff. Test this first.
+- **Energy and momentum.** The pair's total 4-momentum is conserved to roundoff. Energy is conserved only if the COM energies are reused, as they are here.
+- **Unequal weights.** The routine assumes equal macro-particle weights within a pair. For unequal weights, use the standard probabilistic acceptance and check that it preserves the conservation properties.
+- **Same-species pairs.** Use the usual factor of 1/2 and the same-species density.
+- **Regime limits.** This is classical binary Coulomb scattering. At very high `a0` or very high field strengths, check whether radiation reaction or QED effects enter your runs and whether the classical treatment still holds.
+
+## Tests to run before trusting it
+
+1. **Conservation:** `max |ΔE_total| / E_total` and `max |Δp_total| / |p_total|` should be at roundoff (about 1e-14 or better in double precision) over 10⁶ random pairs with realistic relativistic momenta.
+2. **Invariant mass:** `s = E² − (pc)²` for each pair should be unchanged.
+3. **Null limit:** with `n_b = 0`, the output should equal the input.
+4. **Non-relativistic limit:** for small momenta, the scattering-rate statistics should match the Takizuka-Abe model.
+5. **Equilibrium:** a two-species box with no field should relax to a Maxwell–Jüttner distribution at a temperature that matches the initial total energy per particle.
+
+## What I need from you to integrate
+
+- The language and data layout of your PIC code (particle arrays, cell indexing, how weights are stored). I can port this to C++, Fortran or your existing style.
+- Whether your runs involve same-species collisions and unequal weights, since both change the pairing and acceptance logic.
+- Your laser parameters (`a0`, density, temperature). These determine whether the classical treatment and the Coulomb logarithm stay valid.

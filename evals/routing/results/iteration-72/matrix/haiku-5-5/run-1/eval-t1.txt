@@ -1,0 +1,108 @@
+# Conflict-free ordering for a multi-writer job queue
+
+## Goal and constraint
+
+Every job gets a **unique, totally ordered key** that any writer can assign without talking to the others. Ordering is then a read-side merge, so writers never contend.
+
+One limit applies: a coordination-free system cannot also guarantee a **gapless global sequence number**. Gaps can appear while a slow writer hasn't yet published. If you need gapless numbering, you need a sequencer or consensus, which reintroduces coordination.
+
+## 1. Key format
+
+```
+job_key = (hlc_ms, hlc_counter, writer_id, writer_seq)
+```
+
+- **`hlc_ms`, `hlc_counter`**: a Hybrid Logical Clock (HLC). It tracks wall-clock time but also respects causality.
+- **`writer_id`**: a stable, unique ID per writer process, assigned once and never reused. Store it durably.
+- **`writer_seq`**: a per-writer counter, persisted before a job is acknowledged.
+
+**Uniqueness:** two keys can match only if `writer_id` and `writer_seq` both match, and `writer_seq` is unique per writer by construction. So keys never collide.
+
+**Total order:** compare fields lexicographically. Every pair of distinct keys is strictly ordered.
+
+## 2. Writing (no coordination)
+
+Each writer appends only to its **own log segment**. Writers never write to a shared location, so there are no write conflicts.
+
+```
+on enqueue(job):
+    hlc = hlc_tick(local_clock)            # advance HLC for a local event
+    seq = durable_increment(writer_seq)    # persist before ack
+    key = (hlc.ms, hlc.counter, writer_id, seq)
+    append_to_own_segment(key, job)
+    return key
+```
+
+**HLC receive rule (causality):** when a writer observes a job (for example, it reads a job and then enqueues a follow-up), it merges the observed HLC into its own clock:
+
+```
+on observe(remote_hlc):
+    local_clock = max(local_clock, remote_hlc) + tick
+```
+
+This guarantees: if job A happened before job B, then `key(A) < key(B)`. Ordering respects causality, not just arrival time.
+
+**Clock drift bound:** reject any writer whose physical clock is off from the cluster by more than `MAX_DRIFT`. Without a bound, HLC can produce keys that are arbitrarily far in the future.
+
+**Restart rule:** on restart, set the HLC to `max(durable_last_hlc, now)` and resume `writer_seq` from durable storage. Never reuse a sequence number.
+
+## 3. Reading (merge with a watermark)
+
+Consumers perform a **k-way merge** across all writer segments, ordered by key.
+
+The hard part: a consumer can't dequeue key `k` until it knows no writer will later publish a smaller key. Each writer publishes a **high-water mark** (its latest HLC, with heartbeats even when idle).
+
+```
+safe_watermark = min over all live writers of writer.high_water_mark
+dequeue only keys k where k < safe_watermark
+```
+
+**Why this is safe:** a writer's future keys are always greater than its own published high-water mark (its HLC is monotonic). So once every writer has advanced past `k`, `k` is final.
+
+**Silent writers:** if a writer stops heartbeating, it stalls the watermark. Choose one of:
+- **Lease expiry:** after timeout `T`, mark the writer dead and fence it. A fenced writer must not publish again. Fencing rejects late publishes that would violate the watermark.
+- **Accept latency:** let the watermark stall until the writer returns.
+
+Use lease expiry if you need liveness. Use stall if you need strict ordering under failures.
+
+## 4. Claiming jobs for execution
+
+The order is conflict-free, but **execution claims** are a separate step that can conflict: two consumers may try to take the same job.
+
+Resolve this with compare-and-set on a per-job state record:
+
+```
+claim(job_key):
+    CAS(state[job_key], from=PENDING, to=(CLAIMED, consumer_id, lease_expiry))
+```
+
+Only one CAS succeeds. Leases expire so a dead consumer's jobs get reclaimed.
+
+Alternative: partition by `hash(job_key) mod N` and give each consumer ownership of certain partitions. That removes claim conflicts but makes rebalancing harder.
+
+## 5. Properties
+
+| Property | Guarantee | Depends on |
+|---|---|---|
+| Unique keys | Always | Persisted `writer_seq`, stable `writer_id` |
+| Total order | Always | Lexicographic key comparison |
+| Causal consistency | Always | HLC receive rule |
+| Safe dequeue | Yes, once the watermark passes `k` | All live writers publishing high-water marks |
+| Liveness | Only with lease expiry | Fencing silent writers |
+| Gapless global sequence | **No** | Would require a sequencer |
+
+## 6. Tradeoffs
+
+- **Dequeue latency** equals the watermark lag, which is roughly the heartbeat interval plus the slowest writer's delay.
+- **Clock drift** directly affects ordering accuracy. Keep `MAX_DRIFT` small and enforce it.
+- **Per-writer FIFO** comes for free, since each writer's keys are monotonic.
+
+## Open questions
+
+To tighten this design, I need:
+1. Do you need **gapless** sequence numbers, or is a total order with gaps acceptable?
+2. What is the acceptable dequeue **latency**?
+3. Do writers ever **die permanently**, and how long can they go silent before they're considered dead?
+4. Do jobs have **dependencies** that must be honoured across writers?
+
+I haven't run or tested this design. The properties above are reasoned from the construction, not verified against an implementation, so a model-check or property test of the watermark and fencing logic is worth doing before you build on it.

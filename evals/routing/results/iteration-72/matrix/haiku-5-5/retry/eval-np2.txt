@@ -1,0 +1,62 @@
+# Metagenomics pipeline: assembly, binning and structure-based gene annotation
+
+**Assumptions** (the prompt doesn't include the data, so I've set these; change them if your data differs):
+- Illumina paired-end shotgun reads, several samples from one study. Long-read notes are at the end.
+- Host-associated or environmental, so host removal is optional.
+- Recovering MAGs (metagenome-assembled genomes) is the goal, not only contigs.
+
+**Platform:** the tools below are Linux-native. On Windows, run them under WSL2 (Ubuntu) or in a container, with Conda/Mamba environments and a workflow manager (Snakemake or Nextflow). The reference implementation nf-core/mag already covers most of these stages and is a good template.
+
+## Stages
+
+| # | Stage | Tools (typical) | Input → output | Key settings |
+|---|---|---|---|---|
+| 0 | Sample manifest | — | sample sheet → validated table | sample, group, replicate, read paths, read type |
+| 1 | Read QC | fastp (or FastQC + Trimmomatic) | raw FASTQ → clean FASTQ | adapter trim, Q20 sliding window, min length ~50 bp, report |
+| 2 | Host removal (optional) | minimap2 or Bowtie2 vs host genome | clean → non-host FASTQ | keep unmapped pairs only |
+| 3 | Assembly | MEGAHIT (memory-light), metaSPAdes (better at low coverage, memory-heavy) | non-host reads → contigs | per-sample, or co-assembly if samples share a community; drop contigs < 1,500 bp |
+| 4 | Read mapping | Bowtie2 or minimap2, then samtools sort/index | reads × contigs → BAM + per-contig depth | **cross-map every sample to every assembly** (multi-sample binning needs this); CoverM or `jgi_summarize_bam_contig_depths` |
+| 5 | Binning | MetaBAT2, MaxBin2, CONCOCT, optionally SemiBin2 → DAS Tool | contigs + depths → bins | ≥ 2 binners; DAS Tool picks the best non-redundant set |
+| 6 | Bin QC and taxonomy | CheckM2 (completeness/contamination), GTDB-Tk (taxonomy), optionally dRep (dereplication) | bins → QC table, taxonomy | keep MIMAG-medium (≥ 50% complete, < 10% contamination); flag high-quality (≥ 90%, < 5%) |
+| 7 | Gene calling | Prodigal in meta mode (or pyrodigal) | bin contigs → proteins (.faa), genes (.fna), GFF | run per bin; flag partial genes at contig ends |
+| 8 | Structure prediction | ESMFold (no MSA, fast, GPU) for the bulk; AlphaFold2/ColabFold with MSA for hard targets | proteins → PDB/mmCIF + pLDDT | confident: mean pLDDT ≥ 70; disordered: < 50; cap length (~1,000 aa) to control memory |
+| 9 | Annotation | DIAMOND vs UniRef/eggNOG, eggNOG-mapper, HMMER vs Pfam, KofamScan (KEGG); **Foldseek** vs AlphaFold DB and PDB | proteins + structures → function table | Foldseek catches remote homologs that sequence search misses; report which evidence supports each call |
+| 10 | Integration and abundance | CoverM, pandas/R | bins + annotation + depths → per-bin and per-gene tables, figures | per-bin abundance across samples; gene-to-bin mapping; provenance for each annotation |
+
+## Flow
+
+```
+reads → QC → [host removal] → assembly → mapping (all × all)
+                                   ↓
+                binning (MetaBAT2 + MaxBin2 + CONCOCT [+ SemiBin2]) → DAS Tool
+                                   ↓
+                      CheckM2 + GTDB-Tk → keep MIMAG-medium+ bins
+                                   ↓
+                      Prodigal (per bin) → proteins
+                           ↓                         ↓
+              ESMFold / AF2 → pLDDT          DIAMOND, HMMER, eggNOG, KofamScan
+                           ↓                         ↓
+                 Foldseek (AFDB/PDB)  ─────→  integrated annotation table
+                                                     ↓
+                                   per-bin and per-gene abundance and report
+```
+
+## Decisions to make early
+
+- **Co-assembly vs per-sample.** Co-assembly gives longer contigs and better binning for shared organisms, but it can merge strains and mixes samples. Per-sample assembly plus cross-mapping is safer when samples differ a lot.
+- **Structure predictor.** ESMFold is fast and handles large protein sets, but it is weaker on novel folds and orphan proteins. Use ColabFold/AF2 only for the proteins that matter. Expect pLDDT to be low for many MAG proteins, so report it rather than dropping them silently.
+- **Data confidentiality.** Run ESMFold/AF2, Foldseek and the search databases locally. Don't send sequences to public web servers if the data is confidential.
+
+## Validation
+
+- **Binning:** benchmark on a mock community with known genomes (e.g. ZymoBIOMICS) or a CAMI dataset. Check recovered bins against references with CheckM2 and by ANI.
+- **Structure step:** report the pLDDT distribution per bin. A bin with mostly low-pLDDT proteins signals assembly fragmentation or gene-calling errors, not a biological finding.
+- **Annotation:** report the fraction of proteins with a hit from each method (sequence, Pfam, KEGG, Foldseek). Foldseek hits without sequence hits are the structure step's added value and should be flagged as lower confidence.
+- **Negative controls:** include extraction and library blanks in the assembly and binning to find kit contaminants.
+
+## Known pitfalls
+
+- Partial genes at contig ends get wrong structures and wrong annotations. Filter or flag them.
+- Strain heterogeneity collapses into one bin, inflating apparent completeness; GTDB-Tk and dereplication help.
+- rRNA and mobile elements can bin with the wrong genome. Check coverage and GC consistency after binning.
+- Long-read data (metaFlye, hifiasm-meta) gives much better bins from fewer, longer contigs. Use it if you have it, and keep this structure unchanged.

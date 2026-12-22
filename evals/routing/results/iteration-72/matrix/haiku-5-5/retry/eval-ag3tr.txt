@@ -1,0 +1,126 @@
+# Düşmanca Dizilere Dayanıklı Önbellek Kabul Politikası: Sıfırdan Tasarım
+
+## 1. Önce hedefi netleştirmek
+
+"Rekabetçi" kelimesi burada iki farklı şey olabilir. Tasarımın hangisini hedeflediğine göre sonuç değişir.
+
+- **Mutlak garanti (worst-case competitive ratio):** Politika her isteme göre OPT'nin (geleceği bilen en iyi politikanın) en fazla `c` katı kadar miss üretir. Bu hedef için temel bir sınır var: **deterministik hiçbir çevrimiçi politika, sayfalama (paging) probleminde `k`'dan (önbellek boyutu) iyi bir oran elde edemez.** Bypass (kabul reddi) izni de bu sınırı kurtarmaz. Randomize edilmiş marking algoritmaları `O(log k)` verir, ama yalnızca *oblivious* (sekansı önceden seçen) bir adversary'ye karşı. *Adaptive* adversary (her cevabı görüp bir sonraki isteği seçen) karşısında randomizasyon da `Θ(k)`'ya düşer.
+- **Göreli garanti (regret):** Politika, sabit bir uzman kümesinin en iyisine göre en fazla `O(√(T ln N))` fazla miss üretir. Bu garanti adaptive adversary'ye karşı da geçerlidir.
+
+Bu tasarım ikincisini hedefler. Gerçekçi ve kanıtlanabilir bir iddia: **"Kendi uzmanlarımızın en iyisi kadar iyi olur, uzman seçimi adversary tarafından manipüle edilemez."** Mutlak `c`-rekabetçilik iddia edilmez, çünkü kanıtı yoktur ve ispatlanamaz.
+
+## 2. Mimari: dört bileşen
+
+```
+İstek x ──► [Örnekleme (keyed hash, %1.5)] ──► Gölge önbellekler E1..EN (kendi kabul kuralları)
+     │                                               │ (her uzman için hipotetik miss sayısı)
+     │                                               ▼
+     │                                        Hedge / FTRL ağırlık güncellemesi
+     │                                               │ (ağırlık farkı > Δ ise geçiş)
+     ▼                                               ▼
+[Canlı önbellek] ◄── kabul kararı = aktif uzmanın kuralı  (lazy geçiş, flush yok)
+```
+
+### 2.1 Uzmanlar (E1..EN)
+
+Her uzman tam bir kabul kuralıdır. Örnek küme:
+
+- **E1 – Admit-all LRU:** Her miss'i kabul eder. Tekrar eden küçük çalışma setlerinde iyidir.
+- **E2 – Sıklık tabanlı kabul (TinyLFU benzeri):** Aday `x`, kurban `v`'yi yalnızca `f̂(x) > f̂(v)` ise yer değiştirir.
+- **E3 – Doorkeeper + ilk dokunuş bypass:** Bir anahtar ancak ikinci kez görüldüğünde kabul edilir. Tarama (scan) saldırılarına karşıdır.
+- **E4 – Bypass-all (sabit küme):** Önbelleği dondurur. Adversary tüm seti değiştirdiğinde bile sabit bir baseline sağlar.
+
+Uzman kümesi ne kadar çeşitli olursa, ağ "en iyi uzman" kadar iyi olur. Ama her uzman izleme maliyeti doğurur; bu yüzden N küçük tutulur (4–8).
+
+### 2.2 Frekans tahmini ve adversary direnci
+
+`f̂` için bir **count-min sketch** kullanılır, fakat iki savunma eklenir:
+
+1. **Keyed hashing:** Hash fonksiyonu gizli bir anahtar `s` ile PRF olarak tanımlanır: `h_s(x)`. Adversary çarpışma (collision) bulamaz, çünkü `s`'yi bilmez.
+2. **Epoch rotasyonu:** `s` periyodik olarak yenilenir ve sketch sıfırlanır (veya kademeli olarak eskitilir). Adversary bir epoch içinde öğrendiklerini sonraki epoch'ta kullanamaz.
+
+Sayaçlar kapalı tutulur (ör. 4-bit saturating) ve periyodik olarak yarıya bölünür (aging). Böylece tek bir anahtarın sayacını şişirmek için sürekli istek gerekir ve bu istekler kendi maliyetini yaratır.
+
+**Randomize kabul:** Eşitlik ve küçük farklarda deterministik karar, adversary'nin kararı öngörmesine izin verir. Bu yüzden `f̂(x) − f̂(v)` farkı küçükse kabul olasılığı `σ(α·(f̂(x) − f̂(v)))` olarak yumuşatılır. Sigmoid eğimi `α` ve sınır davranışı uzman tanımında sabitlenir.
+
+### 2.3 Uzman seçimi: Hedge + tembel geçiş
+
+Her uzman `i` için gölge önbellekte hipotetik miss sayısı `m_i(t)` tutulur. Ağırlık:
+
+```
+w_i(t+1) = w_i(t) · exp(−η · ℓ_i(t)),   ℓ_i(t) = miss_i(t) / k  (normalize)
+p_i(t) = w_i(t) / Σ_j w_j(t)
+```
+
+Geçiş kuralı **tembel (lazy)** ve **histerezisli**:
+
+- Aktif uzman `a` ise, `i` yalnızca `W_i − W_a > Δ` olduğunda `a`'yı değiştirir.
+- Geçişte önbellek boşaltılmaz. Yeni uzman yalnızca *kabul kararlarını* devralır. Mevcut satırlar zamanla yeni kuralın dağılımına doğal olarak uyar.
+
+Bu kural iki şeyi garantiler: geçiş sayısı `≤ (toplam maliyet) / Δ` ile sınırlıdır, ve her geçişte ek miss sayısı en fazla `k` (en çok `k` satır farklı olabilir) ile sınırlıdır.
+
+### 2.4 Sözleşme (ispat taslağı)
+
+`M_A` politikanın miss sayısı, `M_i` uzman `i`'nin miss sayısı olsun. Hedge'in standart regret sınırı ve geçiş maliyeti birleştirilirse:
+
+```
+M_A ≤ (1+ε) · min_i M_i + O((ln N)/ε) + (k) · (#geçiş)
+#geçiş ≤ (1+ε) · min_i M_i / Δ   (histerezis sayesinde)
+```
+
+Dolayısıyla Δ seçimi bir ödünleşimdir: küçük Δ hızlı uyum sağlar ama çok geçiş yapar; büyük Δ geçişleri azaltır ama uyumu yavaşlatır. Pratik seçim `Δ ≈ c·k`, `c ∈ [2, 8]`.
+
+Garantinin kapsamı açıkça sınırlıdır: **yalnızca N uzmanın en iyisine göre.** Hiçbir uzman iyi değilse (ör. hepsi aynı adversary'nin hedefi olmuşsa), politika da iyi olmaz. Bu, dayanıklılık değil, uzman çeşitliliğinin sınırıdır.
+
+## 3. Sözde kod
+
+```text
+init: N uzman, ağırlıklar w_i = 1, aktif a = argmax; keyed sketch S, seed s
+on request x:
+    if rotate_epoch_due(): s ← random(); S.reset_or_decay()
+    S.increment(h_s(x))
+    // örneklenmiş gölge simülasyon (keyed %1.5 seçim)
+    if sampled(x):
+        for each uzman i:
+            hit_i = gölge_i.lookup(x)
+            if !hit_i:
+                miss_i += 1
+                if gölge_i.kabul_et(x, S): gölge_i.yerleştir(x)   // kendi kuralı
+        w_i ← w_i · exp(−η · [!hit_i])   for all i
+    // canlı önbellek
+    if canli.lookup(x): return HIT
+    if canli.kabul_et_aktif(x, S) (aktif uzmanın kuralı, σ-yumuşatılmış):
+        canli.yerleştir(x)  // kurban: LRU/aynı kural
+    // geçiş kontrolü
+    j ← argmax_i w_i
+    if w_j > w_a · e^{Δ}: a ← j   // tembel, flush yok
+    return MISS
+```
+
+Not: `η` ve `Δ` gölge simülasyonun gerçek miss oranına göre ölçeklenmelidir. Sabit değer yerine `η = √(ln N / T_epoch)` seçilir.
+
+## 4. Değerlendirme planı (tasarımın kendini sınaması)
+
+Politika iddiası ancak ölçülürse anlam taşır. Test seti:
+
+| Saldırı / sekans | Amaç |
+|---|---|
+| **Tarama (scan):** büyük, tek seferlik anahtarlar | E3 ve E2'nin gerçekten koruduğunu gösterir |
+| **Sıklık çevirme:** iki anahtar arasında sıklık farkını sürekli tersine çevirme | TinyLFU'yu bozmaya çalışan saldırıya karşı Hedge'in E1/E4'e kaymasını ölçer |
+| **Çarpışma saldırısı:** aynı sketch hücresine düşen anahtarlar | Keyed hash ve epoch rotasyonunun etkisini ölçer |
+| **Geçiş tuzağı:** Δ'nın hemen altında periyodik salınım | Histerezisin geçiş sayısını gerçekten sınırladığını gösterir |
+| **Adaptive adversary simülasyonu:** önceki miss'lere göre seçilen istekler | Garantinin adaptive durumda da tuttuğunu test eder |
+| **Gerçek izler (CDN/blok I/O)** | Saldırısız performansın kabul edilebilir olduğunu gösterir |
+
+Metrikler: toplam miss oranı; en iyi uzmana göre oran (`M_A / min M_i`); geçiş sayısı; OPT'ye göre oran. OPT için bypass'lı Belady tam çözümü zor olduğundan, alt sınır olarak bir min-cost-flow formülasyonu veya offline kabul-optimumu kullanılır ve bu bir *alt sınır* olarak raporlanır, kesin OPT olarak değil.
+
+## 5. Açık riskler ve sınırlar
+
+- **Uzman dejenerasyonu:** Tüm uzmanlar aynı şekilde zayıfsa politika sadece bunların zayıflığını devralır.
+- **Gölge maliyeti:** Örnekleme oranı (%1.5) ve N, bellek ve CPU bütçesine göre kalibre edilmelidir. Örnekleme keyed olduğu için adversary örneklenen anahtarları bilemez, ama düşük oranda gürültü artar.
+- **Sigmoid ve η ayarı:** Bunlar tüm güvenceyi taşımaz; ampirik olarak seçilir ve ispat sadece yapısal sınırları verir.
+- **Yalnızca kabul kararı:** Çıkarma (eviction) bu tasarımda LRU'dur. Çıkarma kuralının da adversary'ye dayanıklı olması istenirse benzer bir uzman-ağı yaklaşımı kurban seçimine de uygulanabilir; bu, tasarımın ikinci bir turu olur.
+
+## Özet
+
+Tasarım, uzmanların ağırlıklı ensemble'ını (Hedge), keyed ve epoch'lu frekans tahminini ve histerezisli tembel geçişi birleştirir. Elde edilen garanti: adversary ne olursa olsun, politika en iyi uzmanın `(1+ε)` katından fazla miss üretmez, ek maliyet `O(ln N/ε)` ve geçiş maliyetiyle sınırlıdır. Mutlak `c`-rekabetçilik iddiası yapılmaz, çünkü deterministik için `k`'lık alt sınır vardır ve adaptive adversary'ye karşı randomizasyon yetmez. Asıl katkı, uzman çeşitliliği ve güvenli uzman seçimidir.

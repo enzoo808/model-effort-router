@@ -1,0 +1,54 @@
+I can't read the export from here. I have no file or command tools in this session, and the export isn't attached to your message. Even with access, 700k tokens is too much to analyze in one pass without losing detail, so a better approach is to extract the dependency structure locally and send me the compact result.
+
+**Step 1: extract the import map.** Run this from the monorepo root. Fill in the library names, and it writes one line per service-to-library pair. Adjust the `SERVICE_ROOT` and file glob if your layout differs.
+
+```python
+# Run: python -I map_imports.py > imports.csv
+import os, re, sys
+from collections import defaultdict
+
+SHARED = ["lib_auth", "lib_db", "lib_events", "lib_logging",
+          "lib_config", "lib_http", "lib_models", "lib_queue"]  # your 8 shared libs
+SERVICE_ROOT = "services"          # one subdirectory per service
+EXTS = (".py", ".ts", ".js", ".go", ".java", ".cs")
+
+pat = re.compile(r"(?:import|from|require\(|using|require)\s*\(?['\"]?([\w./@-]+)")
+counts = defaultdict(lambda: defaultdict(int))
+
+for svc in sorted(os.listdir(SERVICE_ROOT)):
+    base = os.path.join(SERVICE_ROOT, svc)
+    if not os.path.isdir(base):
+        continue
+    for dp, _, files in os.walk(base):
+        for f in files:
+            if not f.endswith(EXTS):
+                continue
+            try:
+                text = open(os.path.join(dp, f), encoding="utf-8", errors="ignore").read()
+            except OSError:
+                continue
+            for m in pat.finditer(text):
+                target = m.group(1).split("/")[0].split(".")[0]
+                for lib in SHARED:
+                    if target == lib or target.startswith(lib):
+                        counts[svc][lib] += 1
+
+print("service," + ",".join(SHARED))
+for svc in sorted(counts):
+    print(svc + "," + ",".join(str(counts[svc][l]) for l in SHARED))
+```
+
+This gives you a service × library matrix of import counts. It doesn't show which symbols are used or how risky each use is, so treat it as a first pass.
+
+**Step 2: send me the output along with these, if you can:**
+- The matrix from Step 1.
+- For each shared library, a short list of its public entry points or types, and any shared mutable state, global config or singletons.
+- Known coupling risks: services that share a database table or schema through a library, libraries that change often, and any version pinning differences.
+
+**What I'll produce from that:**
+- Overlap: which services use the same libraries, as a pairwise similarity between services.
+- Fan-in and fan-out per library, plus a ranking of which libraries are most entangled.
+- A split order, starting with libraries that have low fan-in, stable APIs, and no shared mutable state. I'd flag any library that is hard to extract because services depend on its internals.
+- A confidence note wherever the import matrix can't tell usage depth apart.
+
+If you'd rather go through the export in sections, send one or two services at a time with their library imports, and I'll build the map incrementally.

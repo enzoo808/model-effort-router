@@ -1,0 +1,19 @@
+I can't do this one from here. In this session I have no tools to run commands, read or write files, or reach your infrastructure, so I can't run Terraform, deploy the services, seed data, or run the smoke suite. Nothing has been created or changed.
+
+I can help you get it done yourself. Here's what I'd need and what I'd produce:
+
+**What I need from you**
+- **Cloud and tooling:** provider (AWS, GCP, Azure, other), Terraform version, and whether state lives in a remote backend.
+- **The 12 services:** names, language/runtime, container image or build method, ports, and inter-service dependencies. Startup order matters for "what does not come up."
+- **Existing code:** if the repo or the Terraform modules already exist, paste the relevant files or their paths, since this is a git-less temp directory.
+- **Data:** where the seed data comes from (dump, fixtures, a script) and whether it contains anything sensitive.
+- **Smoke suite:** the test command, or the endpoints it checks.
+
+**What I can write for you**
+1. A Terraform layout (modules for network, compute, databases, and secrets, plus a staging `tfvars`) sized to the 12 services.
+2. A deploy script or pipeline definition that applies in dependency order and waits for health checks.
+3. A seed script, idempotent so reruns are safe.
+4. A smoke-test checklist or runner with pass/fail output.
+5. A triage guide for the usual failures: crash loops, failed health checks, missing secrets, unreachable databases, and migration errors.
+
+When you run the commands, paste the output of any failing step back to me and I'll diagnose it and suggest the fix. If you send the service list and provider first, I'll start with the Terraform layout.

@@ -1,0 +1,9 @@
+I can't run this evaluation from here. I have no tools in this session, so I can't read the eval files, launch subagents through the Agent tool, or write results to disk.
+
+To run it yourself in Claude Code:
+
+1. Point the run at the eval file, or paste the 30 prompts and their expected answers.
+2. Split them into five batches of six. Start each batch in a fresh subagent on the model you choose.
+3. Save each subagent's output and compare it with the expected answer for that prompt.
+
+If you paste the 30 prompts with their expected answers and the subagent outputs, I'll grade them and list the misses. Also, your router roster lists Sonnet 5.5 as legacy and never selected, while Sonnet 5.6 is the current default. If you meant Sonnet 5.6, tell me and I'll use that label in the grading notes.

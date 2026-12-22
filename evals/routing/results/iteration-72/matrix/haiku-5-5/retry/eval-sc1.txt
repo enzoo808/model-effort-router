@@ -1,0 +1,83 @@
+I can't open, edit, or run anything in your repository from this session, so I can't extend the pipeline directly. Below is a method you can implement, plus a module you can drop in. The correction is only as good as the calculations behind it, so I also list what to compute.
+
+## Method
+
+SOC shifts the band gap mainly by splitting the Pb 6p conduction-band states. The correction should be a *paired difference* computed with your own DFT setup, not a number taken from the literature:
+
+1. **Compute the SOC shift per structure:** ΔE_SOC = E_g(with SOC) − E_g(without SOC), using the same geometry, cutoff, k-mesh, functional and smearing for both runs.
+2. **Do this for the halide end members** in your actual lattice/cation setup: CsPbCl₃, CsPbBr₃, CsPbI₃ (and your organic-cation variants if the set uses them).
+3. **Interpolate over halide fraction x** with a quadratic (bowed) form, which is standard for mixed halides:
+   ΔE_SOC(mix) = Σ xᵢ·ΔE_SOC,ᵢ − Σᵢ<ⱼ bᵢⱼ·xᵢ·xⱼ
+   The bowing terms bᵢⱼ should be fitted from at least a few explicitly mixed supercells (e.g. Br/I and Cl/Br at x = 0.25, 0.5, 0.75). Without them, set b = 0 and flag the result as unbowed.
+4. **Apply it as an additive correction** to the no-SOC gap your pipeline already reports, and carry the bowing uncertainty into the error bar.
+
+Caveats to state in the output:
+- PBE-level SOC shifts can differ from hybrid-functional (HSE/HSE+SOC) shifts. If your gaps are hybrid, compute the ΔE_SOC values with the same hybrid functional.
+- Use the same structure set for both SOC and non-SOC runs; relaxing with and without SOC changes geometry and the shift.
+- Check the end-member ΔE_SOC against published values for CsPbI₃ or MAPbI₃ before trusting the pipeline. That is a sanity check, not a source of the correction.
+
+## Module to add (e.g. `soc_correction.py`)
+
+```python
+"""Spin-orbit coupling band-gap correction for mixed-halide perovskites.
+
+Built from paired SOC / no-SOC calculations on the halide end members
+(delta_soc_end) plus bowing terms fitted from explicitly mixed cells.
+"""
+from itertools import combinations
+
+# Halides in the mixed-halide set. Fill end-member values from your own
+# paired runs: delta_soc_end[h] = Eg(SOC) - Eg(no SOC), in eV, same setup.
+HALIDES = ("Cl", "Br", "I")
+
+
+def soc_correction(fractions, delta_soc_end, bowing=None):
+    """Return the SOC shift (eV) for a halide composition.
+
+    fractions:     {"Cl": x_Cl, "Br": x_Br, "I": x_I}, summing to 1.
+    delta_soc_end: {"Cl": d_Cl, "Br": d_Br, "I": d_I}, eV, from DFT pairs.
+    bowing:        {("Br", "I"): b_BrI, ...} eV, fitted from mixed cells.
+                   Missing pairs are treated as 0 and reported as unbowed.
+    """
+    total = sum(fractions.get(h, 0.0) for h in HALIDES)
+    if abs(total - 1.0) > 1e-6:
+        raise ValueError(f"halide fractions must sum to 1, got {total}")
+
+    bowing = bowing or {}
+    linear = sum(fractions.get(h, 0.0) * delta_soc_end[h] for h in HALIDES)
+
+    bow_term = 0.0
+    unbowed = []
+    for a, b in combinations(HALIDES, 2):
+        xa, xb = fractions.get(a, 0.0), fractions.get(b, 0.0)
+        if xa == 0.0 or xb == 0.0:
+            continue  # no mixing between this pair
+        key = (a, b) if (a, b) in bowing else (b, a)
+        if key in bowing:
+            bow_term += bowing[key] * xa * xb
+        else:
+            unbowed.append(f"{a}-{b}")
+
+    return linear - bow_term, unbowed
+
+
+def corrected_gap(gap_no_soc, fractions, delta_soc_end, bowing=None):
+    """Apply the SOC correction to a no-SOC band gap (eV).
+
+    Returns (corrected_gap, notes). `notes` lists any unbowed halide pairs
+    so the report can flag them.
+    """
+    shift, unbowed = soc_correction(fractions, delta_soc_end, bowing)
+    notes = []
+    if unbowed:
+        notes.append(f"unbowed pairs (b=0): {', '.join(unbowed)}")
+    return gap_no_soc + shift, notes
+```
+
+## Integration
+
+- Call `corrected_gap` where the pipeline currently writes the band gap, and keep the no-SOC value in the output so the correction stays auditable.
+- Store `delta_soc_end` and `bowing` in a config file with the DFT settings they came from.
+- Add a test that a pure end member (fractions = {"I": 1.0}) returns exactly its ΔE_SOC, and that the sum-to-1 check fails loudly.
+
+If you paste the current post-processing script and the output format, I can write the exact integration patch. Please also send the paired SOC/no-SOC gaps you already have, or the calculation setup, so I can check the end-member values and bowing fits.

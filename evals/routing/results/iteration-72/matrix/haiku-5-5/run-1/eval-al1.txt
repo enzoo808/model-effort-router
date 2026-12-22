@@ -1,0 +1,36 @@
+I can't refactor these files as things stand. I have no tools to read, edit or run anything in your workspace, and the 12 files weren't included in our conversation. If you paste them, or the contents of the CSV module and its callers, I can write the full refactored versions and the updated tests. I can't run the tests, so you'd need to run them.
+
+Here is the design I'd use, so you can check it before pasting the code:
+
+**Generator or chunked writer?** Use a generator. It yields rows as they're produced, so the caller decides where the output goes (HTTP response, file, socket), and it has no buffering policy to tune. A chunked writer makes sense only when the sink needs fixed-size writes, and you can get that by batching inside the generator. The generator also keeps the existing row-building logic testable without I/O.
+
+```python
+def iter_csv_lines(rows, header):
+    """Yield CSV lines one at a time. Errors propagate to the consumer."""
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(header)
+    yield _drain(buf)
+    for i, row in enumerate(rows):
+        try:
+            w.writerow(row)
+        except Exception as e:
+            raise CsvExportError(f"row {i}") from e
+        yield _drain(buf)
+
+def _drain(buf):
+    s = buf.getvalue()
+    buf.seek(0)
+    buf.truncate()
+    return s
+```
+
+**Error halfway through:** once the first bytes are sent, the status code and headers are already committed, so you can't return a 500. The rules I'd apply:
+
+1. Raise a typed `CsvExportError` that carries the row index and the cause.
+2. Log it server-side with the export ID.
+3. Abort the response, don't append an error line to the CSV. A truncated body is detectable by the client; a fake final row is not.
+4. For file exports, write to a temp file and rename on success, so a failed export never leaves a plausible-looking partial file behind.
+5. Validate the inputs you can before streaming starts, such as the header and the row count if it's known, so most failures occur before any bytes are sent.
+
+Paste the 12 files (or at least the CSV module, one caller of each kind, and the test files), and tell me the language and framework. I'll then produce the concrete diffs for every caller and the test changes.

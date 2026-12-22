@@ -1,0 +1,13 @@
+I don't see the bullet notes in your message, and I can't open files from here. Paste them in and I'll draft the memo.
+
+It will follow this structure so it fits on one page:
+
+- **Header:** Project name, week ending date, prepared by, distribution (steering committee)
+- **Overall status:** One line with a RAG rating (Green / Amber / Red) and the reason
+- **Accomplished this week:** Short bullets, outcomes first
+- **Next week:** Planned work and expected completions
+- **Risks and issues:** Each with impact, owner, and mitigation or decision needed
+- **Decisions or escalations needed from the committee:** Listed separately so they aren't missed
+- **Key metrics:** Budget, schedule, and scope figures, only if your notes include them
+
+If your notes are missing a rating, owners, or dates, I'll mark those spots as `[TBC]` instead of guessing. Tell me if you want a different tone or a stricter page limit.

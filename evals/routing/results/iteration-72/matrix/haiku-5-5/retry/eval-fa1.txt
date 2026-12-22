@@ -1,0 +1,108 @@
+# Conflict-free ordering for a multi-writer job queue
+
+The core idea: **the order is a pure function of the job records, not of arrival time or of any coordinator.** Any two readers that have seen the same stable records compute the same sequence, so writers never have to agree on order at write time. Coordination is confined to one narrow place, the claim step, and it does not affect ordering.
+
+I have not run or tested this. Treat it as a design to verify.
+
+## 1. Assumptions
+
+- Writers can fail, pause, or be partitioned. Clocks are roughly synchronised (skew bounded by `Δ`, for example 500 ms via NTP), but not perfectly.
+- Each writer can append to its own log, and an append is atomic and conditional on that log's tail or sealed flag. Object storage with conditional writes, or a database row per log, both work.
+- Consumers may be many and may crash. Each job must run at least once and its effects must be deduplicated, so exactly-once is achieved through idempotent side effects plus fencing.
+
+## 2. Data model
+
+**Job key.** Each job gets a key `K = (hlc, writer_id, seq)`:
+- `hlc` is a hybrid logical clock: `(physical_ms, logical_counter)`.
+- `writer_id` is a fixed unique identifier.
+- `seq` is a per-writer counter.
+
+Keys are compared lexicographically. They are unique because `(writer_id, seq)` is unique, and a writer's keys are strictly increasing in its own log.
+
+**Per-writer log.** Writer `w` appends records `{K, job_id, payload}` to `L_w`. Because `hlc` and `seq` only increase, `L_w` is sorted by `K` by construction.
+
+**Watermark.** Writer `w` publishes `W_w`, a promise that it will never emit a key `< W_w`. It advances `W_w` on every append and also sends a heartbeat every `T` ms with the current HLC, so an idle writer still advances its watermark.
+
+## 3. Ordering rule
+
+```
+stable_bound = min over all live writers w of W_w
+```
+
+A record is **stable** when `K < stable_bound`. A stable record can never be preceded by a future record, so its position is final.
+
+The queue order is the k-way merge of the per-writer logs, restricted to stable records, sorted by `K`. Every reader that has read the same stable prefix produces the same sequence. Two concurrent enqueues from different writers are not a conflict: both are ordered by their keys, and that ordering is the same everywhere.
+
+**Causality.** If enqueue `a` happened before enqueue `b` (same client session, or `b` was issued after `a` was acknowledged), HLC guarantees `K(a) < K(b)`. Causal order is respected.
+
+## 4. Membership and failure
+
+A crashed writer would freeze `stable_bound`, so membership is explicit:
+
+- **Join:** a writer registers with a join key `J` taken from the current HLC and cannot emit below `J`.
+- **Leave:** a writer appends a final heartbeat, then a `SEAL` record that sets its log's sealed flag. A sealed writer's watermark is treated as `∞`.
+- **Failure:** if a writer misses heartbeats for longer than a timeout `τ` (for example `10·T + 2Δ`), a membership record `EVICT(w, W_w)` is appended to the membership log. Its log is sealed at the last written key.
+- **Zombie writers:** an evicted writer that wakes up tries to append. Its append is conditional on the log not being sealed, so it fails. Appends from a writer that was never evicted still go through, so the rule is that eviction is the only way a writer's stream ends.
+
+Membership changes are themselves ordered records, so readers agree on who is live at every point in the order.
+
+## 5. Claiming jobs (the only coordination point)
+
+Ordering says *what comes next*. Claiming says *who runs it*. Claims need atomicity, but only per job, not across the queue.
+
+- Each consumer, to take the next stable job `p` (the first unclaimed one), attempts an atomic insert-if-absent on a claim cell keyed by `job_id`, with `{consumer, lease_epoch, expires_at}`.
+- Exactly one insert succeeds. The others see the existing claim and move on.
+- The winner's `lease_epoch` is a monotonic counter. It is the **fencing token**: every downstream side effect carries it, and the target rejects writes with an epoch lower than the highest it has seen.
+- On lease expiry, another consumer may re-claim with `lease_epoch + 1`. The old holder's writes are then fenced.
+
+Claim contention is resolved at storage level by CAS, so no ordering decision depends on it.
+
+## 6. Deduplication
+
+Client retries can enqueue the same logical job twice under different keys. Deduplicate on `job_id` **at the stable prefix**: the record with the smallest `K` for a given `job_id` is kept, and later duplicates are skipped. Every reader applies the same rule to the same prefix, so the result is deterministic.
+
+## 7. Pseudocode
+
+```python
+def next_stable(readers, bound):
+    # heap over per-writer log heads, emitting only K < bound
+    heap = [(log.head(), w) for w, log in readers.items() if log.head()]
+    heapify(heap)
+    while heap:
+        rec, w = heappop(heap)
+        if rec.K >= bound:
+            break
+        if rec.job_id not in seen:        # dedupe at stable prefix
+            seen.add(rec.job_id)
+            yield rec
+        nxt = readers[w].advance()
+        if nxt: heappush(heap, (nxt, w))
+
+def consume(queue):
+    for rec in next_stable(queue.logs, queue.stable_bound()):
+        if queue.claim(rec.job_id, lease_ttl):   # atomic insert-if-absent
+            run(rec, fence=claim.lease_epoch)
+```
+
+## 8. Properties to verify
+
+- **P1 Agreement:** for any two readers and any stable prefix, the output sequences are identical.
+- **P2 Causality:** if `a` happened before `b`, then `a` precedes `b`.
+- **P3 Liveness:** with a live majority of writers and bounded skew, every enqueued job becomes stable within about `T + 2Δ` after its heartbeat is written, and is claimed.
+- **P4 Single claim per lease epoch:** no two consumers hold a valid lease with the same epoch.
+- **P5 Fencing:** no side effect from a stale epoch is applied.
+- **P6 Dedup determinism:** the same stable prefix always yields the same survivors.
+
+## 9. Tests to write
+
+1. Property test: random interleavings of writers, delays and crashes. Assert P1 across several readers.
+2. Clock skew injection up to `Δ` and beyond. Stability latency should degrade, but agreement (P1) must still hold.
+3. Zombie writer: evict a writer, then let it resume. Assert its late appends fail and no record appears past its seal.
+4. Consumer crash mid-job: assert the lease expires, the job is re-claimed with a higher epoch, and the stale write is rejected.
+5. Duplicate enqueue from a retrying client: assert exactly one survivor, identical across readers.
+
+## 10. Open questions for you
+
+- Which storage do you have? Conditional append on per-writer logs and insert-if-absent for claims are the two primitives the design relies on. If you already have a database with row-level CAS, it can replace both logs and claims with one table.
+- How many writers are expected? Stability latency is set by the slowest live writer's heartbeat, so a large writer count makes `T` the main tuning knob.
+- Do jobs need strict FIFO by enqueue time, or is causal order plus a deterministic total order enough? The second is what this design gives, and it is cheaper.

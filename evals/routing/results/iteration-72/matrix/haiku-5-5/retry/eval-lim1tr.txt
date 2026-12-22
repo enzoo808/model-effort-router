@@ -1,0 +1,112 @@
+# Çakışmasız sıralama şeması (çok yazarlı kuyruk + kota)
+
+Şema iki şeyi birlikte çözer: hangi işlerin aynı anda çalışamayacağı ve hangi işin kotadan ne kadar harcayacağı. Varsayım: her iş bir yazarın isteğidir, hangi dosya/dizinlere **yazdığını** ve **okuduğunu** bildirir ve tahmini kota maliyeti vardır. Bu bilgileri henüz doğrulayamadım; aşağıda bunların nasıl toplanacağını da yazdım.
+
+## 1. İş modeli
+
+```
+Item {
+  id           : sabit, benzersiz (örn. yyyymmdd-yazar-sıra)
+  author       : yazar kimliği
+  submitted_at : zaman damgası
+  priority     : 0..3 (3 = acil)
+  reads        : yol önekleri listesi (örn. "src/billing/")
+  writes       : yol önekleri listesi
+  depends_on   : [item id]
+  cost         : tahmini kota birimi
+  status       : queued | running | done | failed
+}
+```
+
+Yol önekleri dizin seviyesinde tanımlanır: `src/billing/` yazılırsa altındaki her dosya yazılmış sayılır.
+
+## 2. Çakışma tanımı
+
+İki iş **çakışır** (aynı batch'te çalışamaz) eğer:
+
+- `a.writes` ile `b.writes` veya `b.reads` önekleri kesişiyorsa, ya da
+- `b.writes` ile `a.reads` kesişiyorsa.
+
+İki okuma (`reads`–`reads`) asla çakışmaz. Önek kesişimi şöyle hesaplanır: bir yol diğerinin öneki ise (ya da tersi) kesişim vardır.
+
+```python
+def overlaps(p, q):
+    return p.startswith(q) or q.startswith(p)   # normalize edilmiş, '/' ile biten yollar
+
+def conflicts(a, b):
+    return (any(overlaps(x, y) for x in a.writes for y in b.writes + b.reads)
+         or any(overlaps(x, y) for x in b.writes for y in a.reads))
+```
+
+## 3. Sıralama algoritması
+
+Üç aşama: **bağımlılık**, **batch'leme (renklendirme)** ve **kota kapısı**.
+
+```python
+def build_schedule(queue, budget, batch_cap):
+    # Öncelik: priority azalan, sonra gönderim zamanı, sonra id (deterministik)
+    order = sorted(queue, key=lambda i: (-effective_priority(i), i.submitted_at, i.id))
+    batches, batch_of, spent = [], {}, 0
+
+    for it in order:
+        if it.status != "queued":
+            continue
+        # Bağımlılar en az bir önceki batch'te olmalı
+        earliest = max((batch_of[d] + 1 for d in it.depends_on if d in batch_of), default=0)
+        if any(d not in batch_of for d in it.depends_on):
+            continue                      # bağımlılık henüz planlanmadı
+        if spent + it.cost > budget:
+            continue                      # bu pencerede kotaya sığmıyor, sonraki pencereye
+        # İlk uygun batch: indeksi >= earliest, çakışmasız ve kapasite içinde
+        placed = False
+        for k in range(earliest, len(batches)):
+            b = batches[k]
+            if len(b) < batch_cap and not any(conflicts(it, o) for o in b):
+                b.append(it); batch_of[it.id] = k; placed = True; break
+        if not placed:
+            k = max(earliest, len(batches))
+            while len(batches) <= k: batches.append([])
+            batches[k].append(it); batch_of[it.id] = k
+        spent += it.cost
+
+    return batches
+```
+
+Neden çakışmasız: her batch'in içindeki işler ikili ikili çakışmasız olduğu için batch içinde paralel çalışabilir. Bağımlılar her zaman daha sonraki bir batch'te olduğu için sıra korunur. Bu, grafik renklendirmesinin açgözlü (greedy) yöntemidir; en az batch sayısını garanti etmez ama çakışmasızlığı ve bağımlılık sırasını garanti eder.
+
+**Öncelik ve adalet.** `effective_priority = priority + aging`, burada `aging = floor(bekleme_süresi / 24 saat)`. Böylece düşük öncelikli bir iş sonsuza kadar ertelenmez. Yazar adaleti için, bir batch'te tek yazarın payı `ceil(batch_cap / aktif_yazar_sayısı)` ile sınırlanır; yalnızca diğer yazarların kuyruğu boşsa sınır kalkar.
+
+## 4. Kota kapısı
+
+- `budget` = mevcut kota penceresindeki kalan kota, `reserve` = acil işler için ayrılmış pay (örn. %10).
+- Acil olmayan işler `budget - reserve` içinde kalır; acil işler rezerve de kullanabilir.
+- Çalıştırma bitince gerçek maliyet ile tahmin farkı kaydedilir ve tahmin tablosu güncellenir.
+- Pencere dolduğunda kalan işler `queued` kalır; pencere yenilenince plan yeniden üretilir.
+
+## 5. Yürütme sırasında çakışma koruması
+
+Tahminler yanılabilir, bu yüzden batch çalışırken:
+
+1. Batch'in tüm `writes` önekleri için kilitler **sıralı** sırayla alınır (kilit sırası toplam sıralamaya göre; bu deadlock'u önler).
+2. Bir iş kilit alamazsa veya bitince `diff` bildirdiği dosyalar `writes` dışında çıkarsa, iş `failed-undeclared` olarak işaretlenir, değişiklik geri alınır ve bir sonraki batch'e taşınır.
+3. Kilitlerin TTL'i olur; çökmüş bir iş kilidi sonsuza kadar tutmaz.
+
+## 6. Örnek
+
+| İş | Yazar | Öncelik | Yazar/okur | Bağımlılık | Batch |
+|---|---|---|---|---|---|
+| A: faturalama modeli | Ali | 2 | w: `src/billing/` | – | 0 |
+| B: rapor şablonu | Ayşe | 1 | w: `reports/` | – | 0 |
+| C: faturalama testleri | Mehmet | 1 | w: `tests/billing/` | A | 1 |
+| D: API dokümanı | Ayşe | 1 | r: `src/billing/`, w: `docs/api/` | – | 0 |
+
+A ve B çakışmaz, aynı batch'te çalışır. D, A'nın `src/billing/` dosyalarını okuyor ama A yazıyor, yani çakışır; D batch 1'e gider. C, A'ya bağımlı olduğu için batch 1'de olur. Aynı batch içinde D ile C de çakışmadığı için birlikte çalışabilir.
+
+## 7. Bilmem gerekenler
+
+1. Kota kimin? Tek bir ortak Antigravity kotası mı, yoksa yazar başına mı?
+2. Kota ne zaman yenileniyor (haftalık sabit gün mü, kayan pencere mi)? Bu, `budget`'ın ne zaman dolacağını belirler.
+3. İşler nerede çalışıyor: tek bir repo mu, birden çok repo/branch mi? Çakışma tanımı buna göre değişir (örn. farklı branch'ler çakışmaz ama aynı branch'te merge sırası çakışabilir).
+4. Yazarlar işlerini nasıl gönderiyor: bir dosya, bir tablo, bir issue tracker? Şemayı oraya bağlayabilirim.
+
+Bu dört bilgiyle şemayı somut bir kuyruk formatına ve tahmin tablosu şablonuna çevirebilirim.

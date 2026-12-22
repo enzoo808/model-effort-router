@@ -1,0 +1,27 @@
+I can't do this one from here. I have no browser or shell access in this session, so I can't open the staging shop, go through checkout, or take screenshots. I also can't see the shop's pages or totals, so I can't tell you which input combination causes the wrong total.
+
+I can give you a test plan that you or a tester can run in a few minutes.
+
+**Test matrix (3 payment methods × 2 delivery options = 6 runs)**
+
+Use the same cart for every run, with the same items, quantities, discounts, and address, so only the two variables change. Record the subtotal, delivery fee, any discount, tax, and the final total shown at each step.
+
+| Run | Payment | Delivery | Shown total | Expected total | Match? |
+|---|---|---|---|---|---|
+| 1 | Method A | Option 1 | | | |
+| 2 | Method A | Option 2 | | | |
+| 3 | Method B | Option 1 | | | |
+| 4 | Method B | Option 2 | | | |
+| 5 | Method C | Option 1 | | | |
+| 6 | Method C | Option 2 | | | |
+
+**For each run**
+- Take a screenshot of the order summary on the review step, and again on the payment step if the total changes there.
+- Note the exact figure that is wrong and which line it differs on (for example, delivery fee added twice, or a discount not applied).
+
+**To find the trigger**
+- If only some rows are wrong, compare the wrong ones with the right ones. The variable that differs is the likely cause.
+- If all six are wrong, the cause is probably in the cart or the address, not in the payment or delivery choice. Test with a different cart or address next.
+- If the total changes when you switch payment method, look for a fee or discount that is attached to that method.
+
+If you share the six results (and the screenshots, or the figures as text), I can help you work out which combination causes the error and draft a clear bug report for the team.

@@ -1,0 +1,27 @@
+I can't drive the browser from here. I have no browser tool in this session, and I can't run commands or read files, so I can't open the staging shop, take screenshots, or go through checkout. I also haven't seen your site, so I can't say which input combination causes the wrong total.
+
+You can still run this quickly yourself, and I can help with the analysis afterward.
+
+**Test matrix (3 payment × 2 delivery = 6 runs)**
+
+| # | Payment | Delivery | Cart total shown | Checkout total shown | Wrong? | Screenshot |
+|---|---|---|---|---|---|---|
+| 1 | Card | Standard | | | | |
+| 2 | Card | Express | | | | |
+| 3 | Bank transfer | Standard | | | | |
+| 4 | Bank transfer | Express | | | | |
+| 5 | Wallet/BNPL | Standard | | | | |
+| 6 | Wallet/BNPL | Express | | | | |
+
+Use the same cart in every run, with a fixed set of items, a fixed quantity, and one discount code if your shop uses them. Change only the payment method and delivery option between runs. Write down the expected total before each run, based on your pricing rules.
+
+**To find the trigger**
+
+1. Compare each wrong total with the cart total. Note whether the difference is a fixed amount (for example, a delivery fee counted twice) or a percentage (for example, tax or a payment surcharge applied to the wrong base).
+2. If only some of the six runs are wrong, look for the field they share. A wrong total that appears only with one payment method points to that method's fee logic. A wrong total that appears only with one delivery option points to shipping calculation or tax by region.
+3. Re-run the failing combination with the discount removed, then with a lower cart value, to see whether the error depends on the discount or on a threshold.
+4. Note the order of the steps. If the total changes after you pick a payment method, the surcharge or discount is probably being applied at selection time rather than at the final step.
+
+**What would help me**
+
+If you paste the six rows with the numbers you see, or describe the screens, I can help identify the pattern and the likely trigger. If you also upload the screenshots to the chat, I can read the figures from them and check the arithmetic. Whatever you share, leave out real customer data and card details. Staging test data is fine.

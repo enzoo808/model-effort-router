@@ -1,0 +1,23 @@
+I can't do this task from here. I have no tools in this session to read, edit or write files, run the test suite or CI checks, or open the README and CHANGELOG, so I can't port the 25 files or confirm the tests pass.
+
+I can help in three ways:
+
+1. **Port the files in this chat.** Paste them in batches of 3 to 5, along with the relevant test files and the CI config (e.g. `package.json` scripts and the workflow YAML). I'll return each converted file with the changes marked, and flag every place where the output may differ from moment.
+2. **Run it in Claude Code.** Open the repo there and I can read, edit and run the checks directly, which is the practical route for a 25-file change with CI.
+3. **Use this checklist** for the parts that cause most of the trouble:
+
+| Area | moment.js | date-fns | Watch for |
+|---|---|---|---|
+| Format tokens | `YYYY-MM-DD` | `yyyy-MM-dd` | `YYYY` is the week-numbering year in date-fns; use `yyyy` |
+| | `DD` day of month | `dd` | `DD` is invalid or wrong in date-fns |
+| | `A` (AM/PM) | `a` | `A` in date-fns is milliseconds of the day |
+| | `Z` / `ZZ` offsets | `xxx` / `XXX` | |
+| Parsing | `moment(str)` falls back to lenient parsing | `new Date(str)` or `parseISO` | Date-fns returns `Invalid Date` where moment guessed; `parse` needs an explicit format |
+| | Non-strict mode ignores trailing text | `parse` is strict about the pattern | Inputs with extra text may now fail |
+| Rounding | `diff()` truncates by default; `diff(x, 'days', true)` returns a float | `differenceInDays` truncates | For a fractional result, divide `differenceInHours` (or `differenceInMinutes`) instead |
+| | `diff` in calendar terms vs elapsed | `differenceInCalendarDays` counts day boundaries | Pick the one that matches the existing test expectations |
+| Arithmetic | `add(1, 'hour')` | `addHours` | Both are absolute across DST, but check any `addDays` against the DST tests |
+| Weeks | `startOf('week')` uses the locale | `startOfWeek` defaults to Sunday | Pass `{ weekStartsOn }` explicitly |
+| Durations | `moment.duration` | no direct equivalent | Compute from `differenceIn*` or `intervalToDuration` |
+
+Send me the first batch of files and the test/CI config, and I'll start with the files that have the most date logic.

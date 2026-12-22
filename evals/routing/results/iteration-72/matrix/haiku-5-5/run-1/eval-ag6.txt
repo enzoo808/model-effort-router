@@ -1,0 +1,3 @@
+```
+Clarify: Which CVE do you mean? Please give the CVE ID and the affected product and version.
+```

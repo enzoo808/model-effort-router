@@ -1,0 +1,9 @@
+I can't do this from here. I have no browser or session access in this environment, and I can't run commands or read and write files, so I can't open the supplier portal, use your saved login, or download the invoices.
+
+Here's what I can do:
+
+- **Write a step-by-step checklist** from your documented monthly routine, so the download takes a few minutes by hand.
+- **Write a script** (for example, Python with Playwright using your saved browser profile) that you run yourself. I'd need the portal's URL and the steps you click through. I wouldn't need your password, and you should keep credentials out of anything you share with me.
+- **Process the files afterward**: rename them, check totals against last month, or merge them into a summary, once they're downloaded.
+
+If you tell me the steps you normally follow, I'll turn them into whichever of these is most useful.

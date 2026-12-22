@@ -1,0 +1,219 @@
+I can't read or edit your repository or run the tests from here, so I can't make the suite pass myself. Below is a complete implementation you can apply, plus the steps to finish the migration. If you paste the 14 component files, the global CSS and the test setup, I can work through them line by line.
+
+## 1. Theme context (`src/theme/ThemeContext.tsx`)
+
+```tsx
+import {
+  createContext, useContext, useEffect, useMemo, useState, type ReactNode,
+} from 'react';
+
+export type ThemePreference = 'light' | 'dark' | 'system';
+export type ResolvedTheme = 'light' | 'dark';
+
+const STORAGE_KEY = 'theme-preference';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+function readStored(): ThemePreference {
+  try {
+    const v = localStorage.getItem(STORAGE_KEY);
+    return v === 'light' || v === 'dark' ? v : 'system';
+  } catch {
+    return 'system';
+  }
+}
+
+const osTheme = (): ResolvedTheme =>
+  window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+
+interface ThemeContextValue {
+  preference: ThemePreference;   // what the user chose
+  resolved: ResolvedTheme;       // what is actually applied
+  setPreference: (p: ThemePreference) => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [preference, setPreferenceState] = useState<ThemePreference>(readStored);
+  const [system, setSystem] = useState<ResolvedTheme>(osTheme);
+
+  // Follow the OS setting live.
+  useEffect(() => {
+    const mql = window.matchMedia(DARK_QUERY);
+    const onChange = () => setSystem(mql.matches ? 'dark' : 'light');
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+
+  const resolved: ResolvedTheme = preference === 'system' ? system : preference;
+
+  // Expose the theme to CSS: [data-theme] drives the variables.
+  useEffect(() => {
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.style.colorScheme = resolved;
+  }, [resolved]);
+
+  const setPreference = (p: ThemePreference) => {
+    setPreferenceState(p);
+    try {
+      if (p === 'system') localStorage.removeItem(STORAGE_KEY); // no stored choice = follow OS
+      else localStorage.setItem(STORAGE_KEY, p);
+    } catch {
+      /* storage unavailable: keep in-memory choice */
+    }
+  };
+
+  const value = useMemo(
+    () => ({ preference, resolved, setPreference }),
+    [preference, resolved],
+  );
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
+export function useTheme(): ThemeContextValue {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme must be used inside <ThemeProvider>');
+  return ctx;
+}
+```
+
+Storing `system` as "no key" means the app keeps following the OS until the user picks light or dark.
+
+## 2. Prevent a flash of the wrong theme (`index.html`, inside `<head>`)
+
+This runs before React loads, so the page never paints in the wrong theme:
+
+```html
+<script>
+  (function () {
+    try {
+      var p = localStorage.getItem('theme-preference');
+      var t = (p === 'light' || p === 'dark')
+        ? p
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+      document.documentElement.style.colorScheme = t;
+    } catch (e) {}
+  })();
+</script>
+```
+
+## 3. The variables (`src/styles/theme.css`, imported once in your entry file)
+
+Set the light values to the colours you use today, so light mode looks exactly as it did. The dark values below are placeholders; replace them with your brand palette.
+
+```css
+:root,
+:root[data-theme='light'] {
+  --color-bg: #ffffff;          /* replace with your current values */
+  --color-surface: #f5f5f7;
+  --color-text: #1a1a1a;
+  --color-text-muted: #6b6b70;
+  --color-border: #d0d0d5;
+  --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
+  --color-danger: #dc2626;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #121214;
+  --color-surface: #1c1c20;
+  --color-text: #ececf1;
+  --color-text-muted: #9a9aa3;
+  --color-border: #34343b;
+  --color-accent: #60a5fa;
+  --color-on-accent: #0b0b0e;
+  --color-danger: #f87171;
+}
+```
+
+## 4. Migrating the three styling approaches
+
+Every component ends up referencing the same tokens:
+
+| Today | After |
+|---|---|
+| Plain CSS: `color: #1a1a1a;` | `color: var(--color-text);` |
+| CSS module: `.title { background: #fff; }` | `.title { background: var(--color-bg); }` (same change) |
+| Inline: `style={{ color: '#1a1a1a' }}` | `style={{ color: 'var(--color-text)' }}`, or better, move it to a class |
+
+Inline styles only work with `var()` if they are written as strings. Moving them into a stylesheet is preferable, because inline styles cannot use media queries or pseudo-classes.
+
+To find every hard-coded colour (PowerShell, from the project root):
+
+```powershell
+Select-String -Path src -Recurse -Include *.css,*.module.css,*.tsx,*.ts `
+  -Pattern '#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\b(white|black|red|blue|green|gray|grey)\b'
+```
+
+Ignore matches in `theme.css` itself. Also check the 14 components for colour values in JS constants or theme objects.
+
+## 5. The toggle and settings page
+
+```tsx
+// src/theme/ThemeToggle.tsx
+import { useTheme, type ThemePreference } from './ThemeContext';
+
+const OPTIONS: { value: ThemePreference; label: string }[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' },
+];
+
+export function ThemeToggle() {
+  const { preference, setPreference } = useTheme();
+  return (
+    <fieldset>
+      <legend>Appearance</legend>
+      {OPTIONS.map(o => (
+        <label key={o.value}>
+          <input
+            type="radio"
+            name="theme"
+            value={o.value}
+            checked={preference === o.value}
+            onChange={() => setPreference(o.value)}
+          />
+          {o.label}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+```
+
+Add `<ThemeToggle />` to the settings page, and wrap the app in `<ThemeProvider>` in your entry file (`main.tsx` or `App.tsx`).
+
+## 6. Making the test suite pass
+
+Three things usually break:
+
+1. **Components rendered without the provider.** Create a test wrapper and use it everywhere:
+   ```tsx
+   // test-utils.tsx
+   import { render } from '@testing-library/react';
+   import { ThemeProvider } from './src/theme/ThemeContext';
+   export const renderWithTheme = (ui: React.ReactElement) =>
+     render(<ThemeProvider>{ui}</ThemeProvider>);
+   ```
+2. **jsdom has no `matchMedia`.** Add to your setup file:
+   ```ts
+   Object.defineProperty(window, 'matchMedia', {
+     writable: true,
+     value: (query: string) => ({
+       matches: false, media: query, onchange: null,
+       addEventListener() {}, removeEventListener() {},
+       addListener() {}, removeListener() {}, dispatchEvent: () => false,
+     }),
+   });
+   ```
+3. **Assertions on hex colours or snapshots.** Tests that check `toHaveStyle({ color: '#1a1a1a' })` or snapshots containing hex values will fail, because the value is now `var(--color-text)`. Update them to check the variable name, or regenerate the snapshots once you have confirmed the output is right.
+
+I'd also add a small test for the context: default to `system`, persist `light` to localStorage, and clear the key when set back to `system`.
+
+## What I still need
+
+- The 14 component files (or at least their styles) so I can produce the exact colour-to-token mapping.
+- Your current global CSS and the hard-coded values, so the light palette matches today's look.
+- The test output, so I can fix the specific failures.

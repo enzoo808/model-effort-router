@@ -1,0 +1,16 @@
+I can't run this from here. I don't have an Agent tool or any way to launch subagents, and I can't read or write files, so I can't access your 20 regression prompts or start Sonnet runs.
+
+Two things to check before you run it:
+
+- **Model choice:** Sonnet 5.5 is legacy in the current roster. Sonnet 5.6 is the default for daily work, so you may want to regress against 5.6, or confirm that 5.5 is what you need to compare against.
+- **Fresh context:** Each subagent should get only its prompt, with no shared history, so the runs stay independent.
+
+Here's how you can do it yourself in Claude Code:
+
+1. Load the 20 prompts from your regression file.
+2. Launch them in pairs through the Agent tool, one subagent per prompt, with the model set to Sonnet (5.5 or 5.6, as you decide). Wait for each pair to finish before starting the next.
+3. Save each output next to its prompt ID.
+4. Grade each output against its expected behavior, and record a pass or fail with a one-line reason.
+5. List every miss with its prompt ID, the expected result, and what the model actually did.
+
+If you paste the 20 prompts and their expected results here, I can write the grading rubric and a results template, or grade the outputs you collect. I'd be grading them myself, not running them on fresh Sonnet subagents, so the runs would not be the fresh-subagent test you asked for.

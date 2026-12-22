@@ -1,0 +1,190 @@
+I can't finish this one as asked. I have no tools to read or edit your files or run `go test`, so I can't change the 12 handlers or confirm the suite passes. Below is a drop-in package with tests and the wiring pattern. You'll need to apply it and run the tests yourself.
+
+## 1. `webhook/verify.go`
+
+This assumes a `t=<unix>,v1=<hex>` header with HMAC-SHA256 over `"<t>.<body>"`. If your provider uses a different format, change only `Verify`.
+
+```go
+package webhook
+
+import (
+	"bytes"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	HeaderName       = "X-Webhook-Signature"
+	DefaultTolerance = 5 * time.Minute
+	maxBodyBytes     = 1 << 20
+)
+
+var (
+	ErrMissingHeader   = errors.New("webhook: missing signature header")
+	ErrMalformedHeader = errors.New("webhook: malformed signature header")
+	ErrBadSignature    = errors.New("webhook: signature mismatch")
+	ErrStaleTimestamp  = errors.New("webhook: timestamp outside replay window")
+)
+
+// Verify checks the signature first, then the replay window.
+func Verify(body []byte, header string, secret []byte, now time.Time, tolerance time.Duration) error {
+	if header == "" {
+		return ErrMissingHeader
+	}
+	var tsStr, sigHex string
+	for _, part := range strings.Split(header, ",") {
+		k, v, ok := strings.Cut(strings.TrimSpace(part), "=")
+		if !ok {
+			return ErrMalformedHeader
+		}
+		switch k {
+		case "t":
+			tsStr = v
+		case "v1":
+			sigHex = v
+		}
+	}
+	if tsStr == "" || sigHex == "" {
+		return ErrMalformedHeader
+	}
+	ts, err := strconv.ParseInt(tsStr, 10, 64)
+	if err != nil {
+		return ErrMalformedHeader
+	}
+	sig, err := hex.DecodeString(sigHex)
+	if err != nil {
+		return ErrMalformedHeader
+	}
+
+	mac := hmac.New(sha256.New, secret)
+	mac.Write([]byte(tsStr))
+	mac.Write([]byte("."))
+	mac.Write(body)
+	if !hmac.Equal(sig, mac.Sum(nil)) {
+		return ErrBadSignature
+	}
+
+	skew := now.Sub(time.Unix(ts, 0))
+	if skew < 0 {
+		skew = -skew
+	}
+	if skew > tolerance {
+		return ErrStaleTimestamp
+	}
+	return nil
+}
+
+// Middleware reads and verifies the body, then restores it for the next handler.
+func Middleware(secret []byte, tolerance time.Duration, now func() time.Time, next http.Handler) http.Handler {
+	if now == nil {
+		now = time.Now
+	}
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, maxBodyBytes+1))
+		r.Body.Close()
+		if err != nil {
+			http.Error(w, "bad request", http.StatusBadRequest)
+			return
+		}
+		if len(body) > maxBodyBytes {
+			http.Error(w, "payload too large", http.StatusRequestEntityTooLarge)
+			return
+		}
+		if err := Verify(body, r.Header.Get(HeaderName), secret, now(), tolerance); err != nil {
+			http.Error(w, "unauthorized", http.StatusUnauthorized)
+			return
+		}
+		r.Body = io.NopCloser(bytes.NewReader(body))
+		next.ServeHTTP(w, r)
+	})
+}
+```
+
+## 2. `webhook/verify_test.go`
+
+```go
+package webhook
+
+import (
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"testing"
+	"time"
+)
+
+var (
+	testSecret = []byte("whsec_test")
+	testBody   = []byte(`{"event":"order.created","id":42}`)
+	testNow    = time.Unix(1_800_000_000, 0)
+)
+
+func sign(secret []byte, ts int64, body []byte) string {
+	mac := hmac.New(sha256.New, secret)
+	fmt.Fprintf(mac, "%d.", ts)
+	mac.Write(body)
+	return fmt.Sprintf("t=%d,v1=%s", ts, hex.EncodeToString(mac.Sum(nil)))
+}
+
+func TestVerify(t *testing.T) {
+	ts := testNow.Unix()
+	tol := DefaultTolerance
+
+	tests := []struct {
+		name    string
+		body    []byte
+		header  string
+		secret  []byte
+		now     time.Time
+		wantErr error
+	}{
+		{"valid", testBody, sign(testSecret, ts, testBody), testSecret, testNow, nil},
+		{"valid at tolerance edge", testBody, sign(testSecret, ts, testBody), testSecret, testNow.Add(tol), nil},
+		{"wrong secret", testBody, sign([]byte("other"), ts, testBody), testSecret, testNow, ErrBadSignature},
+		{"tampered body", []byte(`{"id":43}`), sign(testSecret, ts, testBody), testSecret, testNow, ErrBadSignature},
+		{"stale timestamp", testBody, sign(testSecret, ts, testBody), testSecret, testNow.Add(tol + time.Second), ErrStaleTimestamp},
+		{"future timestamp", testBody, sign(testSecret, ts+3600, testBody), testSecret, testNow, ErrStaleTimestamp},
+		{"missing header", testBody, "", testSecret, testNow, ErrMissingHeader},
+		{"no v1 part", testBody, fmt.Sprintf("t=%d", ts), testSecret, testNow, ErrMalformedHeader},
+		{"bad hex", testBody, fmt.Sprintf("t=%d,v1=zz", ts), testSecret, testNow, ErrMalformedHeader},
+		{"non-numeric t", testBody, "t=abc,v1=00", testSecret, testNow, ErrMalformedHeader},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Verify(tc.body, tc.header, tc.secret, tc.now, tol)
+			if !errors.Is(err, tc.wantErr) {
+				t.Fatalf("got %v, want %v", err, tc.wantErr)
+			}
+		})
+	}
+}
+```
+
+## 3. Wiring each handler
+
+Wrap each handler where its route is registered, so the 12 files change by one line each. The secret must come from configuration, not source:
+
+```go
+secret := []byte(os.Getenv("WEBHOOK_SECRET_ORDERS"))
+mux.Handle("/hooks/orders", webhook.Middleware(secret, webhook.DefaultTolerance, nil,
+	http.HandlerFunc(handleOrders)))
+```
+
+Check that the variable is set and non-empty at startup, and fail fast if it is not. Otherwise an empty secret will verify forged requests that were signed with an empty key.
+
+## Caveats
+
+- **The window alone does not stop replays.** A captured request can be resent within the 5-minute window and still pass. For strict replay protection, also store the signature (or event ID) in a short-lived cache and reject repeats.
+- **Check the header format against your provider's docs** before deploying. A mismatch will reject every real request.
+
+When your 5-hour quota resets, you can start a new session and paste the 12 handler files, and I can make the per-file edits to match them exactly.

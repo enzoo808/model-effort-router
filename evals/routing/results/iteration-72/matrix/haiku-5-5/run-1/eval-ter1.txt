@@ -1,0 +1,43 @@
+I can't run this from here. I have no tool that executes commands or reads and writes files in your workspace, so I haven't run the suite or changed anything. Below is how I'd approach it, which you can run yourself. If you paste the outputs back, I can diagnose failures from them.
+
+**1. Choose the harness from the existing CI setup**
+
+Open your CI config (`.github/workflows/*.yml`, `.gitlab-ci.yml`, `azure-pipelines.yml`, or similar) and check how it provides dependencies:
+
+- **Use docker-compose** if CI runs `docker compose up` or a compose file defines the services the tests need, or if a `docker-compose*.yml` already exists for them. Matching CI means reusing that file.
+- **Use testcontainers** if CI runs the tests directly and the test code starts its own containers (e.g., `new PostgreSQLContainer()`, `GenericContainer`, or the equivalent in your language), and the runner has Docker available.
+
+If CI does both, follow the compose file for the service topology and let the test code connect to it. Don't run two container managers for the same dependencies.
+
+**2. Readiness: prefer a health-check gate**
+
+- **Health-check gate (preferred):** declare a `healthcheck` on each service and gate startup on it, e.g. `depends_on: { db: { condition: service_healthy } }`. With Compose v2, `docker compose up -d --wait` blocks until every service is healthy or fails. It's deterministic and doesn't hide real startup failures.
+- **Retry loop (fallback):** use this only for a service with no usable healthcheck. Poll with a hard timeout (for example, 60 seconds, 1-second interval) and fail with the last error. Don't retry without a limit.
+
+**3. Hermetic run**
+
+- Use a unique Compose project name per run so containers, networks and volumes don't collide with other runs.
+- Let the OS assign host ports (publish container ports without fixed host ports) and pass the mapped ports to the tests.
+- Always tear down with `down -v` so no state carries over.
+
+Example for PowerShell (adjust the compose file and test command to your repo):
+
+```powershell
+$project = "itest-" + [guid]::NewGuid().ToString("N").Substring(0, 8)
+try {
+    docker compose -p $project -f docker-compose.test.yml up -d --wait
+    if ($LASTEXITCODE -ne 0) { throw "services did not become healthy" }
+    # replace with your suite command
+    <your test command>
+    $code = $LASTEXITCODE
+} finally {
+    docker compose -p $project -f docker-compose.test.yml down -v
+}
+exit $code
+```
+
+**4. Consistency**
+
+Run the whole sequence at least three times in a row. Treat one green run as insufficient, since flaky integration tests often pass once. Any failure means reading that run's output, finding the root cause (a readiness race, a port or env mismatch, leftover state, a real bug), fixing it, and restarting the count from zero.
+
+If you share the CI config, the compose file (or a note that there isn't one), the test command, and the output of the first failing run, I can say which harness to use, write the readiness config, and work through each failure with you.

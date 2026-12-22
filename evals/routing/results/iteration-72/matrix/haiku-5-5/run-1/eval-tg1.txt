@@ -1,0 +1,14 @@
+I can't run this from here. I don't have an Agent tool, and I can't read or write files or run commands in your working directory, so I can't launch the 49 subagents or grade their outputs.
+
+Two things to consider before you run it:
+
+- **Model choice:** Sonnet 5.5 is legacy in the router's roster. Sonnet 5.6 is the current Sonnet, so the evals should probably run on that unless you're deliberately testing 5.5.
+- **Where to run it:** Claude Code has the Agent tool and file access. Running the batches there will give you the fresh-context runs you want.
+
+I can help in ways that don't need file access:
+
+1. **Batch plan:** split the 49 evals into batches (for example, 7 batches of 7) with a per-batch fresh-subagent prompt that keeps each run cold.
+2. **Subagent prompt template:** a self-contained prompt for each eval that avoids leaking the router's rules or the expected answer.
+3. **Grading rubric:** a per-eval pass/fail checklist and a summary format, so the grading is consistent across batches.
+
+If you paste the eval list (or its file path, with the contents pasted in), I can draft any of these now.

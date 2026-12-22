@@ -1,0 +1,20 @@
+I can't name the root cause yet because I don't have the ring buffer code or the 60-line log. Nothing was attached to this conversation, and I have no tools to read files on your machine. If you paste both, I'll reason through them without running or changing anything.
+
+Here is what I'll check, so you know what to include:
+
+**Log evidence to look for**
+- Are the duplicate messages the same sequence number or message ID, and are they adjacent in the log?
+- Do both deliveries come from the same consumer, or from two?
+- Does the duplicate appear right after a batch flush, a retry, or a wraparound of the head/tail index?
+- Are there logged head/tail values at the moment of the second delivery?
+
+**Invariants that would produce a second delivery**
+- **Head publication ordering:** if the head update uses a relaxed store or a release store that isn't paired with an acquire load on the consumer side, a consumer can observe the new head before the slot contents. That can cause a stale read of a reused slot, which looks like a repeat.
+- **Consumer retry path:** if a failed CAS retries from a stale snapshot of the head, the consumer can re-claim a slot it already consumed. Check whether the retry re-reads the index or reuses an old local copy.
+- **Batch flush:** if the consumer advances the shared read index after delivering a batch, rather than per slot, a crash or retry between delivery and advance replays the batch. Check whether the advance is atomic with the delivery decision.
+- **Index wraparound:** if head and tail are fixed-width counters masked to the buffer size, check whether the full/empty test or the sequence comparison breaks at the wrap. A 32-bit counter wrapping after about 4 billion operations would fit "once a day under load and never in tests."
+- **ABA:** if slot reuse depends on a pointer or index compare-and-swap with no version tag, a slot freed and reclaimed between the load and the CAS can pass the check incorrectly.
+
+The "never in tests, once a day under load" pattern usually means a narrow interleaving or a rare counter boundary, not a logic error on the common path. That's why I'd rule out ordering and wraparound before touching the retry or flush code.
+
+Paste the 250 lines and the 60-line log and I'll reason through which invariant breaks and why the duplicate appears only under load.

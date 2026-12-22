@@ -1,0 +1,7 @@
+I can't do this from here. I have no browser or file access in this session, so I can't open the expenses portal, use your saved login, or submit the five-step form.
+
+You can still run it yourself, or use another tool for it:
+
+- **Do it manually:** Open the portal, log in with your saved session, and work through the five steps. If you paste the form's steps or field names here, I can write a checklist for this month's taxi receipts.
+- **Prepare the data:** If you send me the receipt details (date, amount, route, currency, and any category or cost-centre codes), I can put them into a table or CSV so the entries are quick to type in or upload.
+- **Automate it:** A browser-automation tool with access to your session could repeat the click-through each month. I'd want you to review the steps before anything is submitted, since this is a financial filing.

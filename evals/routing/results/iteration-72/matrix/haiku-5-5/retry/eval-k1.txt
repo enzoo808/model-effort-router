@@ -1,0 +1,93 @@
+I haven't inspected your data. I can't read files in this environment, so the design below rests on stated assumptions. Please confirm or correct them before building anything.
+
+## Assumptions to confirm
+
+- **Data:** paired tumour and matched normal exome FASTQ or BAM, Illumina short reads, one capture kit for all samples.
+- **Reference:** GRCh38 with the GATK resource bundle.
+- **Cohort:** one patient or a small cohort. The driver method below works for both, but it is stronger with 20+ tumours.
+- **Compute:** Linux, WSL2, or an HPC cluster. Use Nextflow or Snakemake with containers, since the Windows shell here is not suited to this work.
+
+## Part 1: Somatic calling pipeline
+
+**1. Read QC and trimming.** Run FastQC and MultiQC, then trim adapters with fastp. Stop and review any sample with low Q30 or abnormal duplication.
+
+**2. Alignment.** Map with BWA-MEM2 and add read groups per lane. Sort, then mark duplicates with GATK MarkDuplicates or Picard. Keep duplicate-level metrics for the QC report.
+
+**3. Base quality recalibration.** Run BaseRecalibrator and ApplyBQSR with the known-sites set (dbSNP, Mills indels, 1000G). Skip this step if your aligner output is already recalibrated.
+
+**4. Coverage and contamination QC.**
+- Target coverage: a tumour at 80×+ and a normal at 60×+ on target.
+- Cross-sample contamination: run GetPileupSummaries and CalculateContamination on the tumour, with the normal as matched reference.
+- Sex and relatedness: check with a Y-chromosome and heterozygosity check, to confirm the normal really is matched.
+
+**5. Somatic SNV and indel calling.**
+- Primary caller: Mutect2 in tumour–normal mode, with a panel of normals built from non-matched normals if available.
+- Also run LearnReadOrientationModel to get orientation-bias priors (FFPE artefacts).
+- Filter with FilterMutectCalls, using the contamination table and orientation model.
+- Second caller for consensus: Strelka2 somatic. Use Mutect2 PASS calls as the primary set and report Strelka-only calls as "low-confidence" rather than discarding them.
+
+**6. Copy number, purity and ploidy.** Run FACETS or ASCAT on tumour–normal data to get purity, ploidy and allele-specific copy number per segment. You need this for step 8 and for clonality. Use CNVkit as a cross-check.
+
+**7. Annotation and germline removal.**
+- Annotate with VEP or Funcotator, including gnomAD allele frequencies, ClinVar and any cancer knowledge base you have access to.
+- Remove likely germline variants: gnomAD AF above 0.001 and normal VAF above 0.02 are the usual cut-offs.
+- Remove known artefacts: recurrent panel-of-normals hits and low-complexity regions.
+
+**8. Clonality.** For each SNV, compute the cancer cell fraction:
+
+CCF = VAF × (purity × CN_tumour + 2 × (1 − purity)) / (purity × m)
+
+where m is the number of mutated copies, estimated from the local copy number (use 1 when it is ambiguous). Label mutations as clonal (CCF ≥ 0.9 with a confidence interval that includes 1), subclonal otherwise, or uncertain.
+
+**9. Output.** A per-sample VCF with filter status, annotations, CCF, local copy number and the caller-consensus flag. Also a QC report covering coverage, contamination, purity, ploidy and the number of calls per filter stage.
+
+## Part 2: Driver prioritisation method (proposed)
+
+I'm calling this the **Dosage-Clonality-Network Driver Score (DCN-DS)**. It is my own design, not an existing published method, so it needs benchmarking before anyone relies on it.
+
+**Core idea.** A mutation is more likely to be a driver when four things hold at once:
+1. it has a strong predicted functional effect,
+2. its gene is mutated more often than the background model predicts,
+3. it is clonal, since drivers usually sit early in tumour evolution,
+4. it changes gene dosage in a way that helps the tumour (for example a hit on the only remaining copy after loss of heterozygosity).
+
+A fifth term adds network evidence, so that a gene gets credit when its partners are also mutated in the same tumour.
+
+**Per-mutation features**
+- `impact`: a calibrated functional score (AlphaMissense for missense, a loss-of-function flag for truncating variants, a splice score for splice variants).
+- `hot`: log of the observed-to-expected ratio at that codon or position, computed from the cohort with a background model that corrects for trinucleotide context and replication timing.
+- `ccf`: the clonality value from step 8 of Part 1.
+- `dose`: 1 if the mutation is on the copy left after LOH or in a region of gain, 0 otherwise, from the allele-specific copy number.
+
+**Gene-level term**
+- `gene_bg`: a gene-level excess-mutation score from a hierarchical Bayesian model. Each gene's background rate is shrunk toward its family average so that rare genes are not overrated.
+- `net`: personalised PageRank on a protein interaction network (for example OmniPath), seeded with the sample's mutated genes. High values mean the gene sits next to many other mutated genes in this tumour.
+
+**Score**
+
+P(driver | m) = sigmoid(β₀ + β₁·impact + β₂·hot + β₃·ccf + β₄·dose + β₅·gene_bg + β₆·net)
+
+Fit the β values on a labelled set with explicit negatives: rare synonymous and intronic variants, and passenger-like mutations in non-cancer genes. Use curated driver lists (for example COSMIC Tier 1 and OncoKB) as positives.
+
+**Guard against circularity.** The positive labels come from the same literature that drives the gene-level term, so the model can simply learn what is already known. To avoid that:
+- hold out whole gene families during fitting and test on them,
+- report performance separately for well-known and poorly known genes,
+- never use the labels themselves as a feature.
+
+**Output.** For each gene, a posterior probability that it is a driver in this tumour, plus a cohort-level FDR. Rank candidates by posterior and report the top ones with their individual features, so a reviewer can see why each was ranked where it was.
+
+## Part 3: Validation before use
+
+1. **Caller sensitivity.** Spike known variants into real BAMs with BAMSurgeon at a range of VAFs and purities. Measure sensitivity and precision by VAF bin.
+2. **Driver method calibration.** Simulate tumours with known drivers on a realistic background mutation model. Check that the posterior is calibrated: among mutations scored 0.8, about 80% should be true drivers.
+3. **Benchmark against existing methods.** Compare with dNdScv, OncodriveFML and MutSigCV on a public cohort such as TCGA exome data. Report where DCN-DS agrees and where it disagrees, and check the disagreements by hand.
+4. **Negative control.** Run the pipeline on a normal–normal pair. It should call almost nothing somatic.
+
+## What I'd need from you
+
+- The reference build and capture kit.
+- Whether the normal is blood, adjacent tissue or a cell line.
+- How many tumour–normal pairs there are.
+- Whether any known driver list is already part of your analysis, so I can avoid circular labels.
+
+Once you confirm these, I can write the Nextflow or Snakemake workflow and the scoring code, starting with the caller steps.

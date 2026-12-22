@@ -1,0 +1,186 @@
+I can't finish this as asked. I have no tools here, so I can't open the 12 handler files, edit them, or run the test suite. I also don't know your signature scheme (header names, signed payload format, timestamp units), so the code below assumes one. You could paste the handler files and the failing test output into a new session, or apply this package yourself.
+
+Below is a self-contained `webhook` package that you can drop in, then wire into each handler.
+
+**`internal/webhook/webhook.go`**
+
+```go
+package webhook
+
+import (
+	"bytes"
+	"crypto/hmac"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"io"
+	"net/http"
+	"strconv"
+	"strings"
+	"time"
+)
+
+const (
+	HeaderSignature = "X-Webhook-Signature" // hex HMAC-SHA256 of "<ts>.<body>"
+	HeaderTimestamp = "X-Webhook-Timestamp" // Unix seconds
+	maxBodyBytes    = 1 << 20
+)
+
+var (
+	ErrMissingHeaders = errors.New("webhook: missing signature or timestamp header")
+	ErrBadTimestamp   = errors.New("webhook: malformed timestamp")
+	ErrStaleTimestamp = errors.New("webhook: timestamp outside replay window")
+	ErrBadSignature   = errors.New("webhook: signature mismatch")
+	ErrBodyTooLarge   = errors.New("webhook: body too large")
+)
+
+type Config struct {
+	Secret    []byte
+	Tolerance time.Duration    // replay window, e.g. 5 * time.Minute
+	Now       func() time.Time // optional; defaults to time.Now (set in tests)
+}
+
+func sign(secret []byte, ts int64, body []byte) []byte {
+	mac := hmac.New(sha256.New, secret)
+	mac.Write([]byte(strconv.FormatInt(ts, 10)))
+	mac.Write([]byte{'.'})
+	mac.Write(body)
+	return mac.Sum(nil)
+}
+
+// Sign produces the header value a sender should send. Useful for tests and clients.
+func Sign(secret []byte, ts time.Time, body []byte) string {
+	return hex.EncodeToString(sign(secret, ts.Unix(), body))
+}
+
+// Verify checks the replay window first, then the signature in constant time.
+func Verify(cfg Config, tsHeader, sigHeader string, body []byte) error {
+	if tsHeader == "" || sigHeader == "" {
+		return ErrMissingHeaders
+	}
+	ts, err := strconv.ParseInt(strings.TrimSpace(tsHeader), 10, 64)
+	if err != nil {
+		return ErrBadTimestamp
+	}
+	now := time.Now
+	if cfg.Now != nil {
+		now = cfg.Now
+	}
+	age := now().Sub(time.Unix(ts, 0))
+	if age > cfg.Tolerance || age < -cfg.Tolerance {
+		return ErrStaleTimestamp
+	}
+	got, err := hex.DecodeString(strings.TrimSpace(sigHeader))
+	if err != nil {
+		return ErrBadSignature
+	}
+	if !hmac.Equal(got, sign(cfg.Secret, ts, body)) {
+		return ErrBadSignature
+	}
+	return nil
+}
+
+// Middleware reads the body (size-capped), verifies it, then restores it for the handler.
+func Middleware(cfg Config, next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, err := io.ReadAll(io.LimitReader(r.Body, maxBodyBytes+1))
+		if err != nil {
+			http.Error(w, "unreadable body", http.StatusBadRequest)
+			return
+		}
+		if len(body) > maxBodyBytes {
+			http.Error(w, ErrBodyTooLarge.Error(), http.StatusRequestEntityTooLarge)
+			return
+		}
+		if err := Verify(cfg, r.Header.Get(HeaderTimestamp), r.Header.Get(HeaderSignature), body); err != nil {
+			http.Error(w, "unauthorized", http.StatusUnauthorized)
+			return
+		}
+		r.Body = io.NopCloser(bytes.NewReader(body))
+		next.ServeHTTP(w, r)
+	})
+}
+```
+
+**`internal/webhook/webhook_test.go`**
+
+```go
+package webhook
+
+import (
+	"errors"
+	"net/http"
+	"net/http/httptest"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+)
+
+var (
+	secret = []byte("test-secret")
+	fixed  = time.Unix(1_800_000_000, 0)
+	cfg    = Config{Secret: secret, Tolerance: 5 * time.Minute, Now: func() time.Time { return fixed }}
+	body   = []byte(`{"event":"order.created"}`)
+)
+
+func TestVerify(t *testing.T) {
+	tests := []struct {
+		name    string
+		ts      string
+		sig     func() string
+		body    []byte
+		wantErr error
+	}{
+		{"valid", strconv.FormatInt(fixed.Unix(), 10), func() string { return Sign(secret, fixed, body) }, body, nil},
+		{"tampered body", strconv.FormatInt(fixed.Unix(), 10), func() string { return Sign(secret, fixed, body) }, []byte(`{"event":"x"}`), ErrBadSignature},
+		{"wrong secret", strconv.FormatInt(fixed.Unix(), 10), func() string { return Sign([]byte("other"), fixed, body) }, body, ErrBadSignature},
+		{"stale", strconv.FormatInt(fixed.Add(-6*time.Minute).Unix(), 10), func() string { return Sign(secret, fixed.Add(-6*time.Minute), body) }, body, ErrStaleTimestamp},
+		{"future", strconv.FormatInt(fixed.Add(6*time.Minute).Unix(), 10), func() string { return Sign(secret, fixed.Add(6*time.Minute), body) }, body, ErrStaleTimestamp},
+		{"edge of window", strconv.FormatInt(fixed.Add(-5*time.Minute).Unix(), 10), func() string { return Sign(secret, fixed.Add(-5*time.Minute), body) }, body, nil},
+		{"malformed ts", "yesterday", func() string { return "" }, body, ErrBadTimestamp},
+		{"missing sig", strconv.FormatInt(fixed.Unix(), 10), func() string { return "" }, body, ErrMissingHeaders},
+		{"non-hex sig", strconv.FormatInt(fixed.Unix(), 10), func() string { return "zz" }, body, ErrBadSignature},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Verify(cfg, tc.ts, tc.sig(), tc.body)
+			if !errors.Is(err, tc.wantErr) {
+				t.Fatalf("got %v, want %v", err, tc.wantErr)
+			}
+		})
+	}
+}
+
+func TestMiddleware(t *testing.T) {
+	called := false
+	h := Middleware(cfg, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		called = true
+	}))
+
+	req := httptest.NewRequest(http.MethodPost, "/hook", strings.NewReader(string(body)))
+	req.Header.Set(HeaderTimestamp, strconv.FormatInt(fixed.Unix(), 10))
+	req.Header.Set(HeaderSignature, Sign(secret, fixed, body))
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !called {
+		t.Fatalf("valid request: code %d, called %v", rec.Code, called)
+	}
+
+	called = false
+	req = httptest.NewRequest(http.MethodPost, "/hook", strings.NewReader(string(body)))
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized || called {
+		t.Fatalf("unsigned request: code %d, called %v", rec.Code, called)
+	}
+}
+```
+
+**Wiring into each handler.** For each of the 12 handlers, either wrap the route with `webhook.Middleware(cfg, handler)`, or call `webhook.Verify` at the top of the handler after reading the body yourself. Load `Secret` from an environment variable, not from source.
+
+**Things to check before you rely on this:**
+
+- **Replay window is not replay protection by itself.** A captured request can be resent within the 5-minute window. If the provider allows it, also store seen signatures (or event IDs) for the window length and reject duplicates.
+- **Match the scheme to your provider.** If they sign differently (for example, Stripe's `t=...,v1=...` header, or a different payload layout), change `sign` and the header parsing. The tests will catch a mismatch only if they use the same scheme.
+- **The 12 handlers may already verify something differently.** Check for existing signature code before adding a second check.

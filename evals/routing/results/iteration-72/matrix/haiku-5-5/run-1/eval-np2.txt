@@ -1,0 +1,138 @@
+# Metagenomics pipeline: assembly, binning, and structure-aware gene annotation
+
+I'm assuming short-read Illumina shotgun data from multiple samples. Long reads (ONT/PacBio) or hybrid data change the assembler and some QC steps, which I note below. The pipeline is designed for a Linux environment. On Windows, run it under WSL2 or on an HPC/cloud node, because most of these tools don't run natively on Windows.
+
+## Overview
+
+```
+raw reads (per sample)
+  │ 1. QC + host removal
+  ▼
+clean reads
+  │ 2. Assembly (per-sample and/or co-assembly)
+  ▼
+contigs ≥ 1 kb ──► 3. Read mapping → coverage per sample
+  │                    │
+  │ 4. Binning ◄───────┘ (MetaBAT2, SemiBin2, VAMB, …)
+  ▼
+bin refinement (DAS Tool) → QC (CheckM2, GUNC) → dereplication (dRep)
+  │                 → taxonomy (GTDB-Tk)
+  ▼
+MAGs (HQ/MQ)
+  │ 5. Gene prediction on contigs (Prodigal/Pyrodigal, meta mode)
+  ▼
+proteins
+  │ 6. Sequence annotation (DIAMOND, KofamScan, eggNOG, dbCAN, Pfam)
+  ▼
+unannotated / low-confidence proteins
+  │ 7. Structure prediction (ESMFold / ColabFold) + structure search (Foldseek)
+  ▼
+integrated annotation tables, gene catalogue, abundance profiles
+```
+
+## Stage 1: QC and host removal
+
+- **Tools:** fastp (adapter trimming, quality filtering, length ≥ 50 bp), then Bowtie2 or minimap2 against the host genome, if relevant, to remove host reads.
+- **Output:** clean paired reads, a read-count table per stage (for provenance), and a per-sample FastQC/MultiQC report.
+- **Decision:** if the dataset has very low biomass or high host content, expect a large drop here and decide early whether the sample is worth assembling.
+
+## Stage 2: Assembly
+
+- **Short reads:** MEGAHIT (low memory, fast) by default. metaSPAdes gives more contiguous assemblies but needs much more RAM. Choose based on memory budget.
+- **Long reads:** metaFlye. **Hybrid:** metaSPAdes with long reads or OPERA-MS.
+- **Strategy:** per-sample assembly is simpler and avoids chimeras across strains. Co-assembly of related samples gives deeper coverage for binning. Use co-assembly if samples come from the same environment or time series, and keep per-sample assembly as a fallback for comparison.
+- **Filter:** keep contigs ≥ 1 kb for annotation and ≥ 2.5 kb for binning. Short contigs can still be annotated but are not reliable bin members.
+
+## Stage 3: Coverage profiling
+
+- Map each sample's clean reads to the assembly with BWA-MEM2 (short reads) or minimap2 (long reads). Sort and index with samtools.
+- Compute per-contig mean depth and per-sample coverage with jgi_summarize_bam_contig_depths (MetaBAT2) or CoverM.
+- **Key point:** multi-sample coverage profiles (one column per sample) are the main signal binners use. More samples means better binning.
+
+## Stage 4: Binning and refinement
+
+1. **Run several binners.** MetaBAT2 (tetranucleotide frequency and coverage, robust default), SemiBin2 (semi-supervised deep learning), and VAMB (variational autoencoder). MaxBin2 and CONCOCT are optional.
+2. **Refine with DAS Tool.** It picks the best non-redundant set of bins across binners using single-copy marker genes.
+3. **Quality check:** CheckM2 for completeness and contamination; GUNC for chimerism (detects bins that combine clades). Keep MIMAG tiers: HQ (≥ 90% complete, < 5% contamination, 5S/16S/23S rRNA and ≥ 18 tRNAs) and MQ (≥ 50% complete, < 10% contamination).
+4. **Dereplicate:** dRep at about 95% ANI so each genome appears once across samples.
+5. **Taxonomy:** GTDB-Tk for classification against the GTDB reference.
+
+## Stage 5: Gene prediction
+
+- **Prodigal** (or **Pyrodigal**, its faster Python port) in metagenome mode (`-p meta`) on contigs. Run it on the whole assembly, not per bin, so that genes on contigs shared by bins are not lost. Map genes back to bins afterwards.
+- Add **barrnap** (rRNA) and **tRNAscan-SE** (tRNA) for MIMAG criteria.
+- **Eukaryotic content:** if the sample has fungi or protists, use a eukaryote-aware predictor such as MetaEuk, or Helixer, because Prodigal assumes prokaryotic gene structure.
+- **Output:** nucleotide and protein FASTA with gene coordinates (GFF).
+
+## Stage 6: Sequence-based annotation (first pass)
+
+Run cheap, well-validated methods first and send only the rest to structure prediction.
+
+| Task | Tool | Database |
+|---|---|---|
+| Homology search | DIAMOND (blastp mode) | UniRef90 |
+| KEGG orthology | KofamScan | KOfam HMMs (per-KO thresholds) |
+| Orthology, COG, GO | eggNOG-mapper | eggNOG 5/6 |
+| Domains | InterProScan (Pfam, etc.) | InterPro |
+| Carbohydrate enzymes | dbCAN3 | dbCAN HMMs |
+| Biosynthetic clusters (optional) | antiSMASH | antiSMASH databases |
+
+- Merge results into one table per gene with the source and the e-value or HMM score that supports each assignment.
+- **Unannotated set:** proteins with no hit above your threshold (e.g., E ≤ 1e-5 and coverage ≥ 50%), plus hypothetical proteins. This is the input to Stage 7.
+
+## Stage 7: Structure prediction and structural annotation
+
+This is the step that adds value beyond sequence homology. Remote homologs can share fold without sharing enough sequence for BLAST to detect them.
+
+**7a. Select targets**
+- Length 50–1,000 aa (ESMFold memory limits; longer proteins need domain splitting).
+- No sequence hit, or hits below threshold.
+- Prioritise proteins from HQ/MQ bins and from genes with high abundance, so compute goes where it matters.
+
+**7b. Predict structures**
+- **ESMFold:** no multiple sequence alignment, so it is fast and suits large metagenomic sets. Accuracy is lower for orphan sequences, which is exactly the case here.
+- **ColabFold (AlphaFold2 with MMseqs2 MSAs):** slower but more accurate when homologs exist. Run it only on the subset ESMFold scores poorly.
+- Record the pLDDT score for each model. Treat pLDDT ≥ 70 as confident and below 50 as likely disordered or unreliable.
+
+**7c. Structural search**
+- **Foldseek** `easy-search` against AlphaFold DB (Proteome and UniProt50 sets), the ESM Metagenomic Atlas, and PDB. Use TM-score and probability to rank hits.
+- Accept a structural annotation only if the hit has a TM-score ≥ 0.5 (or your chosen threshold), the query has pLDDT ≥ 70, and the hit's function is documented.
+- Foldseek clusters are also useful for grouping novel families across samples.
+
+**7d. Record evidence**
+- Store for each protein: the sequence annotation (if any), the structural hit, TM-score, probability, pLDDT, and the model used. Mark structural annotations as lower-evidence than direct sequence hits.
+
+## Stage 8: Integration and outputs
+
+- **Gene catalogue:** cluster all predicted proteins with MMseqs2 (e.g., 95% identity, 90% coverage) to create a non-redundant gene set.
+- **Abundance:** quantify each gene per sample with CoverM or salmon (TPM or read counts).
+- **Pathway completeness:** KEGG module completeness per MAG, using KOfam results (anvi'o or MetaPathways can do this).
+- **Final deliverables:** a MAG table (quality, taxonomy, completeness, contamination), a gene table (annotation sources, evidence, abundance), a summary of structure-based annotations, and a run manifest (tool versions, parameters, database versions).
+
+## Orchestration and reproducibility
+
+- **Workflow manager:** Snakemake or Nextflow. For a comparable existing pipeline, see **nf-core/mag**, which implements much of this design and is a useful baseline to check against.
+- **Environments:** one container or Conda environment per tool, pinned by version. Store database versions in the manifest.
+- **Resource plan:**
+  - Assembly: highest RAM step (metaSPAdes can need hundreds of GB for large datasets; MEGAHIT needs far less).
+  - Structure prediction: GPU. ESMFold runs on one modern GPU; ColabFold benefits from multiple GPUs and a local MSA database.
+  - Database storage: UniRef90, eggNOG, InterPro, AlphaFold DB subsets, and the ESM atlas together need hundreds of GB.
+- **Sample-level parallelism:** run QC, assembly and mapping per sample in parallel. Run binning and annotation after co-assembly, if used.
+
+## Validation
+
+- **Mock community:** run a known mock community (e.g., ZymoBIOMICS) to measure binning precision and recall.
+- **CAMI benchmark:** run a CAMI2 dataset to compare your binner selection against published results.
+- **Structure spot-checks:** manually inspect a sample of high-pLDDT structures with Foldseek hits and confirm the functional match with the hit's annotation.
+- **Sensitivity:** count how many proteins move from "unannotated" to "structurally annotated." If the number is tiny, the Stage 7 cost may not be justified for that dataset.
+
+## Known pitfalls
+
+1. **Chimeric contigs and strain mixing.** Co-assembly merges strains, which can create chimeric bins. Check with GUNC and keep only HQ bins for strain-level claims.
+2. **Low-coverage genomes.** They are often missed or fragmented. Expect lower completeness for rare taxa, and don't interpret their absence as absence in the community.
+3. **pLDDT is not function.** A confident fold can still have an uncertain function. Keep structural annotations separate from sequence annotations in the output.
+4. **Partial genes at contig ends.** Prodigal reports them as partial. Exclude or flag them before pathway analysis, or pathways will look incomplete.
+5. **Database licensing and versions.** eggNOG, InterPro, and AlphaFold DB have their own terms and update schedules. Pin versions and record them.
+6. **Taxonomy drift.** GTDB releases change names. Record the GTDB release with every taxonomy result.
+
+If you tell me the data type (short, long, or hybrid), sample count, whether samples are related, the host, and your compute budget, I can narrow the assembler and binner choices and write the Snakemake or Nextflow skeleton.

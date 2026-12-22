@@ -1,0 +1,116 @@
+# Somatic calling and driver prioritisation pipeline for tumour/normal exomes
+
+I can't run code or read your files in this session, so this is a design to build and validate, not a tested tool. The priority-score weights in Part 2 are starting values that need calibration on data.
+
+## Part 1: Somatic calling pipeline
+
+```
+FASTQ (T, N)
+ → QC & contamination ─→ alignment (GRCh38+alts) ─→ duplicate marking ─→ BQSR (optional)
+ → QC metrics gate ─┬─→ SNV/indel ensemble (Mutect2 + Strelka2)
+                    ├─→ CNV + purity/ploidy (CNVkit or GATK CNV; ASCAT/Sequenza as check)
+                    └─→ SV/large indel (Manta, optional)
+ → consensus + filters → annotation → clonality (CCF) → driver scoring (Part 2)
+```
+
+### 1. Inputs and QC gate
+- Confirm each tumour and normal are from the same patient (sex check, common-SNP fingerprint). A mismatch stops the run.
+- Estimate cross-sample contamination with `GetPileupSummaries` and `CalculateContamination` (GATK), or VerifyBamID for the normal.
+- Gate thresholds (adjust to your capture kit):
+
+| Metric | Tumour | Normal |
+|---|---|---|
+| Mean target depth | ≥ 80× | ≥ 30× |
+| Duplicate rate | < 40% | < 40% |
+| Target coverage ≥ 20× | ≥ 90% | ≥ 90% |
+| Contamination | < 3% | < 1% |
+
+Samples below these are flagged, not silently called.
+
+### 2. Alignment
+- BWA-MEM2 against GRCh38 with ALT contigs (bwa-kit post-processing).
+- Mark duplicates with sambamba or Picard.
+- Run BQSR only if your caller version recommends it. Mutect2 is more sensitive to its absence than Strelka2 is.
+
+### 3. SNV and indel calling (ensemble)
+- **Mutect2 (GATK 4.x):**
+  - Panel of normals from ≥ 40 normal samples processed identically, if available, to suppress recurrent artefacts.
+  - gnomAD germline resource.
+  - Contamination table and `LearnReadOrientationModel` (for oxoG and FFPE damage).
+  - `FilterMutectCalls`.
+- **Strelka2 somatic:** independent algorithm with its own error model. Use it as the second caller.
+- **Consensus rule:**
+  - Keep a call if Mutect2 PASS, and also Strelka2 PASS or a Strelka2-supported indel at a shared position.
+  - Also keep a Mutect2-only call if tumour alt reads ≥ 5 and VAF ≥ 0.05 with no strand or orientation bias.
+  - Use `bcftools isec` to compare call sets.
+
+### 4. Germline and artefact filters
+- Drop calls where gnomAD AF > 0.001, unless the tumour evidence is strong and the gene is a known cancer gene. Tune this on your own data.
+- Drop calls where normal alt reads ≥ 2 or normal VAF ≥ 0.02 at depth ≥ 20.
+- Drop calls with mapping quality < 30, strand-biased or orientation-biased calls, and calls in blacklist regions.
+- Apply OxoG and FFPE filters (for example, from Picard CollectSequencingArtifactMetrics) if the sample is FFPE.
+
+### 5. CNV, purity, ploidy and CCF
+- Run CNVkit (exome-aware) or GATK CNV for segments.
+- Estimate purity and ploidy with ASCAT or Sequenza, and check that the two agree.
+- Compute cancer cell fraction (CCF) per variant:
+
+  `CCF = VAF × (purity × CN_tumour + 2 × (1 − purity)) / (purity × multiplicity)`
+
+  Multiplicity is 1 for most simple variants. Clonal means the 95% interval for CCF includes 1. Cluster with PyClone-VI or MOBSTER if you need subclone structure.
+
+### 6. Annotation
+- VEP or ANNOVAR on GENCODE (use the version your reference and gnomAD use).
+- Add ClinVar, COSMIC and OncoKB where your licences permit.
+- Add AlphaMissense, CADD and REVEL as functional scores.
+
+### 7. Validation
+- Measure precision and recall with a synthetic tumour: BAMSurgeon spike-ins at 5–50% VAF, or an admixture reference such as SEQC2/GIAB mixtures.
+- Track variant-calling QC per run: Ti/Tv, indel ratio, and the fraction of calls in PoN or gnomAD.
+- Re-check tool versions before building, since these pipelines change between releases.
+
+## Part 2: A driver-prioritisation method
+
+The problem: exome-only data from one tumour gives no recurrence signal within that patient. The method therefore borrows strength from a reference cohort and combines independent lines of evidence.
+
+### Evidence features per somatic variant *v* in gene *g*
+
+| Feature | Source | Why |
+|---|---|---|
+| **F1 functional impact** | AlphaMissense (or CADD/REVEL), percentile rank | Damaging substitutions are more likely drivers |
+| **F2 spatial hotspot** | Cohort mutations clustered on 3D neighbours in the AlphaFold structure, tested against the background rate | Captures clustering that single-residue hotspot lists miss |
+| **F3 gene selection** | dNdScv q-value across the reference cohort of the same tumour type | Genes under positive selection carry drivers |
+| **F4 clonality** | P(clonal) from the CCF interval | Drivers tend to be early, and clonal |
+| **F5 network proximity** | Random walk with restart on a protein interaction network, seeded from known drivers, excluding *g* itself | Detects members of driver pathways that are not yet recurrent |
+| **F6 tissue prior** | Driver frequency for *g* in this tumour type | Tissue-specific drivers |
+
+### Scoring model
+1. Compute log-odds *z_v = w · F(v)*, and convert to a posterior: *P(driver | F) = σ(z_v)*.
+2. Learn the weights with **positive-unlabelled learning**:
+   - Positives: high-confidence drivers from IntOGen and the Cancer Gene Census (Tier 1).
+   - Unlabelled: everything else.
+   - Do not use cancer-gene membership as a feature, or the model will learn to reproduce the labels.
+3. Apply hard biological rules after the score:
+   - Truncating variants in tumour suppressors score as drivers.
+   - Missense variants at a known oncogene hotspot score as drivers.
+   - Rules override the score only with an explicit reason, written into the report.
+4. Gene-level output: aggregate variant posteriors per gene, then assign a cohort-level FDR. Report genes, not only variants.
+5. Keep **actionability** (OncoKB level) as a separate field. Actionable is not the same as driver.
+
+### Validation
+- **Temporal holdout:** train on genes known before a cut-off year and test on genes added later. This is a fairer test than random splits.
+- **Leave-tumour-type-out:** train on some tumour types and test on others.
+- **Metrics:** precision at top *k*, AUC-PR (drivers are rare, so AUC-ROC overstates performance), and calibration of the posteriors.
+- **Baselines to beat:** dNdScv alone, OncodriveCLUST, and CADD alone. If the combined model does not beat the best single feature, the extra complexity is not justified.
+
+### Limitations to report with every result
+- A single exome cannot establish recurrence. Results depend on the reference cohort, so state which cohort was used.
+- Exome sequencing misses non-coding and structural drivers.
+- The network and structure features depend on database versions and may be incomplete for newer genes.
+- Calibrate on your own cohort before clinical use. This is research output, not a diagnostic.
+
+## Next steps
+1. Confirm the tool versions, reference build and licences (AlphaMissense and some annotation resources have restrictions).
+2. Pick a reference cohort for the tumour type.
+3. Run the QC gate on a test pair, then the consensus calling, before writing any scoring code.
+4. Build the feature table for one cohort and check the baselines before training the combined model.
