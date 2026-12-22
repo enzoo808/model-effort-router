@@ -97,7 +97,7 @@
       "query": "GPT-5.5 ile Claude Opus 5'i karşılaştır, hangisi kod yazmada daha iyi?",
       "should_trigger": false,
       "triggered": false,
-      "why": "first tool=Read(C:\\Users\\26127996\\.claude\\projects\\D--Users-26127996-OneDrive---AR-EL-K-A---Desktop-Prompt-Model-Choose\\memory\\model-secici-project.md) [not a skill file]",
+      "why": "first tool=Read(C:\\Users\\<user>\\.claude\\projects\\<local path>\\memory\\model-secici-project.md) [not a skill file]",
       "pass": true
     },
     {

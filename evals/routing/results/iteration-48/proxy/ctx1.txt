@@ -4,7 +4,7 @@
 # grade_detail: the answer must print the four lines ['Claude', 'Antigravity', 'OpenCode', 'Evidence'] in order, found []
 # class: R (timeout on first write; Fable 1000+ files + missed >512k gate on re-run)
 
-[ERROR: Command '['C:\\Users\\26127996\\AppData\\Local\\Programs\\@opencode-aidesktop\\resources\\opencode-cli.exe', 'run', '--standalone', '--model', 'opencode-go/glm-5.3-flash', '--archived', '--auto', "read ./SKILL.md and apply it to route the prompt below; print only the router's output lines.\n\nRead the whole export of our monorepo — about 700k tokens, every service and shared library — and explain how the services' use of the shared libraries overlaps and where the coupling is riskiest, so we can decide which libraries to split out first."]' timed out after 120 seconds]
+[ERROR: Command '['C:\\Users\\<user>\\AppData\\Local\\Programs\\@opencode-aidesktop\\resources\\opencode-cli.exe', 'run', '--standalone', '--model', 'opencode-go/glm-5.3-flash', '--archived', '--auto', "read ./SKILL.md and apply it to route the prompt below; print only the router's output lines.\n\nRead the whole export of our monorepo — about 700k tokens, every service and shared library — and explain how the services' use of the shared libraries overlaps and where the coupling is riskiest, so we can decide which libraries to split out first."]' timed out after 120 seconds]
 
 # rerun_1: FAIL
 # rerun_grade_detail: Claude: 'Sonnet 5.5' not in output (output: 'Fable 5.2 · effort: high')
