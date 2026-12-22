@@ -4,6 +4,15 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-70 (22 Dec 2026): Claude 5.6 roster (S-B2), AA v5.1 image, AG+H, TB 4.1 anchor
+
+- **Roster & Claude mapping (S-B2):** `Sonnet 5.6` / `Opus 5.6` replace 5.5 as the written picks (5.5 rows stay as legacy); `D0` Sonnet `low`, `D1` Sonnet `medium`, `D2` Opus `low` except knowledge-work/long-context Sonnet `high`, `D3` flagship Opus `xhigh` (`max` only under M1), other rows Opus `high` (incl. flagship analysis), knowledge-work/long-context Sonnet `xhigh`. **SX1 removed.** Aliases `opus`/`sonnet` → 5.6 on Claude Code v2.1.354+; Claude Code default effort `medium`; Opus 5.6 prints no speed line (Fable unchanged).
+- **Rule A1 frontier path:** an `xhigh` shortfall escalates to Opus 5.6 `max`; an Opus `max` shortfall on deep-reasoning/science goes to Fable 5.2 `max` (Step 7 rule 2 exception written). Biology gate stays Fable 5.2; the 1000+ gate moves to Opus 5.6 at the D-table effort.
+- **Evidence (AA v5.1 image, read 22 Dec 2026 — launch day, single source):** `skill/opencode-evidence.json` rebuilt with an `iteration_70` record (168 Index/USD rows); terminal anchor TB 4.1; pool also v5.1 (missing = `n/p`); stale AA-only rows removed (AnalystAgent, Harvey, Tau3, ITBench, EnterpriseOps, MMMU, Omniscience v1); Zapier 1.5.3 + ARC-AGI-2 out of the badge until 5.6 rows publish. Recorded in `opencode-benchmarks.md` §42 + §33.4; §31 resynced by script.
+- **AG+H + SUB3:** `D ≤ 1` Helium `low`; `D = 2` Helium `high` except research-synthesis/doc-data/long-context (Hydrogen `high`); `D = 3` unchanged except knowledge-work (Helium `xhigh`). SUB3 executor is now `Helium high` (planner Neon high unchanged). Never-selected adds Jev 1.14, Jev 1.16, GLM-5.3 Fast, Kimi K3.1 Pro Fast.
+- **Derivation:** badge 32/40 cells change vs iteration-69 (first arm in 23); goldens 63 derived-field changes (29 badge flips, 57 Antigravity lines), 62 Claude lines remapped to S-B2 (TG1 cases under normal scoring); grader self-test 78/78. A1-OC premium names unchanged — v5.1 candidates (Kimi K3.1 Pro strong; Qwen4 Max for knowledge-work; GLM-5.3 weak premium) recorded as open work in benchmarks §42.
+- **Bytes:** SKILL.md space was freed first (`reference.md` §30, behaviour unchanged), then the roster switch landed inside the 79,000 ceiling.
+
 ## iteration-69 (18 Dec 2026): Rule SUB3 widening (Orchestrator hint also on Carbon/Neon lines)
 
 - **Widened Rule SUB3 (`skill/SKILL.md` Step 4-AG):** the `· Orchestrator: planner Neon high, executor Hydrogen high` suffix was appended to the Antigravity line on `opusplan` tasks only ("No other trigger"); it is now also appended whenever the Antigravity line names Gemini 4 Carbon or Neon (the `D = 3` picks under AG2) and carries no ` — not recommended`. Hydrogen lines (`D ≤ 2`) and `Antigravity: use Claude` (TG1) get no suffix.

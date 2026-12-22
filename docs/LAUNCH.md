@@ -71,7 +71,7 @@ buried.
 Then a first comment from you with the concrete "here's what it does" example and
 the honest limitations (English skill body with a Turkish README mirror, model-name/price data has a shelf
 life, no open model has verified biology / offensive-security / computer-use evidence so the OpenCode arm punts to Claude there;
-AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.5 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a clean lead needs ≥ 1.05× every rival on at least two agreeing anchors, a single unopposed anchor decides only at `R = 3` (`low-confidence`), at `D = 3` Rule TL1 bars arms below best / 1.5, and any tie goes OpenCode Free, OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
+AA publishes no interval on its score rows (its Elo leaderboards do), so a Terminal-Bench lead for Sonnet 5.6 is a *lean*: since iteration-47 the badge is capability-first (Rule CF1): a clean lead needs ≥ 1.05× every rival on at least two agreeing anchors, a single unopposed anchor decides only at `R = 3` (`low-confidence`), at `D = 3` Rule TL1 bars arms below best / 1.5, and any tie goes OpenCode Free, OpenCode, Antigravity, Claude — that threshold is a policy choice, documented in SKILL.md, not hidden).
 
 ## r/ClaudeAI (and cross-post to r/LocalLLaMA, r/OpenAI)
 
@@ -80,7 +80,7 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
 
 **Body:**
 > Short version: paste a task, it replies with five lines —
-> `Claude: Sonnet 5.5 · effort: xhigh` / `Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high` / `OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high` / `OpenCode Free: Muse Ember 1.1 Free · effort: max` / `Evidence: …` — and doesn't
+> `Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low` / `Antigravity: Gemini Helium · effort: high` / `OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high` / `OpenCode Free: Muse Ember 1.1 Free · effort: max` / `Evidence: …` — and doesn't
 > run anything.
 >
 > It's built around one idea: the common mistake is reaching for the biggest

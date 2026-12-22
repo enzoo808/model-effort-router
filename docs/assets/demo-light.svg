@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="657" viewBox="0 0 1100 657" role="img" aria-labelledby="t d">
   <title id="t">Two real golden answers: OpenCode Free badge and Antigravity badge</title>
-  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); p1 gives the badge to Antigravity (Gemini 4 Hydrogen high) after an OpenCode attempt fell short; both show all five lines plus the automatic Free lane line.</desc>
+  <desc id="d">Terminal demo with two real evals: x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); p1 gives the badge to Claude (Opus 5.6 low) after an OpenCode attempt fell short; both show all five lines plus the automatic Free lane line.</desc>
   <defs><style>
     text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #1f2328; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -25,7 +25,7 @@
   <text x="60" y="132" font-size="13.5" class="muted">Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each</text>
   <text x="60" y="152" font-size="13.5" class="muted">source's position side by side</text>
   <rect x="60" y="168" width="980" height="143" rx="8" class="code border" stroke-width="1"/>
-  <text x="74" y="188" font-size="12.2" class="mono">Claude: Sonnet 5.5 · effort: high</text>
+  <text x="74" y="188" font-size="12.2" class="mono">Claude: Opus 5.6 · effort: low</text>
   <text x="74" y="205" font-size="12.2" class="mono">Antigravity: Gemini 4 Hydrogen · effort: high</text>
   <text x="74" y="222" font-size="12.2" class="mono">OpenCode: #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max</text>
   <text x="74" y="239" font-size="12.2" class="mono">OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max</text>
@@ -38,13 +38,13 @@
   <text x="60" y="391" font-size="13.5" class="muted">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async</text>
   <text x="60" y="411" font-size="13.5" class="muted">semantics so each caller needs a judgement call — redo it and make the test suite pass</text>
   <rect x="60" y="427" width="980" height="194" rx="8" class="code border" stroke-width="1"/>
-  <text x="74" y="447" font-size="12.2" class="mono">Claude: Sonnet 5.5 · effort: xhigh</text>
-  <text x="74" y="464" font-size="12.2" class="mono">Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high</text>
+  <text x="74" y="447" font-size="12.2" class="mono">Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low</text>
+  <text x="74" y="464" font-size="12.2" class="mono">Antigravity: Gemini Helium · effort: high</text>
   <text x="74" y="481" font-size="12.2" class="mono">OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high</text>
   <text x="74" y="498" font-size="12.2" class="mono">OpenCode Free: Muse Ember 1.1 Free · effort: max</text>
   <text x="74" y="515" font-size="12.2" class="mono">Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance)</text>
-  <text x="74" y="532" font-size="12.2" class="mono">and OpenCode Free cannot take the badge; Antigravity and Claude tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0,</text>
-  <text x="74" y="549" font-size="12.2" class="mono">so fixed order gives Antigravity (Hydrogen high).</text>
+  <text x="74" y="532" font-size="12.2" class="mono">and OpenCode Free cannot take the badge; Claude Opus 5.6 low leads Helium high on Terminal-Bench 4.1 and FrontierCode-AA 2.0,</text>
+  <text x="74" y="549" font-size="12.2" class="mono">so Claude takes the badge.</text>
   <text x="74" y="566" font-size="12.2" class="mono">Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if</text>
   <text x="74" y="583" font-size="12.2" class="mono">it errors or is overloaded, run the row's other model.</text>
   <text x="74" y="600" font-size="12.2" class="mono">Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</text>

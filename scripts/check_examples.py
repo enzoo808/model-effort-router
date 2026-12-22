@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "skill" / "SKILL.md"
 EVALS = ROOT / "evals" / "routing" / "evals.json"
 
-CLAUDE_MODELS = ["Haiku 5.5", "Haiku 4.5", "Sonnet 5.5", "Opus 4.8", "Opus 5.5", "Fable 5.2", "Fable 5.1", "Mythos 5.2", "Mythos 5.1", "opusplan"]
+CLAUDE_MODELS = ["Haiku 5.5", "Haiku 4.5", "Sonnet 5.6", "Opus 4.8", "Opus 5.6", "Sonnet 5.5", "Opus 5.5", "Fable 5.2", "Fable 5.1", "Mythos 5.2", "Mythos 5.1", "opusplan"]
 FREE_MODELS = ["DeepSeek V4.1 Flash 1214 Free", "Muse Ember 1.1 Free"]
 BADGE = "recommended ai"
 DECLINE = ("unverified", "use claude")

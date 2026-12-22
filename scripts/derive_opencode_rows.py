@@ -78,26 +78,25 @@ FREE_DISPLAY = {
 FREE_PREFER = "Muse Ember 1.1"   # wider limits (1M / 270k vs 200k / 32k) breaks VR1 ties
 
 # which anchors feed which capability (aggregates / partial versions excluded).
-# terminal-tool reads its own Step 2 anchors only: AA Terminal-Bench 4.0 and the
-# Vals table, two measurements of the same 4.0 version -- not FrontierCode-AA 2.0
-# or DeepSWE (iteration-44).
+# terminal-tool reads its own Step 2 anchors only: AA Terminal-Bench 4.1 (main,
+# iteration-70) and the Vals TB 4.0 table -- not FrontierCode-AA 2.0 or DeepSWE
+# (iteration-44). Stale AA-only rows (AnalystAgent, Harvey, Tau3, ITBench,
+# EnterpriseOps, MMMU, Omniscience v1) left the pool in iteration-70.
 TAGS = {
-    "agentic-code": ["AA Terminal-Bench 4.0", "DeepSWE v1.1 (Mercor/Datacurve)",
+    "agentic-code": ["AA Terminal-Bench 4.1", "DeepSWE v1.1 (Mercor/Datacurve)",
                      "Arena Agent Arena (net outcome vs avg model, %)",
                      "Terminal-Bench 4.0 (Vals)", "FrontierSWE v2",
                      "AA FrontierCode-AA 2.0"],
-    "terminal-tool": ["AA Terminal-Bench 4.0", "Terminal-Bench 4.0 (Vals)"],
+    "terminal-tool": ["AA Terminal-Bench 4.1", "Terminal-Bench 4.0 (Vals)"],
     "deep-reasoning": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "ARC-AGI-2"],
-    "knowledge-work": ["GDPval-AA (Elo)", "AA-Briefcase", "AA-AnalystAgent", "AA Harvey LAB (legal)"],
-    "workflow-automation": ["AA AutomationBench", "AA Tau3 Banking", "AA ITBench", "AA EnterpriseOps-Gym",
-                            "tau2-bench"],
+    "knowledge-work": ["GDPval-AA (Elo)", "AA-Briefcase"],
+    "workflow-automation": ["AA AutomationBench", "tau2-bench"],
     "long-context": ["AA-LCR", "MLCR-AA"],
-    "research-synthesis": ["AA-Omniscience Index", "AA-Omniscience hallucination rate (lower better)",
-                           "AA-Omniscience v1.1 index", "AA-Omniscience v1.1 accuracy",
+    "research-synthesis": ["AA-Omniscience v1.1 index", "AA-Omniscience v1.1 accuracy",
                            "AA-Omniscience v1.1 hallucination rate (lower better)"],
     "science": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "AA-Terminal-Bench-Science 0.1"],
-    "doc-data-understanding": ["GDP.pdf", "AA-MMMU-Pro (multimodal)"],
-    "other": ["AA Intelligence Index v5.0.2"],
+    "doc-data-understanding": ["GDP.pdf"],
+    "other": ["AA Intelligence Index v5.1"],
 }
 
 # ---------------------------------------------------------------- VR1 parameters
