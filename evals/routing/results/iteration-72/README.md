@@ -1,6 +1,6 @@
 # iteration-72 hedefli soğuk koşu (22 Aralık 2026)
 
-**Sonuç: birleştirme koşulu sağlanmadı.** `l1` ve `tg5` iki kez kaldı.
+**Sonuç: `l1` ve `tg5` iki kez kaldı.** Proje sahibi kararıyla bu haliyle birleştirildi; iki vaka `coldrun-list.md`'de bekliyor.
 
 Koşan: izole `claude -p --model claude-sonnet-5-6`, boş klasör, araç/ayar/hafıza yok, vaka başına ayrı süreç. Girdi: `skill/SKILL.md` (sistem promptu) ve vaka promptu. Her koşunun modeli çıktının `modelUsage` alanından doğrulandı (`models.json`).
 

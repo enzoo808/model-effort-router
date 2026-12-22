@@ -15,6 +15,7 @@ Owner decision. Computer-use is split into browser work and desktop work; the Op
 - **Evidence:** OSWorld 2.1 rows found for Carbon, Hydrogen, Opus 5.6 and Sonnet 5.6 are vendor figures without a stated rung; Neon and Helium have none. All stay out of the badge (`opencode-benchmarks.md` §43, `opencode-evidence.json` `browser`).
 - **Derivation:** `derive_badges.browser_cell()` runs CF1 on that evidence, so a comparable row would change the cell. The badge table, policy mirror and routing map carry the browser row.
 - **Evals 79 → 86:** new `br1`–`br4`, `dt1`, `mx1`, `pv1`; `l1` and `np3` (browser, `D = 1`) move from Claude to Antigravity. Some figures moved from `SKILL.md` to `reference.md` §31 to stay under 79,000 bytes.
+- **Open cold-run cases:** `l1` and `tg5` failed twice on the Claude line only (depth read one level low). `tg5` passed twice on iteration-71, so a regression is possible. Merged by owner decision; pending in `evals/routing/results/iteration-72/coldrun-list.md`.
 
 ---
 
