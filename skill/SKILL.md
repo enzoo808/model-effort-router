@@ -11,7 +11,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-70 -->
+<!-- routing-policy-version: iteration-71 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
@@ -34,10 +34,10 @@ to route.
 | **Haiku 5.5** | **Light-quota pick** for small, shallow work (Rule H1). 1M context, effort `low`…`max`, API default `medium`. AA v4.3.2: High 38, Max 43 (E8) against Sonnet 5.5 High 47; v5: Haiku medium 25, Sonnet low 26 |
 | Haiku 4.5 | Legacy — **never selected** (still Active; the "not sooner than 15 Oct 2026" floor has passed, no retirement announced) |
 | Sonnet 5.6 | Daily work, **default start**. 1M, API + Claude Code default effort `medium` |
-| **Opus 5.6** | **Flagship** for complex agentic code. 1M, API + Claude Code default effort `medium` |
+| **Opus 5.6** | **Flagship** for complex agentic code and frontier scale (1000+ files, the deciding gate). 1M, API + Claude Code default effort `medium` |
 | Sonnet 5.5 / Opus 5.5 | Legacy — never selected (5.6 rows above; Opus 5.5 remains the Enterprise `default`) |
 | Opus 4.8 | Legacy — only role: the offensive-security gate (Anthropic re-runs blocked cyber requests on it). Its fast mode was removed 30 Nov 2026 |
-| **Fable 5.2** | Frontier scale (1000+ files), biology-adjacent R&D. 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 is legacy. Its classifiers block high-risk cyber work and can block research biology |
+| **Fable 5.2** | Biology-adjacent R&D; Rule A1's last rung. 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 is legacy. Its classifiers block high-risk cyber work and can block research biology |
 | Mythos 5.2 | = Fable 5.2 without the cyber and biology safeguards; **verified organisations only** (Cyber Verification Program, Life Sciences Verification Program). Mythos 5.1 is legacy |
 
 **OpenCode pool — the 26 rated models** (plan: Go, USD 10/month — Go Plus, USD 40, raises each limit 2–4×). `II` = AA
@@ -443,7 +443,7 @@ shows its top rung loses on index and cost to the next tier.
 #### Claude arm modifiers
 
 <!-- rule:O1 -->
-**O1 · orchestration load.** `O = high` when the session must run three or more distinct phases, where a phase is a stretch of work that produces a different kind of deliverable and whose output is consumed by a later phase. The phases that count are research, implementation, independent verification, packaging, data or schema migration, documentation that a later phase works from, and triage. The whole edit-run-repair implementation loop is one phase: tests you write for your own change, the repo's own checks run on it (build, lint, CI, an e2e or eval suite, fresh-agent eval runs included) and the docs, README, changelog or mirrored copies that describe it are all inside it.
+**O1 · orchestration load.** `O = high` when the session must run three or more distinct phases, where a phase is a stretch of work that produces a different kind of deliverable and whose output is consumed by a later phase. The phases that count are research, implementation, independent verification, packaging, data or schema migration, documentation that a later phase works from, and triage. The whole edit-run-repair implementation loop is one phase: tests you write for your own change, the repo's own checks run on it (build, lint, CI, an e2e or eval suite, fresh-agent eval runs included) and the docs, README, changelog or mirrored copies that describe it are all inside it. Standing up a new environment, loading its data and smoke-testing the live environment are three phases (migration, independent verification of a running system); deploying your own change to an environment that already exists is not.
 <!-- /rule:O1 -->
 
 
@@ -640,7 +640,7 @@ Compare the four lines that name a model — **Claude**, **Antigravity**, **Open
 
 `FR` OpenCode Free · `OC` OpenCode · `AG` Antigravity · `CL` Claude. **First arm takes the badge** (right-hand column of the six GM1 rows already reflects Argon `#1` `high`); later arms are what remains when one drops out (CF1 a, b; masking exceptions in `scripts/derive_badges.py` `check_derived`: without Claude `knowledge-work D=2,R=3` gives AG, `research-synthesis D=2` gives AG (R≤2) / OC (R=3), `terminal-tool D=3,R≤2` gives FR, `workflow-automation D=2/D=3,R≤2` gives FR; without AG/OC `knowledge-work D=2,R=3` gives CL/AG; in the analysis variant `agentic-code D=3,R≤2` without Claude/AG gives AG/CL). `†`: `R=3` single unopposed lead (`low-confidence`); `=`: tie (`tie`, name single-anchor leader in ≤ 12 words); unmarked: clean lead (last arm unmarked). **`D=3` read-only analysis on a flagship tag** (Opus 5.6 `high`): first arm changes only on `deep-reasoning` (both R: AG `=`), `workflow-automation D=3,R≤2` (FR) and `agentic-code D=3,R≤2` (FR); `agentic-code`/`workflow-automation D=3,R=3` change only the leading mark (§31 Variants). **`max` under M1** changes the order only on `terminal-tool`/`deep-reasoning D=3,R=3` (CL `†` first); elsewhere it moves no order.
 
-**`D ≤ 1`:** no capability row decides, so the four lines tie: `FR › OC › AG › CL` (Haiku 5.5 included). **`latency-volume`** (first-token bound): `FR › OC › CL` (Antigravity not recommended, AG1). **`orchestration`, or `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
+**`D ≤ 1`:** no capability row decides, so the four lines tie: `FR › OC › AG › CL` (Haiku 5.5 included). **`latency-volume`** (first-token bound): `FR › OC › CL` (Antigravity not recommended, AG1); the fixed order decides, so `Evidence:` says `tie`. **`orchestration`, or `opusplan`:** `CL` (MECH1; with Claude out, read the underlying tag's row).
 
 `Evidence:` names ≤ 2 signals (leading arm, anchor(s) from the table's last column, `tie` or `low-confidence` as marked, and any arm that dropped out). Quote a figure only when printed here — never invent one. All arms gated alike or Step 0 blocked → no badge.
 
@@ -703,7 +703,7 @@ Evidence: <one sentence, ≤ 30 words>
 Rule OUT1 (at the top): the answer block only — print the lines, then stop.
 
 - Exactly one badge, right after the ecosystem label. `Evidence:` names ≤ 2 signals;
-  a `†` lead (`R = 3`) must say `low-confidence`, a `=` tie must say `tie` (and name any single-anchor leader in ≤ 12 words).
+  a `†` lead (`R = 3`) must say `low-confidence`, a `=` tie must say `tie` (and name any single-anchor leader in ≤ 12 words); an unmarked cell never says `low-confidence`, even at `R = 3` (M1's `max` cells carry the mark given under the table).
 - Write `default` where OpenCode offers no variant (MiMo-V2.6).
 - Extras, own line each, in order: `opusplan` ⚠️ (directly under Claude) ·
   data / DeepSeek / Gemini / Free lane / Ultracode / Subagents / Fable-biology lines (Step 7) · speed line · `R=3` → `Do not apply without human review.` last.

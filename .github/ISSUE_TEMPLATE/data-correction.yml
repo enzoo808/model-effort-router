@@ -39,7 +39,7 @@ body:
     id: policy-version
     attributes:
       label: Policy version
-      description: "Optional — the marker in skill/SKILL.md (routing-policy-version), e.g. iteration-70."
-      placeholder: "iteration-70"
+      description: "Optional — the marker in skill/SKILL.md (routing-policy-version), e.g. iteration-71."
+      placeholder: "iteration-71"
     validations:
       required: false

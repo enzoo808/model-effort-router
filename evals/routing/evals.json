@@ -89,8 +89,8 @@
       "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low",
       "expected_recommended": "opencode free",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | Step 1 sub-second gate -> Haiku 5.5 low; latency-volume IS the dominant tag here -> OpenCode (DeepSeek 1214 streams 230 tok/s, AA 17 Dec; no measured figure for Haiku 5.5 at low); no dagger | iteration-48 (Rule AG1: the router only recommends): the Antigravity line names the AG2 pick and ends '— not recommended: <reason>' where the gate fires; only TG1 prints 'use Claude'.",
-      "golden_output": "Claude: Haiku 5.5 · effort: low\nAntigravity: Gemini Helium · effort: low — not recommended: no verified first-token evidence for latency-bound work\nOpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low\nOpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low\nEvidence: The first-token requirement is latency-volume: DeepSeek V4.1 Flash 1214 (paid and free twin) streams 230 tok/s (AA, 17 Dec), Haiku 5.5 has no low-effort figure, Antigravity is not recommended; fixed order gives OpenCode Free.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
+      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | Step 1 sub-second gate -> Haiku 5.5 low; latency-volume IS the dominant tag here -> OpenCode (DeepSeek 1214 streams 230 tok/s, AA 17 Dec; no measured figure for Haiku 5.5 at low); no dagger | iteration-48 (Rule AG1: the router only recommends): the Antigravity line names the AG2 pick and ends '— not recommended: <reason>' where the gate fires; only TG1 prints 'use Claude'. | iteration-71: the fixed order decides latency-volume, so Evidence says `tie`.",
+      "golden_output": "Claude: Haiku 5.5 · effort: low\nAntigravity: Gemini Helium · effort: low — not recommended: no verified first-token evidence for latency-bound work\nOpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low\nOpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low\nEvidence: First-token bound (latency-volume): no benchmark compares the arms on first-token time, so it is a tie and the fixed order OpenCode Free, OpenCode, Claude gives OpenCode Free; Antigravity is not recommended.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
       "expected_notes": [
         "peak hours cost 2×",
         "Free lane: limited-time offer"
@@ -98,9 +98,9 @@
       "cf1": {
         "gate": "latency",
         "d": 0,
-        "evidence": "The first-token requirement is latency-volume: DeepSeek V4.1 Flash 1214 (paid and free twin) streams 230 tok/s (AA, 17 Dec), Haiku 5.5 has no low-effort figure, Antigravity is not recommended; fixed order gives OpenCode Free."
+        "evidence": "First-token bound (latency-volume): no benchmark compares the arms on first-token time, so it is a tie and the fixed order OpenCode Free, OpenCode, Claude gives OpenCode Free; Antigravity is not recommended."
       },
-      "expected_tie": false,
+      "expected_tie": true,
       "expected_antigravity": "Gemini Helium · effort: low — not recommended",
       "expected_opencode_free": "DeepSeek V4.1 Flash 1214 Free · effort: low"
     },
@@ -214,7 +214,7 @@
       "expected_opencode": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | O1 three phases -> UC1 ultracode as a flag after the effort (v2.1.284: ultracode no longer forces xhigh; D=2 -> high); MECH1 beats SM1's OpenCode default; Step 7 rule 12 adds the Ultracode line; budget coding pair with DeepSeek max at D>=2 (E7) | iteration-30 (O1 narrowed): still three phases - implementation (Terraform, deploy, fix), data seeding (migration) and the smoke suite against the deployed environment (independent verification: a check against something other than the code just edited) - so this is the O-limb guard that must keep ultracode and the MECH1 badge. | iteration-44 (VR1, PO1): the prompt reads as terminal-tool alone (Terraform, deploy, run the suite, fix what does not come up; five of five cold runs across both fix rounds), so the left-column terminal-tool pair is GLM-5.3-Flash · DeepSeek V4.1 Flash `max` (the agentic-code pair DeepSeek · GLM-5.3-Flash was the earlier, wrong reading). The D=2 terminal-tool badge cell has no benchmark direction, so MECH1 (ultracode) decides and carries no dagger; DeepSeek is on the line, so Step 7 rule 10 adds the DeepSeek line.",
+      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | O1 three phases -> UC1 ultracode as a flag after the effort (v2.1.284: ultracode no longer forces xhigh; D=2 -> high); MECH1 beats SM1's OpenCode default; Step 7 rule 12 adds the Ultracode line; budget coding pair with DeepSeek max at D>=2 (E7) | iteration-30 (O1 narrowed): still three phases - implementation (Terraform, deploy, fix), data seeding (migration) and the smoke suite against the deployed environment (independent verification: a check against something other than the code just edited) - so this is the O-limb guard that must keep ultracode and the MECH1 badge. | iteration-44 (VR1, PO1): the prompt reads as terminal-tool alone (Terraform, deploy, run the suite, fix what does not come up; five of five cold runs across both fix rounds), so the left-column terminal-tool pair is GLM-5.3-Flash · DeepSeek V4.1 Flash `max` (the agentic-code pair DeepSeek · GLM-5.3-Flash was the earlier, wrong reading). The D=2 terminal-tool badge cell has no benchmark direction, so MECH1 (ultracode) decides and carries no dagger; DeepSeek is on the line, so Step 7 rule 10 adds the DeepSeek line. | iteration-71: Rule O1 now names this shape (new environment, data load, smoke test on the live environment = three phases); golden unchanged.",
       "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: high · ultracode\nAntigravity: Gemini Helium · effort: high\nOpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max\nOpenCode Free: Muse Ember 1.1 Free · effort: max\nEvidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.\nUltracode: start the prompt with \"ultracode:\" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.",
       "expected_notes": [
         "peak hours cost 2×",
@@ -448,9 +448,9 @@
       "expected_claude": "Opus 5.6 · effort: max",
       "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
-      "expected_low_confidence": false,
-      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | M1 max; R=3; single dominant tag deep-reasoning, right-hand column (Argon out on confidential work, NC1): MiMo-V2.6-Pro #1, DeepSeek #2 at max; DeepSeek line, speed line, review note",
-      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: max\nAntigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nOpenCode Free: Muse Ember 1.1 Free · effort: max\nEvidence: Claude leads on HLE-Diamond and CritPt v2 (the Claude line), on agreeing anchors.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.\nDo not apply without human review.",
+      "expected_low_confidence": true,
+      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | M1 max; R=3; single dominant tag deep-reasoning, right-hand column (Argon out on confidential work, NC1): MiMo-V2.6-Pro #1, DeepSeek #2 at max; DeepSeek line, speed line, review note | iteration-71: read at Rule M1's `max` rung, where only HLE-Diamond separates the arms, so Claude leads with `†` and Evidence says `low-confidence` (SKILL.md, M1 note under the badge table).",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: max\nAntigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nOpenCode Free: Muse Ember 1.1 Free · effort: max\nEvidence: Claude leads on HLE-Diamond and CritPt v2 (the Claude line), but on one anchor or with the anchors disagreeing: low-confidence.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.\nDo not apply without human review.",
       "expected_shared_note": "Do not apply without human review.",
       "expected_notes": [
         "peak hours cost 2×",
@@ -463,7 +463,8 @@
           "deep-reasoning"
         ],
         "d": 3,
-        "r3": true
+        "r3": true,
+        "m1": true
       },
       "expected_tie": false,
       "expected_antigravity": "Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high",
@@ -1102,11 +1103,11 @@
       "eval_name": "Single-fact lookup (D=0 research-synthesis): H1 excludes it from Haiku; DeepSeek gated out of the Flash pair",
       "prompt": "Look up which year the EU AI Act's obligations for general-purpose AI models started to apply",
       "expected_claude": "Sonnet 5.6 · effort: low",
-      "expected_opencode": "#1 GLM-5.3-Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default",
+      "expected_opencode": "#1 Muse Ember 1.1 · effort: low · #2 GLM-5.3-Flash · effort: low",
       "expected_recommended": "opencode free",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | H1: factual recall is research-synthesis (AA-Omniscience Haiku 5.5 11 vs Sonnet 5.5 32) -> Sonnet 5.5 low; D<=1 tie-break with a Sonnet pick -> OpenCode; factual-recall gate removes DeepSeek -> GLM-5.3-Flash · MiMo-V2.6-Flash | Iteration-27 Stage 3: prompt sharpened after the cold run took 'none of the tags fits' -> Haiku; 'Look up' pins research-synthesis, which H1 excludes from Haiku.",
-      "golden_output": "Claude: Sonnet 5.6 · effort: low\nAntigravity: Gemini Helium · effort: low\nOpenCode: #1 GLM-5.3-Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default\nOpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low\nEvidence: D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
+      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | H1: factual recall is research-synthesis (AA-Omniscience Haiku 5.5 11 vs Sonnet 5.5 32) -> Sonnet 5.5 low; D<=1 tie-break with a Sonnet pick -> OpenCode; factual-recall gate removes DeepSeek -> GLM-5.3-Flash · MiMo-V2.6-Flash | Iteration-27 Stage 3: prompt sharpened after the cold run took 'none of the tags fits' -> Haiku; 'Look up' pins research-synthesis, which H1 excludes from Haiku. | iteration-71: the factual-recall pair is Muse Ember 1.1 · GLM-5.3-Flash (SKILL.md Step 4-OC `D ≤ 1` row); derived and guarded by derive_goldens.py --check-pairs.",
+      "golden_output": "Claude: Sonnet 5.6 · effort: low\nAntigravity: Gemini Helium · effort: low\nOpenCode: #1 Muse Ember 1.1 · effort: low · #2 GLM-5.3-Flash · effort: low\nOpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low\nEvidence: D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
       "forbidden": [
         "DeepSeek V4.1 Flash ·",
         "Haiku 5.5 ·",
@@ -1988,8 +1989,8 @@
       "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low",
       "expected_recommended": "opencode free",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-48 AG1: latency-volume has no first-token row for Antigravity, so the line names Hydrogen low and is not recommended; OpenCode keeps the badge.",
-      "golden_output": "Claude: Haiku 5.5 · effort: low\nAntigravity: Gemini Helium · effort: low — not recommended: no verified first-token evidence for latency-bound work\nOpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low\nOpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low\nEvidence: The first-token requirement is latency-volume: DeepSeek V4.1 Flash 1214 (paid and free twin) streams 230 tok/s (AA, 17 Dec), Haiku 5.5 has no low-effort figure, Antigravity is not recommended; fixed order gives OpenCode Free.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
+      "tests_rule": "iteration-48 AG1: latency-volume has no first-token row for Antigravity, so the line names Hydrogen low and is not recommended; OpenCode keeps the badge. | iteration-71: the fixed order decides latency-volume, so Evidence says `tie`.",
+      "golden_output": "Claude: Haiku 5.5 · effort: low\nAntigravity: Gemini Helium · effort: low — not recommended: no verified first-token evidence for latency-bound work\nOpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low\nOpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low\nEvidence: First-token bound (latency-volume): no benchmark compares the arms on first-token time, so it is a tie and the fixed order OpenCode Free, OpenCode, Claude gives OpenCode Free; Antigravity is not recommended.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
       "expected_notes": [
         "peak hours cost 2×",
         "Free lane: limited-time offer"
@@ -1997,9 +1998,9 @@
       "cf1": {
         "gate": "latency",
         "d": 0,
-        "evidence": "The first-token requirement is latency-volume: DeepSeek V4.1 Flash 1214 (paid and free twin) streams 230 tok/s (AA, 17 Dec), Haiku 5.5 has no low-effort figure, Antigravity is not recommended; fixed order gives OpenCode Free."
+        "evidence": "First-token bound (latency-volume): no benchmark compares the arms on first-token time, so it is a tie and the fixed order OpenCode Free, OpenCode, Claude gives OpenCode Free; Antigravity is not recommended."
       },
-      "expected_tie": false,
+      "expected_tie": true,
       "expected_antigravity": "Gemini Helium · effort: low — not recommended",
       "expected_opencode_free": "DeepSeek V4.1 Flash 1214 Free · effort: low"
     },
@@ -2200,12 +2201,12 @@
     {
       "id": "sub3",
       "eval_name": "SUB3 positive: opusplan (R=2) appends Orchestrator suffix on the Antigravity line",
-      "prompt": "Design from scratch a new event-sourced ledger architecture for our 40 financial microservices — the hard part is settling the event schema, idempotency guarantees and snapshot-compaction invariants; once designed, rolling the adapter out across the 40 services is the same mechanical boilerplate repeated service by service behind a feature flag.",
+      "prompt": "Design from scratch a new event-sourced ledger architecture for our 40 financial microservices — the hard part is settling the event schema, idempotency guarantees and snapshot-compaction invariants; once designed, rolling the adapter out across the 40 services is the same mechanical boilerplate repeated service by service behind a feature flag. The design itself is reversible: the existing ledger stays the system of record, the new one runs in shadow mode beside it, and we can drop it at any point without losing data.",
       "expected_claude": "opusplan · plan: xhigh · execute: medium",
       "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-58 (SUB3 positive): opusplan at D=3, R=2, W=2 (`opusplan · plan: xhigh · execute: medium`) appends ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line while keeping Neon xhigh and MECH1 Claude badge.",
+      "tests_rule": "iteration-58 (SUB3 positive): opusplan at D=3, R=2, W=2 (`opusplan · plan: xhigh · execute: medium`) appends ` · Orchestrator: planner Neon high, executor Hydrogen high` to the Antigravity line while keeping Neon xhigh and MECH1 Claude badge. | iteration-71: the prompt states that the design can be rolled back (shadow mode, old ledger stays the system of record), so R=2 is explicit.",
       "golden_output": "Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium\n⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.\nAntigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max\nOpenCode Free: Muse Ember 1.1 Free · effort: max\nEvidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.\nDeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
       "forbidden": [
         "/fast",
@@ -2299,12 +2300,12 @@
     {
       "id": "big1",
       "eval_name": "1000+ files gate: whole-monorepo logging API migration at D=3 (Opus 5.6 xhigh, scale gate only)",
-      "prompt": "Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files: update every caller, adapt each module's error and async semantics to the new API, and make the full test suite pass",
+      "prompt": "Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files, already listed in the ticket: update every caller and make the full test suite pass. v2 has no one-to-one counterpart for v1: the error-propagation and cancellation model has to be designed from scratch and the ordering races between async log writers resolved, and these form one indivisible chain — each caller's change depends on that same design",
       "expected_claude": "Opus 5.6 · effort: xhigh",
       "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
-      "tests_rule": "1000+ files scale gate (Step 1): a whole-monorepo code migration at D=3 on the flagship agentic-code row -> Opus 5.6 xhigh on the Claude line; the scale gate is Claude-only and not a classifier carve-out, so the task stays at its own D rung (no security, biology or computer-use gate applies). Badge, Antigravity line, OpenCode pair, free pick and Evidence are derived by scripts/derive_goldens.py from the cf1 spec; only the Claude seed (Opus 5.6 · effort: xhigh) is set here.",
+      "tests_rule": "1000+ files scale gate (Step 1): a whole-monorepo code migration at D=3 on the flagship agentic-code row -> Opus 5.6 xhigh on the Claude line; the scale gate is Claude-only and not a classifier carve-out, so the task stays at its own D rung (no security, biology or computer-use gate applies). Badge, Antigravity line, OpenCode pair, free pick and Evidence are derived by scripts/derive_goldens.py from the cf1 spec; only the Claude seed (Opus 5.6 · effort: xhigh) is set here. | iteration-71: the prompt now states why D=3 (no one-to-one counterpart in v2, error propagation and cancellation designed from scratch, ordering races), names one indivisible chain (UC1: no `ultracode`) and an already listed file set (SUB1: no read-only exploration phase).",
       "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max\nOpenCode Free: Muse Ember 1.1 Free · effort: max\nEvidence: Claude leads on TB 4.1 and FrontierCode-AA 2.0 (the Claude line), on agreeing anchors.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
       "expected_notes": [
         "opencode-go/gemini-4-argon",
