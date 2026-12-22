@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium
+Antigravity: use Claude — the check must run on Claude Code's preview tools (TG1).
+OpenCode: use Claude — the check must run on Claude Code's preview tools (TG1).
+OpenCode Free: use Claude — same gate
+Evidence: You named Claude Code's preview tools (TG1), so Antigravity and OpenCode decline and Claude is the only arm left.
+```
