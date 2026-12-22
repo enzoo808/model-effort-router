@@ -4,6 +4,19 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-71 (22 Dec 2026): cold-run fixes after iteration-70
+
+Fixes the seven findings of the iteration-70 cold run (`evals/routing/results/iteration-70/README.md`). No model, effort, pair or badge cell changed.
+
+- **Rule O1 (`c1`):** one narrow example. Standing up a new environment, loading its data and smoke-testing the live environment are three phases; deploying your own change to an existing environment is not. Golden unchanged.
+- **First-token work (`a4`, `np4`):** the fixed order decides `latency-volume`, so `Evidence:` says `tie`; both goldens now expect it.
+- **`low-confidence` (`g1`):** an unmarked badge cell never says it, even at `R = 3`. `g1` itself runs at Rule M1's `max`, where the derived `deep-reasoning` cell is `CL †`, so its golden was the stale side: it now derives from the M1 variant and expects `low-confidence`.
+- **Factual recall (`y1`):** the golden follows the Step 4-OC `D ≤ 1` row (Muse Ember 1.1 · GLM-5.3-Flash). `derive_goldens.py --check-pairs` now covers this gate and compares the pair with `SKILL.md`; the new `--selftest` proves a stale pair is rejected, and runs in `checks.yml`.
+- **Prompts (`sub3`, `big1`):** `sub3` says the design is reversible (shadow mode, the old ledger stays the system of record). `big1` says why it is `D = 3`, that the work is one indivisible chain (so no `ultracode`, Rule UC1) and that the files are already listed (so no `subagents:`, Rule SUB1). Goldens unchanged.
+- **Roster:** the 1000+ files role moved from the Fable 5.2 row to Opus 5.6, matching the gate.
+
+---
+
 ## presentation-refresh-4 (22 Dec 2026): routing map, facts pass after iteration-70
 
 - **No policy change; `routing-policy-version` stays `iteration-70`.** No rule, golden or evidence row changed. The only `skill/` edit is the `SKILL.md` frontmatter description, which now lists Gemini Helium (77,868 bytes).

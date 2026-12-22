@@ -31,6 +31,7 @@ jobs:
           python scripts/derive_badges.py --selftest
           python scripts/derive_goldens.py --check
           python scripts/derive_goldens.py --check-pairs
+          python scripts/derive_goldens.py --selftest
       - name: Worked examples agree with goldens
         run: python scripts/check_examples.py
       - name: README facts match the data (counts, pool, iteration, tiers, revisions, Ember, retention)

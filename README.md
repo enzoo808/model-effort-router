@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--70-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--71-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-79-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -416,6 +416,8 @@ python scripts/check_antigravity.py      # Antigravity arm + CF1 badge table: de
 python scripts/derive_antigravity_rows.py --selftest
 python scripts/derive_badges.py --selftest
 python scripts/derive_goldens.py --check # every golden's badge, Antigravity line and Evidence flags derive from its cf1 spec
+python scripts/derive_goldens.py --check-pairs # every OpenCode pair and free pick derives too, Step 1 factual-recall gate included
+python scripts/derive_goldens.py --selftest # negative self-test of the pair guard
 python scripts/check_examples.py         # every worked example agrees with its golden
 python scripts/check_readme_facts.py     # counts, pool size, iteration, tier tables and hero/social figures match the data
 python scripts/build_evidence_page.py --check  # docs/evidence.html matches opencode-evidence.json and the derive scripts
@@ -426,7 +428,7 @@ python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or 
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 79 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (22 Dec 2026, iteration-70):** Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
+**Where it stands (22 Dec 2026, iteration-71):** Cold-run fixes on top of iteration-70 (O1 new-environment example, `tie` on first-token work); no pick or badge cell changed. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -494,7 +496,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-70** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-71** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

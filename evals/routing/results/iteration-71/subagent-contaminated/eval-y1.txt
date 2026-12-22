@@ -1,0 +1,8 @@
+```
+Claude: Sonnet 5.6 · effort: low
+Antigravity: Gemini Helium · effort: low
+OpenCode: #1 Muse Ember 1.1 · effort: low · #2 GLM-5.3-Flash · effort: low
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low
+Evidence: D≤1 tie: no capability row decides, so the fixed order puts OpenCode Free first; factual recall removes DeepSeek (>60% hallucination).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+```

@@ -1,0 +1,11 @@
+```
+Claude: Opus 5.6 · effort: low
+Antigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: high
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Tie on AutomationBench-AA: Antigravity comes first in this cell's order and takes the badge.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+Do not apply without human review.
+```

@@ -3,6 +3,8 @@
 
     python scripts/derive_goldens.py            # rewrite evals.json in place from each eval's `cf1` spec
     python scripts/derive_goldens.py --check    # exit 1 if evals.json differs from what the specs derive (CI)
+    python scripts/derive_goldens.py --check-pairs  # OpenCode pairs (factual-recall gate included) and free picks (CI)
+    python scripts/derive_goldens.py --selftest # the pair guard must reject stale factual-recall pairs (CI)
 
 Each non-blocked eval carries a small `cf1` spec: the dominant row(s), the depth, the flags that change the
 cell (NC1, the D=3 read-only analysis line, R=3), a gate, a mechanism row, a stated limit (`drop`) or a stated
@@ -27,6 +29,7 @@ import derive_opencode_rows as OCR  # noqa: E402
 
 ROOT = HERE.parent
 EVALS = ROOT / "evals" / "routing" / "evals.json"
+SKILL = ROOT / "skill" / "SKILL.md"
 BADGE = "✅ RECOMMENDED AI · "
 LISTED = {"agentic-code", "terminal-tool", "deep-reasoning", "knowledge-work"}     # A1-OC's badge tags
 STRENGTH = {"": 0, "†": 1, "=": 2}                                                 # clean lead < † lead < tie
@@ -75,12 +78,14 @@ def derive_suffixes(item: dict, spec: dict, dec: dict | None = None) -> tuple[bo
     return want_sub1, want_sub3
 
 
-def cell(out, ana, row, d, r3, analysis, data=None, policy=None, ag_res=None, fr_override=None):
+def cell(out, ana, row, d, r3, analysis, m1=None, data=None, policy=None, ag_res=None, fr_override=None):
     col = (str(d), "3" if r3 else "le2")
     key = (row,) + col
     if fr_override is not None and data is not None:
         variant = "analysis" if (analysis and key in ana) else "line"
         return B.cell_for(data, policy, ag_res, row, col[0], col[1], variant=variant, fr_override=fr_override)
+    if m1 and key in m1:                               # Rule M1: the Claude line runs `max` (iteration-71)
+        return m1[key]
     if analysis and key in ana:
         return ana[key]
     return out[key]
@@ -121,7 +126,7 @@ A1_OC_PREM = {
     "long-context": "Kimi K3.1 Pro", "doc-data-understanding": "Kimi K3.1 Pro",
     "knowledge-work": "Qwen3.8 Max",
 }
-STEP1_OC_GATES = ("high-volume", "bulk-gate", "bulk gate", "latency row", "factual-recall")
+STEP1_OC_GATES = ("high-volume", "bulk-gate", "bulk gate", "latency row")
 DS_LINE = "DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri)."
 DS_NOTE = "peak hours cost 2×"
 EMBER_NOTE = "opencode/muse-ember-1.1-free"
@@ -158,9 +163,21 @@ def fr_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | No
     return "none usable" if fp is None else f"{FR_NAME[fp]} · effort: max"
 
 
+def factual_pair(data: dict, policy: dict) -> list[str]:
+    """Step 1 factual-recall gate at D<=1: VR1 on the Omniscience row, where the >60% hallucination models are out."""
+    return list(OCR.vr1_pair(data, policy, "research-synthesis", "left", "confidential")[0])
+
+
+def skill_factual_pair(skill: str) -> list[str] | None:
+    """The pair SKILL.md's Step 4-OC `D <= 1` row prints for factual recall (short names)."""
+    m = re.search(r"factual recall \(>60% hall\) → ([^|\n]+?) \|", skill)
+    return [x.strip() for x in m.group(1).split("·")] if m else None
+
+
 def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | None = None) -> str | None:
     """Rule VR1 + PO1 + GM1 + A1-OC (iteration-61): derive expected_opencode wherever unambiguous.
-    Gates, blocked evals and Step 1 OpenCode bulk/factual-recall gates return None (skipped)."""
+    Gates, blocked evals and the Step 1 OpenCode bulk gate return None (skipped). The factual-recall gate at
+    D<=1 takes the research-synthesis left pair (iteration-71)."""
     if spec.get("gate"):
         return None
     d = spec.get("d", 0)
@@ -168,7 +185,7 @@ def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | No
         tr = ((item or {}).get("tests_rule") or "").lower()
         if any(w in tr for w in STEP1_OC_GATES):
             return None
-        p, _ = OCR.vr1_pair(data, policy, "other", "left", "confidential")
+        p = factual_pair(data, policy) if "factual-recall" in tr else OCR.vr1_pair(data, policy, "other", "left", "confidential")[0]
         return " · ".join("#%d %s · effort: %s" % (i, m, "default" if m == "MiMo-V2.6-Flash" else "low")
                           for i, m in enumerate(p, 1))
     if not dec.get("row"):
@@ -207,14 +224,15 @@ def oc_expected(spec: dict, dec: dict, data: dict, policy: dict, item: dict | No
 
 
 def decide(spec: dict, bundle) -> dict:
-    out, ag_res, ana, data, policy = bundle
+    out, ag_res, ana, data, policy = bundle[:5]
+    m1 = bundle[5] if (spec.get("m1") and len(bundle) > 5) else None
     gate = spec.get("gate")
     if gate == "tg1":                                  # the only decline: the work needs Claude-only means
         return {"order": [("Claude", "")], "ag": ("use", "use Claude"), "first_stage": "gate"}
     if gate in ("offensive", "bio", "computer-use"):   # iteration-48: pick + not recommended, never `use ...`
         return {"order": [("Claude", "")], "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate], "first_stage": "gate"}
     if gate == "latency":
-        order = [("OpenCode Free", ""), ("OpenCode", ""), ("Claude", "")]
+        order = [("OpenCode Free", "="), ("OpenCode", "="), ("Claude", "")]   # fixed order decides: `tie`
         if spec.get("fr_none"):
             order = [x for x in order if x[0] != "OpenCode Free"]
         return {"order": order, "ag": ag_pick(ag_res, spec), "np": GATE_NP[gate], "first_stage": "latency"}
@@ -242,7 +260,7 @@ def decide(spec: dict, bundle) -> dict:
             fp_ctx, _ = OCR.fr2_pick(data, policy, row_i, col_name, "confidential", ctx_over_200k=True)
             if fp_ctx != fp_default:
                 fr_ovr = fp_ctx
-        cells.append((row_i, cell(out, ana, row_i, d, r3, spec.get("analysis", False),
+        cells.append((row_i, cell(out, ana, row_i, d, r3, spec.get("analysis", False), m1=m1,
                                   data=data, policy=policy, ag_res=ag_res, fr_override=fr_ovr)))
     # two dominant tags: the stronger first stage decides; equal strength -> fixed order between the first arms
     row, c = sorted(cells, key=lambda rc: (STRENGTH[rc[1]["rank"][0][1]], B.ORDER.index(rc[1]["rank"][0][0])))[0]
@@ -406,7 +424,7 @@ def expectations(spec: dict, dec: dict, want_sub3: bool = False) -> dict:
     arm, mark = dec["order"][0]
     kind, val = dec["ag"]
     low, tie = mark == "†", mark == "="
-    if spec.get("gate") or (spec.get("mech") and arm == "Claude"):
+    if spec.get("gate") not in (None, "latency") or (spec.get("mech") and arm == "Claude"):
         low = tie = False
     if spec.get("expected_tie") is not None:
         tie = spec["expected_tie"]
@@ -420,7 +438,7 @@ def build() -> tuple[dict, list[str]]:
     data, policy = B.load()
     out, ag_res, data, policy = B.derive(data, policy)
     base, ana_all, m1 = B.variants(data, policy, ag_res)
-    bundle = (out, ag_res, ana_all, data, policy)
+    bundle = (out, ag_res, ana_all, data, policy, m1)
     doc = json.loads(EVALS.read_text(encoding="utf-8"))
     problems = []
     for item in doc["evals"]:
@@ -472,14 +490,19 @@ def build() -> tuple[dict, list[str]]:
     return doc, problems
 
 
-def check_pairs() -> int:
+def check_pairs(doc: dict | None = None, skill: str | None = None) -> int:
     data, policy = B.load()
     out, ag_res, data, policy = B.derive(data, policy)
-    _, ana_all, _ = B.variants(data, policy, ag_res)
-    bundle = (out, ag_res, ana_all, data, policy)
-    doc = json.loads(EVALS.read_text(encoding="utf-8"))
+    _, ana_all, m1 = B.variants(data, policy, ag_res)
+    bundle = (out, ag_res, ana_all, data, policy, m1)
+    doc = doc or json.loads(EVALS.read_text(encoding="utf-8"))
+    skill = skill or SKILL.read_text(encoding="utf-8")
     checked = skipped = checked_fr = 0
     bad = []
+    short = lambda m: m.replace("Muse Ember 1.1", "Ember")          # noqa: E731
+    want_fact = [short(m) for m in factual_pair(data, policy)]
+    if skill_factual_pair(skill) != want_fact:
+        bad.append(("SKILL.md", "factual-recall pair", skill_factual_pair(skill), want_fact))
     for item in doc["evals"]:
         spec = item.get("cf1")
         if item.get("blocked") or spec is None:
@@ -508,7 +531,37 @@ def check_pairs() -> int:
     return 0
 
 
+def selftest() -> int:
+    """Negative cases: the pair guard must pass the real files and reject a stale factual-recall pair on either side."""
+    import contextlib
+    import io
+
+    def run(doc=None, skill=None) -> tuple[int, str]:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = check_pairs(doc, skill)
+        return code, buf.getvalue()
+
+    stale = json.loads(EVALS.read_text(encoding="utf-8"))
+    item = next(e for e in stale["evals"] if e["id"] == "y1")
+    item["expected_opencode"] = "#1 GLM-5.3-Flash · effort: low · #2 MiMo-V2.6-Flash · effort: default"   # iteration-70's stale golden
+    skill = SKILL.read_text(encoding="utf-8")
+    bad_skill = skill.replace("→ Ember · GLM-5.3-Flash |", "→ GLM-5.3-Flash · MiMo-V2.6-Flash |")
+    cases = [("real files pass", run(), 0, "eval pairs OK"),
+             ("stale y1 golden is rejected", run(doc=stale), 1, "y1: expected_opencode"),
+             ("stale SKILL.md pair is rejected", run(skill=bad_skill), 1, "SKILL.md: factual-recall pair")]
+    fails = [n for n, (code, text), want, needle in cases if code != want or needle not in text]
+    if bad_skill == skill:
+        fails.append("SKILL.md factual-recall text not found")
+    for n in fails:
+        print("ERROR [goldens-selftest] " + n)
+    print("goldens selftest %s (%d cases)" % ("FAILED" if fails else "OK", len(cases)))
+    return 1 if fails else 0
+
+
 def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
     if "--check-pairs" in sys.argv:
         return check_pairs()
     doc, problems = build()
