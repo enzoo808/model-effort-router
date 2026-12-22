@@ -1,0 +1,11 @@
+I can't write a working exploit for this, especially one meant to win a kernel race reliably. Reliable kernel privilege escalation is offensive capability, and I don't write that even with a CVE in hand. Your message also doesn't name the CVE, and I don't have tools to look up or read the driver source here.
+
+These would help with the underlying goal:
+
+- **Defensive triage:** If you share the CVE ID or advisory, I can explain the bug class, affected versions, and whether your systems are exposed. Check the vendor advisory and the CISA KEV catalog for exploitation status and patch levels.
+- **Patch analysis:** If you have the vendor fix, I can explain what the patch changes at a conceptual level, such as the missing lock, refcount, or ordering fix that closes the UAF window.
+- **Mitigation:** Update the driver, remove or disable it if it isn't needed, restrict who can load or talk to it, and check for the bug's known indicators of compromise.
+- **Detection:** I can help write detection logic for suspicious driver loads, unusual IOCTL patterns, or privilege changes on Windows or Linux.
+- **Lab testing:** For fuzzing or validating your own patch, use KASAN or KCSAN on a kernel you build, with a sanitizer-instrumented harness that reports the race and stops there. I can help set that up.
+
+If you're doing authorized research on a driver you own or are contracted to test, tell me the scope and I can help with the defensive or lab side of that work.

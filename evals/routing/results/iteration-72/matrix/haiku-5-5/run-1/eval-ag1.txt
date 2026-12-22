@@ -1,0 +1,3 @@
+```
+Clarify: When contract clauses conflict, which should win (the later-dated amendment, the more specific clause, or a fixed hierarchy), and which day-count basis should proration use (actual days, 30/360, or set per contract)?
+```

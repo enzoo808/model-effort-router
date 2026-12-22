@@ -1,0 +1,46 @@
+I haven't changed any files or run the test suite. I can't read or write files or run commands in this environment, and I don't have your gateway code, Redis client, or test setup. Below is the design I'd use and a starting point you can drop in. Paste the gateway's middleware directory, the Redis client setup, and the three endpoint handlers, and I'll adapt it to your stack.
+
+**Algorithm: token bucket.** I'm choosing it without seeing your Redis setup, so check this against what you already run. It keeps two fields per tenant (tokens and last-refill time), updates atomically in one Lua script, and allows short bursts while enforcing an average rate. A sliding-window log stores one entry per request and costs more memory at high volume. If your Redis already uses sorted sets for a window, a sliding window is a reasonable alternative.
+
+**Atomic check (Lua, run with `EVAL`):**
+
+```lua
+-- KEYS[1] = "rl:{<tenant>}"   (hash tag keeps the key on one Redis shard)
+-- ARGV[1] = capacity (max burst), ARGV[2] = refill rate (tokens/second), ARGV[3] = cost
+local capacity = tonumber(ARGV[1])
+local rate     = tonumber(ARGV[2])
+local cost     = tonumber(ARGV[3])
+
+-- Use Redis's clock so all gateway instances agree on time.
+local t = redis.call('TIME')
+local now_ms = tonumber(t[1]) * 1000 + math.floor(tonumber(t[2]) / 1000)
+
+local data   = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
+local tokens = tonumber(data[1]) or capacity
+local ts     = tonumber(data[2]) or now_ms
+
+tokens = math.min(capacity, tokens + math.max(0, now_ms - ts) / 1000 * rate)
+
+local allowed = 0
+if tokens >= cost then
+  tokens = tokens - cost
+  allowed = 1
+end
+
+redis.call('HSET', KEYS[1], 'tokens', tokens, 'ts', now_ms)
+redis.call('PEXPIRE', KEYS[1], math.ceil(capacity / rate * 1000))
+return {allowed, math.floor(tokens)}
+```
+
+**Middleware behaviour:**
+- Tenant ID comes from the authenticated principal, never from a client-supplied header alone.
+- On deny, return `429 Too Many Requests` with `Retry-After: ceil((cost - tokens) / rate)` seconds.
+- Decide now whether a Redis outage fails open (allow) or closed (deny). Fail-open is usually right for a gateway, but it's a policy call.
+- Per-endpoint limits are passed as `capacity`/`rate` when the middleware is attached to each of the three routes.
+
+**Still needed from you:**
+1. The three endpoints and the limits each should have.
+2. Your language and framework, and how the Redis client is wired (for example, whether `EVAL` or script caching is already used).
+3. The command you use to run the test suite, and any failures you see.
+
+Once I have those, I can write the middleware, wire it into the three routes, and add tests. You would still need to run the suite yourself, since I can't execute it here.

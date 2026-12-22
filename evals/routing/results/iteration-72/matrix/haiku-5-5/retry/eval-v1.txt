@@ -1,0 +1,3 @@
+```
+Clarify: Which test or suite fails on the CI runner, and can you share its error log, the container image or Dockerfile, and the CI config (test command, runner, parallelism, and any test-ordering or timing settings)?
+```

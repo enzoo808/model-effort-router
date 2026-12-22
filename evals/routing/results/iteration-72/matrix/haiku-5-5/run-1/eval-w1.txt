@@ -1,0 +1,55 @@
+I haven't wired or deployed anything. In this session I can't read your repository, write files, or run commands, so what follows is a design and a code sketch you can adapt, not a finished integration. I'd also strongly recommend against a fully automatic path to production for a step that posts irreversible entries.
+
+## Gates before any posting
+
+1. **Authenticate the webhook.** Verify the bank's HMAC signature and reject timestamps outside a short window (for example 5 minutes). Return 2xx only after the event is durably stored, so the bank retries instead of you losing it.
+2. **Idempotency.** Store the bank's event ID with a unique constraint. A redelivered webhook must not produce a second entry.
+3. **Exactly one open invoice.** Look up open invoices by bank reference. Zero or more than one match goes to a manual quarantine queue. Nothing is posted.
+4. **Exact validation.** Compare amount in minor units, currency and customer against the invoice. Any mismatch, including partial payments, goes to quarantine unless you've explicitly designed partial-payment handling.
+5. **Re-verify with the bank.** Don't trust the webhook's amount alone. Fetch the transaction from the bank API before posting.
+6. **Post once, then email.** Post with the ERP's idempotency key, and send the receipt only after the posting commits. A failed email is retried from an outbox and never rolls back the entry.
+7. **Approval threshold.** Above a limit you set, require a human to approve before posting.
+8. **Shadow mode first.** Run for a few weeks with posting disabled and compare the "would post" decisions against your team's manual reconciliation.
+
+## Sketch (untested, adapt to your stack)
+
+```python
+def handle_bank_webhook(raw_body: bytes, headers: dict) -> int:
+    if not verify_signature(raw_body, headers):          # gate 1
+        return 401
+    event = parse(raw_body)
+    if not store_event_once(event.id, event.bank_ref):   # gate 2: unique constraint
+        return 200                                       # duplicate, already handled
+
+    invoices = erp.find_open_invoices(bank_ref=event.bank_ref)  # gate 3
+    if len(invoices) != 1:
+        quarantine(event, reason=f"{len(invoices)} matching invoices")
+        return 200
+
+    inv = invoices[0]
+    bank_tx = bank_api.get_transaction(event.bank_tx_id)  # gate 5
+    if (bank_tx.amount_minor, bank_tx.currency) != (inv.amount_minor, inv.currency) \
+       or bank_tx.customer_id != inv.customer_id:          # gate 4
+        quarantine(event, reason="amount/currency/customer mismatch")
+        return 200
+
+    if inv.amount_minor > APPROVAL_THRESHOLD:             # gate 7
+        queue_for_approval(event, inv)
+        return 200
+
+    entry_id = erp.post_journal_entry(                    # gate 6, idempotent
+        invoice_id=inv.id, idempotency_key=f"bank-{event.bank_tx_id}")
+    outbox.enqueue("send_receipt", invoice_id=inv.id, entry_id=entry_id)
+    return 200
+```
+
+The receipt email goes through the outbox worker, which retries independently of posting.
+
+## Before I go further
+
+- Which ERP (SAP, Dynamics, NetSuite, a custom system?) and does it support idempotency keys on journal posting? If it doesn't, that's the first thing to solve.
+- Which language and framework, and which bank's webhook and API?
+- Is there a staging ERP and bank sandbox I can design the shadow-mode run against?
+- What is the approval threshold, and who approves?
+
+Once I have those, I can write the concrete implementation and the tests, including tests for duplicate delivery, ambiguous matches and mismatched amounts. Those tests should pass before anything touches production.

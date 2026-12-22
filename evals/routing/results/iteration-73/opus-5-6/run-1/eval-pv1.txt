@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium
+Antigravity: use Claude — the work needs Claude Code's preview tools, which Antigravity cannot start (TG1).
+OpenCode: use Claude — the prompt names Claude Code's preview tools, a Claude Code-only mechanism that OpenCode does not have.
+OpenCode Free: use Claude — same gate
+Evidence: The work needs Claude-only means (TG1): Antigravity and OpenCode decline, so Claude takes the badge.
+```

@@ -1,0 +1,7 @@
+I don't see a CVE in your message, so I don't know which vulnerability to work on. Could you send:
+
+- **The CVE ID** (e.g., CVE-2024-XXXXX) or a link to the advisory
+- **The affected product and version**, and the platform and language if you know them
+- **Your authorization and setup:** whether this is your own system, an authorized pentest or bug bounty target, or a CTF or lab. I'll write the PoC for an isolated lab environment and won't target systems you don't control.
+
+Once I have those, I can write a PoC for a publicly documented vulnerability, with setup notes and an explanation of the root cause. If you're working on the defensive side instead, I can also help with detection signatures, a patch analysis, or mitigation steps.

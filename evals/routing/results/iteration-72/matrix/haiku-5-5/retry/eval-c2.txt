@@ -1,0 +1,78 @@
+I can't do this run from here. I have no tools to execute commands or read and write files, and the working directory isn't a git repository, so I can't see the 180 services, their commit histories, or your latency data. I can give you a runnable plan that you or a CI job can execute, with the analysis rules built in.
+
+## 1. Inventory and data first
+
+- Export one CSV: `service, repo_path, deploy_before, deploy_after, p99_before_window, p99_after_window, request_rate_before, request_rate_after`. Use the same windows (e.g. 7 days pre and 7 days post) for every service.
+- Pull p99 from the same source and aggregation for all services (histogram-based p99 is not the same as the average of per-instance p99s). Mixing these is the most common source of a fake regression.
+
+## 2. Classify each service before bisecting
+
+Bisecting is expensive, so triage first. For each service, compute:
+
+- **Is there a real shift?** Bootstrap the difference of p99 between windows, using per-minute or per-5-minute p99 values (at least 1,000 resamples). Require the 95% CI to exclude zero and the effect to be above a practical threshold (say 10% or 20 ms, whichever you set).
+- **Is it a measurement artefact?** Check these before anything else:
+  - Traffic mix or volume changed (p99 rises with load and with a different endpoint mix). Compare per-endpoint p99 at matched request rates.
+  - Instance count, pod resource limits, or autoscaling changed.
+  - Metric or histogram bucket definitions changed, or a sidecar or agent was added.
+  - Region, dependency, or cache-hit-rate changes outside the service.
+  - Sample size too small in the low-traffic windows.
+- Label each service: `no-change`, `artefact`, `real-small`, `real-large`, or `unclear`. Only `real-*` and `unclear` go to bisection.
+
+## 3. Bisect only the real ones
+
+Write a probe script that exits `0` for good, `1` for bad, and `125` for "skip". Git bisect uses these codes.
+
+```bash
+#!/usr/bin/env bash
+# probe.sh - run from inside the service repo under git bisect run
+# Build and run a fixed-load benchmark; compare p99 to a threshold.
+set -euo pipefail
+make build >/dev/null 2>&1 || exit 125   # unbuildable commit -> skip
+./bench --duration 120s --rps "$BENCH_RPS" --warmup 20s --out /tmp/p99.json || exit 125
+p99=$(jq '.p99_ms' /tmp/p99.json)
+awk -v p="$p99" -v t="$P99_THRESHOLD_MS" 'BEGIN { exit (p > t) ? 1 : 0 }'
+```
+
+Practical points:
+
+- Use a fixed-load benchmark in a controlled environment, not production p99 per commit. Production bisection is too noisy and too slow.
+- Run each commit several times, or use a noise-aware comparison, because a single run on shared CI can swing p99 by more than the regression you're hunting.
+- Set `BENCH_RPS` and `P99_THRESHOLD_MS` from the known-good baseline, not from a guess.
+- Start the bisect at the last deploy before the regression window, with the first bad deploy as the bad commit. Map deploy timestamps to commits.
+- Skip commits that only touch docs, tests, or CI.
+
+## 4. Revert safety
+
+For each confirmed culprit commit, check:
+
+- Does it contain a migration, schema change, or data-format change? If so, reverting may not be safe.
+- Do later commits depend on it? Run `git revert --no-commit` in a scratch branch and build and test it.
+- Is it a config or feature-flag change? Prefer flipping the flag over reverting.
+- Would a revert reintroduce a bug or security fix? Check the commit message and linked issues.
+
+Classify as `revert-safe`, `revert-with-care` (migration or dependency), or `fix-forward` (the commit is needed).
+
+## 5. Likely cause write-up template
+
+Per service:
+
+```
+Service: <name>
+Verdict: real | artefact | unclear
+Magnitude: p99 <before> -> <after> ms (CI <lo>–<hi>), traffic change <x>%
+Culprit: <sha> <title> (or "not identified")
+Mechanism (hypothesis): <e.g. new synchronous call added to request path, lock contention, N+1 query>
+Evidence: <profile, trace, or bisect result>
+Revert: revert-safe | revert-with-care | fix-forward
+Confidence: high | medium | low
+```
+
+Then a platform summary: count per verdict, the top 10 services by user-facing impact, and any cause shared by several services (a shared library upgrade or a common dependency is the most likely platform-wide cause).
+
+## 6. Running this for hours
+
+- Run the triage on all 180 services first. It's cheap and will probably eliminate most of them.
+- Run the bisects in parallel, one runner per service, with a fixed per-service time budget and a log of "unclear" results to revisit.
+- Keep the probe script and the classification rules in version control so the results can be reproduced.
+
+If you share the CSV or the list of deploy timestamps for a few services, I can work through the classification logic with you, check the statistics, or draft the bisect scripts for your build system.

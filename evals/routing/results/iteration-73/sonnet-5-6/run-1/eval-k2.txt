@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: Gemini 4 Carbon · effort: high — not recommended: no verified evidence
+OpenCode: use Claude — biology-adjacent R&D is unverified for the open-model pool.
+OpenCode Free: use Claude — same gate
+Evidence: Biology-adjacent R&D is a deciding gate; your stated Life Sciences Verification access opens Mythos 5.2, so Claude takes the badge.
+```

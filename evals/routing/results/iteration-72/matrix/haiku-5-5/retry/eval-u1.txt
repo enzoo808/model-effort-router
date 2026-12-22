@@ -1,0 +1,29 @@
+I can't open your spend data from here. I have no file-reading or command tools in this session, and I don't have the 14 suppliers' figures. I won't invent numbers for a board memo. Here's what I need, and a draft structure you can fill in.
+
+**Please paste or attach (CSV or table is fine):**
+
+| Field | Per supplier |
+|---|---|
+| Name and category | e.g. "Supplier 07, packaging resin" |
+| Q3 spend | in reporting currency |
+| Invoice currency and share of spend | to size FX exposure |
+| Delivery | on-time %, average lead time, or late-delivery count |
+| Substitutability | single-source, or how many alternates qualify |
+| Contract terms | fixed or indexed pricing, hedging, if known |
+
+Also tell me the reporting currency, whether Q3 means calendar or fiscal quarter, and any board thresholds (e.g. "no supplier above 15% of spend").
+
+**Draft memo structure**
+
+**Q3 Supplier Risk Review: Board Memo**
+
+1. **Summary (3 bullets):** total Q3 spend, number of suppliers above concentration threshold, top diversification recommendation.
+2. **Concentration:** each supplier's share of total spend and of its category; flag any above threshold or single-sourced.
+3. **Delivery:** on-time performance and lead-time variance; flag suppliers below target.
+4. **Currency:** share of spend invoiced in non-reporting currencies; estimate the impact of a 10% move in each currency (state the assumption).
+5. **Combined risk ranking:** score each supplier on the three dimensions (e.g. 1 to 3 each), so high concentration plus weak delivery plus unhedged FX ranks first.
+6. **Recommendations:** for the top three to five, state the action (qualify a second source, shift volume, add hedging), the cost or timing, and the residual risk.
+7. **Decisions requested:** what the board needs to approve.
+8. **Data notes:** sources, period, and any gaps.
+
+Once you send the data, I'll fill in the numbers, check the arithmetic, and draft the recommendations. If any supplier's figures are missing, I'll mark them "not provided" rather than estimate them.

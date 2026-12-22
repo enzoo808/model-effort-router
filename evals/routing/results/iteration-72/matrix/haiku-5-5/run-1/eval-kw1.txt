@@ -1,0 +1,36 @@
+I can't open the incident timeline, SLA contracts, or customer-impact data from here. I have no file-reading tools in this environment, and you haven't pasted their contents. I also won't write figures, dates, or root-cause statements that I'd have to guess, because a regulator filing that can't be amended shouldn't contain invented facts.
+
+Here's how we can get this done tonight:
+
+1. **Paste the source material into this chat.** For a filing, I need:
+   - The incident timeline, with timestamps (time zone stated), detection time, escalation, mitigation, and full recovery.
+   - The relevant SLA clauses: availability targets, measurement method, credit or penalty terms, and notification obligations.
+   - Customer-impact data: number of affected customers and accounts, duration, affected services, data-loss or data-exposure status, and any regulated-data involvement.
+   - The root cause, if confirmed, and what is still unconfirmed.
+   - The regulator's required format or template, if they specify one.
+
+2. **I'll draft the filing from those facts only.** Anything missing or contradictory will be marked `[TO CONFIRM: …]` rather than filled in. I'll also flag any statement that the sources don't support.
+
+3. **Have legal or compliance review it before submission.** Because the filing can't be amended, someone accountable should check the final text against the source records, and confirm the notification deadline and the content your regulator requires.
+
+If you want to start before the data is ready, here is a skeleton with the usual sections. Every bracketed item must be replaced with a verified fact:
+
+```
+Incident Notification: [Service name] service disruption, [date range, time zone]
+
+1. Summary: [one-paragraph description of what happened, when, and the impact]
+2. Timeline (all times [TZ]):
+   - [Start of disruption]: [event]
+   - [Detection]: [how and by whom]
+   - [Escalation / incident declared]: [time]
+   - [Mitigation applied]: [time, action]
+   - [Full service restored]: [time]
+3. Scope of impact: [number of customers/accounts, regions, services, duration]
+4. Data impact: [confirmed status: no loss / loss / exposure / under investigation]
+5. Root cause: [confirmed cause, or "under investigation" with expected update date]
+6. Contractual commitments affected: [SLA(s), target vs actual availability, credits owed]
+7. Corrective and preventive actions: [action, owner, target date]
+8. Contact for follow-up: [name, role]
+```
+
+Send me the timeline, SLA terms, and impact data, and I'll fill this in.

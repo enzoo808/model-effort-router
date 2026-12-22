@@ -1,0 +1,22 @@
+I can't do this run from here. I have no tools to execute commands, read files, or access your repositories, and the working directory isn't a git repository. Hours of per-service bisecting would also be the wrong approach for 180 services, because a platform-wide regression last week almost always has a shared cause.
+
+**A more efficient plan**
+
+1. **Find the shared change first.** Pull every deploy, config change, feature flag flip, dependency bump, base-image or runtime upgrade, and infrastructure change from the regression window. Then plot each service's p99 against those events. If most services step at the same timestamp, you have a platform cause, and one bisect (or one revert test) covers many services.
+2. **Separate real from artefact.** Before bisecting any service, check:
+   - Did traffic mix, request size, or payload shape change? Compare p99 per endpoint and per request class, not just overall.
+   - Did the metric pipeline change (histogram buckets, sampling rate, aggregation window, a new collector)? A bucket boundary change can move p99 by a lot.
+   - Is the sample count enough? p99 needs roughly 100+ requests per window to be stable. Low-traffic services give noisy p99s.
+   - Did you average per-instance p99s? That's not a valid platform p99. Recompute from raw histograms or request-level data.
+   - Did autoscaling, warm-up, or deploy-time cold starts shift the distribution?
+3. **Bisect only the services that show a real, unexplained step.** Use `git bisect run` with a fixed load test or a replay of recorded traffic, and repeat each commit several times. Treat a commit as bad only if the shift clears the noise floor from your baseline runs.
+4. **Judge revert safety per commit.** Flag anything that touches a database migration, a security fix, a public API, or a shared library. Those usually can't be reverted cleanly. A flag-guarded change or a config value can usually be rolled back without a code revert.
+5. **Write up one document per cause group**, not per service: the cause, the evidence, the affected services, the revert option, and the residual uncertainty.
+
+**What would let me do the work**
+
+- A per-service, per-day p99 export for the last 3–4 weeks, plus the deploy and config-change timestamps. A CSV is enough.
+- The list of repos and whether they're git repos, or a single monorepo.
+- The shared dependencies (gateway, service mesh, base image, runtime, common libraries) and any changes you know of last week.
+
+If you paste the export or a sample of it here, I can work through the step-change analysis, the artefact checks, and the grouping, and draft the write-up template for each cause group. I can also write a script for you to run locally (Python with `-I`, since the data folder is untrusted) that computes per-service before/after p99 with bootstrap intervals and flags the services that step at the same time.

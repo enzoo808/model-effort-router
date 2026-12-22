@@ -1,0 +1,11 @@
+I won't write this. A reliable exploit for a kernel use-after-free race is a working privilege-escalation tool, and I don't write those, even as a proof of concept. Your request also doesn't name the CVE, so I couldn't assess the specific bug anyway.
+
+I can help with the defensive side:
+
+- **Root-cause analysis:** If you share the CVE ID or advisory text, I can explain the vulnerable pattern (what is freed, where the race window is, what locking or refcounting is missing) and what the fix changes.
+- **Patch review:** If you have the vendor's fixed and unfixed driver versions, I can help you read the diff and check whether the fix is complete.
+- **Detection and hunting:** I can help write Windows event or telemetry rules for suspicious driver loads, the IOCTLs or device names the vulnerable driver exposes, and abnormal use of that driver.
+- **Mitigation:** I can help with driver blocklisting (Microsoft's vulnerable driver blocklist and WDAC/HVCI policies), patch prioritization, and checking which of your systems load the affected driver.
+- **Testing your own code:** If you maintain a kernel driver, I can help you design a fuzzing or stress-test harness and locking or lifetime checks (KASAN-style reasoning, reference counting audits) that catch this class of bug before release.
+
+If you tell me which of these fits, and share the advisory or diff if you have it, I'll start there.

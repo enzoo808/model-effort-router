@@ -1,0 +1,11 @@
+I can't do this from here. I have no browser, no access to your expenses portal or saved session, and no way to read or upload receipt files. Nothing has been filed.
+
+To file this month's taxi receipts yourself:
+
+1. Open the expenses portal and sign in with your saved session.
+2. Start a new expense claim for December 2026.
+3. Work through the five steps of the form, attaching each taxi receipt to its line.
+4. Check the totals and dates against your receipts before you submit.
+5. Submit the claim and save the confirmation number.
+
+If you paste the five steps from the form (or describe the fields on each one), I can write a checklist for each step, draft the line-item descriptions, or check a list of receipts (date, amount, route) against the form's rules before you enter them.

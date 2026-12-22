@@ -1,0 +1,194 @@
+I can't do this end to end in this session. I have no tools that read or edit files, run the test suite, or open a browser, so I can't see your 14 components, make the changes, or take the screenshots. What I can do is give you a complete implementation to drop in, plus the commands and checks to finish it yourself.
+
+## 1. Theme context
+
+`src/theme/ThemeContext.tsx`:
+
+```tsx
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+
+export type ThemePreference = 'light' | 'dark' | 'system';
+export type ResolvedTheme = 'light' | 'dark';
+
+const STORAGE_KEY = 'theme-preference';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+function readPreference(): ThemePreference {
+  try {
+    const v = localStorage.getItem(STORAGE_KEY);
+    if (v === 'light' || v === 'dark' || v === 'system') return v;
+  } catch { /* storage blocked: fall back to system */ }
+  return 'system';
+}
+
+function systemTheme(): ResolvedTheme {
+  return window.matchMedia?.(DARK_QUERY).matches ? 'dark' : 'light';
+}
+
+interface ThemeContextValue {
+  preference: ThemePreference;   // what the user picked
+  theme: ResolvedTheme;          // what is actually applied
+  setPreference: (p: ThemePreference) => void;
+}
+
+const ThemeContext = createContext<ThemeContextValue | null>(null);
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [preference, setPreferenceState] = useState<ThemePreference>(readPreference);
+  const [system, setSystem] = useState<ResolvedTheme>(systemTheme);
+
+  // Follow OS changes live (only matters while preference is 'system').
+  useEffect(() => {
+    const mql = window.matchMedia?.(DARK_QUERY);
+    if (!mql) return;
+    const onChange = () => setSystem(mql.matches ? 'dark' : 'light');
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
+
+  const theme: ResolvedTheme = preference === 'system' ? system : preference;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  const setPreference = useCallback((p: ThemePreference) => {
+    try { localStorage.setItem(STORAGE_KEY, p); } catch { /* not persisted */ }
+    setPreferenceState(p);
+  }, []);
+
+  return (
+    <ThemeContext.Provider value={{ preference, theme, setPreference }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+}
+
+export function useTheme(): ThemeContextValue {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme must be used inside <ThemeProvider>');
+  return ctx;
+}
+```
+
+Wrap your app root in `<ThemeProvider>` (for example in `main.tsx`, around `<App />`).
+
+## 2. No flash on reload
+
+Add this to `<head>` in `index.html`, before any stylesheet, so the correct theme is set before React renders:
+
+```html
+<script>
+  (function () {
+    try {
+      var p = localStorage.getItem('theme-preference');
+      var dark = p === 'dark' || (p !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) {}
+  })();
+</script>
+```
+
+## 3. CSS variables (one set for all three styling approaches)
+
+`src/styles/tokens.css`, imported once in your entry file:
+
+```css
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-text: #1a1a1a;
+  --color-text-muted: #555555;
+  --color-border: #d0d0d5;
+  --color-accent: #2563eb;
+  --color-accent-text: #ffffff;
+  --color-danger: #b91c1c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #121212;
+  --color-surface: #1e1e22;
+  --color-text: #e8e8ea;
+  --color-text-muted: #a1a1aa;
+  --color-border: #3a3a40;
+  --color-accent: #60a5fa;
+  --color-accent-text: #0b1220;
+  --color-danger: #f87171;
+}
+```
+
+These values are starting points. Check them against the real colours in your components before relying on them.
+
+Converting the three approaches to the same variables:
+
+- **Plain CSS:** replace `color: #1a1a1a;` with `color: var(--color-text);`
+- **CSS modules:** the same replacement inside the `.module.css` files
+- **Inline styles:** `style={{ color: '#1a1a1a' }}` becomes `style={{ color: 'var(--color-text)' }}`. `var()` works in inline styles, so no JavaScript colour logic is needed.
+
+## 4. Settings toggle
+
+```tsx
+import { useTheme, type ThemePreference } from './ThemeContext';
+
+const OPTIONS: ThemePreference[] = ['system', 'light', 'dark'];
+const LABELS: Record<ThemePreference, string> = { system: 'System', light: 'Light', dark: 'Dark' };
+
+export function ThemeToggle() {
+  const { preference, setPreference } = useTheme();
+  return (
+    <fieldset>
+      <legend>Theme</legend>
+      {OPTIONS.map((o) => (
+        <label key={o}>
+          <input
+            type="radio"
+            name="theme"
+            value={o}
+            checked={preference === o}
+            onChange={() => setPreference(o)}
+          />
+          {LABELS[o]}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+```
+
+Render `<ThemeToggle />` on the settings page.
+
+## 5. Test setup
+
+jsdom has no `matchMedia`, so add a mock to your setup file (for example `src/setupTests.ts`):
+
+```ts
+Object.defineProperty(window, 'matchMedia', {
+  writable: true,
+  value: (query: string) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent: () => false,
+  }),
+});
+```
+
+Tests that assert hard-coded colours will fail after the migration. Update them to check the variable or the `data-theme` attribute instead.
+
+## 6. What to run and check
+
+1. Find every remaining hard-coded colour:
+   - `rg -n "#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(" src`
+   - `rg -n "style=\{\{" src` (then check the colours inside)
+2. Run the tests and paste the failures here.
+3. Visual check: open the settings page, take a screenshot with the toggle on Light and on Dark, and check contrast. Body text should reach at least 4.5:1 against its background (WCAG AA), and large text 3:1. Tools like the Chrome DevTools contrast checker or the WebAIM contrast checker can measure this.
+4. Persistence: pick Dark, reload, and confirm it stays Dark. Then choose System and change the OS theme to confirm it follows.
+
+If you paste the 14 component files (or the output of the two `rg` commands) and the test output, I can work through the exact replacements and any failing tests.

@@ -1,0 +1,16 @@
+I can't do this check from here. I have no tools in this session that can start a dev server, drive the Claude Code preview, or capture screenshots, so I haven't run anything and have no results to report.
+
+You can run it yourself in about five minutes:
+
+1. **Start the dev server** and open the login page in Claude Code's preview at 375 px width.
+2. **Valid password:** enter the seed account's email and correct password, submit, and screenshot the result (success state or redirect).
+3. **Wrong password:** reload the form, enter the same email with a wrong password, submit, and screenshot the error state.
+4. **Check each error message against these points:**
+   - Visible without scrolling or zooming, at a font size of about 14 px or more.
+   - Sits next to the field it refers to, or at the top of the form, and isn't hidden behind the keyboard or the submit button.
+   - Text contrast of at least 4.5:1 against its background.
+   - Says what went wrong in plain words ("Incorrect email or password") and doesn't rely on colour alone.
+   - Doesn't reveal whether the email exists.
+   - Doesn't wrap or truncate awkwardly at 375 px.
+
+If you paste the two screenshots here, or the exact error text and its computed font size and colour, I can judge readability against those points. Please don't paste the seed account's real password. A placeholder is enough.

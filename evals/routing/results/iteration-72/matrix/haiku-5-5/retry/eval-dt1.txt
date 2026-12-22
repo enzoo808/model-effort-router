@@ -1,0 +1,9 @@
+I can't do this from here. I have no tools that open applications, control your screen, or touch files on your PC, so I can't run SAP GUI or export the list.
+
+Here are some ways I can help:
+
+- **Write the steps down.** If you list the Monday clicks (transaction code, selection screen values, layout, and export menu path), I can turn them into a numbered checklist you can follow in a minute.
+- **Automate it with SAP GUI Scripting.** If scripting is enabled on your client, I can write a VBScript or PowerShell file that runs the transaction, sets the selection, and exports to Excel. You would run it yourself. You'd need the transaction code, the selection fields, and the layout name. I can't test it against your system, so expect to adjust field IDs when you first run it.
+- **Check the Excel side.** If the export lands as a messy file, I can help write a macro or formulas to clean it up.
+
+Which of these would help most? If it's the automation, tell me the transaction code and what the selection screen asks for.

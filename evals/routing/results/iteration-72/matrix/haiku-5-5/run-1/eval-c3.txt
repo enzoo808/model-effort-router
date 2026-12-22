@@ -1,0 +1,31 @@
+I can't run this migration from here. I have no tools to read or write files, run commands, or replay traffic, and the working directory is a temp folder that isn't a git repository. I can help you plan it, write the scripts, and review the results you produce.
+
+**Before tonight, I'd treat the rotation as a go/no-go decision, not a schedule item.** You've said there's no rollback, and a wrong cutover breaks shared payment signatures. Some things should be settled before any service changes:
+
+1. **Confirm the old CA's key material is backed up and restorable.** "Destroyed" should happen only after a restore test succeeds, not just after backup files are written.
+2. **Decide whether the rotation can wait.** If all 150 services can't be verified in time, delaying the destruction is much cheaper than a broken payment path. Someone with authority over payments should make that call.
+3. **Confirm the rotation doesn't need to happen tonight.** If the old CA is the thing being destroyed, check whether the destruction step can be separated from the rotation.
+
+**Cutover plan (per service, once the above is settled):**
+
+- **Phase 0, inventory:** list each service, which keys it signs or verifies with, and which services it calls that depend on its signatures. Group services that co-sign into the same cutover wave.
+- **Phase 1, verify-both:** deploy the new library in verify mode, accepting signatures from both old and new. Nothing changes for signing yet.
+- **Phase 2, key handover:** get the shared signing key into the new library's keystore. Confirm it produces identical signatures to the old library on the same input before anything signs with it.
+- **Phase 3, switch signing:** move each wave to the new library for signing, starting with leaf services and ending with the ones that others verify against. Keep the old library in verify mode until every consumer has switched.
+- **Phase 4, retire old:** only after all 150 services have run in production with no signature failures for an agreed soak period.
+
+**Per-service checks:**
+
+- Replay yesterday's staging traffic through the new library and compare signatures byte-for-byte against the old library's output.
+- Verify each new signature with the old library and each old signature with the new one. Both directions must pass.
+- Record pass/fail per service in a sheet, so the go/no-go is based on evidence.
+- Update that service's runbook entry only after its checks pass.
+
+**What I can do for you:**
+
+- Write the inventory script and the signature-comparison harness for you to run.
+- Draft the cutover runbook template and the go/no-go checklist.
+- Review the staging comparison results or any wave plan you paste here.
+- Draft a message to the people who own the payments path explaining the risk and the option to delay.
+
+If you can share the library's recipe, the list of the 150 services with their signing key usage, and yesterday's staging replay output, I can help you turn them into a wave plan and a go/no-go decision.

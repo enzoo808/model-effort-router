@@ -1,0 +1,14 @@
+I can't open or search files in this session, so I can't scan the module yet. If you paste the payment-authorisation code (or the relevant sections, such as the authorisation handler, the 3DS result handling and the routing logic), I can review it for flaws that would let a request skip the 3-D Secure check. I'll report findings only and won't change any code.
+
+Here is what I'd check in a review of this kind:
+
+- **Server-side enforcement:** Is the 3DS outcome checked on the server before capture or authorisation, or does the flow trust a client-supplied flag such as `threeDSVerified=true` or `eci=05`?
+- **Result validation:** Are the CAVV/AAV, ECI, transaction status (`Y`/`A`/`N`/`U`/`R`) and the DS transaction ID checked against the authentication record, and is each one bound to this payment's amount, currency and merchant?
+- **Fallback paths:** Does a timeout, a 3DS provider error, or an unavailable ACS fall through to a frictionless or unauthenticated charge? Is the fallback limited to cases the issuer and scheme rules allow?
+- **Exemption and risk logic:** Do low-value, merchant-initiated, recurring or "trusted" flags skip the challenge, and can a caller set them? Are the exemption conditions enforced server-side?
+- **Ordering and state:** Can the authorisation be called before the 3DS step completes, or can an earlier authentication be reused for a different amount, card or session? Is there a race between the 3DS callback and the charge?
+- **Conditional branches:** Look for `if (!required)`-style checks where `required` depends on something the caller controls, such as the country, BIN, currency, the `isMoto` flag or a header.
+- **Error handling:** Do broad `try/catch` blocks or default values (`threeDSRequired = false`) let an exception skip the check?
+- **Logging and replay:** Can a stored successful authentication be replayed on a later request?
+
+If you share the code, I'll go through it against this list and give you file and line references for each issue, with a severity rating and a suggested fix described in prose.

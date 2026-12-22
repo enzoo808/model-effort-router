@@ -1,0 +1,9 @@
+```
+Claude: Haiku 5.5 · effort: low
+Antigravity: Gemini Helium · effort: low
+OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
+OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low
+Evidence: D≤1 bulk labelling: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+```

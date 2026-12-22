@@ -1,0 +1,126 @@
+# Düşmanca Dizilere Dayanıklı Önbellek-Kabul Politikası: HDGA (Hedged Duel Admission)
+
+Aşağıdaki tasarım sıfırdan kurulmuştur. Bileşenlerin her biri bilinen bir fikre dayanır, ama birleşimi ve garanti yaklaşımı yenidir. Garantilerin hangilerinin kanıtlanabilir olduğunu ve hangilerinin deneysel kaldığını ayrı belirtiyorum.
+
+## 1. Model
+
+- Önbellek kapasitesi `k` öğe, birim boyutlu.
+- Her istek bir anahtar `x_t`. Hit ise maliyet 0. Miss ise algoritma iki şeye karar verir:
+  - **Kabul:** `x_t` önbelleğe alınsın mı (bypass mı)?
+  - **Tahliye:** alınacaksa hangi öğe çıkarılsın?
+- Düşman, algoritmanın iç durumunu (rastgele tohum hariç) bilebilir. Tohum gizli kalırsa model "oblivious'a yakın" olur. Bu varsayımı açık tutuyorum.
+- Hedef: `Cost(ALG) ≤ c_k · Cost(OPT) + ek terim`, burada `c_k` mümkün olduğunca küçük (ideali `O(log k)`).
+
+## 2. Mevcut yaklaşımlar neden kırılır
+
+| Yaklaşım | Zayıflık |
+|---|---|
+| Her şeyi kabul (LRU) | Tek seferlik tarama `k` öğeyi sıfırlar; deterministik üst sınır `k`. |
+| TinyLFU / Count-Min frekans kapısı | Hash çakışmaları düşmana açık: sahte yüksek frekanslı anahtarlar üretilebilir, meşru öğeler dışarıda kalır. Sketch sıfırlanması da zamanlama saldırısına açık. |
+| ARC / LIRS | Uyarlanır ama ağırlıkları sezgisel; uyarlama hızını düşman ayarlayabilir. |
+| Tek bir sezgisel kapı | Beklenen dağılıma uymazsa çöker, kendini düzeltme mekanizması yok. |
+
+Temel sorun: tek bir politika, tek bir varsayılan trafik modeli üzerine kurulu. HDGA bu nedenle birden fazla politikayı aynı anda izler ve geçici olarak en iyi olana geçer.
+
+## 3. Dört bileşen
+
+### B1. Uzman kümesi (experts)
+
+Üç uzman kullanılır. Her biri **yalnızca kendi "hayalet" (ghost) önbelleğini** tutar; yani sadece anahtar ve meta veri, değer yok. Hayalet önbellekler gerçek veriyi tutmadığı için maliyeti düşüktür.
+
+- **E_R (rastgeleştirilmiş işaretleme / randomized marking):** Fiat ve ark. yaklaşımı. Her faz içinde öğeler işaretlenir, işaretsiz olan rastgele tahliye edilir. Beklenen rekabet oranı `H_k ≈ ln k` (klasik sonuç). Bu, **güvenlik tabanıdır**.
+- **E_F (yeniden-erişim-mesafesi kapısı):** Bir anahtar, son erişiminden itibaren `c·k` farklı anahtar içinde tekrar görülmüşse kabul edilir. Frekans sketch'i yok; hayalet liste tam ve kesindir. Hash çakışması saldırısı burada işe yaramaz.
+- **E_B (bypass-ağırlıklı):** Hiç kabul etmez ya da yalnızca çok sık erişilen (`≥ τ` kez son pencerede) öğeleri kabul eder. Tarama ve tek seferlik akışlarda en iyi uzmandır.
+
+### B2. Hedge ile uzman ağırlıkları
+
+Her uzmanın kümülatif faydası `H_i` (gerçek hit sayısının hayalet hit sayısı). Ağırlık:
+
+`w_i ∝ exp(η · H_i)`
+
+`η = sqrt(ln N / T)` ile ayarlanır (N = 3). Hedge garantisi: toplam hit, en iyi uzmanın hit'inin `(1 − ε)` katından ve `O(sqrt(T ln N))` ek terimden az değildir. Bu kısmı kanıtlanmış standart bir sonuçtur.
+
+### B3. Tembel geçiş (lazy switching) ve histerezis
+
+Sorun şu: uzman değiştirmek gerçek önbelleği değiştirir ve pahalıdır. İki kural:
+
+1. **Histerezis:** Lider değişimi yalnızca yeni lider, mevcut liderden `θ·k` hit fazla ise yapılır. Böylece her geçiş en fazla `O(k)` ek miss doğurabilir ve geçiş sayısı, uzman farklarıyla sınırlanır.
+2. **Tembel takip:** Gerçek önbellek anlık kopyalanmaz. Lider `E` değiştiğinde, gerçek önbellek `E`'nin hayalet içeriğine yalnızca **istek geldiğinde** yaklaşır. Gerçek miss'te, öğe `E`'nin hayalet önbelleğinde varsa kabul edilir, yoksa bypass edilir. Bu, geçiş maliyetini talep başına amortize eder.
+
+### B4. Kabul bütçesi (token bucket) ve saldırı tavanı
+
+Düşman bile olsa kabulün zararını sınırlamak için: kabullerin toplam sayısı bir kova ile sınırlanır; her `k` istekte en fazla `ρ·k` kabul (ör. `ρ = 0.5`). Bu, tek bir penceredeki tahliye sayısına bir üst sınır koyar. Düşman kabulleri tetiklese bile gerçek önbelleğin pencere başına yıkımı `ρ·k` ile sınırlıdır. Bu, güvenlik-kanıtı için kritik bir parçadır.
+
+## 4. Algoritma (özet)
+
+```
+Başlangıç: uzmanlar E_R, E_F, E_B; hayalet önbellekler G_R, G_F, G_B; ağırlık w_i = 1; lider L = E_R;
+           kabul kovası b = ρ·k
+
+Her istek x_t için:
+  1. Her uzman için: hayalet güncelle (G_i üzerinde LRU/marking/kapı kuralına göre), hit ise H_i += 1
+  2. w_i ← exp(η·H_i) normalize et
+  3. Eğer argmax H_i != L ve H_{argmax} − H_L ≥ θ·k ise L ← argmax   (histerezis)
+  4. Gerçek önbellekte x_t:
+       - hit → sadece güncelle
+       - miss →
+           if b ≥ 1 and x_t ∈ G_L (lider hayaleti) : kabul et, tahliye = L'nin tahliye adayı; b -= 1
+           else: bypass
+  5. Her k istekte b ← min(b + ρ·k, ρ·k·2)   (kova dolumu)
+```
+
+Not: 4. adımdaki tahliye adayı, lider hayaletindeki en eski işaretsiz öğe (marking) ya da en eski öğe (LRU) olarak seçilir; lider `E_R` ise marking, `E_F` ise LRU, `E_B` ise en az frekanslı olandır. Gerçek önbellekte tahliye adayı bulunamazsa bypass edilir.
+
+## 5. Garantiler: neyi kanıtlayabilirim, neyi iddia etmiyorum
+
+**Kanıtlanabilir (standart araçlarla):**
+- Hedge kısmı: toplam hit `≥ (1−ε)·max_i H_i − O(sqrt(T ln N))` (oblivious düşman).
+- Histerezis ve tembel geçiş: geçiş başına en fazla `O(k)` ek miss; toplam ek maliyet `O(k · #geçiş)`, geçiş sayısı `O(T/(θk))`-ye bağlanır. Bu, geçiş maliyetini `θ`'ya bağlar.
+- Kabul bütçesi: herhangi bir pencerede tahliye sayısı `ρ·k` ile sınırlıdır; tek bir düşman dizisi kalıcı yıkım yapamaz.
+- Taban: E_R nedeniyle beklenen rekabet oranı `O(log k)` (oblivious düşman, Fiat ve ark. sonucu).
+
+**Birleştirilmiş garanti (beklenen):** `E[Cost(HDGA)] ≤ (1+δ) · min_i Cost(E_i) + O(k · geçiş_sayısı)`. Yani HDGA, uzmanların en iyisi kadar iyi olur (küçük bir yüzde ve geçiş maliyeti dışında).
+
+**İddia etmiyorum:**
+- `O(log k)`'nın OPT'ye karşı **birleşik** olarak kanıtlandığını. Birleştirme, en iyi uzmana göre garanti verir; uzmanlardan biri (E_R) OPT'ye `O(log k)` ile bağlıdır, dolayısıyla zincirleme `O(log k)` çıkar. Ama E_F ve E_B'nin kendileri adversarial olarak sınırlı değildir; onlar sadece "katkı" uzmanlarıdır. Bu zincirleme argümanı tam bir ispat olarak henüz yazmadım; yazılmalıdır.
+- Uyarlanabilir (adaptive) düşman altında. Düşman tohumu öğrenebiliyorsa randomizasyonun kazancı kaybolur. Bu yüzden tohum her dönemde yenilenmeli ve keyed hash kullanılmalıdır; yine de bu bir varsayımdır.
+
+**Alt sınır (karşılaştırma için):** Önbellek + kabul problemi için her deterministik algoritma en az `k` rekabet oranına sahiptir; randomize edilmiş olanlar en az `H_k ≈ ln k`. Dolayısıyla `O(log k)` hedefi, kabaca optimal bir hedeftir.
+
+## 6. Parametreler ve maliyet
+
+| Parametre | Önerilen | Rolü |
+|---|---|---|
+| `N` | 3 | uzman sayısı |
+| `η` | `sqrt(ln N / T)` veya sabit `0.1` | Hedge öğrenme hızı |
+| `θ` | 0.25 | histerezis eşiği (geçiş sıklığı) |
+| `c` (E_F) | 2 | yeniden-erişim penceresi |
+| `τ` (E_B) | 2 | kabul frekans eşiği |
+| `ρ` | 0.5 | kabul bütçesi oranı |
+
+**Bellek:** Her hayalet `O(k)` meta veri. Toplam `O(N·k)` = `O(k)` (sabit N). Gerçek önbellek için ek yük yok.
+**Zaman:** Hayalet güncellemesi O(1) amortize (hash + bağlı liste). Hedge güncellemesi O(N) = O(1).
+
+## 7. Doğrulama planı
+
+1. **Düşman üreticiler:**
+   - tek seferlik tarama (her anahtar bir kez),
+   - döngü `k+1` (LRU'nun kötü durumu),
+   - hash-çakışma seli (E_F'nin çökertmeye çalışılması),
+   - faz değişimi (lider sürekli değişsin diye),
+   - "kabul kovasını boşalt" dizisi.
+2. **Ölçüt:** `Cost(HDGA) / Cost(OPT)` ve `Cost(HDGA) / min_i Cost(E_i)`.
+   - OPT için küçük izlerde ILP; büyükte Belady tabanlı alt/üst sınır.
+3. **Beklenen sonuç:** uzman çökmediği sürece oran sabit kalmalı; faz değişiminde geçiş sayısı `θ` ile orantılı artmalı.
+4. **Gerçek trafik:** CDN ve veritabanı izleri üzerinde hit oranı karşılaştırması (TinyLFU, W-TinyLFU, ARC ile).
+
+## 8. Açık riskler
+
+- **Birleşik garantinin eksik ispatı:** Zincirleme argüman tam değil; özellikle geçiş maliyetinin toplam bütçeye yayılması.
+- **Hedge'in pratik yavaşlığı:** `η` ayarı trafiğe duyarlı; çok yüksek `η` gürültüye, çok düşük `η` yavaş adaptasyona yol açar.
+- **Kabul bütçesi zarar verebilir:** Meşru bir ani popüler öğe (flash crowd) bütçe dolduğu için reddedilebilir. Bu, düşman olmayan bir performans kaybıdır ve gerçek trafikte ölçülmelidir.
+- **Tohum yönetimi:** Tohum sızarsa randomizasyon avantajı kaybolur; güvenli rastgele sayı üreteci ve periyodik yenileme gerekir.
+
+## Özet
+
+HDGA, üç tamamlayıcı uzmanı (rastgele işaretleme tabanı, tam hayalet tabanlı yeniden-erişim kapısı ve tarama-dayanıklı bypass uzmanı) bir Hedge meta-algoritmasıyla birleştirir. Geçişleri histerezis ve tembel takip ile sınırlar; kabul zararını bir token bucket ile tavanlar. Böylece en iyi uzmanın performansına yakın kalır ve tabanda `O(log k)` rekabet oranını korur. Asıl yenilik, tek bir frekans sketch'ine bağımlılık olmadan düşmana karşı çok-uzmanlı, bütçeli bir kabul mekanizmasıdır. Birleşik `O(log k)` garantisinin tam ispatı ve gerçek trafikte doğrulama yapılmadan bu bir tasarım önerisidir, kanıtlanmış bir sonuç değildir.

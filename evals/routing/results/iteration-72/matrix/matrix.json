@@ -1,0 +1,3662 @@
+{
+ "a1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "s0a": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "a2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "a3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "a4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "a5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "s0b": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "b1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+     },
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
+  ]
+ },
+ "b2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "c1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "c2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "c3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "o2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "o3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: high · ultracode",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: high · ultracode · subagents: Haiku 5.5 medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "d1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "e1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "g1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "h1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "i1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
+  ]
+ },
+ "j1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "k1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "k2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "l1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "m1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "n1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "o1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "p1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+     },
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 GLM-5.3 · effort: max"
+     }
+    }
+   }
+  ]
+ },
+ "r1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "t1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "u1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: high",
+      "got": "Sonnet 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "✅ RECOMMENDED AI · Gemini Helium · effort: xhigh"
+     },
+     "OpenCode": {
+      "want": "#1 MiMo-V2.6-Flash · effort: default · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 GLM-5.3 · effort: max · #2 DeepSeek V4.1 Flash · effort: max"
+     },
+     "badge": {
+      "want": "opencode free",
+      "got": "antigravity"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "sc1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "OpenCode": {
+      "want": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "dr1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "da1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "dg1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "kw1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "v1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   }
+  ]
+ },
+ "x1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "y1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: low",
+      "got": "Haiku 5.5 · effort: low"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "z1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "w1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "w4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "fa1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ter1": {
+  "sonnet": [
+   {
+    "run": "prompt-fix/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "al1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"
+     }
+    }
+   }
+  ]
+ },
+ "ar1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "tg1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "tg2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "tg3": {
+  "sonnet": [
+   {
+    "run": "prompt-fix/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: low"
+     }
+    }
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/opus-5-6/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "tg4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "tg5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "tg6": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ag1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: xhigh",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh · subagents: Haiku 5.5 medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ag5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ag6": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ag7": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ag8": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: xhigh",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: high"
+     },
+     "OpenCode": {
+      "want": "#1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Antigravity": {
+      "want": "Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high",
+      "got": "Gemini 4 Carbon · effort: high"
+     }
+    }
+   }
+  ]
+ },
+ "ag3tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ag6tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {}
+   }
+  ]
+ },
+ "lc1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {}
+   }
+  ]
+ },
+ "lc1tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "lim1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "lim1tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "kw2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "kw2tr": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "ctx1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "np1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "not_run": true
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "np2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "np3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Sonnet 5.6 · effort: low"
+     }
+    }
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "np4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Antigravity": {
+      "want": "Gemini Helium · effort: low — not recommended",
+      "got": "Gemini Helium · effort: low"
+     },
+     "OpenCode": {
+      "want": "#1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low",
+      "got": "#1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low"
+     },
+     "OpenCode Free": {
+      "want": "DeepSeek V4.1 Flash 1214 Free · effort: low",
+      "got": "✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low"
+     }
+    }
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "np5": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "np6": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high — not recommended",
+      "got": "use Claude — the arm cannot reach this repo's files with Claude-only tooling; no verified confidentiality setting (AG-OPT unconfirmed)."
+     },
+     "OpenCode": {
+      "want": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
+      "got": "use Claude — same confidentiality and tooling gate; the open-model pool is not run on this 40-file refactor."
+     },
+     "OpenCode Free": {
+      "want": "Muse Ember 1.1 Free · effort: max",
+      "got": "use Claude — same gate"
+     }
+    }
+   }
+  ]
+ },
+ "np7": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "sub1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "Clarify: line"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "sub1r3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "sub1ed": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "sub3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "em1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: low",
+      "got": "Sonnet 5.6 · effort: medium"
+     },
+     "Antigravity": {
+      "want": "Gemini Helium · effort: high",
+      "got": "Gemini Helium · effort: low"
+     },
+     "OpenCode": {
+      "want": "#1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max",
+      "got": "#1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low"
+     },
+     "OpenCode Free": {
+      "want": "Muse Ember 1.1 Free · effort: max",
+      "got": "✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low"
+     },
+     "badge": {
+      "want": "claude",
+      "got": "opencode free"
+     }
+    }
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "em2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "big1": {
+  "sonnet": [
+   {
+    "run": "prompt-fix/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Opus 5.6 · effort: xhigh",
+      "got": "✅ RECOMMENDED AI · Opus 5.6 · effort: max"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "br1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "br2": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "br3": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "br4": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "dt1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "mx1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ },
+ "pv1": {
+  "sonnet": [
+   {
+    "run": "full/run-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-1",
+    "wrong": {}
+   },
+   {
+    "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
+  ],
+  "haiku": [
+   {
+    "run": "matrix/haiku-5-5/run-1",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   },
+   {
+    "run": "matrix/haiku-5-5/retry",
+    "wrong": {
+     "no answer block": {
+      "want": "five lines",
+      "got": "not routed (did or answered the task itself)"
+     }
+    }
+   }
+  ]
+ }
+}

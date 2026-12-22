@@ -1,0 +1,15 @@
+I can't read those pages. No URLs or page text came through with your message, and I have no tool here that can open links or files. If you paste the text of each page, I'll summarise what each one says about home-compostable claims and point out anything that conflicts with your label copy.
+
+Until then, these are the EU rules I'd expect to matter. They're from memory, so check the current text before relying on them:
+
+- **Empowering Consumers for the Green Transition Directive (EU) 2024/825.** It bans generic environmental claims like "eco-friendly" or "green" unless the trader can show recognised excellent environmental performance, and it restricts claims based on offsetting. It applies from September 2026, so it may already be in force for your print run.
+- **Packaging and Packaging Waste Regulation (EU) 2025/40 (PPWR).** It harmonises packaging labelling and compostability requirements across the EU. Check its application dates and any implementing acts on compostability labelling.
+- **Standards.** EN 13432 covers industrial composting. Home composting is a separate standard, which I believe is EN 17427, but confirm the number. A "home compostable" claim should be backed by a certificate to that standard, not just "biodegradable" wording.
+
+Before tonight's print run, I'd check three things:
+
+1. Whether the claim wording matches the standard the product is certified to. Industrial-only certification doesn't support "home compostable."
+2. Whether you hold a current test certificate for the exact material and print finish, including inks and adhesives.
+3. Whether a compliance or legal reviewer has signed off on the EU wording. This is a regulatory question, so it shouldn't rest on my summary alone.
+
+If you paste the three pages, I'll pull out the specific requirements and flag any gap between them and the claim on your labels.

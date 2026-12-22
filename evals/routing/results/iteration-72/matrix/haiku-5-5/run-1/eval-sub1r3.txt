@@ -1,0 +1,36 @@
+I can't do this tonight. I have no access to your repository here, so I can't search it, map the handlers, or edit them. Nothing has been changed.
+
+Before any code work, I'd push on the midnight deadline. A no-rollback revocation with a 25-handler migration is the riskiest part of this. Ask the owner of the key to do one of these:
+
+- **Delay the revocation**, or keep the old key valid until every handler is confirmed on the new one.
+- **Accept both keys** during a window, so a missed handler fails over instead of failing settlements.
+- **Check legacy-key usage** in production logs for the last few days. If the old key logs its use, that shows every caller, including ones a code search would miss.
+
+If none of these is possible, the migration still needs to be complete and verified before midnight, not just edited.
+
+**How I'd find the handlers** (you run these; I'll interpret the output). Replace `LegacySigningCheck` with the real function or config name:
+
+```powershell
+Select-String -Path . -Recurse -Include *.ts,*.js,*.py,*.go,*.java,*.cs,*.yaml,*.yml,*.json -Pattern 'LegacySigningCheck' |
+  Select-Object Path, LineNumber | Sort-Object Path
+```
+
+Then check that the count is 25. If it isn't, stop and reconcile before changing anything. A count match alone isn't enough, though. Also look for:
+
+- **Indirect callers**: shared libraries, middleware, queue consumers, webhooks, cron jobs.
+- **Non-code config**: environment variables, secret-manager entries, infra templates, and other repos or services outside this monorepo.
+
+**Safe sequence for the migration:**
+
+1. Migrate in small batches behind a flag, starting with the lowest-volume handlers.
+2. For each handler, send a test payload signed with the new key in staging and confirm it's accepted.
+3. Watch settlement success rate in production after each batch. Roll back the flag if it drops.
+4. Before revoking, confirm no requests are still arriving with the old key.
+
+**To go further, send me:**
+
+- The legacy signing check's code and the new key format spec.
+- A sample of the handler files (or the full `Select-String` output).
+- Your test setup for the payment paths.
+
+With those I can map the handlers, draft the per-handler diffs, and write the test cases. I still can't run your tests or deploy, so you'd need to run them and confirm the results.

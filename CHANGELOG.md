@@ -4,6 +4,20 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-73 (22 Dec 2026): cold-run matrix fixes
+
+Findings of the 86-case matrix on Sonnet 5.6, Opus 5.6 and Haiku 5.5 (`evals/routing/results/iteration-72/matrix/`). No badge cell, OpenCode pair or Antigravity cell changed.
+
+- **Rule IN1 (new, top of `SKILL.md`):** the incoming message, or the text after `ARGUMENTS:`, is the prompt to route; never do the task.
+- **H1 / Step 2 (`tg3`):** the two no longer contradict each other. Filling one file from a template and content the user supplies is `instruction-following`, dominant only at `D ≤ 1`, so Claude runs Haiku 5.5 `medium`. The `tg3` golden moves from Sonnet 5.6 `medium`; nothing else in it changes.
+- **Step 0 check 4 (`b2`):** a choice the user openly hands over is part of the task and does not block. An unclear target or rule still does.
+- **SUB1 (`o3`, `ag1`):** the `subagents:` suffix needs a read-only stage the prompt itself asks for; reading that a build or migration implies is not one. The five goldens that carry it (`sub1`, `lc1`, `lc1tr`, `ctx1`, `np5`) keep it.
+- **Prompts (`em1`, `np3`, `l1`):** depth stated in the prompt; goldens unchanged.
+- **Size:** About 1,880 bytes of figures and rationale moved to `reference.md` §32. `SKILL.md` is 78,187 bytes.
+- **Cold run:** `evals/routing/results/iteration-73/README.md`.
+
+---
+
 ## iteration-72 (22 Dec 2026): browser work can be recommended on Antigravity (Rule BR1)
 
 Owner decision. Computer-use is split into browser work and desktop work; the OpenCode rules are unchanged.

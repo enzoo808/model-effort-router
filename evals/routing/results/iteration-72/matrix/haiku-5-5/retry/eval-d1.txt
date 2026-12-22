@@ -1,0 +1,21 @@
+I can't find it from here. I don't have access to your repository, logs, or any way to run code in this session, so I'd be guessing. If you paste the relevant code, I can go through it line by line.
+
+Useful things to include:
+
+- **The code path**: the function or handler where the failure shows up, plus the code it calls that touches shared state.
+- **The symptom**: the exact error, a wrong value, a duplicate, a missing record, or a timeout, and whether it's an intermittent failure or a data inconsistency.
+- **Logs or traces** around a failing request, with timestamps and request or thread IDs if you have them.
+- **Concurrency context**: how many instances or workers run, whether there's a queue or cron job, and what the load looks like when it fails.
+- **Stack**: language, framework, database and isolation level, and any cache or external service in the path.
+
+In the meantime, these patterns cause most intermittent prod races, so they're worth checking first:
+
+1. **Check-then-act**: `if not exists → insert`, or `if balance >= x → debit`, without a unique constraint or a conditional update.
+2. **Read-modify-write**: `count = read(); write(count + 1)` without an atomic increment, a row lock, or optimistic versioning.
+3. **Shared mutable state** in a module-level variable, singleton, or cache that's written by concurrent requests.
+4. **Lazy initialization** that runs twice under concurrency, such as a connection, client, or config that's created on first use without a lock.
+5. **Async code that forgets to await** something, or that reads a value before a background task has finished writing it.
+6. **Retries without idempotency**, so a timed-out request that actually succeeded gets applied twice.
+7. **Multiple instances** that each hold an in-process lock, so the lock does nothing across the fleet.
+
+Flakiness in prod is often a sign of #1, #2, or #6, because those only break when two requests land within the same few milliseconds.

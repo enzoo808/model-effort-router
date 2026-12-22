@@ -3176,3 +3176,24 @@ Owner decision (22 Dec 2026): the Antigravity line may be recommended for browse
 - Anthropic's Sonnet 5.5 start points were `medium` for well-specified agentic coding, `high` for harder or longer work (5.6 start points n/p).
 - — TB 4.1 23 vs 57, AutomationBench 34 vs 79, GDPval 1427 vs 1709, Omniscience 5 vs 59
 - Haiku 4.5: still Active; the "not sooner than 15 Oct 2026" floor has passed, no retirement announced.
+
+## 32. Iteration-73 — figures and rationale moved out of SKILL.md (22 December 2026)
+
+No rule changed meaning; each entry is the text SKILL.md carried in iteration-72.
+
+- **A1 rationale note (was after Rule A1):** Opus 5.6 leads Fable 5.2 at the written rungs on II, TB 4.1, FrontierCode-AA 2.0, AutomationBench-AA, TB-Science and Omniscience index/hallucination and on USD/task; Fable `max` is ahead on HLE-Diamond, CritPt, GDPval-AA and AA-Briefcase rows (`opencode-benchmarks.md` §42) — hence Opus `max` first, Fable `max` only for deep-reasoning/science.
+- **H1 exclusion note:** Exclusions = where Haiku (High) trails Sonnet 5.6 (High) widely (figures: `reference.md` §31). Summaries, labels and rewrites stay on Haiku.
+- **E1:** Never emit `Sonnet 5.6 · max` (59.1, USD 7.89/task); escalate to `Opus 5.6 · xhigh` (62.0, USD 3.48) — Opus leads index and reasoning, cheaper; Sonnet `max` ahead only on Briefcase, GDPval and hallucination.
+- **E3:** `max` over `xhigh` on Opus 5.6 buys +2.8 Index (inside the 1.05 band) but >1.05 on TB 4.1, AutomationBench, TB-Science and hallucination at ×3.3 cost → `max` only under M1 (and A1).
+- **E8:** `Haiku 5.5 · xhigh`/`max` is never emitted (Max: II 34, 212k reasoning tokens vs Sonnet 5.6 High 54, 28k): stops at `medium` (H1).
+- **E12:** Fable 5.2 writes `high`, never `xhigh` (58.05/USD 11.00 vs 58.99/USD 18.26, +0.94, no interval, +66% cost — inside the band; A1 `max` excepted). Opus 5.6 differs (high 61.2 vs xhigh 62.0) and keeps `xhigh`.
+- **AG2 depth-class figures:** AA Index v5.1, 22 Dec 2026: Helium `high` 49.8 ~ Sonnet 5.6 `high` 54.2; Carbon `high` 55.1 and Neon `xhigh` 59.1 ~ Opus 5.6 `xhigh` 62.0.
+- **`latency-volume` anchor figures:** DeepSeek V4.1 Flash 1214: 0.81 s TTFT, 27.39 s first answer token.
+- **GM1 weight figures:** A request draws about 23× a MiMo-V2.6-Pro one and the whole allowance spent on Argon buys about 12 real agent tasks (~8.3% share).
+- **AA anchors note:** Comparable/replaced lists live in `opencode-benchmarks.md` §14.5 (Arena Agent is relative to day's average; SciCode is under review, backs no clean cell).
+- **Step 7 rule 6 figure:** GitHub MCP 27 tools ≈ 18k tokens.
+- **Step 7 rule 4 source:** Anthropic recommends low/medium "liberally as your primary control for token cost".
+- **E11:** every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026.
+- **Step 5 interval note:** DeepSWE v1.1 ±6–9 (benchlm mirror, low confidence).
+- **Step 5, official Terminal-Bench 4.1 board:** per-vendor agent harnesses, Claude only at `max`.
+- **Effort levels, note 3:** Effort is a behavioural signal, not a token budget; Sonnet 5.6's rungs are recalibrated.

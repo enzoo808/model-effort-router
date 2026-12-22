@@ -1,0 +1,15 @@
+I can't see any filings yet. Nothing came through with your message, and I can't open files from the working directory, so I can't read the 400 pages myself.
+
+To get the memo, you could:
+
+- **Paste the text** of each company's filings, one company at a time. If it's too long for one message, send it in parts and label each part.
+- **Give me excerpts** if you only need certain sections, such as risk factors, MD&A, segment results or going-concern language.
+- **Tell me the filing types and periods**, for example 10-K FY2025 for each company, so I can check that the three sets are comparable.
+
+Once I have the text, I'll work through it in this order:
+
+1. **Extract per company:** revenue and margin trends, segment performance, capital allocation, leverage and liquidity, key risks, litigation, and changes in accounting policy or auditor language.
+2. **Align the metrics** so the three companies are compared on the same definitions, periods and currencies. I'll flag where a figure isn't directly comparable.
+3. **Write the memo:** an executive summary with the three or four main differences, a side-by-side comparison table, company-specific findings, the risks that appear across more than one company, and open questions the filings don't answer.
+
+I'll quote the source page or section for each key figure so you can check it. If anything is unclear or missing from the filings, I'll say so rather than fill the gap.

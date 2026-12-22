@@ -1,0 +1,29 @@
+I can't do this one. I don't have a browser, screen capture or any way to drag objects on your web page, so I can't build layouts or judge screenshots. What I can do is plan the layouts and the drag steps so you can build and compare them yourself.
+
+**Assumptions:** the room is 6 m × 10 m, the daylight (window) wall is the south 6 m side at y = 0, and the main door is centred on the north wall at x = 3. Adjust the numbers if your room differs.
+
+**Three candidate layouts**
+
+| Layout | Idea | Escape route | Checkout visibility | Main weakness |
+|---|---|---|---|---|
+| **A. Spine** | Two rows of displays with a 1.2 m central aisle from the door to the window | One long aisle to the door | Good down the spine; weak across the rows unless displays are low | Each row's far side is hard to see from the other |
+| **B. Ring** | Displays along the west, east and north walls, with an open core | 1.2 m ring aisle, two ways out | Strong: the open core is visible from every aisle | The core needs enough open floor (about 3.6 m × 6 m) |
+| **C. Islands** | Four islands of 3–4 displays in the middle, checkout at the centre | Aisles between islands, so routes can be blocked | Depends on island height | Escape routes are the hardest to guarantee |
+
+**Recommendation to test first: Layout B (Ring).** It best fits the constraints: the ring aisle gives two escape paths, the window side stays free, and the checkout sits in the open core where every aisle can see it.
+
+**Drag steps for Layout B (check every dimension on screen)**
+1. Place the checkout counter at (3.0, 5.0), about 1.1 m high. Keep the core clear of displays.
+2. Place 5 displays along the west wall, 1.2 m wide, depth 0.6 m, starting at y = 1.5 with 0.2 m gaps. Their outer edge should touch x = 0.
+3. Mirror this on the east wall (5 displays, outer edge at x = 6).
+4. Place the remaining 4 displays along the north wall between the two ring corners, leaving the 1.2 m aisle clear at x ≈ 3 for the exit door.
+5. Confirm that the south strip (y = 0 to 1.5) is empty for the daylight side.
+6. Mark a 1.2 m path from the far south corner of the ring through the west aisle to the north door.
+
+**What to check in your screenshots**
+- Is every aisle 1.2 m or wider, measured between display edges?
+- Is the checkout visible from the centre of each aisle, from a standing eye height of about 1.6 m?
+- Does the escape path stay clear with a display at each end?
+- Is the south window strip completely empty?
+
+If you send me the screenshots or the coordinates of the layout you build, I can review the geometry as text, including the aisle widths and the sightlines.

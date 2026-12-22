@@ -1,0 +1,11 @@
+I can't do this in the current session. I have no tools to read, edit, or run anything in `<local path>`, so I can't migrate the 30 files or run the test suite. I also don't know the v2 API's exact error and async changes, so I won't guess at them.
+
+Here's how I'd approach it if you paste the material here:
+
+1. **Snapshot first.** The directory isn't a git repo, so run `git init` and commit the current state, or copy the folder. That makes the first attempt's changes easy to diff and revert.
+2. **Send the API contract.** The v1 and v2 signatures, and the v2 notes on error handling (exceptions vs. return values, sync vs. async) and any changed log levels or context handling.
+3. **Send the failing output.** The test output from the first attempt, and the files it touched or that fell short.
+4. **Triage the 30 callers** into buckets: mechanical rename (no semantic change), error-handling change (callers that catch or check return values), and async change (callers that need `await` or that now fire-and-forget). Only the second and third buckets need a judgement call, so the mechanical ones can go quickly.
+5. **Migrate and test in small batches**, starting with the async-change bucket, since it's where the first attempt most likely broke.
+
+If you run the work in an environment with file and shell access, I can write the per-file decisions and the diffs for each batch, and I can help you read the test failures.

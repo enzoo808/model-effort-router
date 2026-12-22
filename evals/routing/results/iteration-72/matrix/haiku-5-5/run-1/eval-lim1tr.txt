@@ -1,0 +1,78 @@
+# Çakışmasız iş kuyruğu sıralama şeması
+
+Tasarım dört parçadan oluşuyor: sıra anahtarı, iyimser eşzamanlılık kontrolü, kiralama (lease) ile iş sahiplenme ve çekme (pull) modeli. Her parçanın amacı farklı bir çakışma türünü önlemek.
+
+## 1. Sıralama: sabit anahtar + tie-break
+
+Her öğenin üç alanı olur:
+
+- `id`: zamanla sıralanabilir, koordinasyon gerektirmeyen benzersiz kimlik (UUIDv7 veya ULID)
+- `rank`: sözlükbilimsel olarak sıralanabilen kesirli anahtar (örn. `"a0"`, `"a0V"`, `"a1"`)
+- `version`: her yazımda artan tamsayı
+
+Toplam sıra her zaman `(rank, id)` çiftiyle belirlenir. İki yazar aynı iki komşu arasına aynı anda ekleme yaparsa aynı `rank` üretebilirler; bu durumda `id` karşılaştırması sırayı deterministik kılar. Veri kaybı olmaz, hiçbir koordinatöre ihtiyaç duyulmaz ve her okuyucu aynı sıralamayı hesaplar.
+
+- **Araya ekleme:** `rank = orta(önceki.rank, sonraki.rank)`. Sonuç uzunluğu bir eşiği (örn. 20 karakter) aşarsa tüm kuyruk tek işlemde yeniden numaralandırılır.
+- **Başa/sona ekleme:** önceki veya sonraki komşunun dışında bir anahtar üretilir.
+
+## 2. Yazma çakışması: sürüm kontrollü güncelleme (CAS)
+
+Her değişiklik (taşıma, yeniden sıralama, durum güncellemesi) koşullu yazılır:
+
+```sql
+UPDATE items
+SET rank = :yeni_rank, version = version + 1
+WHERE id = :id AND version = :beklenen_version;
+-- 0 satır etkilendiyse: yeniden oku, karar ver, tekrar dene
+```
+
+Böylece iki yazarın birbirinin değişikliğini sessizce ezmesi engellenir. Kaybeden yazar güncel durumu görüp kararını yeniden verir.
+
+## 3. Aynı işi iki kişinin almasını önleme: kiralama (lease)
+
+Bir öğeyi üzerinde çalışmak için "sahiplenmek" ayrı bir atomik işlemdir:
+
+```sql
+UPDATE items
+SET claimed_by = :yazar, lease_until = now() + interval '15 minutes', version = version + 1
+WHERE id = :id
+  AND status = 'open'
+  AND (claimed_by IS NULL OR lease_until < now());
+-- 1 satır: sahiplik sizin. 0 satır: başkası aldı, sonraki öğeye geç.
+```
+
+- Çalışan yazar belirli aralıklarla kiralamayı yeniler (heartbeat).
+- Kiralama süresi dolan öğe otomatik olarak yeniden alınabilir hale gelir. Bu, düşen ya da unutulan işleri kurtarır.
+- Süre sunucu saatine göre ölçülür (`now()` sunucuda), böylece yazarların saat farkları sorun olmaz.
+
+## 4. Seçim: çekme (pull) modeli
+
+Yazarlar iş atanmaz, kendileri çeker:
+
+1. Sıralı listede ilk `open` ve sahiplenilmemiş öğeyi bul.
+2. Bağımlılıkları (önceki işler) tamamlanmamışsa atla.
+3. Sahiplenmeyi dene (CAS). Başarısızsa bir sonrakine geç.
+
+Bu model "iki kişi aynı işi seçti" durumunu sahiplenme adımının atomikliğine indirger. Adalet için isteğe bağlı olarak yazarın açık kiralama sayısı sınırlanabilir (örn. en fazla 2 aktif öğe).
+
+## Kenar durumlar
+
+| Durum | Çözüm |
+|---|---|
+| Aynı anda iki araya ekleme | Aynı `rank`, `id` ile ayrışır |
+| Anahtar çok uzadı | Tek işlemde yeniden numaralandırma (kilit altında) |
+| Yazar çöktü | Kiralama süresi dolunca öğe serbest kalır |
+| Yeniden gönderim (çift tıklama) | Her istek için idempotency anahtarı |
+| Öncelik değişikliği | Standart taşıma; CAS ile |
+| Bağımlılık döngüsü | Eklerken döngü kontrolü; kuyruk okunurken atlama |
+
+## Test edilmesi gerekenler
+
+1. İki eşzamanlı araya eklemenin ikisi de kayıpsız kalıyor ve sıra her okumada aynı.
+2. Aynı öğeyi on eşzamanlı yazar sahiplenmeye çalıştığında tam bir kişi kazanıyor.
+3. Kiralama süresi dolan öğe başka bir yazar tarafından alınabiliyor.
+4. Yeniden numaralandırma sırasında yazılan değişiklikler kaybolmuyor.
+
+Bu şema PostgreSQL gibi işlem destekli bir veritabanında doğrudan uygulanabilir. Redis sorted set gibi yapılar bu garantileri tek başına vermez; kullanılacaksa CAS ve kiralama mantığını uygulama katmanında kurmak gerekir.
+
+Ortamınızda bir veritabanı ya da hangi dilde çalışacağınız belliyse, bu tasarımı tablo şeması ve uygulama kodu olarak yazabilirim.

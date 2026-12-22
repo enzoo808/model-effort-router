@@ -1,0 +1,9 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
+Antigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 GLM-5.3 · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: After the OpenCode shortfall (A1-OC) the badge moves to Claude, which leads on TB 4.1 and FrontierCode-AA 2.0 on agreeing anchors; this is a 30-file agentic-code migration at D=3.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+```

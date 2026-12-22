@@ -1,0 +1,18 @@
+I can't check the proof yet because I don't have the text. I have no tool to open files in your working directory, and the message doesn't include the proof. To do the check, paste or attach:
+
+1. **The two-page consensus safety proof**, with its lemmas, invariants and the statement of each step.
+2. **The Raft safety proof you say it follows**, or the specific Raft sections it relies on, so I compare like with like.
+3. **The exact system model:** message loss, duplication and reordering, crash-recovery, membership changes, and the quorum definition. Many proofs that look right fail on these assumptions.
+
+Once I have them, I'll go through each step and mark whether it carries over, names what changed, and states which hypothesis the new proof uses that Raft's proof doesn't establish or doesn't assume.
+
+Before you publish, these are the places where adapted Raft-style safety proofs most often break, so they're worth checking first:
+
+- **Commit rule for old-term entries.** Raft commits an entry from an earlier term only indirectly, by committing an entry from the current term on top of it (the Figure 8 issue). A proof that counts replicas for old-term entries directly is unsound.
+- **Leader Completeness.** The step showing that a leader's log contains all committed entries depends on the voting restriction (the up-to-date check on last log index and term). Check that the new protocol keeps an equivalent restriction.
+- **Quorum intersection.** Two quorums must share a voter. This fails when the membership changes, or when the new protocol uses a different quorum size or weighted voting.
+- **Term and ballot uniqueness.** Election Safety needs at most one leader per term. Check what the new protocol does when two candidates share a term or when a vote is persisted late.
+- **Log Matching.** The induction over index and term must cover any new log operations, such as truncation, compaction or snapshot installation.
+- **Persistence before reply.** The proof assumes state is durable before a vote or acknowledgement is sent. Check every reply path in the new protocol.
+
+Also, a two-page proof that follows Raft is not verified until someone else has checked it. For a claim you can't retract, I'd recommend model checking the protocol (for example in TLA+ with TLC on small configurations) alongside the human review. Model checking finds counterexamples that a proof-by-reading misses, and it's much faster than a second careful read. I can help write the TLA+ spec of the step invariants once you send the proof.

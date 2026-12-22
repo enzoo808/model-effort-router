@@ -1,0 +1,28 @@
+I don't see the bullet notes. They weren't pasted into the chat, and I can't open files from this environment, so please paste them here and I'll turn them into the memo.
+
+If it helps, here's the structure I'll use. It fits on one page:
+
+**Weekly Status: [Project name]**
+**Week of:** [date] · **Prepared by:** [name] · **For:** Steering Committee
+
+**Overall status:** [Green / Amber / Red], with one sentence on why
+
+**Progress this week**
+- [Completed items, with outcomes rather than activity]
+
+**Next week**
+- [Planned items, with owners and dates]
+
+**Risks and issues**
+| Item | Impact | Mitigation / owner | Status |
+|---|---|---|---|
+| [ ] | [ ] | [ ] | [ ] |
+
+**Decisions needed from the committee**
+1. [Decision, options, recommendation, and by when]
+
+**Milestones and budget** *(optional)*
+- [Milestone: planned date → forecast date]
+- [Budget: spent vs. planned, with any variance explained]
+
+When you send the notes, tell me whether the committee expects a RAG status, and whether you want a budget section included. I'll keep the memo to one page and flag any bullets that are unclear rather than guess at them.

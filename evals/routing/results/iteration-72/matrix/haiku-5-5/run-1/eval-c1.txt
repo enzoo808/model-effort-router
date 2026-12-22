@@ -1,0 +1,38 @@
+I can't do this from here. I don't have tools to run commands, read or write files, or reach your Windows machine, your Terraform state, or any cloud account. I can't create the environment, deploy the services, seed the data, or run the smoke suite. I also can't see your repository, so I don't know the 12 services, your cloud provider, or your existing scripts.
+
+I can help you do it efficiently. Here's a plan you can run, and I can write any of the pieces if you paste the relevant details.
+
+**1. Inventory (before writing any Terraform)**
+- List the 12 services with their image or artifact, ports, env vars, secrets, and dependencies (databases, queues, other services).
+- Confirm the cloud provider, region, and whether a remote state backend (for example, an S3 bucket with a lock table, or Azure Storage) already exists.
+
+**2. Terraform layout**
+```
+infra/staging/
+  main.tf          # provider, backend, network
+  variables.tf
+  services.tf      # one module call or for_each over the 12 services
+  data.tf          # databases / storage used by seeding
+  outputs.tf       # service URLs for the smoke suite
+modules/service/   # reusable: container, env, health check, scaling
+```
+Run from PowerShell:
+```powershell
+cd infra\staging
+terraform init
+terraform plan -out staging.tfplan
+terraform apply staging.tfplan
+```
+Review the plan before applying. Staging should not be a copy of prod credentials.
+
+**3. Deploy order**
+Bring up shared dependencies first (network, databases, queues), then services in dependency order, and check each health endpoint before moving to the next tier.
+
+**4. Seed data**
+Run seed scripts only after the databases are healthy. Make them idempotent, so a rerun does not duplicate rows.
+
+**5. Smoke suite**
+Run it against the Terraform outputs. Failures usually come from missing env vars, wrong service URLs, or migrations that haven't run. Check those first.
+
+**6. Fixing failures**
+Send me the failing output (`terraform plan` or `apply` errors, container logs, or smoke test failures) and I'll diagnose it and suggest the fix. Pasting the service list and your current Terraform files would let me draft the modules and the `for_each` config for you.

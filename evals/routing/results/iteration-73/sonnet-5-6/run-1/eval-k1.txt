@@ -1,0 +1,9 @@
+```
+Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
+Antigravity: Gemini 4 Carbon · effort: high — not recommended: no verified evidence
+OpenCode: use Claude — biology-adjacent R&D is unverified on the open models.
+OpenCode Free: use Claude — same gate
+Evidence: Biology-adjacent genomics R&D is a deciding gate: Fable 5.2 carries it, OpenCode declines and Antigravity is not recommended.
+Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
+⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
+```

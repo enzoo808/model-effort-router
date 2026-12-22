@@ -1,0 +1,16 @@
+I can't read the export. I don't have file-access tools in this session, and no files came through with your message. I also haven't seen any of the 24 services or 8 libraries, so I can't say which libraries are riskiest.
+
+To get the map, you could do either of these:
+
+1. **Attach or paste the material.** Dependency manifests (`package.json`, `go.mod`, `pyproject.toml`, or whatever you use), plus the import statements for the 8 shared libraries, are enough for the first pass. You don't need the full 700k tokens.
+2. **Generate the graph locally and share the output.** A script can list each service's imports of each shared library and produce a services × libraries matrix. That gives you a compact input, and you can review it before sharing.
+
+For the analysis itself, I'd score each library on:
+- **Fan-in:** how many services import it.
+- **Change coupling:** how often a change to the library forces edits in several services at once (from `git log` on the library and its dependents).
+- **Surface area:** how much of the library each service uses. Heavy use of a broad API is harder to split than narrow use.
+- **Cycles and shared types:** libraries that depend on each other, or types passed across service boundaries.
+
+Libraries that score high on fan-in and change coupling, and have cycles, are usually the riskiest to split first. Libraries with low fan-in and narrow use are usually the cheapest to split.
+
+On size: 700k tokens is above the 512k context limit on the Antigravity Neon model and the 500k limit on the OpenCode models. Claude Opus 5.6 has a 1M window, so it can hold the full export. If you're working through the Claude line, that's the one to use.

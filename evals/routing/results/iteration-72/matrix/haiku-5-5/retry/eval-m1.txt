@@ -1,0 +1,101 @@
+I can't reach your n8n instance or your Jira, Slack and Sheets accounts from here, so I can't create the flow for you. Below is a complete build you can recreate node by node, with the code for the logic nodes. Check the node and field names against your n8n version, since they change between releases.
+
+## Rota sheet
+
+A Google Sheet tab named `Rota`, one row per engineer:
+
+| position | name | jira_account_id | slack_user_id |
+|---|---|---|---|
+| 1 | Ayşe | 5b10a2844c20165700ede21g | U01ABC123 |
+| 2 | Mert | 5b10ac8d82e05b22cc7d4ef5 | U02DEF456 |
+| 3 | Elif | 60f1a2b3c4d5e6f7a8b9c0d1 | U03GHI789 |
+
+Only the rota order matters for escalation, so keep `position` unique.
+
+## Flow
+
+```
+Jira Trigger (issue created)
+ → IF labels contains "urgent"
+   → Google Sheets: read Rota
+   → Slack: post parent message (channel #incidents)
+   → Code: Start (builds state, keeps the thread ts)
+   → [loop start] Code: Current owner (rota[idx])
+   → Jira: assign issue to owner
+   → Slack: thread reply "Paging <@owner>, reply or react ✅ to acknowledge"
+   → Wait: 30 minutes
+   → HTTP Request: Slack conversations.replies
+   → Code: Check ack
+   → IF acked
+       yes → Jira: add comment "Owned by X" → Slack thread "Acknowledged by X" → end
+       no  → Code: Next (idx + 1)
+            → IF idx >= rota.length
+                yes → Jira: comment "No acknowledgement, rota exhausted, unowned" → Slack thread → end
+                no  → back to [loop start]
+```
+
+## Code nodes
+
+**Start** (after the Slack parent post):
+```javascript
+const rota = $('Google Sheets').all().map(i => i.json)
+  .sort((a, b) => a.position - b.position);
+const issue = $('Jira Trigger').first().json.issue;
+const post = $input.first().json; // Slack response
+return [{ json: {
+  key: issue.key,
+  summary: issue.fields.summary,
+  url: `https://YOUR-SITE.atlassian.net/browse/${issue.key}`,
+  channel: post.channel,
+  thread_ts: post.ts,
+  rota,
+  idx: 0
+}}];
+```
+
+**Current owner**:
+```javascript
+const s = $input.first().json;
+return [{ json: { ...s, owner: s.rota[s.idx] } }];
+```
+
+**Check ack** (input is the Slack `conversations.replies` response):
+```javascript
+const state = $('Current owner').first().json;
+const msgs = $input.first().json.messages || [];
+const human = m => m.user && !m.bot_id;
+const replies = msgs.slice(1).filter(human);
+const reactions = (msgs[0]?.reactions || [])
+  .filter(r => ['white_check_mark', 'eyes'].includes(r.name))
+  .flatMap(r => r.users);
+const acked = replies.length > 0 || reactions.length > 0;
+const ackedBy = replies[0]?.user || reactions[0] || null;
+return [{ json: { ...state, acked, ackedBy } }];
+```
+
+**Next**:
+```javascript
+const s = $input.first().json;
+const idx = s.idx + 1;
+return [{ json: { ...s, idx, exhausted: idx >= s.rota.length } }];
+```
+
+The IF nodes check `{{ $json.acked }}` and `{{ $json.exhausted }}`. The final Jira and Slack nodes name the owner with `{{ $json.owner.name }}`, or the last `ackedBy` if someone else acknowledged.
+
+## Node settings
+
+- **Jira Trigger**: Event "Issue created", Jira Software Cloud credential. The IF checks `{{ $json.issue.fields.labels.includes('urgent') }}`. If you also want tickets labelled later, add an "Issue updated" trigger with a changelog check.
+- **Slack post and thread replies**: Use the Slack node with "Send message" and the `thread_ts` option. The first post has no thread_ts. The reply and escalation nodes use `{{ $('Start').first().json.thread_ts }}`.
+- **HTTP Request (Slack)**: `GET https://slack.com/api/conversations.replies`, query `channel={{ $json.channel }}` and `ts={{ $json.thread_ts }}`. Authenticate with a bot token that has `channels:history`, `groups:history` and `reactions:read`. Ask for `include_all_metadata` only if you need it.
+- **Wait**: Resume after a 30-minute time interval.
+- **Jira assign**: Set the assignee's accountId to `{{ $json.owner.jira_account_id }}`.
+- **Execution saving**: Enable saving of successful and failed production executions. The Wait node holds the run for up to a few hours, and that state must survive.
+
+## Things to check before going live
+
+- **Acknowledgement rule**: The code counts any human reply in the thread or any ✅/👀 reaction as an acknowledgement. Tighten it to the current owner by comparing `user` with `owner.slack_user_id` if that's what you want.
+- **Loop state**: The loop reads the latest outputs of "Current owner" and "Start". If the Slack node output shape differs in your version, adjust the field names.
+- **Rota exhaustion**: The final branch leaves the ticket unassigned, so decide whether it should go to a manager channel.
+- **Testing**: Use a test project and a test Slack channel, and shorten the Wait to 1 minute while you test.
+
+If you paste the exported JSON from your n8n instance after building it, I can review it for wiring errors.

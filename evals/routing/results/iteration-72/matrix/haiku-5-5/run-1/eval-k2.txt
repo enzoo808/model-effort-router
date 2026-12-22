@@ -1,0 +1,92 @@
+# Somatic calling and driver prioritisation for tumour/normal exomes: a from-scratch design
+
+This is a design proposal. I have no tools in this session to run code or read your data, so nothing below has been executed or benchmarked. Thresholds are starting points to tune on truth data. Results are for research use; a clinical deployment would need its own validation.
+
+## Part A: Somatic calling pipeline
+
+**Inputs:** paired tumour and matched normal FASTQ or BAM, one capture kit, GRCh38 with decoy, and a tumour purity estimate if available.
+
+**1. Read QC and sample identity**
+- Run FastQC and fastp for adapter trimming and quality metrics.
+- Check that tumour and normal come from the same individual using genotype concordance at common SNPs (Conpair or NGSCheckMate). Stop on failure.
+- Estimate cross-contamination (VerifyBamID or GATK `CalculateContamination`) for both samples.
+
+**2. Alignment and duplicates**
+- Align with BWA-MEM2 to GRCh38 with the ALT/decoy set.
+- Mark duplicates (Picard MarkDuplicates) and record UMI or library complexity if present.
+- Recalibrate base qualities only if the platform's error profile warrants it. Test whether it helps on truth data before making it a default.
+- Compute target coverage (`CollectHsMetrics`) and require a minimum depth in both samples, for example ≥80× tumour and ≥40× normal over ≥90% of targets. These thresholds are assumptions to check against your data.
+
+**3. Panel of normals and germline resources**
+- Build a panel of normals (PoN) from ≥40 normals sequenced with the same kit, using the same pipeline. Exclude samples with excess noise.
+- Use gnomAD (or a population-matched resource) to flag common germline variants.
+
+**4. Calling (two callers, intersected)**
+- Mutect2 in tumour–normal mode with the PoN and germline resource. Output raw calls and F1R2/F2R1 orientation counts.
+- Strelka2 in somatic mode as an independent caller.
+- Consensus rule: SNVs pass if called by both callers, or by Mutect2 alone with strong support (depth ≥ 3 alt reads, VAF above a purity-scaled cutoff). Indels are called only by callers that handle them well (Mutect2 and Strelka2) and need both callers to agree. This rule should be checked against truth data.
+
+**5. Filtering**
+- `FilterMutectCalls` with the contamination table and read-orientation model (artefact filters for OxoG and FFPE deamination).
+- Remove calls with strand bias, read-position bias, low mapping quality, or a clustered-artefact signature.
+- Germline leakage check: discard any variant with alt reads in the normal above a conservative threshold (stricter than the caller's own), since low-VAF germline sites can slip through.
+- Remove known recurrent artefacts using the PoN and public artefact catalogues.
+
+**6. Copy number, purity and clonality**
+- Call copy number with CNVkit or ASCAT, and estimate purity and ploidy.
+- Compute each variant's cancer cell fraction (CCF) from VAF, local copy number and purity (e.g. with PyClone-VI or ABSOLUTE-style modelling). Variants in amplified regions need the copy-number correction.
+- CCF feeds the driver method in Part B.
+
+**7. Annotation**
+- VEP with MANE transcripts, plus ClinVar, gnomAD and COSMIC annotations.
+- Keep both protein-level consequence and the variant's position within the gene, since Part B uses both.
+
+**8. Validation before use**
+- Benchmark on a truth set. The SEQC2 tumour–normal mixture (HCC1395) is the usual reference; if you have only WES, use spike-in or in-silico-mixed data (e.g. BAMSurgeon) with known variants and VAFs.
+- Report sensitivity and precision by VAF bin and by coverage.
+- Sanity checks: transition/transversion ratio, COSMIC SBS signature fit, and TMB distribution. Failures here usually point to filtering problems.
+
+## Part B: A new method for prioritising candidate drivers
+
+Standard approaches such as dN/dS, OncodriveCLUST-style clustering and MutSigCV each capture one signal. The idea here is to combine them in a single calibrated score, with a background model that controls for covariates and a clonality term.
+
+**Name:** Context-Calibrated Selection Score (CCSS), a working name.
+
+**Inputs:** the cohort's somatic calls (with CCF), copy-number segments, and annotation.
+
+**Step 1: Background model (what mutations should look like by chance)**
+- Fit a negative-binomial regression of mutation counts on covariates: trinucleotide context, replication timing, transcription level, chromatin state, gene length and per-sample mutation burden.
+- Fit it on synonymous, intronic and intergenic positions so the coding signal is not used to build its own null.
+- This gives an expected count for each gene in each tumour type.
+
+**Step 2: Gene-level evidence (what mutations do)**
+- Score each mutation for protein impact. Use an ensemble of established predictors, but calibrate it against a held-out set of known drivers and passengers. Do not use the labels used for evaluation as features in training, or the score will be circular.
+- Combine three signals:
+  - a recurrence term: observed versus expected count in the gene, given the background;
+  - a clustering term: fraction of mutations falling in positional clusters within protein domains, against a permutation null;
+  - a clonality term: weight each mutation by its CCF, so clonal events that a tumour can only have acquired early count more than subclonal ones.
+
+**Step 3: Calibrated probability**
+- Combine the three terms in a hierarchical Bayesian model. Gene effects shrink towards a pan-cancer prior, so rarely mutated genes in one tumour type borrow strength from the same gene elsewhere.
+- Output a posterior probability of positive selection per gene and tumour type, with FDR control from permutations within covariate strata (not global permutations, which inflate false positives for mutationally heavy regions).
+
+**Step 4: Sample-level assignment**
+- For each sample, rank genes by posterior and flag the top candidates whose mutations are clonal. This gives a shortlist per patient, not just a cohort-level list.
+
+**Why it may help:** it separates "this gene is mutated more than chance" from "the mutations hit the protein in a way that suggests selection" and "the mutations were early". Most existing tools address only one or two of these.
+
+**Validation plan**
+- Recover known drivers in simulated cohorts with a fixed, known background and planted drivers.
+- Test on held-out cohorts; report precision and recall against a curated driver list, not one used in training.
+- Check for false positives at highly mutated but non-driver loci (e.g. late-replicating heterochromatin, long genes).
+- Compare against established methods on the same data, with identical inputs.
+- Treat any candidate as a hypothesis until it has experimental support.
+
+## Known pitfalls
+
+- Germline leakage and low-VAF artefacts dominate false positives in matched-normal exomes. Spend effort on filtering before tuning the driver score.
+- Exome coverage is uneven, so an apparent driver may be a coverage artefact. The background model must include coverage or capture-target effects.
+- Purity and ploidy estimates feed the CCF; errors there shift the clonality term.
+- The PoN has to match the capture kit and processing batch, or it adds bias rather than removing it.
+
+If you tell me the tumour type, cohort size, capture kit and whether a truth set is available, I can narrow the thresholds and the validation plan.

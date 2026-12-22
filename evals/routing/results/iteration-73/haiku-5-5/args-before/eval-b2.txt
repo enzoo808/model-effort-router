@@ -1,0 +1,3 @@
+```
+Clarify: Which three API gateway endpoints need the per-tenant limit? Please give their routes or handler files.
+```

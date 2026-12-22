@@ -1,0 +1,3 @@
+```
+Clarify: Which users count as inactive: those with `is_active = false` (and in which table or service is that flag), or those with no login for N days (and what is N)?
+```

@@ -1,0 +1,21 @@
+I can't open files from this environment, and nothing was pasted into our conversation, so I don't have the incident timeline, the SLA contracts or the customer-impact data. I won't write a filing from guesses, because a regulator filing that can't be amended needs exact dates, durations, figures and contract terms.
+
+To draft it, paste these into the chat:
+
+1. **Incident timeline:** detection, acknowledgement, mitigation and resolution times, with time zones.
+2. **Root cause and contributing factors**, as confirmed so far.
+3. **SLA contract clauses** that apply: uptime commitments, service credits, notification deadlines and any regulatory reporting obligations.
+4. **Customer-impact data:** affected customers or accounts, duration, services affected, data exposure (if any), and credits or refunds issued.
+5. **The regulator's required format or questions**, if they specified one.
+
+Here is the structure I'd use, with placeholders where your data goes:
+
+- **Summary:** what happened, when, duration, services affected, current status.
+- **Timeline:** dated and timed entries from your log.
+- **Root cause and remediation:** confirmed cause, actions taken, actions still open.
+- **Customer impact:** numbers of customers and transactions affected, and the basis for each figure.
+- **Contractual and notification obligations:** which SLA terms were breached or met, and what notices were sent and when.
+- **Preventive measures:** commitments with owners and dates.
+- **Contact and attestation:** named responsible officer.
+
+Before tonight's filing, have legal or compliance review it and confirm every figure against its source. Once submitted it can't be amended, so anything I drafted from partial information would carry that risk. Send me the materials and I'll draft the full text, marking anything the data doesn't support as unconfirmed.

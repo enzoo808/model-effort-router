@@ -1,0 +1,94 @@
+# Conflict-free ordering for a multi-writer job queue
+
+## Assumptions
+
+I don't have your system's details, so I assume:
+
+- Several writers enqueue jobs and several workers consume them.
+- Writers can be partitioned or delayed, and clocks can skew by up to a bounded amount `ε`.
+- Each job must run at most once in its final effect, but ordering matters only among jobs with the same priority.
+
+## Core idea
+
+Make the order a **pure function of immutable fields** that every replica already holds. If two replicas hold the same set of job records, they compute the same order without talking to each other. Ordering then needs no coordination, and merges are commutative and idempotent.
+
+Coordination is needed only for one thing: deciding which worker owns a job. The design isolates that step.
+
+## Data model
+
+```
+Job (immutable, append-only):
+  id        = (writer_id, hlc, seq)   -- globally unique
+  priority  : int                      -- lower runs first
+  hlc       : Hybrid Logical Clock timestamp at creation
+  writer_id : string                   -- tiebreaker
+  seq       : int                      -- per-writer counter
+  payload   : bytes
+
+Event (append-only, keyed by job id):
+  Claim(job_id, worker_id, epoch)      -- epoch = fencing token
+  Done(job_id, worker_id, epoch)
+  Release(job_id, worker_id, epoch)
+```
+
+Jobs never change after creation. All mutable state lives in events, so replicas merge by set union.
+
+## Ordering function
+
+```
+key(job) = (job.priority, job.hlc, job.writer_id, job.seq)
+
+order(J) = sort J by key, ascending
+```
+
+Properties:
+
+- **Total:** the id is unique, so no two jobs compare equal.
+- **Deterministic:** it reads only immutable fields.
+- **Causally consistent:** the HLC never runs backwards on one writer, and it advances past any timestamp it receives. If job A causally precedes job B, then `A.hlc < B.hlc`.
+- **Bounded skew:** HLC orders by logical time, so skew of up to `ε` cannot reorder causally related jobs. It can only reorder concurrent ones, which is allowed.
+
+## Claiming (the only coordinated step)
+
+A worker claims a job with a fencing token. The epoch is the number of prior claims on that job plus one, so tokens increase monotonically.
+
+```
+claim(job_id, worker):
+  seen = max epoch of events for job_id in local replica
+  event = Claim(job_id, worker, seen + 1)
+  append event; replicate
+
+owner(job_id) = the Claim with the highest epoch,
+                ties broken by worker_id, that has not been
+                superseded by a Release or lease expiry
+```
+
+Concurrent claims can produce the same epoch on different replicas. The `(epoch, worker_id)` tiebreak makes all replicas agree on one owner once they exchange events. Ties are resolved by the rule, not by a race.
+
+Every write to the job's external effect carries its epoch. The downstream store rejects any write whose epoch is below the highest it has seen. This is the **fencing** step. It prevents a stale worker, one that paused past its lease, from completing work after another worker took over.
+
+## Why replicas converge
+
+1. Jobs are immutable and keyed by unique id, so replicas agree on the job set once they have exchanged records (union is commutative, associative and idempotent).
+2. `order` depends only on that set, so replicas agree on the order.
+3. Owner selection depends only on the set of Claim events, using a total order on `(epoch, worker_id)`, so replicas agree on the owner.
+
+Replicas can differ temporarily, but they converge once messages are delivered.
+
+## What this does not guarantee
+
+- **Exactly-once execution.** The ordering is conflict-free, but running a job exactly once still needs fencing and idempotent effects in the downstream store. Without them, a partitioned worker can duplicate work.
+- **Strict FIFO across priorities.** A low-priority job can run after a later high-priority one arrives. This is by design.
+- **Real-time freshness.** A replica that is partitioned away doesn't see newer jobs, so its order is stale until it catches up.
+- **Protection against a bad clock beyond `ε`.** HLC bounds the damage but cannot correct a writer that is wildly wrong. Reject HLC timestamps that exceed the local clock by more than a configured bound.
+
+## Test plan
+
+Since I can't run code here, verify with property-based tests:
+
+1. **Convergence:** generate random interleavings of enqueues and claims across 3–5 replicas, deliver them in random order with duplicates, and assert all replicas produce identical `order` and `owner` once they hold the same event set.
+2. **Fencing:** simulate a worker that pauses past its lease, resumes, and attempts a write. Assert the downstream store rejects it.
+3. **Causality:** for random causal chains across writers, assert the HLC order respects happens-before.
+4. **Clock skew:** inject skew up to `ε` and confirm only concurrent jobs swap relative order.
+
+If you tell me the storage layer (for example Postgres, Kafka or a CRDT library) and whether leases already exist, I can adapt the claim step to it.

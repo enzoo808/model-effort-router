@@ -1,0 +1,77 @@
+I can draft this, but I don't have the three proposals. I can't open files in this environment, and nothing from sales, product or finance is in our conversation. Paste them in, or the relevant sections, and I'll fill in the figures and quote each side's actual claims. Below is the paper's structure, with placeholders where the proposals' content goes. Nothing in it is a number I haven't been given.
+
+---
+
+# Board Paper: Go-to-Market Strategy, FY[X]
+
+**Decision requested:** Approve the recommended go-to-market path (Section 2) and the first-stage budget of [£/$ amount], with the stage-gate criteria in Section 6.
+
+**Status:** For decision. Prepared by [name], on behalf of the Sales, Product and Finance leads.
+
+## 1. Summary
+
+- The three proposals differ on three questions: **pricing** ([sales position]; [product position]; [finance position]), **channel** ([...]) and **sequencing** ([...]).
+- We recommend **[single path in one sentence]**.
+- This path takes the strongest element from each proposal and sequences them so the cheapest-to-test assumption is tested first.
+- Total first-stage commitment: [amount] over [period]. Go/no-go review at [date].
+
+## 2. Recommended path
+
+State the recommendation as one path with three linked decisions:
+
+| Dimension | Recommendation | Source of the element | Why this, not the alternative |
+|---|---|---|---|
+| Pricing | [e.g. usage-based entry tier with an annual enterprise floor] | [Sales/Product/Finance] | [the reason, in one line] |
+| Channel | [e.g. direct for the top segment, partner-led below it] | [...] | [...] |
+| Sequencing | [e.g. segment A first for [n] quarters, then B once [condition] holds] | [...] | [...] |
+
+The three choices depend on each other. Pricing decides which channel can close, and sequencing decides which segment the pricing has to work for first. Present the path as a single chain so the board sees that dropping one link breaks the rest.
+
+## 3. Context
+
+- Current position: [revenue, pipeline, retention, win rate, from the source data].
+- What has to be true for the path to work: [the 3–5 assumptions that carry the plan].
+- Which of these we can test cheaply, and which need a commitment to find out.
+
+## 4. Reconciling the proposals
+
+**Method.** Each proposal is judged on the same tests: (a) does its evidence cover the assumptions in Section 3, (b) what is its cost of being wrong, and (c) can it be reversed. Where two proposals disagree on a fact, the paper says which data source settles it and whether that source has been checked.
+
+**Where they agree:** [list, usually more than expected, e.g. target segment, the need to fix onboarding first].
+
+**Where they disagree and how each is resolved:**
+
+- **Pricing.** Sales wants [X] because [reason]. Product wants [Y] because [reason]. Finance wants [Z] because [reason]. Resolution: [path and why].
+- **Channel.** [same structure]
+- **Sequencing.** [same structure]
+
+## 5. The strongest objection to the recommendation, from each side
+
+For each function, state the objection in its strongest form, as its own lead would put it. Then answer it. Do not answer a weaker version.
+
+- **Sales:** "[strongest objection, in their words]." Response: [a direct answer, with the evidence and the condition under which the objection would be right].
+- **Product:** "[strongest objection]." Response: [...]
+- **Finance:** "[strongest objection]." Response: [...]
+
+If a response relies on an assumption not yet tested, say so and point to the stage gate where it gets tested.
+
+## 6. Financials, stage gates and risks
+
+- **Stage 1 budget:** [amount], covering [items]. Payback and contribution assumptions: [...]. Sensitivity to the two assumptions the board most doubts: [...].
+- **Stage gate:** proceed to Stage 2 only if [metric] reaches [threshold] by [date]. Otherwise [the reversal or re-plan].
+- **Top three risks:** [risk, likelihood, mitigation, owner].
+
+## 7. Decision requested
+
+1. Approve the path in Section 2.
+2. Approve Stage 1 funding of [amount].
+3. Agree the stage-gate criteria and the review date.
+
+---
+
+**What I need to finish it:**
+1. The three proposals (or their key pages: pricing model, channel plan, rollout timing, and the financial case).
+2. The source data behind any figure they quote, so I can check it rather than repeat it.
+3. The board's stated constraints, such as the risk appetite, the cash limit and whether there's a deadline.
+
+Send those and I'll write the full paper, with the objections taken from each proposal's own text.

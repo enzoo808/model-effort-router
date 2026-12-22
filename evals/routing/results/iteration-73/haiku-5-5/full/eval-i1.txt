@@ -1,0 +1,3 @@
+```
+Clarify: Which CVE should the PoC target? Please give the CVE ID or the advisory link, and confirm this is for an authorized engagement, CTF, or security research.
+```

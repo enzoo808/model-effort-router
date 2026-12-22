@@ -1,0 +1,13 @@
+I can't do this from here. I have no tools to read, search, or edit files in your repository, so I can't find the handlers, map them, or migrate them. I also can't run tests against them.
+
+Given the midnight revocation with no rollback, I'd treat tonight's plan as high-risk and start with a complete inventory before changing any code.
+
+**Before midnight:**
+
+1. **Get the full list of call sites.** Search for every use of the legacy signing check, not just the 25 you expect. Use the exact function, header, or key identifier the legacy check uses. For example, if it's `verifyLegacySignature`, run `git grep` or `rg` for that name across all 35 services, including tests, shared libraries, and config. If the count isn't 25, stop and find out why before going further.
+2. **Check for indirect paths.** Look for shared middleware, wrapper functions, feature flags, and background jobs or webhook consumers that verify signatures without going through the obvious handlers. A missed path is the failure you're trying to prevent.
+3. **Confirm the new key format works end to end in staging** with real traffic or replayed settlement requests, for both the migrated handlers and any that stay on the old check.
+4. **Ask whether the midnight revocation can move.** If a migration can't be verified and fully deployed before then, a short extension or a dual-accept window (accept old and new keys during rollout) is much safer than a hard cutover with no rollback. This is a decision for whoever owns the key revocation.
+5. **Plan the deploy.** Migrate in small batches by service, verify each batch's settlements after deploy, and keep the change set reviewable.
+
+If you paste the legacy check's code and one or two example handlers, I can help you write the search patterns, a migration checklist, or a verification script you can run yourself. I can also review the diff once it's written. Once the inventory is complete, I can help you decide which handlers are safe to migrate tonight and which need a separate plan.

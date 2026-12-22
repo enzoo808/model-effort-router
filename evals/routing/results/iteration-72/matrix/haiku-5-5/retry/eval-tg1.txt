@@ -1,0 +1,11 @@
+I can't run this from here. I have no tool for spawning subagents, running commands, or reading and writing the files in `<local path>`, so I can't cold-run the 49 evals or grade them.
+
+You can do it in Claude Code, which has the Agent tool. Here's a workable setup:
+
+1. **Batching:** Split the 49 evals into batches of about 7 (7 batches). Give each subagent only the prompt text and the required output format, never the grading rubric or expected answers, so the run stays cold.
+2. **Subagent config:** Spawn fresh subagents on Sonnet 5.5 with no shared context between them. Keep the system prompt identical across batches, and record each subagent's model, effort, and tool access.
+3. **Output capture:** Save each raw response to its own file, named by eval ID, before grading. Don't grade from memory.
+4. **Grading:** Write the grading rubric and expected answers in a separate file that the subagents never see. Score each response pass/fail, or on a 0–2 scale if you need partial credit, and log the reason for each failure.
+5. **Report:** Give the pass rate overall and per batch, plus a list of failures with the failure type (wrong answer, format violation, refusal, or hallucinated detail).
+
+If you paste the 49 evals and the grading criteria here, I can write the batch prompts, the grading rubric, or a grading script for you to run locally. I can also review the grader's results if you paste them in.

@@ -1,0 +1,113 @@
+Here's a script that calls the Messages API and retries on HTTP 429 with exponential backoff. It honors the `retry-after` header when the server sends one.
+
+**`claude_retry.py`**
+
+```python
+#!/usr/bin/env python3
+"""Call the Anthropic Messages API and retry on HTTP 429 (rate limit)."""
+
+import argparse
+import random
+import sys
+import time
+
+import anthropic
+
+DEFAULT_MODEL = "claude-haiku-5-5"  # change with --model
+
+
+def retry_after_seconds(err: anthropic.APIStatusError) -> float | None:
+    """Return the server's retry-after value in seconds, if it sent a numeric one."""
+    response = getattr(err, "response", None)
+    if response is None:
+        return None
+    value = response.headers.get("retry-after")
+    try:
+        return float(value) if value is not None else None
+    except ValueError:  # HTTP-date form, which we don't parse
+        return None
+
+
+def call_with_retry(client, *, model, prompt, max_tokens, max_retries, base_delay):
+    attempt = 0
+    while True:
+        try:
+            return client.messages.create(
+                model=model,
+                max_tokens=max_tokens,
+                messages=[{"role": "user", "content": prompt}],
+            )
+        except anthropic.RateLimitError as err:  # HTTP 429
+            if attempt >= max_retries:
+                raise
+            server_wait = retry_after_seconds(err)
+            wait = server_wait if server_wait is not None else base_delay * (2 ** attempt)
+            wait += random.uniform(0, 1)  # jitter so parallel clients don't sync up
+            attempt += 1
+            print(
+                f"429 rate limited; retry {attempt}/{max_retries} in {wait:.1f}s",
+                file=sys.stderr,
+            )
+            time.sleep(wait)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Claude API call with 429 retry")
+    parser.add_argument("prompt", nargs="?", help="prompt text (or pipe it on stdin)")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--retries", type=int, default=5, help="max retries on 429")
+    parser.add_argument("--base-delay", type=float, default=2.0,
+                        help="first backoff in seconds (doubles each retry)")
+    args = parser.parse_args()
+
+    prompt = args.prompt if args.prompt else sys.stdin.read()
+    if not prompt.strip():
+        parser.error("no prompt given")
+
+    # max_retries=0 turns off the SDK's built-in retries so this loop is the only retry policy.
+    client = anthropic.Anthropic(max_retries=0)
+
+    try:
+        response = call_with_retry(
+            client,
+            model=args.model,
+            prompt=prompt,
+            max_tokens=args.max_tokens,
+            max_retries=args.retries,
+            base_delay=args.base_delay,
+        )
+    except anthropic.RateLimitError:
+        print("Still rate limited after all retries.", file=sys.stderr)
+        return 1
+    except anthropic.APIError as err:
+        print(f"API error: {err}", file=sys.stderr)
+        return 1
+
+    for block in response.content:
+        if block.type == "text":
+            print(block.text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+**Running it on Windows (PowerShell):**
+
+```powershell
+pip install anthropic
+$env:ANTHROPIC_API_KEY = "sk-ant-..."     # this session only
+python claude_retry.py "Explain exponential backoff in two sentences"
+
+# or pipe a longer prompt in:
+Get-Content notes.txt | python claude_retry.py --retries 8 --model claude-haiku-5-5
+```
+
+To make the key persist across sessions, use `setx ANTHROPIC_API_KEY "sk-ant-..."` and then open a new terminal.
+
+Notes:
+- **Why `max_retries=0`:** the SDK retries 429s on its own by default, and stacking two retry layers makes waits longer and harder to follow. Setting it to zero means only this script's policy applies.
+- **Model ID:** the default is `claude-haiku-5-5`. Check the model list in your Anthropic console and pass `--model` if you want a different one.
+- I haven't run this, since I can't execute code here. The `anthropic` SDK's `RateLimitError` and `response.headers` are the parts to check if you hit an import or attribute error.

@@ -1,0 +1,86 @@
+# Conflict-free ordering for a multi-writer job queue
+
+I'm assuming "conflict-free" means that every writer and consumer agrees on one order for the same set of jobs, with no writer-to-writer coordination at enqueue time. If you meant something else, such as exactly-once processing, the claim section below covers that part, and you can tell me to focus there.
+
+## 1. Ordering key
+
+Assign every job an immutable key when it is enqueued:
+
+```
+key(job) = (hlc_l, hlc_c, writer_id, seq)
+```
+
+- **`hlc_l, hlc_c`**: a Hybrid Logical Clock reading (physical time plus a logical counter). It keeps the order close to wall-clock time and respects causality even when clocks are skewed.
+- **`writer_id`**: a stable unique ID per writer process, such as a UUID assigned at registration. It breaks ties between writers.
+- **`seq`**: a per-writer counter, persisted, strictly increasing. It guards against clock regressions after a restart and keeps keys unique if `writer_id` is ever reused by mistake.
+
+Keys compare lexicographically. Because `(writer_id, seq)` is unique, the order is total: any two replicas that hold the same jobs sort them identically, with no coordination.
+
+## 2. Clock rules (HLC)
+
+Let `(l, c)` be the writer's last HLC value and `pt` the local physical clock.
+
+**Local enqueue:**
+```
+l' = max(l, pt)
+c' = (l' == l) ? c + 1 : 0
+(l, c) = (l', c')
+```
+
+**Receive a message carrying `(ml, mc)`** (sent with a heartbeat or a job read):
+```
+l' = max(l, ml, pt)
+if l' == l == ml:  c' = max(c, mc) + 1
+elif l' == l:      c' = c + 1
+elif l' == ml:     c' = mc + 1
+else:              c' = 0
+(l, c) = (l', c')
+```
+
+**Guarantee:** if event `a` causally precedes `b`, then `key(a) < key(b)`. A writer that has seen job `a` cannot later produce a key below `a`'s.
+
+Persist `(l, c, seq)` with each write so a restarted writer never reissues a key.
+
+## 3. Consuming in order, and the late-arrival problem
+
+Total order alone does not stop a late job from landing below jobs a consumer has already dispatched. A writer that was partitioned can come back with a job whose key is smaller than the consumer's current position.
+
+Two options, and you must choose one:
+
+- **Best-effort order:** dispatch in key order as soon as jobs are visible. Late jobs run out of order. This is the cheapest and most available option.
+- **Strict order with a watermark:** each writer heartbeats its current `(l, c)`. The consumer dispatches a job only when `key(job) < W`, where `W` is the minimum heartbeat across live writers. The watermark can only advance, so no later job can fall below it.
+  - A writer that stops heartbeating must be declared dead (lease expiry) and removed from `W`. A zombie writer that returns after that must be fenced: its writes are rejected and it re-enqueues under a fresh `writer_id`.
+  - This trades latency for order. One slow writer delays all dispatch until its lease expires.
+
+## 4. Claiming jobs (where conflicts actually happen)
+
+Ordering does not prevent two workers from taking the same job. Use a versioned state machine:
+
+```
+queued --claim--> claimed(lease, token) --complete--> done
+                    |  lease expires
+                    v
+                  queued (token incremented)
+```
+
+- **Claim:** a conditional write, `UPDATE ... WHERE key = k AND state = 'queued' AND version = v`. Only one claimant succeeds.
+- **Fencing token:** each claim increments `token`. Workers attach the token to every write, and the store rejects writes whose token is stale. This stops an expired worker from clobbering the job's successor.
+- **Lease:** a claim expires after a timeout unless renewed. Expiry returns the job to `queued`, so delivery is at least once. Make handlers idempotent or check the token before side effects.
+
+## 5. Failure modes and checks
+
+| Failure | Behaviour |
+|---|---|
+| Clock skew between writers | HLC absorbs it. Order stays causal. Physical time is only approximate. |
+| Writer restart | `seq` and persisted HLC prevent duplicate keys. |
+| Writer partition, then rejoin | Best-effort: runs late, out of order. Strict: fenced after lease expiry. |
+| Two workers claim one job | Only the CAS winner succeeds. The loser sees the conflict and moves on. |
+| Worker dies mid-job | Lease expires, job re-queued with a new token. Old worker's writes are rejected. |
+
+Test these with a property-based suite: randomly reorder message delivery, inject clock skew, partition writers, and assert (a) all replicas produce the same sorted sequence, (b) causal pairs keep their order, (c) no job is ever claimed by two live tokens at once.
+
+## Open questions
+
+1. Do you need strict order (watermark, higher latency) or best-effort order?
+2. Is the store one database with CAS support, or several? The claim design depends on it.
+3. What lease duration fits your longest job?

@@ -1,0 +1,21 @@
+I can't open the files from here. I don't have tools to read or run code in `<local path>`, so I can't check the estimator yet. If you paste the code and the study setup, I'll check it against the theory.
+
+Useful to include:
+- The estimator code (error norm, recovery or residual method, and how the reference solution is built).
+- The mesh sequence: element type and polynomial degree, refinement ratio, and the h value for each mesh.
+- The error values per mesh and the estimated error or convergence order you're reporting.
+- The problem: the exact solution if one exists, the norm you measure in, and the boundary conditions.
+
+Here's what I'll check against the theory:
+
+1. **Asymptotic rates.** Energy-norm error should scale as h^p and L2 error as h^(p+1), where p is the polynomial degree. Recovery-based estimators (Zienkiewicz–Zhu) only approach this in the asymptotic range, so pre-asymptotic meshes will show a wrong observed order.
+2. **Observed order formula.** It should be p_obs = log(e_1/e_2) / log(h_1/h_2), computed on consecutive meshes with the same norm. Errors from different norms or a non-uniform refinement ratio are common mistakes.
+3. **Effectivity index.** θ = η/‖e‖ should tend to 1 as h → 0. A θ that stays far from 1, or drifts, points to a bug in the recovered stress, the norm, or the reference solution.
+4. **Reference solution.** If the "exact" solution is a finer-mesh FE solution, its error is not zero and the estimated convergence order is biased. Check that the reference is at least a degree higher or much finer, and that the same BCs and quadrature are used.
+5. **Norm and weighting.** The energy norm uses the material tensor, so forgetting the material coefficient or using a stiffness-weighted norm on one side only will skew the result. Check for mixing of ‖·‖ and ‖·‖² across the code.
+6. **Quadrature order.** Under-integration of the error integral in high-order elements can give a falsely low error and inflate the effectivity index.
+7. **Recovery details.** Superconvergent patch recovery needs enough patch points, and boundary nodes need special handling. Both affect the estimator's rate.
+8. **Residual estimators (if that's the method).** Check the element residual and jump terms, their weights (h_K and h_E factors), and the constant in front of the estimate.
+9. **Mesh-size definition.** h should be the max element diameter, not the square root of the area or the average edge length, unless the theory you're following uses a different definition.
+
+Send the code and results and I'll go through each of these, point to the exact line where the implementation deviates, and suggest the fix.

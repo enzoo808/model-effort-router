@@ -1,0 +1,23 @@
+I can't retrieve the three sources. I have no browsing or file tools in this session, and I can't verify anything published after my training data, so I won't name sources or attribute positions to them. Here is what I can give you with confidence, plus a template for the comparison.
+
+**Baseline from Regulation (EU) 2024/1689 (the AI Act), as I know it:**
+
+- **Systemic-risk threshold (Art. 51(2)):** a general-purpose AI model is presumed to have high-impact capabilities, and so systemic risk, when its cumulative training compute exceeds 10²⁵ floating-point operations. The Commission can also designate a model on other criteria (Annex XIII).
+- **Open-source carve-out (Art. 53(2)):** models released under a free and open-source licence, without monetisation, are exempt from some documentation duties. The exemption does not cover systemic-risk models.
+- **Timing:** GPAI obligations applied from 2 August 2025. The Commission's enforcement powers over GPAI providers began 2 August 2026.
+
+Two caveats. "Exemption threshold" is loose wording: the 10²⁵ figure is a systemic-risk presumption that brings obligations in, not an exemption. And I can't confirm whether any 2026 amendment, delegated act or guidance changed these figures. Check the current EUR-Lex text and the AI Office's latest GPAI guidelines before relying on them.
+
+**Comparison template to fill in from your three sources:**
+
+| Point | Source 1 | Source 2 | Source 3 |
+|---|---|---|---|
+| Publisher and date | | | |
+| Compute threshold stated (10²⁵ FLOP?) | | | |
+| Other criteria for systemic risk | | | |
+| Open-source exemption scope | | | |
+| Any 2026 change or proposal | | | |
+| Stated position on enforcement timing | | | |
+| Where it departs from the regulation text | | | |
+
+If you paste the relevant passages or links here, I can fill in the table from them and flag every place the sources disagree with each other or with the Regulation.

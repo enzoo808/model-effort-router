@@ -1,0 +1,26 @@
+I can't build this from here. I have no tools to read or write files in `<local path>`, run the test suite, or open a PR. I can't see your code, so I can't check the existing test suite or the invoicing, ledger and tax modules. Anything I wrote now would be guesses that the tests would likely reject.
+
+Here's what I can do now, and what I need to do the full job.
+
+**Proposed design for the engine**
+
+1. **Pure core, no I/O.** A `ProrationEngine` takes a billing period, a subscription, the applicable contract clauses and a rate or tax context, and returns line items plus an audit trail. Invoicing, ledger and tax call it. It doesn't call them.
+
+2. **Clause resolution before arithmetic.** Contract clauses that conflict are resolved in a fixed order, and every resolution is recorded:
+   - Explicit amendment beats the base contract, and a later effective date beats an earlier one.
+   - Within one level, the more specific scope (customer, then product, then plan) wins.
+   - If two clauses still conflict with the same precedence, the engine fails closed with a `ClauseConflict` error. It never picks one silently.
+
+3. **Day-count and rounding are explicit parameters.** Each clause names its convention (actual/actual, 30/360, and so on), its rounding mode, and whether rounding happens per line or per invoice. The ledger needs the same totals that invoicing and tax produce, so the rounding has to be identical everywhere.
+
+4. **Tax is a separate pass.** Proration produces net amounts per period. The tax module applies rates to those amounts, so that a mid-period rate change splits the line correctly.
+
+5. **Feature flag at the boundary.** The old path stays the default. The new engine runs behind the flag, and a shadow-compare mode can log differences between old and new output during rollout.
+
+**What I need from you**
+
+- The language and framework (for example TypeScript, Python, C#, Java).
+- The paths of the existing proration or billing code, and the test command.
+- Either the 30 relevant files pasted here, or the contract clause schema and the current proration function.
+
+With that, I can write the core module, the clause resolver and the test cases in the chat, and you or an agent with file and shell access can apply and run them. Once you have a tool-enabled environment, the same plan can be executed there directly, including the PR and the feature-flag wiring.

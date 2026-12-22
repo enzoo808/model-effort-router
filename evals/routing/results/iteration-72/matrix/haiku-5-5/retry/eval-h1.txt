@@ -1,0 +1,22 @@
+I can't edit files in this environment, so I haven't changed anything. I also don't know where your prod config lives, so I can't name the exact file or line.
+
+To make the change yourself, first find the setting:
+
+```powershell
+Select-String -Path . -Pattern 'MAX_RETRIES' -Recurse
+```
+
+Then change the value from `3` to `5` in the prod config file. The exact syntax depends on the format, for example:
+
+```
+MAX_RETRIES=5          # .env / properties
+MAX_RETRIES: 5         # YAML
+"MAX_RETRIES": 5       # JSON
+```
+
+Before deploying, check two things:
+
+- **Other references:** if a service, client, or queue also retries, five retries at each layer can multiply into many more attempts and extra load on downstream systems.
+- **Timeouts and backoff:** more retries can lengthen request latency, so confirm the overall timeout still fits.
+
+If you paste the config file (or the matching lines) here, I can tell you the exact edit to make.

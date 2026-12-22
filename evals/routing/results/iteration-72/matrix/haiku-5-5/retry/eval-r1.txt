@@ -1,0 +1,15 @@
+I can't do this yet. No receipt photos or bank export have come through in this conversation, and I have no tools here to open files in `<local path>` or any other folder.
+
+To proceed, you could:
+
+1. **Attach the images directly** in the chat, if your interface accepts them. I can read the receipt text from the photos, though with 30 scans some may be hard to read and I'll flag those.
+2. **Paste OCR output or typed text** from each receipt, if you already have it.
+3. **Paste the bank export** as CSV or plain text, with its columns (date, description, amount, and so on).
+
+Once I have both sides, I'll do the following:
+
+- **Extraction:** for each receipt, list the merchant, date, total, and line items (description, quantity, unit price, line total), plus tax and tip where shown. I'll mark anything illegible or uncertain rather than guessing.
+- **Matching:** pair each receipt or receipt item with its bank entry using amount, date window, and merchant-name similarity. Where a receipt is split across several ledger entries, I'll show the group that sums to the receipt total.
+- **Output:** a table of matched pairs with a confidence level for each (high, medium, or low, with the reason), plus a separate list of unmatched receipts and unmatched bank entries.
+
+Share the material in whichever form is easiest, and I'll start with a few receipts to check the output format before doing all 30.

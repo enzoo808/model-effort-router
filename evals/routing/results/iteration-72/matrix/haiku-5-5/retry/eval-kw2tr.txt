@@ -1,0 +1,125 @@
+# Yönetim Kurulu Belgesi: Pazara Giriş Stratejisi
+
+**Konu:** Üç çelişen pazara giriş önerisinin uzlaştırılması
+**Hazırlayan:** [Ad], Strateji Ofisi
+**Tarih:** 22 Aralık 2026
+**Karar talebi:** Önerilen aşamalı giriş planının onaylanması ve ilk aşama bütçesinin tahsisi
+
+> **Not:** Üç ekibin (Satış, Ürün, Finans) yazılı önerileri bu belgeye ek olarak sunulmamıştır. Aşağıdaki çelişki tanımı tipik ayrışmalara dayanır. Köşeli parantez içindeki değerleri gerçek öneri rakamlarınızla değiştirin ve her iddianın kaynağını ekleyin.
+
+---
+
+## 1. Yönetici özeti
+
+Üç öneri üç noktada ayrışıyor:
+
+| Boyut | Satış | Ürün | Finans |
+|---|---|---|---|
+| **Fiyat** | Hızlı benimseme için [%X] indirimli giriş fiyatı | Tam değer fiyatı, indirim yok | Birim ekonomisi için [Y] TL'nin altına inmeyen taban fiyat |
+| **Kanal** | Doğrudan satış ekibi, [N] ay içinde kurulum | Ortaklık ve entegrasyon kanalları | Yatırımı en az aşamaya bağlayan kanal (ortak öncelikli) |
+| **Sıralama** | Aynı anda [K] segmentte başlamak | Önce tek segment, tam ürünle | Önce kanıt, sonra sermaye; kapılı ilerleme |
+
+**Önerilen strateji: kapılı, tek segmentli giriş.** Pazara, [birincil segment] üzerinde tam değer fiyatıyla ve ortak öncelikli bir kanal karmasıyla girilir. Doğrudan satış ekibi yalnızca kanıtlanmış kanal ve fiyat hipotezleri geçtikten sonra büyütülür. Sonraki segmentler, ilk aşamanın kapılarını geçmeden açılmaz.
+
+Bu strateji her ekibin en önemli kaygısını karşılar: Satış hız ve pazar payı, Ürün değer ve konumlandırma tutarlılığı, Finans sermaye koruma ve geri dönüş süresi.
+
+---
+
+## 2. Karar bağlamı
+
+- **Pazar:** [Pazar tanımı, büyüklük ve büyüme varsayımı]
+- **Hedef segment:** [Segment tanımı; ilk aşamada tek segment]
+- **Mevcut durum:** [Rakip konumu, bizim farkımız, kullanıcı geri bildirimleri]
+- **Bütçe sınırı:** [Toplam yatırım tavanı] ve bu belgede onaylanan ilk aşama tutarı [X]
+
+---
+
+## 3. Önerilen strateji
+
+### 3.1 Fiyat: değer temelli, indirimsiz çekirdek fiyat
+
+- Çekirdek fiyat, ürünün kanıtlanmış değerine göre belirlenir: **[fiyat]**.
+- Satış'ın talep ettiği indirim, yalnızca **takvimli, tek seferlik bir pilot teklif** olarak uygulanır: [süre] ile sınırlı, [koşullu] (yıllık taahhüt veya referans verme karşılığında), ve listede görünmeyen bir kampanya olarak.
+- Finans'ın taban fiyatı korunur. Hiçbir pilot teklif birim katkı marjını [Z] altına çekemez.
+
+**Gerekçe:** Düşük başlangıç fiyatı benimsemeyi hızlandırabilir, ancak fiyat referansını kalıcı olarak aşağı çeker. Ürün ekibinin uyardığı gibi, sonradan fiyat yükseltmek müşteri kaybına yol açar. Koşullu pilot teklif bu iki riski birlikte azaltır.
+
+### 3.2 Kanal: ortak öncelikli karma model
+
+- **İlk aşama:** Ortaklık ve entegrasyon kanalları birincil; doğrudan satış, yalnızca anahtar hesaplarda ([N] hesap) sınırlı.
+- **Doğrudan satış kapasitesi:** İlk aşamada [K] kişilik bir ekiple kurulur ve ikinci aşamada, kanal dönüşüm oranı kapısı geçilince artırılır.
+- **Kanal sözleşmelerinde** ilk yıl minimum taahhüt yerine performansa dayalı komisyon kullanılır. Böylece Finans'ın sabit maliyet kaygısı ve Satış'ın erişim ihtiyacı birlikte karşılanır.
+
+**Gerekçe:** Doğrudan satış ekibinin tam kurulumu [N] ay sürer ve bu sürede pazar öğrenilmeden sabit maliyet oluşur. Ortaklık kanalı daha hızlı erişim sağlar ve maliyeti satışa bağlar.
+
+### 3.3 Sıralama: tek segment, kapılar ve geri dönüş
+
+| Aşama | Süre | Kapsam | Geçiş kapısı |
+|---|---|---|---|
+| **1. Pilot** | [0–6 ay] | Tek segment, ortak kanal, tam değer fiyatı + kontrollü pilot teklif | [N] ödeyen müşteri; [dönüşüm oranı] ≥ [X]%; [brüt marj] ≥ [Y]% |
+| **2. Ölçekleme** | [6–12 ay] | Doğrudan satış eklenir; ikinci segmente bakılır | Birim ekonomisi (LTV/CAC) ≥ [Z]; [kayıp oranı] ≤ [W]% |
+| **3. Genişleme** | [12 ay+] | Ek segmentler, ek bölgeler | Önceki iki aşamanın kapılarının tamamı geçildi |
+
+**Geri dönüş kuralı:** Bir kapı iki ardışık dönemde geçilemezse, Strateji Ofisi bir sonraki aşamanın yatırımını askıya alır ve kurula döner.
+
+---
+
+## 4. Her tarafın en güçlü itirazı ve yanıtı
+
+### 4.1 Satış: "Bu strateji pazar payını kaybettirir."
+
+**En güçlü itiraz:** Rakipler [X ay] içinde hazırlıklı olacak. Tek segment ve kademeli kanal, pencereyi kaçırmak demektir.
+
+**Yanıt:** Pencerenin gerçekliği kabul ediliyor, ancak tek segmentte yapılan ilk girişin hızlı ve tutarlı olması, geniş ama zayıf bir girişten daha değerli. Kurul bu yüzden Satış'ın [hedef] hızlandırma talebini, ortaklık kanalını ilk aylardan itibaren aktif tutarak karşılar. Ayrıca kapılar bir ay yerine [süre] içinde değerlendirilir; kapı geçilirse ikinci aşama yatırımı aynı çeyrekte açılabilir. Satış'ın "geç kalma" riski, kapıların süresinin kısaltılmasıyla yönetilir, indirimin kalıcı hale getirilmesiyle değil.
+
+### 4.2 Ürün: "Fiyat indirimi ve erken genişleme değeri zedeler."
+
+**En güçlü itiraz:** Ürün henüz [eksik özellik/olgunluk] düzeyinde. Erken genişleme ve indirim, ürünü olgunlaşmadan piyasaya taşır ve marka kaybına neden olur.
+
+**Yanıt:** Bu itiraz strateji tasarımında en ağır ağırlığı taşır ve kabul ediliyor. Bu yüzden tek segment seçimi, Ürün'ün tanımladığı [özellik seti] ile uyumlu olan segment olarak belirlenmiştir. İndirim kalıcı değil, koşullu ve sınırlıdır. Genişleme, ürün kapısı ([kullanılabilirlik/NPS eşiği]) geçilmeden açılmaz. Ürün'ün talebi bu belgede "ön koşul" olarak yazılmıştır.
+
+### 4.3 Finans: "Bu plan sermayeyi gereksiz riske atar ve geri dönüşü belirsizleştirir."
+
+**En güçlü itiraz:** Kapılı model, yatırım takvimini belirsiz kılar. Ortaklık komisyonları marjı düşürür ve doğrudan satış maliyeti ikinci aşamada, geri dönüş gelmeden başlar.
+
+**Yanıt:** Finans'ın sermaye koruma talebi, bu planın omurgasıdır. Yatırım ilk aşamada [X] ile sınırlandırılmıştır; ikinci aşama yalnızca kapı geçilirse açılır. Komisyonlar performansa bağlandığı için sabit maliyet yerine değişken maliyet olarak yazılır. Finans'ın taban fiyat ve minimum marj kuralları aynen uygulanır. Doğrudan satış kapasitesinin ikinci aşamada başlatılması, Finans'ın "önce kanıt" talebinin doğrudan karşılığıdır.
+
+---
+
+## 5. Finansal özet (taslak)
+
+| Kalem | Aşama 1 | Aşama 2 | Aşama 3 |
+|---|---|---|---|
+| Yatırım (toplam) | [X] | [Y] (kapıya bağlı) | [Z] (kapıya bağlı) |
+| Beklenen gelir | [X] | [Y] | [Z] |
+| Brüt marj | [%] | [%] | [%] |
+| Geri dönüş süresi | — | [ay] | [ay] |
+
+**Duyarlılık:** Kanal dönüşümü %[X] düşük gerçekleşirse, geri dönüş [ay] kayar ve ikinci aşama [çeyrek] ertelenir. Fiyat pilotu %[Y] daha fazla indirim gerektirirse, minimum marj kuralı bu teklifi otomatik olarak durdurur.
+
+---
+
+## 6. Riskler ve azaltımlar
+
+| Risk | Olasılık | Etki | Azaltım | Sahip |
+|---|---|---|---|---|
+| Rakip hızlı hareket eder | [Y/O/D] | [Y/O/D] | Ortaklık kanalıyla erken erişim; kapı sürelerinin kısaltılması | Satış |
+| Ürün olgunluk kapısı gecikir | [Y/O/D] | [Y/O/D] | Genişleme ürün kapısına bağlanır; tarih değil koşul | Ürün |
+| Kanal dönüşümü beklenenin altında | [Y/O/D] | [Y/O/D] | Komisyon performansa bağlı; ikinci aşama ertelenir | Finans |
+| Fiyat referansı kalıcı düşer | [Y/O/D] | [Y/O/D] | Pilot teklif süreli ve koşullu; listede görünmez | Ürün / Finans |
+
+---
+
+## 7. Kurul kararı talebi
+
+Kurul'dan aşağıdakiler istenmektedir:
+
+1. Kapılı, tek segmentli giriş stratejisinin onaylanması.
+2. Birinci aşama bütçesi olarak [X] tutarının tahsisi.
+3. Fiyat tabanı ([Y]) ve minimum marj kuralının (brüt marj ≥ [Z]%) kalıcı politika olarak kabulü.
+4. Üç ekibin de kabul ettiği kapı kriterlerinin ([liste]) izlenmesi ve her çeyrek kurula raporlanması.
+5. Doğrudan satış ekibinin ikinci aşamada açılması için ayrı bir onayın, kapı sonuçlarıyla birlikte geri gelmesi.
+
+---
+
+**Ek:** Üç ekibin orijinal önerileri, dayanak veriler ve kapı metrikleri tanımları [eklenecek].

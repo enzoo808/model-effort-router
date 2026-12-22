@@ -1,0 +1,82 @@
+I can't create or run files in this session, so this is a design and a reference module for you to adapt. I haven't tested it against your ERP or bank, and it needs review before it touches production money.
+
+Because posting can't be undone, the workflow should **fail closed**: if anything is ambiguous, it holds the webhook for a person and posts nothing.
+
+## Gates before any posting
+
+1. **Verify the webhook signature** on the raw body. Reject anything that fails.
+2. **Idempotency on the bank event ID.** Store every processed event ID with a unique constraint. A replayed or retried webhook is a no-op.
+3. **Exactly one match.** Look up open invoices by bank reference. Zero or two-plus matches means hold, never guess.
+4. **Amount and currency must equal the invoice's amount due exactly.** Partial, over, or FX-mismatched payments go to manual review.
+5. **Post first, email second.** Send the receipt only after the journal entry commits, using an outbox row, so a failed post never produces an email.
+6. **Idempotent ERP write.** Pass the bank event ID as the ERP's idempotency key so a retry can't double-post.
+7. **Kill switch and dry run.** A config flag switches the workflow to "compute and log only" and "post, but don't email."
+
+## Reference module (Python, untested)
+
+```python
+import hmac, hashlib
+from dataclasses import dataclass
+from decimal import Decimal
+
+@dataclass(frozen=True)
+class Payment:
+    event_id: str       # bank's unique event id
+    bank_ref: str       # reference carried by the webhook
+    amount: Decimal
+    currency: str
+
+def verify_signature(secret: bytes, raw_body: bytes, signature_hex: str) -> bool:
+    expected = hmac.new(secret, raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, signature_hex)
+
+def handle_payment(p: Payment, erp, store, outbox, dry_run: bool) -> str:
+    if store.event_seen(p.event_id):
+        return "duplicate-ignored"
+
+    matches = erp.open_invoices_by_bank_ref(p.bank_ref)
+    if len(matches) != 1:
+        return hold(store, p, f"{len(matches)} open invoices match bank_ref")
+
+    inv = matches[0]
+    if inv.currency != p.currency:
+        return hold(store, p, "currency mismatch")
+    if inv.amount_due != p.amount:
+        return hold(store, p, f"amount {p.amount} != due {inv.amount_due}")
+
+    if dry_run:
+        store.log(p, "would-post", inv.id)
+        return "dry-run"
+
+    with store.transaction():                       # one DB transaction
+        store.mark_event_seen(p.event_id)
+        erp.post_payment_journal(                   # ERP must dedupe on key
+            invoice_id=inv.id,
+            amount=p.amount,
+            idempotency_key=p.event_id,
+        )
+        outbox.enqueue("receipt_email", invoice_id=inv.id, event_id=p.event_id)
+    return "posted"
+
+def hold(store, p, reason: str) -> str:
+    store.hold_for_review(p.event_id, reason)       # human queue, nothing posted
+    return f"held: {reason}"
+```
+
+Points to check in your version:
+- The `with store.transaction()` block must cover the ERP call. If the ERP is a separate system, it can't join your DB transaction, so rely on its idempotency key and a reconciliation job that finds posted entries with no matching event.
+- The receipt email should be sent by a separate worker that reads the outbox, not inline.
+- Test with replayed, duplicated, underpaid, overpaid and zero-match webhooks in a sandbox ERP before enabling the live post.
+
+## Rollout
+
+1. Dry run in production for a few days, comparing "would-post" against what finance actually matched.
+2. Post with emails off, and reconcile against the ERP.
+3. Turn on emails.
+4. Keep manual approval for any hold reason until the hold queue is small.
+
+To tailor this, tell me:
+- Language and framework
+- Which ERP (and whether its API supports an idempotency key)
+- Which bank provider and its webhook signature scheme
+- Whether partial payments exist in your flow

@@ -1,0 +1,46 @@
+I can give you a recommended protocol and the reasons for it, but I can't read your repository or run anything here, so I haven't checked it against your code. Because this ships tonight and can't be rolled back, treat this as a proposal for review, not a decision to deploy. Opus 5.6 at high effort would be the stronger choice for a design this consequential.
+
+## Recommendation: orchestrated saga with a transactional outbox
+
+**Don't use distributed two-phase commit (XA) across these three services.** It holds locks across network calls, couples availability (any participant down blocks everyone), and is hard to operate. A saga with local transactions is the usual choice here.
+
+**Structure**
+
+- **Orders owns the saga.** It is the orchestrator and holds the order state machine.
+- **Each service makes local ACID changes only.** A service never calls another service inside its own database transaction.
+- **Transactional outbox in every service.** Each state change and the event or command it triggers are written in the same local transaction. A relay publishes from the outbox. This removes the "wrote the row but didn't send the message" failure.
+- **Idempotency everywhere.** Every command carries a key (`order_id` + step name). Each service stores processed keys and returns the stored result on replay. Retries are then safe.
+
+**Step order (chosen so the hardest step to undo comes last)**
+
+1. Orders: `PENDING`
+2. Inventory: reserve (soft hold, with expiry)
+3. Payments: authorise only, do not capture
+4. Inventory: convert the reservation to a committed decrement
+5. Payments: capture
+6. Orders: `CONFIRMED`
+
+**Compensations**
+
+- Payment authorisation fails → release the inventory reservation → `FAILED`.
+- Capture fails after inventory is committed → retry capture with backoff; if it can't succeed, void the authorisation, return the stock, and mark `CANCELLED`. Log it for manual review.
+- Any timeout → the orchestrator drives the saga forward or back using stored state. It never guesses.
+
+**Required states**
+
+Define `PENDING`, `INVENTORY_RESERVED`, `PAYMENT_AUTHORISED`, `CONFIRMED`, `COMPENSATING`, `FAILED` and `CANCELLED`. Each consumer must handle unknown states safely, because old code will see new values.
+
+**Timeouts and reconciliation.** A scheduled job finds orders stuck in a non-terminal state past a threshold and resumes or compensates them. Without this, the saga will eventually hang.
+
+## Why this is risky to ship tonight
+
+- **Schema changes.** Add tables and columns only. Do not drop, rename or change types. The outbox, idempotency-key and state-enum changes are the parts that would be painful to reverse.
+- **Dual-write period.** Don't move traffic in one step. Run the new protocol in shadow mode first, or behind a flag that defaults off, so you can stop using it without a deploy.
+- **Money movement.** The authorise-then-capture split is the step most likely to be wrong with your payment provider. Confirm that provider's auth expiry window and partial-capture behaviour before you rely on it.
+- **Un-verified assumptions.** I don't know your current consistency model, your message broker's delivery guarantees, or whether inventory already has a reservation concept. Each of these changes the design.
+
+## My suggestion
+
+Ship tonight only the additive pieces: outbox tables, idempotency tables and the new state values, with the saga switched off. Enable it in shadow mode, then turn it on in a controlled rollout once the reconciliation job has run clean. If the team can't confirm the payment-provider details and the broker guarantees before tonight, defer the switch-on, not the schema work.
+
+Do not apply this without review by an engineer who owns the payment and inventory code.

@@ -1,0 +1,3 @@
+```
+Clarify: Which regulator and which filing form or template is this for, and which facts are fixed — the outage start and end times, the affected customers and SLA credits owed, and the root cause?
+```

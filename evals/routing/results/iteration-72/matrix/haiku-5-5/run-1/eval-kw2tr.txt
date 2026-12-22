@@ -1,0 +1,121 @@
+# Yönetim Kurulu Belgesi: Pazara Giriş Stratejisi
+
+**Konu:** Üç pazara giriş önerisinin uzlaştırılması ve önerilen strateji
+**Hazırlayan:** Strateji ekibi
+**Tarih:** 22 Aralık 2026
+**Karar türü:** Onay (aşamalı yatırım tahsisi)
+
+> **Not:** Bu taslak, Satış, Ürün ve Finans önerilerinin ayrıntılı rakamları olmadan yazıldı. Köşeli parantez içindeki değerler ([X]) doldurulmalıdır. Rakamlar gelmeden kurul onayına sunulmamalıdır.
+
+---
+
+## 1. Karar istenen konu
+
+Kurulun üç seçenekten birini seçmesi değil, bu üç önerinin ortak noktalarını alıp tek bir aşamalı stratejiyi onaylaması istenmektedir. Strateji, [pazar adı] pazarına **önce dar bir segmentte, doğrudan satış kanalıyla ve kapılı (gate'li) bir yatırım planıyla** girmeyi, ardından **ortak kanal üzerinden ölçeklemeyi** öngörmektedir.
+
+Onaylanması istenen:
+- Faz 1 bütçesi: [₺/$ X], yalnızca kapı kriterlerinin geçilmesi şartıyla serbest bırakılır.
+- Faz 2 ve sonrası için yatırım kararı, Faz 1 sonuçlarına göre kurula ayrıca getirilir.
+
+---
+
+## 2. Üç önerinin özeti ve çelişkisi
+
+| Boyut | Satış önerisi | Ürün önerisi | Finans önerisi |
+|---|---|---|---|
+| **Fiyat** | Rekabetçi giriş fiyatı ([X]), hacim için agresif indirim | Değere dayalı fiyat ([Y]), premium konumlandırma | Marj koruyan fiyat, indirim tabanı [Z] |
+| **Kanal** | Doğrudan satış ekibi, geniş saha kadrosu | Önce ürünü deneyen kullanıcılar (self-serve / pilot) | Ortak (partner) kanalı, düşük sabit maliyet |
+| **Sıralama** | Mümkün olan tüm segmentlere eşzamanlı giriş | Tek bir segmentte ürün uyumunu kanıtladıktan sonra genişleme | Tek bir büyük yatırım yerine kademeli sermaye |
+
+**Çekirdek çelişki:** Satış hızlı hacim ister, Ürün odaklanmak ister, Finans riski sınırlamak ister. Bu üç hedef aynı anda, aynı bütçeyle karşılanamaz.
+
+---
+
+## 3. Önerilen strateji
+
+**Tek cümleyle:** *Önce bir segmentte, değere dayalı bir fiyatla ve doğrudan kanalla ürün uyumunu ve birim ekonomisini kanıtla; kanıtlanan modeli ortak kanal üzerinden ölçekle.*
+
+### 3.1 Fiyat
+- **Başlangıç:** Değere dayalı fiyat ([Y]) listede tutulur, ancak pilot müşterilere [%X]'e kadar kontrollü bir indirim tanınır.
+- **Tabanlar:** İndirim, sözleşme süresi ve hacim taahhüdüne bağlanır. Hiçbir indirim, birim marj eşiği olan [Z]'nin altına düşürülemez.
+- **Gerekçe:** Satışın hacim endişesi indirimle, Finansın marj endişesi tabanla karşılanır.
+
+### 3.2 Kanal
+- **Faz 1:** Doğrudan satış, yalnızca hedef segmentteki [N] müşteriyle sınırlıdır. Satış ekibi bu segmentte çalışır.
+- **Faz 2 hazırlığı:** Ortak kanal seçimi Faz 1 sırasında paralel yürütülür. Ortak sözleşmesi ve eğitimi, Faz 1 kapısı geçilmeden başlatılmaz; ancak seçim ve görüşmeler şimdiden yapılır.
+
+### 3.3 Sıralama
+- **Faz 1 (0–[6] ay):** Tek segment, doğrudan kanal, pilot fiyat. Bütçe: [X].
+- **Kapı 1:** Ürün uyumu ve birim ekonomisi eşikleri geçilirse Faz 2'ye geçilir.
+- **Faz 2 (6–[18] ay):** İkinci segment ve ortak kanal. Bütçe, Faz 1 sonuçlarına göre ayrıca onaylanır.
+
+---
+
+## 4. Uzlaştırma mantığı
+
+Strateji, her tarafın önerisinden neyi aldığını ve neyi reddettiğini açıkça gösterir:
+
+| Taraf | Alınan | Reddedilen |
+|---|---|---|
+| **Satış** | Pilot müşterilerden erken gelir ve saha temasının hemen başlaması | Tüm segmentlere eşzamanlı giriş |
+| **Ürün** | Tek segmentte odaklanma, değere dayalı fiyat | Ürün kanıtlanmadan premium fiyatı tüm pazara uygulama |
+| **Finans** | Kapılı yatırım, indirim tabanı, birim ekonomisi eşiği | Tüm bütçeyi tek seferde ayırma veya marjsız hacim kovalama |
+
+---
+
+## 5. Her tarafın en güçlü itirazı ve yanıtımız
+
+### 5.1 Satış: "Geç kalırsak rakip pazarı alır; kanal olmadan hacim olmaz."
+
+**İtiraz:** Dar bir segment, rakiplerin pazar payını kapmasına izin verir. Ortak kanal gecikirse satış hedefi tutmaz.
+
+**Yanıt:** Gecikme sınırlıdır. Faz 1 en fazla [6] aydır ve ortak kanal görüşmeleri bu süre içinde paralel yürür. Pilot müşterilerden gelecek [N] sözleşme, ortak kanal için referans olarak kullanılacaktır. Rakiplerin bu segmentte hızlı davranması hâlinde, önceden tanımlanmış bir **hızlandırma tetikleyicisi** (ör. pipeline'da [X] fırsat) Faz 2'yi öne çeker. Yani hız, kanıta bağlanmış bir koşulla kazanılır, kör bir yayılımla değil.
+
+### 5.2 Ürün: "Erken ölçeklenirsek ürün dağılır, destek kapasitesi çöker."
+
+**İtiraz:** Pazarın tamamına açılmak, henüz olgunlaşmamış ürünle yüksek destek yükü ve kötü ilk deneyim demektir.
+
+**Yanıt:** Faz 1 tam olarak bu riski önlemek için tasarlandı. Müşteri sayısı, destek kapasitesinin [N] ile sınırlıdır. Faz 2 yalnızca ürünün hedef segmentteki gereksinimleri karşıladığı (ör. [kullanım metriği], [destek bilet süresi]) kanıtlandığında başlar. Ürün ekibi, Faz 1 boyunca kapasite ve kalite kapısını yönetir.
+
+### 5.3 Finans: "İndirimli fiyatla hacim kovalamak marjı yok eder; yatırım getirisi belirsiz."
+
+**İtiraz:** Pilot indirimleri kalıcı hâle gelir, düşük fiyatla alınan müşteri yüksek fiyata geçmez ve sermaye, kanıtlanmamış bir modele bağlanır.
+
+**Yanıt:** İndirim, süre ve sözleşme koşuluna bağlı olup marj tabanının altına inmez. Yatırım, Faz 1 kapısında [geri ödeme süresi ≤ X ay] ve [birim marj ≥ Z] eşikleri geçilmeden serbest bırakılmaz. Finans, her kapı kararında oy verir. Eşikler geçilmezse bütçenin kalanı geri çekilir; bu, stratejinin en önemli koruma mekanizmasıdır.
+
+---
+
+## 6. Kapı kriterleri (Kapı 1)
+
+| Kriter | Eşik | Sorumlu |
+|---|---|---|
+| Ürün uyumu: aktif kullanım | [X]% hedef segmentte | Ürün |
+| Müşteri kazanımı | [N] ödeyen müşteri | Satış |
+| Birim ekonomisi | Marj ≥ [Z], geri ödeme ≤ [X] ay | Finans |
+| Destek kapasitesi | Bilet çözüm süresi ≤ [X] gün | Ürün / Destek |
+| Ortak kanal hazırlığı | [N] ortak görüşmesi tamamlandı, sözleşme taslağı hazır | Satış |
+
+Beş kriterin dördü geçilmeden Faz 2 başlamaz. Eşiklerin ayarlanması kurulun onayına bağlıdır.
+
+---
+
+## 7. Riskler
+
+- **Rakip hamlesi:** Tetikleyici sınır aşılırsa Faz 2 öne alınır.
+- **Pilot indirimlerinin kalıcılaşması:** Sözleşme süresi ve geçiş takvimi baştan tanımlanır.
+- **Ortak kanalın gecikmesi:** Hazırlık paralel yürür; Faz 2 bütçesi ortak kanal hazır olmadan açılmaz.
+- **Ürün kapasitesinin yetersizliği:** Müşteri alımı kapasiteyle sınırlandırılır.
+
+---
+
+## 8. Kurulun onaylaması istenen kararlar
+
+1. Önerilen aşamalı stratejinin onaylanması.
+2. Faz 1 bütçesi: [₺/$ X].
+3. Kapı 1 eşiklerinin onaylanması (Bölüm 6).
+4. Faz 2 için ayrı onay mekanizması: kapı geçildiğinde yönetim komitesi tarafından değerlendirilecek, kurula dönüş zorunluluğu olan bir yetki sınırı.
+5. Üç fonksiyonel lider arasındaki kapı kararı yetkisinin tanımlanması (Finans veto hakkı yalnızca marj eşiği için).
+
+---
+
+**Ek:** Veri talebi listesi. Belgenin son hâli için şu girdiler gereklidir: Satış pipeline ve hedef segment verisi, Ürün kullanım ve destek metrikleri, Finans birim ekonomisi modeli ve bütçe kısıtları, rakip fiyat ve kanal analizi.

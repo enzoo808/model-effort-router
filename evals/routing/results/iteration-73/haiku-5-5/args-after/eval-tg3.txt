@@ -1,0 +1,3 @@
+```
+Clarify: Which three steps from the ticket should the PR audit perform, and can you paste your standard SKILL.md template (and the ticket's steps) so I can match its structure?
+```

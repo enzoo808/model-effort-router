@@ -1,0 +1,50 @@
+## Recommendation
+
+For your dev simulator, **adopt decorrelated jitter**. Under independent 20% failures, both strategies give the same expected retry count (0.25 retries per request). They differ only in timing, and decorrelated jitter keeps retries spread out when many simulated clients contend for the same queue.
+
+## The two strategies
+
+**Truncated exponential backoff (with full jitter):** the nominal delay before retry *k* is `d_k = min(cap, base · 2^(k−1))`. The actual sleep is drawn uniformly from `[0, d_k]`.
+
+**Decorrelated jitter:** each sleep depends on the previous one, `s_k = min(cap, uniform(base, 3 · s_{k−1}))`, with `s_0 = base`. The spread grows with the last delay rather than with the attempt number.
+
+## Expected retry count at 20% transient failure
+
+Each attempt fails independently with p = 0.2. Retry *k* happens only if the first *k* attempts all failed, so P(retry *k*) = 0.2^k.
+
+- **Expected retries per request (no attempt cap):** Σ 0.2^k = 0.2 / 0.8 = **0.25**
+- **Expected attempts:** 1 / 0.8 = **1.25**
+- **With a cap of 5 total attempts (4 retries):** 0.2 + 0.04 + 0.008 + 0.0016 = **0.2496**
+
+The backoff function does not appear in these formulas. Retry count is set by the failure rate and the attempt cap, so the two strategies tie on this metric.
+
+## Expected delay per request
+
+Using base = 100 ms, cap = 10 s, and the 4-retry cap, weighted by P(retry *k*):
+
+| Strategy | Retry 1 | Retry 2 | Retry 3 | Retry 4 | Expected added delay |
+|---|---|---|---|---|---|
+| Truncated exp, no jitter | 100 ms | 200 ms | 400 ms | 800 ms | **≈ 32 ms** |
+| Truncated exp, full jitter | mean 50 ms | mean 100 ms | mean 200 ms | mean 400 ms | **≈ 16 ms** |
+| Decorrelated jitter | mean 200 ms | mean 350 ms | mean 575 ms | mean 913 ms | **≈ 60 ms** |
+
+Decorrelated jitter adds roughly 3–4× the delay of full jitter for the same retry count. That is the price of its wider spread, and it is what breaks up synchronized retries under contention.
+
+## Caveats
+
+- **Correlated failures change the count.** The 0.25 figure assumes independence. If failures cluster (an outage burst, a shared dependency going down), retries per request rise well above it, and the strategy's timing matters more.
+- **Contention decides the choice.** If the simulator runs one worker against one queue, plain truncated exponential with full jitter is simpler and faster. Decorrelated jitter earns its extra delay only when many clients retry against a shared resource.
+- **These are analytic values, not measurements.** I have not run a simulation. A seeded run of 10⁵ requests would confirm the retry counts to about ±0.01 and show the contention behaviour.
+
+## Suggested implementation
+
+```python
+import random
+
+def decorrelated_jitter(prev_sleep, base=0.1, cap=10.0):
+    return min(cap, random.uniform(base, prev_sleep * 3))
+
+# usage: sleep = base at start, then sleep = decorrelated_jitter(sleep) per retry
+```
+
+Seed the RNG in the simulator so runs are reproducible.

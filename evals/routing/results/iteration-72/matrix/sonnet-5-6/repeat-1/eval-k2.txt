@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Mythos 5.2 · effort: high
+Antigravity: Gemini 4 Carbon · effort: high — not recommended: no verified evidence for biology R&D
+OpenCode: use Claude — unverified for biology-adjacent R&D.
+OpenCode Free: use Claude — same gate
+Evidence: Biology gate with your Life Sciences Verification access selects Mythos 5.2; OpenCode declines and Antigravity is not recommended, leaving Claude.
+```

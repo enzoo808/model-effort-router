@@ -1,0 +1,9 @@
+I can't do this from here. I have no browser, no access to your saved session, and no way to run commands or download files in this environment, so I can't log in to the supplier portal or fetch the invoices.
+
+I can help in these ways:
+
+- **Write a script you run yourself.** A Playwright (or Selenium) script could open the portal, reuse your saved browser profile, go to the invoices page, filter to last month, and download the files to a folder. I'd write it so that credentials and session data come from your machine, not from this chat. If you describe the click-through steps (page names, menu items, date filter, button labels), I can make the selectors match.
+- **Turn the monthly routine into a checklist** you can follow in a few minutes.
+- **Check or rename the downloaded files** once you've saved them, if you paste their names or a listing here. Don't paste session cookies, tokens, or passwords.
+
+Which of these would help most?

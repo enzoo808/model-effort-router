@@ -1,0 +1,36 @@
+I can't run this here. I don't have a tool that executes commands, reads or writes files, or inspects your CI config, so I can't run the suite, choose the backend from your existing setup, or diagnose real failures. Below is a plan you can execute in your own terminal, with the decisions made as far as they can be without seeing your repo.
+
+**1. Choose the backend from CI, not preference**
+
+- If CI already runs `docker compose up` (a `docker-compose.yml` or `compose.yaml` in the repo), use **docker-compose**. The tests then exercise the same services CI does.
+- If CI runs tests through a language runner that starts containers itself (Testcontainers in Java, .NET, Go, Python or Node), use **testcontainers**. Running a separate compose stack would duplicate that.
+- If both exist, follow whichever CI job runs the integration tests, and check the workflow file for the exact command.
+
+**2. Readiness: prefer a health-check gate**
+
+- Define a `healthcheck:` on each service in compose, and start the suite with `docker compose up -d --wait`. This blocks until every service reports healthy and fails fast if one never does.
+- Use a retry loop only where no health check is possible, such as a third-party endpoint you don't control. Give it a hard timeout and a clear error message, not an open-ended wait.
+- Testcontainers already has wait strategies (`Wait.forHealthCheck()`, `forListeningPort()`, `forLogMessage()`). Use those rather than sleeps.
+
+**3. A hermetic run in PowerShell**
+
+```powershell
+# from the repo root
+docker compose -f docker-compose.yml -p itest up -d --wait
+try {
+    # use the test command from the CI integration job
+    <your-integration-test-command>
+    $code = $LASTEXITCODE
+}
+finally {
+    docker compose -p itest logs --no-color > itest-logs.txt
+    docker compose -p itest down -v --remove-orphans
+}
+exit $code
+```
+
+The `-p itest` project name, `down -v`, and `--remove-orphans` keep runs isolated from each other and from leftover state. Capturing logs before teardown gives you the output you need when a run fails.
+
+**4. Loop to a consistent pass**
+
+Run the suite several times, for example three consecutive passes. Treat any intermittent failure as a readiness or isolation bug first, not as flakiness to retry past. If you paste the failing output here, I can help diagnose each failure from it.

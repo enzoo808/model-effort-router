@@ -1,0 +1,12 @@
+I can't relabel these yet. I have no file access in this environment, and the 200 reviews aren't in our chat. If you paste them here, I'll label them.
+
+For this job, I'd use **Sonnet 5.6 at medium effort** rather than Haiku 5.5. Haiku already missed the sarcasm, and reading tone (sarcasm, irony, understatement) is more reliable at the next tier up. Medium effort should be enough for short reviews. If Sonnet still misses cases, move to Opus 5.6.
+
+To keep the labels consistent, I'll use these rules:
+
+- **Label the intended sentiment, not the literal words.** "Oh great, it broke on day one" is negative.
+- **Understatement counts.** "Not bad at all, honestly" is positive when the context supports it, and "It's fine, I guess" is negative when the context shows disappointment.
+- **Mixed reviews:** label by the overall verdict the reviewer lands on.
+- **Uncertain cases:** I'll mark them `?` with a short reason instead of guessing, so you can check them.
+
+Paste the reviews in batches of about 50 so the output stays easy to check. Each batch comes back as a numbered list: `#n: positive | negative | ?` plus a short reason for each `?`.

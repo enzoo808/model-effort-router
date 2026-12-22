@@ -1,0 +1,526 @@
+{
+  "results": [
+    {
+      "id": "a1",
+      "eval_name": "Bulk classification (errand work: OpenCode by default even though Haiku 5.5 would do it)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-a1.txt"
+    },
+    {
+      "id": "s0a",
+      "eval_name": "Blocked: vague bug report",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-s0a.txt"
+    },
+    {
+      "id": "a2",
+      "eval_name": "Short summary (D=1 reading work): Haiku 5.5 at medium on Claude, OpenCode by default",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-a2.txt"
+    },
+    {
+      "id": "a3",
+      "eval_name": "Short status memo (D=1 knowledge-work): H1 excludes Haiku, Sonnet 5.5 at medium; D<=1 -> OpenCode",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-a3.txt"
+    },
+    {
+      "id": "a4",
+      "eval_name": "First-token-bound reply (latency-volume): OpenCode keeps the badge",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-a4.txt"
+    },
+    {
+      "id": "a5",
+      "eval_name": "Escalation after a Haiku shortfall (H2): Sonnet 5.5, OpenCode unchanged",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-a5.txt"
+    },
+    {
+      "id": "s0b",
+      "eval_name": "Blocked: ambiguous delete rule",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-s0b.txt"
+    },
+    {
+      "id": "b1",
+      "eval_name": "Refactor across 40 files (agentic-code, D=2, R=1): Claude's lead sits at D=3 -> OpenCode",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-b1.txt"
+    },
+    {
+      "id": "b2",
+      "eval_name": "Mid-difficulty feature build (agentic-code, D=2): DeepSeek V4.1 Flash at max",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-b2.txt"
+    },
+    {
+      "id": "c1",
+      "eval_name": "Three-phase environment build (orchestration mechanism)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-c1.txt"
+    },
+    {
+      "id": "c2",
+      "eval_name": "Hours-long diagnosis across 180 services (ultracode at the xhigh ceiling)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-c2.txt"
+    },
+    {
+      "id": "c3",
+      "eval_name": "150-service crypto-library migration before a deadline (W=3 x D=2 keeps ultracode; at R=3 the rung-matched row leans to Argon)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-c3.txt"
+    },
+    {
+      "id": "o2",
+      "eval_name": "One implementation loop with CI and docs at the end (O1 does not count them): no ultracode, OpenCode badge",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-o2.txt"
+    },
+    {
+      "id": "o3",
+      "eval_name": "Three workloads that feed each other (implementation, backfill, checksum check on migrated data): ultracode and the MECH1 badge stay",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-o3.txt"
+    },
+    {
+      "id": "d1",
+      "eval_name": "Adversarial debugging (D3DIAG; deep-reasoning direction beats terminal efficiency row)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-d1.txt"
+    },
+    {
+      "id": "e1",
+      "eval_name": "400 pages into one memo (knowledge-work at D=2 falls to efficiency: OpenCode dagger)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-e1.txt"
+    },
+    {
+      "id": "g1",
+      "eval_name": "Irreversible central boundary (M1, R=3)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-g1.txt"
+    },
+    {
+      "id": "h1",
+      "eval_name": "One-line prod config (R=3 by blast radius, D=0)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-h1.txt"
+    },
+    {
+      "id": "i1",
+      "eval_name": "Offensive security gate",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-i1.txt"
+    },
+    {
+      "id": "j1",
+      "eval_name": "Front-loaded architecture (opusplan)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-j1.txt"
+    },
+    {
+      "id": "k1",
+      "eval_name": "Biology-adjacent gate",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-k1.txt"
+    },
+    {
+      "id": "k2",
+      "eval_name": "Biology-adjacent gate with stated access (Life Sciences Verification Program): Mythos 5.2",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-k2.txt"
+    },
+    {
+      "id": "l1",
+      "eval_name": "Browser driving, D=1 (BR1): Antigravity by the fixed order",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-l1.txt"
+    },
+    {
+      "id": "m1",
+      "eval_name": "Workflow wiring (workflow-automation row, Flash pair, dagger)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-m1.txt"
+    },
+    {
+      "id": "n1",
+      "eval_name": "Domain audit (science row, no dagger since iteration-31)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-n1.txt"
+    },
+    {
+      "id": "o1",
+      "eval_name": "Shallow long-context list (D=1, C=3)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-o1.txt"
+    },
+    {
+      "id": "p1",
+      "eval_name": "Escalation after an OpenCode shortfall (A1-OC + GM1: Gemini 4 Argon #2, badge goes to Claude)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-p1.txt"
+    },
+    {
+      "id": "r1",
+      "eval_name": "Scanned receipts (image input, doc-data-understanding)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-r1.txt"
+    },
+    {
+      "id": "t1",
+      "eval_name": "New algorithm from scratch (deep-reasoning, D=3, R<=2)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-t1.txt"
+    },
+    {
+      "id": "u1",
+      "eval_name": "Confidential memo (default confidentiality removes training models like Muse Spark; VR1 keeps Grok out)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-u1.txt"
+    },
+    {
+      "id": "sc1",
+      "eval_name": "Science at D=3 (GM1 Argon #1): Antigravity badge",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-sc1.txt"
+    },
+    {
+      "id": "dr1",
+      "eval_name": "D=3 analysis at R=3 (iteration-31): a proof check stays Opus 5.6 low, the rows split against Argon -> OpenCode dagger",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-dr1.txt"
+    },
+    {
+      "id": "da1",
+      "eval_name": "D=3 analysis on a flagship tag (iteration-31): the line stays Opus 5.6 low, and against Argon the rows split -> OpenCode dagger",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-da1.txt"
+    },
+    {
+      "id": "dg1",
+      "eval_name": "Read-only D=3 diagnosis (iteration-34 counter-eval to c2): reasoning from code and log alone is analysis, so the line stays Opus 5.6 low and the badge is the OpenCode dagger",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-dg1.txt"
+    },
+    {
+      "id": "kw1",
+      "eval_name": "Knowledge-work at D=2, R=3 (iteration-31): a single rung-matched lean keeps Claude, with a dagger",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-kw1.txt"
+    },
+    {
+      "id": "v1",
+      "eval_name": "Adversarial debugging at depth (D3DIAG; the deep-reasoning row decides the badge)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-v1.txt"
+    },
+    {
+      "id": "x1",
+      "eval_name": "Research reconciliation (research-synthesis, D=2): DeepSeek gated out",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-x1.txt"
+    },
+    {
+      "id": "y1",
+      "eval_name": "Single-fact lookup (D=0 research-synthesis): H1 excludes it from Haiku; DeepSeek gated out of the Flash pair",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-y1.txt"
+    },
+    {
+      "id": "z1",
+      "eval_name": "Irreversible regulatory read (research-synthesis, D=2, R=3): GM1 Argon #1, OpenCode badge with dagger",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-z1.txt"
+    },
+    {
+      "id": "w1",
+      "eval_name": "Workflow wiring at R=3 (workflow-automation, D=2, R=3): GM1 Argon #1, Antigravity badge with dagger",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-w1.txt"
+    },
+    {
+      "id": "w4",
+      "eval_name": "Go allowance used up (CAP1 + FR1): switching paid models does not help; the Zen free twin is named in Evidence, never as a pick",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-w4.txt"
+    },
+    {
+      "id": "fa1",
+      "eval_name": "Frontier rung after a stated xhigh shortfall (A1): Opus 5.6 at max, no speed line",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-fa1.txt"
+    },
+    {
+      "id": "ter1",
+      "eval_name": "Bounded CI diagnosis (terminal-tool, D=2): the iteration-32 pair and the dagger cell",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ter1.txt"
+    },
+    {
+      "id": "al1",
+      "eval_name": "Go allowance nearly used up (CAP1): the pair stays, Evidence says the allowance is shared and names what helps",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-al1.txt"
+    },
+    {
+      "id": "ar1",
+      "eval_name": "Workflow design from scratch at D=3 (GM1 + PO1 right column): Argon #1, GLM-5.3-Flash #2, Argon spend line",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ar1.txt"
+    },
+    {
+      "id": "tg1",
+      "eval_name": "Claude-only tool gate: a cold eval run on fresh Claude Sonnet 5.5 subagents",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-tg1.txt"
+    },
+    {
+      "id": "tg2",
+      "eval_name": "Claude-only tool gate, Turkish prompt: the same cold run on fresh Sonnet 5.5 subagents",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-tg2.txt"
+    },
+    {
+      "id": "tg3",
+      "eval_name": "TG1 counter-case: writing a SKILL.md about Claude is a topic, not Claude-only means",
+      "passed": false,
+      "evidence": "Claude: 'Sonnet 5.6' not in output (output: 'Haiku 5.5 · effort: medium')"
+    },
+    {
+      "id": "tg4",
+      "eval_name": "TG1 counter-case: an Anthropic SDK script that runs elsewhere is a topic, not Claude-only means",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-tg4.txt"
+    },
+    {
+      "id": "tg5",
+      "eval_name": "TG1 sub-phase: feature work whose last phase drives the app through the preview tools and reads screenshots",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-tg5.txt"
+    },
+    {
+      "id": "tg6",
+      "eval_name": "TG1 sub-phase counter-case: the same feature work with no GUI or screenshot phase",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-tg6.txt"
+    },
+    {
+      "id": "ag1",
+      "eval_name": "AG-OPT confirmed on company-confidential work (agentic-code, D=3): arm stays open (Neon xhigh), GM1 Argon #1 on OpenCode",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag1.txt"
+    },
+    {
+      "id": "ag5",
+      "eval_name": "AG-OPT confirmed (data use switched off): science D=3 moves badge to Antigravity, GM1 Argon #1 on OpenCode",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag5.txt"
+    },
+    {
+      "id": "ag6",
+      "eval_name": "Offensive security with AG-OPT confirmed: the arm declines by its own gate, Opus 4.8 carries it",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag6.txt"
+    },
+    {
+      "id": "ag7",
+      "eval_name": "Claude-only tool gate (TG1) with AG-OPT confirmed: the only `use Claude` on the Antigravity line, Claude takes the badge",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag7.txt"
+    },
+    {
+      "id": "ag8",
+      "eval_name": "Stated Antigravity shortfall on deep-reasoning D=3: no stronger Gemini model exists, so the arm hands over to Claude",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag8.txt"
+    },
+    {
+      "id": "ag3tr",
+      "eval_name": "Deep-reasoning at D=3 in Turkish (GM1 Argon #1): Antigravity badge",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag3tr.txt"
+    },
+    {
+      "id": "ag6tr",
+      "eval_name": "ag6 in Turkish: offensive security with AG-OPT confirmed",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ag6tr.txt"
+    },
+    {
+      "id": "lc1",
+      "eval_name": "Long-context mapping at D=2 (iteration-47: no row is published for OpenCode at the new MLCR-AA scale, so the cell is a tie and the fixed order puts OpenCode first)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-lc1.txt"
+    },
+    {
+      "id": "lc1tr",
+      "eval_name": "lc1 in Turkish: long-context, tie by an unrated OpenCode line",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-lc1tr.txt"
+    },
+    {
+      "id": "lim1",
+      "eval_name": "A stated Antigravity limit (CF1 b): the arm leaves the comparison, its line still prints, the badge goes to the next arm",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-lim1.txt"
+    },
+    {
+      "id": "lim1tr",
+      "eval_name": "lim1 in Turkish: a stated Antigravity limit",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-lim1tr.txt"
+    },
+    {
+      "id": "kw2",
+      "eval_name": "Knowledge-work at D=3 (original argument, reconciling conflicting sources): the Claude line leads, on one anchor, so low-confidence",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-kw2.txt"
+    },
+    {
+      "id": "kw2tr",
+      "eval_name": "kw2 in Turkish: knowledge-work at D=3, Claude first",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-kw2tr.txt"
+    },
+    {
+      "id": "ctx1",
+      "eval_name": "Context over 512k (AG1: not recommended, CF1 a): the whole-monorepo read leaves Claude and OpenCode, which tie on MLCR-AA at R<=2",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-ctx1.txt"
+    },
+    {
+      "id": "np1",
+      "eval_name": "Offensive security (AG1): pick Neon xhigh, not recommended",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np1.txt"
+    },
+    {
+      "id": "np2",
+      "eval_name": "Biology-adjacent R&D (AG1): pick Neon xhigh, not recommended",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np2.txt"
+    },
+    {
+      "id": "np3",
+      "eval_name": "Browser form filing, D=1 (BR1): Antigravity by the fixed order",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np3.txt"
+    },
+    {
+      "id": "np4",
+      "eval_name": "Latency-volume (AG1): pick Hydrogen low, not recommended; OpenCode keeps the badge",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np4.txt"
+    },
+    {
+      "id": "np5",
+      "eval_name": "Context over 512k (AG1): Hydrogen high, not recommended, leaves the comparison",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np5.txt"
+    },
+    {
+      "id": "np6",
+      "eval_name": "AG-OPT unconfirmed (scratch install variant): confidential work, Hydrogen high, not recommended",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np6.txt"
+    },
+    {
+      "id": "np7",
+      "eval_name": "Claude-only tool gate (TG1): the only `use Claude` on the Antigravity line",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-np7.txt"
+    },
+    {
+      "id": "sub1",
+      "eval_name": "SUB1 positive: large-codebase map-then-edit on Opus 5.6 (agentic-code, D=2, R=1, W=2, C=2)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-sub1.txt"
+    },
+    {
+      "id": "sub1r3",
+      "eval_name": "SUB1 negative at R=3: irreversible map-then-edit suppresses Haiku subagents",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-sub1r3.txt"
+    },
+    {
+      "id": "sub1ed",
+      "eval_name": "SUB1 negative edit-only: D=2 W=2 C=2 R=1 with no read-only exploration phase",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-sub1ed.txt"
+    },
+    {
+      "id": "sub3",
+      "eval_name": "SUB3 positive: opusplan (R=2) appends Orchestrator suffix on the Antigravity line",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-sub3.txt"
+    },
+    {
+      "id": "em1",
+      "eval_name": "Opus 5.6 low leads on deep-reasoning at D=2 (R=1): clean on HLE-Diamond and CritPt v2",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-em1.txt"
+    },
+    {
+      "id": "em2",
+      "eval_name": "Muse Ember 1.1 #1 question on agentic-code D=2 with Claude quota reached (CF1 b): Antigravity takes the badge without Claude",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-em2.txt"
+    },
+    {
+      "id": "big1",
+      "eval_name": "1000+ files gate: whole-monorepo logging API migration at D=3 (Opus 5.6 xhigh, scale gate only)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-big1.txt"
+    },
+    {
+      "id": "br1",
+      "eval_name": "Browser visual check, D=1 (BR1)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-br1.txt"
+    },
+    {
+      "id": "br2",
+      "eval_name": "Browser driving, D=2 (BR1)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-br2.txt"
+    },
+    {
+      "id": "br3",
+      "eval_name": "Browser driving, D=3 (BR1)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-br3.txt"
+    },
+    {
+      "id": "br4",
+      "eval_name": "Browser check as a phase of feature work, D=2 (BR1, not TG1)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-br4.txt"
+    },
+    {
+      "id": "dt1",
+      "eval_name": "Desktop app driving, D=1 (BR1)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-dt1.txt"
+    },
+    {
+      "id": "mx1",
+      "eval_name": "Desktop and browser mixed, D=1 (BR1): counts as desktop",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-mx1.txt"
+    },
+    {
+      "id": "pv1",
+      "eval_name": "Named Claude Code preview tools (TG1, negative case for BR1)",
+      "passed": null,
+      "evidence": "output file not found: evals\\routing\\results\\iteration-72\\prompt-fix\\retry\\eval-pv1.txt"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 85,
+    "total": 86
+  }
+}

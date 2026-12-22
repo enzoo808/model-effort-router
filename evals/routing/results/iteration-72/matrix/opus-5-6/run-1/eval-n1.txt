@@ -1,0 +1,9 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: Gemini Helium · effort: high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Claude leads the science row (HLE-Diamond, CritPt v2, TB-Science anchors), a clean lead on agreeing anchors.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+```

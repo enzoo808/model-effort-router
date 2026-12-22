@@ -11,7 +11,11 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-72 -->
+<!-- routing-policy-version: iteration-73 -->
+
+<!-- rule:IN1 -->
+**IN1 · the message is the prompt to route.** Whatever comes with this skill — the user's message, or the text after `ARGUMENTS:` — is the prompt to route, never a task for you. Never do, answer or start it, however short or easy, and never say that files, tools or access are missing: the model you name will have them. Do not explain the scoring. Your whole reply is the answer block (Rule OUT1), or the one `Clarify:` line when Step 0 blocks.
+<!-- /rule:IN1 -->
 
 <!-- rule:OUT1 -->
 **OUT1 · answer block only.** Reply with the answer lines in ONE code block and nothing before or after the block: no advice, second recommendation, translation, summary or question. The user must see exactly one recommendation, the badge; a sentence in chat that names another model contradicts it and is a defect. If you think the badge is wrong, say nothing: the rules, not the chat, are where that is fixed. A 'why?' is answered in the next turn.
@@ -88,7 +92,7 @@ shown as `index (USD/task)` — **the frozen v4.3.2 `II` and v5.1 are never comp
 <!-- /rule:FR2 -->
 
 <!-- rule:GM1 -->
-**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on; Google deprecated API 15 Dec — Go equivalence unverified) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1): a request draws about 23× a MiMo-V2.6-Pro one and the whole allowance spent on Argon buys about 12 real agent tasks (~8.3% share), so it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.
+**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on; Google deprecated API 15 Dec — Go equivalence unverified) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1); it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.
 <!-- /rule:GM1 -->
 
 Rows 12–16, 18, 20, 22, 23, 25 and 26 are rated but
@@ -118,8 +122,7 @@ Free (details: `opencode-benchmarks.md` §29.3, §37). Model ids: `opencode-go/<
    limits drain faster. A single task can use the prompt keyword `ultracode:` instead. Only `--effort ultracode` also sets `xhigh`.
 2. **Haiku 5.5 has effort** (`low`…`max`; thinking always on in Claude Code). The router writes only
    `low` or `medium` (Rule E8).
-3. Effort is a behavioural signal, not a token budget. Defaults differ by surface (see table above) and Sonnet 5.6's
-   rungs are recalibrated, so the written effort is always explicit.
+3. Defaults differ by surface (table above), so the written effort is always explicit.
 4. **Effort is not the primary quality dial.** A stronger model at a lower rung often beats a weaker
    model at a higher one on quality *and* quota — Rules E1–E3.
 
@@ -170,6 +173,9 @@ no badge, no `Evidence:` line.
 4. **Do two plausible but different implementations come out of the same
    prompt?** *("delete inactive users" — `is_active` flag, or no login for N
    days? Different delete sets.)*
+   **Not a block:** a choice the user openly hands over ("choose between A and B
+   based on our setup", "decide how errors are reported") — it is part of the
+   task and counts in `D`. A target or rule left unclear without saying so still blocks.
 
 <!-- rule:S0 -->
 **S0 · blocked output.** A prompt blocked at Step 0 emits exactly one line, a `Clarify:` line naming the missing information as a question, and no `Claude:`, `Antigravity:`, `OpenCode:`, `Evidence:` or badge line at all.
@@ -272,8 +278,8 @@ decision (Rule B1).
 | **doc-data-understanding** | scanned documents, PDFs, charts, tables, multimodal extraction | AA GDP.pdf (one independent row) |
 | **parallel-independent** | 3+ targets or strands that proceed unaware of each other and merge at the end | *inert* |
 | **orchestration** | three or more distinct phases in one session (Rule O1) | *product mechanism:* `ultracode` (Claude) |
-| **latency-volume** | an explicit **first-token requirement**: sub-second, real-time, autocomplete, voice, "while the user waits". Bulk labelling or parsing that nobody waits on is **not** this tag — it has no dominant tag and falls to the `D ≤ 1` price tie-break | first-token time (DeepSeek V4.1 Flash 1214: 0.81 s TTFT, 27.39 s first answer token; none for Haiku 5.5) |
-| **instruction-following** | rigid format/schema compliance | never dominant on its own |
+| **latency-volume** | an explicit **first-token requirement**: sub-second, real-time, autocomplete, voice, "while the user waits". Bulk labelling or parsing that nobody waits on is **not** this tag — it has no dominant tag and falls to the `D ≤ 1` price tie-break | first-token time (none for Haiku 5.5) |
+| **instruction-following** | fill a template or schema the user supplies | dominant only at `D ≤ 1`, when the user gives both the template and the content and leaves no design choice open, even if the product is a file (then not `knowledge-work`); never otherwise |
 
 > Cybersecurity: **offensive** is a Step 1 gate. Defensive hunting is `deep-reasoning` plus `agentic-code`/`terminal-tool` at scale; workflow conflict-resolution/rollback designs stay `workflow-automation` alone (add `deep-reasoning` only for a proof, new algorithm or derivation); software reconciling module requirements stays `agentic-code` alone.
 >
@@ -281,7 +287,7 @@ decision (Rule B1).
 >
 > `orchestration` is a tag only when **O1** fires; UC1's *width* limb (`W=3 ∧ D≥2`) is breadth, not phase sequencing.
 >
-> **AA anchors after Index v5 (27 Oct 2026).** One version per figure — Index v4.3.2 or a single benchmark row; comparable/replaced lists live in `opencode-benchmarks.md` §14.5 (Arena Agent is relative to day's average; SciCode is under review, backs no clean cell).
+> **AA anchors after Index v5 (27 Oct 2026).** One version per figure — Index v4.3.2 or a single benchmark row.
 
 ---
 
@@ -398,10 +404,8 @@ every other row is Opus at `D=2` (`low`) and `D=3` (`high`) — except the
 flagship list at `D=3`, which is Opus `xhigh`.
 
 <!-- rule:H1 -->
-**H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following`, `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.
+**H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following` (one file filled from a given template and content), `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.
 <!-- /rule:H1 -->
-
-> Exclusions = where Haiku (High) trails Sonnet 5.6 (High) widely (figures: `reference.md` §31). Summaries, labels and rewrites stay on Haiku.
 
 | Condition | Model |
 |---|---|
@@ -441,8 +445,6 @@ shows its top rung loses on index and cost to the next tier.
 **A1 · frontier rung.** When the user states that an earlier flagship-tier run at `xhigh` fell short, the Claude line becomes Opus 5.6 at `max` (flagship list only). When an Opus `max` run also fell short and the dominant capability is `deep-reasoning` or `science`, it becomes Fable 5.2 at `max` (separate weekly limit; Step 7 rule 2 exception). A long or unattended session is not that statement.
 <!-- /rule:A1 -->
 
-> Opus 5.6 leads Fable 5.2 at the written rungs on II, TB 4.1, FrontierCode-AA 2.0, AutomationBench-AA, TB-Science and Omniscience index/hallucination and on USD/task; Fable `max` is ahead on HLE-Diamond, CritPt, GDPval-AA and AA-Briefcase rows (`opencode-benchmarks.md` §42) — hence Opus `max` first, Fable `max` only for deep-reasoning/science.
-
 #### Claude arm modifiers
 
 <!-- rule:O1 -->
@@ -456,7 +458,7 @@ shows its top rung loses on index and cost to the next tier.
 
 
 <!-- rule:SUB1 -->
-**SUB1 · read-only exploration split.** On Sonnet 5.6 or Opus 5.6 (`D>=2`, `R<=2`, `W>=2`, `C>=2`), if `agentic-code`, `long-context` or `research-synthesis` dominates with a read-only exploration phase (find, read, map, summarise, no edits), append ` · subagents: Haiku 5.5 medium` (E8). Never at `D<=1`, `R=3`, `opusplan`, or for edits, diagnosis, verifying edited artefacts or judgement; main keeps those.
+**SUB1 · read-only exploration split.** On Sonnet 5.6 or Opus 5.6 (`D>=2`, `R<=2`, `W>=2`, `C>=2`), if `agentic-code`, `long-context` or `research-synthesis` dominates and the prompt itself asks for a read-only stage (find, read, map or summarise many units, no edits), append ` · subagents: Haiku 5.5 medium` (E8). Reading that a build, migration or edit merely implies is not such a stage: no suffix. Never at `D<=1`, `R=3`, `opusplan`, or for edits, diagnosis, verifying edited artefacts or judgement; main keeps those.
 <!-- /rule:SUB1 -->
 
 #### `opusplan` — plan/execute model split
@@ -536,7 +538,7 @@ has one rung to write (Gemini 4 Argon: `high`).
 ### Antigravity — Step 4-AG
 
 <!-- rule:AG2 -->
-**AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes (AA Index v5.1, 22 Dec 2026: Helium `high` 49.8 ~ Sonnet 5.6 `high` 54.2; Carbon `high` 55.1 and Neon `xhigh` 59.1 ~ Opus 5.6 `xhigh` 62.0). `D ≤ 1`: **Helium** `low` (`D ≤ 1` follows the depth rule without a capability comparison). `D = 2`: **Helium** `high`, except `research-synthesis`, `doc-data-understanding` and `long-context`: **Hydrogen** `high` (Helium MLCR is n/p). `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; within the 1.05 band the higher perf wins — except `knowledge-work`: **Helium** `xhigh`. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.
+**AG2 · Antigravity line.** One Gemini model, one rung, matching the Claude line's depth classes. `D ≤ 1`: **Helium** `low` (`D ≤ 1` follows the depth rule without a capability comparison). `D = 2`: **Helium** `high`, except `research-synthesis`, `doc-data-understanding` and `long-context`: **Hydrogen** `high` (Helium MLCR is n/p). `D = 3`: the best of **Carbon** `high` and **Neon** `xhigh` by perf (as in CF1) over the row's anchors at those rungs; within the 1.05 band the higher perf wins — except `knowledge-work`: **Helium** `xhigh`. `scripts/derive_antigravity_rows.py` derives each cell. The picker also lists Opus 5.5 and Sonnet 5.5, but their rungs have no verified mapping to AA's and that bucket drains fast, so the arm never writes a Claude model. Quota shows as percentages only, so no share is computed. Two dominant tags: the row that decided the badge.
 <!-- /rule:AG2 -->
 
 <!-- rule:SUB3 -->
@@ -564,13 +566,13 @@ has one rung to write (Gemini 4 Argon: `high`).
 
 **Comparable only if** benchmark, version, harness, tools, scaffold and effort all
 match — else `not directly comparable`. AA Index versions never mix (frozen pool `II`
-v5.1, never compared); vendor tables never pool with AA; the official Terminal-Bench 4.1 board (per-vendor agent harnesses, Claude only at `max`) is a within-arm sanity check only (never a CF1 cross-arm anchor); AA's Coding Agent Index is a harness ×
+v5.1, never compared); vendor tables never pool with AA; the official Terminal-Bench 4.1 board is a within-arm sanity check only (never a CF1 cross-arm anchor); AA's Coding Agent Index is a harness ×
 model aggregate containing TB 4.0 → context only, never a direction; AA prices ≠ Go
 prices; one figure on two pages is one number; saturated benchmarks (TB 2.1,
 SWE-bench Verified) are unused. **Never interpolate between rungs, never invent a
 number — `n/p` is an answer.** An AA row with no effort label belongs to the model's only reasoning rung when its catalogue offers exactly one (Hy4: `high`; MiMo-V2.6: `default`); where the catalogue offers several rungs, an unlabelled row stays n/p for the badge.
 
-**"Meaningfully better"** — dominance and the effort rules below — needs a published interval, standard error, repeated-trial variance or an owner-published threshold: AA's Elo rows (AA-Briefcase v1.1, GDPval-AA v2.1) publish 95% intervals (a gap that clears both is a direction), its score rows none, DeepSWE v1.1 ±6–9 (benchlm mirror, low confidence). **The badge bar is CF1:** perf ≥ 1.05 × every other on at least two agreeing anchors (BD1) with none opposing; a single unopposed measurement decides only at `R = 3` (`low-confidence`). Score spread is not uncertainty; at `R=3` widen the bar; if unsure take the stronger candidate.
+**"Meaningfully better"** — dominance and the effort rules below — needs a published interval, standard error, repeated-trial variance or an owner-published threshold: AA's Elo rows (AA-Briefcase v1.1, GDPval-AA v2.1) publish 95% intervals (a gap that clears both is a direction), its score rows none. **The badge bar is CF1:** perf ≥ 1.05 × every other on at least two agreeing anchors (BD1) with none opposing; a single unopposed measurement decides only at `R = 3` (`low-confidence`). Score spread is not uncertainty; at `R=3` widen the bar; if unsure take the stronger candidate.
 
 **Dominance** — A dominates B if A is not meaningfully worse on the task capability
 and clearly better on one axis, in order; a dominated candidate is never emitted.
@@ -579,15 +581,15 @@ successful task → quota pressure → latency. OpenCode (open vs open): **Go ca
 pressure** (cost/task ÷ cap, then the 5-hour output-token budget) → reasoning tokens
 → output tokens → latency.
 
-- **E1** Never emit `Sonnet 5.6 · max` (59.1, USD 7.89/task); escalate to `Opus 5.6 · xhigh` (62.0, USD 3.48) — Opus leads index and reasoning, cheaper; Sonnet `max` ahead only on Briefcase, GDPval and hallucination.
-- **E3** `max` over `xhigh` on Opus 5.6 buys +2.8 Index (inside the 1.05 band) but >1.05 on TB 4.1, AutomationBench, TB-Science and hallucination at ×3.3 cost → `max` only under M1 (and A1).
+- **E1** Never emit `Sonnet 5.6 · max`; escalate to `Opus 5.6 · xhigh`.
+- **E3** Opus 5.6 `max` over `xhigh`: only under M1 (and A1).
 - **E5** Open models are the exception: DeepSeek writes `max` from `D ≥ 2` (E7; figures: `reference.md` §30).
 - **E6** Dominated, never emitted: `GLM-5.3 · low`, `Kimi K3 · low`, DeepSeek V4 Pro, MiniMax M3, Kimi K2.7 Code, Qwen3.7 Plus, Qwen3.8 Max (except via A1-OC). Grok 4.7 sits above the VR1 share ceiling (A1-OC only; figures: `reference.md` §30).
-- **E8** `Haiku 5.5 · xhigh`/`max` is never emitted (Max: II 34, 212k reasoning tokens vs Sonnet 5.6 High 54, 28k): stops at `medium` (H1).
+- **E8** `Haiku 5.5 · xhigh`/`max` is never emitted: stops at `medium` (H1).
 - **E9** Claude Haiku 5.5 is never emitted on Go. Use it on the Claude line.
 - **E10** Gemini 3.8 Flash is never emitted; not on Go.
-- **E11** Gemini 4 Argon writes `high` only (every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026).
-- **E12** Fable 5.2 writes `high`, never `xhigh` (58.05/USD 11.00 vs 58.99/USD 18.26, +0.94, no interval, +66% cost — inside the band; A1 `max` excepted). Opus 5.6 differs (high 61.2 vs xhigh 62.0) and keeps `xhigh`; `max` only through M1/A1.
+- **E11** Gemini 4 Argon writes `high` only.
+- **E12** Fable 5.2 writes `high`, never `xhigh` (A1 `max` excepted). Opus 5.6 keeps `xhigh`; `max` only through M1/A1.
 
 **Effort rung:** the lowest rung that reaches the capability the task needs; round
 down when the next rung is inside the band, never when the low→high gap is real.
@@ -660,12 +662,11 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
    OpenCode: Rule A1-OC; a stated Antigravity shortfall moves the badge to the Claude line (CF1 e) and changes no model. **A1 exception:** an
    `xhigh` shortfall escalates effort to Opus `max`; an Opus `max` shortfall on deep-reasoning/science changes model to Fable `max` (Rule A1).
 3. **`xhigh` sits where S-B2 puts it:** Sonnet 5.6 at `D=3` on knowledge-work/long-context; Opus 5.6 at `D=3` on the flagship list (`max` only under M1/A1).
-4. **User knowledge:** low/medium on Opus 5.6 is not "waste" — Anthropic
-   recommends them "liberally as your primary control for token cost".
+4. **User knowledge:** low/medium on Opus 5.6 is not "waste".
 5. **No `ultracode` for work under 30 min.** For one-off depth, write
    `ultrathink` into the prompt instead (terminal, v2.1.311+: that turn runs at `xhigh`).
 6. **Long-session / MCP warning:** each MCP server injects tool schemas into
-   every message (GitHub MCP 27 tools ≈ 18k tokens).
+   every message.
 7. **Auto-accept warning:** if R≥2, suggest turning auto-accept off.
 8. **Alias safety:** `/model opus` → Opus 5.6 and `/model sonnet` → Sonnet 5.6 on Claude Code v2.1.354+; `/model haiku` → Haiku 5.5 on v2.1.293+.
 9. **Data-policy line (auto).** If **Muse Spark 1.3 Contributor** is on the OpenCode line (NC1 only): `Data: Muse Spark 1.3 Contributor trains on your prompts.` Never name Muse Spark when the work is confidential.

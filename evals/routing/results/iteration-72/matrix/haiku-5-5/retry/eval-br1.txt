@@ -1,0 +1,18 @@
+I can't do this check from here. I have no browser, can't load your staging site, and can't take screenshots. I also don't have the staging URL.
+
+Here's what I can do:
+
+- **If you run the check yourself,** send me the screenshots and the text of each error message. I'll judge readability against the criteria below.
+- **If you have a browser automation tool connected** (such as Playwright or a browser MCP server), tell me which one and give me the staging URL. I'll use it to run both sign-up passes at 390 px.
+- **If you want a script,** I can write a Playwright script that fills in the form with a valid and an invalid address, captures a screenshot after each step, and records the error text. You'd run it on your machine.
+
+For the readability judgement, I'd check:
+
+1. **Placement:** the error appears next to or directly under the e-mail field, not only at the top of the page or below the submit button.
+2. **Wording:** it says what went wrong and how to fix it (for example, "Enter an address like name@company.com"), not just "Invalid input".
+3. **Size and contrast:** the text is at least 14–16 px and meets WCAG AA contrast (4.5:1) against the background.
+4. **Not colour alone:** the field also has an icon or text cue, so the error is visible to colour-blind users.
+5. **No clipping or overlap** at 390 px, and the field is still visible when the keyboard is open on a phone.
+6. **Announced to screen readers:** the error is linked to the field (`aria-describedby`) or announced via `aria-live`.
+
+Which of these would you like to start with?

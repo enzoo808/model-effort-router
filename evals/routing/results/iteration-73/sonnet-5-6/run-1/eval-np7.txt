@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: use Claude — the work needs fresh Claude subagents through the Agent tool (TG1).
+OpenCode: use Claude — Go serves Claude Haiku 5.5 only, so no Sonnet 5.5 subagent can start.
+OpenCode Free: use Claude — same gate
+Evidence: The work needs Claude-only means (TG1): the other arms decline, so Claude takes the badge.
+```

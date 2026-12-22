@@ -1,0 +1,3 @@
+```
+Clarify: Which database and table hold the customers, and how should "inactive" be defined: an is_active flag set to false, or no login for N days (and if so, what is N)?
+```

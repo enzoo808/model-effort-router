@@ -1,0 +1,11 @@
+I can't open this bundle. I have no file-reading tools here, and no file content came through with your message.
+
+Here's how we can get the termination clauses:
+
+1. **Paste the text in sections.** Copy about 50 to 100 pages at a time, keeping the page markers (for example "p. 143" or the page footers). I'll list each termination clause with its page number, quote its opening words, and note its type (for-convenience, for-cause, mutual, automatic on insolvency, change of control, non-renewal, and so on).
+2. **Tell me which contracts the bundle contains.** If it's several agreements, I'll group the clauses by contract.
+3. **Run a quick search first.** Searching the PDF for "terminat", "expir", "cancel", "notice of", and "renewal" will catch most clauses. Paste the hits with their page numbers and I'll sort and review them.
+
+Some clauses won't contain the word "terminate", so the search may miss them. Examples are auto-renewal with a notice window, a right to suspend, and a change-of-control exit. If you can, also paste the table of contents or the definitions section, since termination often refers back to defined terms.
+
+Once I have the text, I'll also flag any cross-references that point to clauses outside the section you pasted.

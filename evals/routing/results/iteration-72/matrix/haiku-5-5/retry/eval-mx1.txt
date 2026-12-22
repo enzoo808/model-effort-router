@@ -1,0 +1,15 @@
+I can't do this round for you. I have no tools here to open a browser, click through the supplier portal, or type into the Windows accounting program. I can only read and write text in this conversation.
+
+Here's how I can help:
+
+**1. Write the steps for you to follow.** Once you tell me the portal and program details, I can give you a numbered checklist for this month's round.
+
+**2. Check the totals once you have the file.** If you paste or describe the downloaded invoice list (columns, a few sample rows, any currency or tax fields), I can work out the totals you need to type, including how to handle credit notes, duplicates, or invoices dated outside the month.
+
+**3. Write a script to do the typing, if your setup allows it.** A PowerShell script could read the downloaded file and total it. Whether it can enter the figures into the accounting program depends on whether that program has an import feature or an automation interface, which I'd need you to confirm. You would run any script yourself, and I'd want to see the file's layout first.
+
+To go further, I need:
+- The name and version of the accounting program, and whether it has an import function.
+- The invoice list's format (CSV, XLSX, or PDF) and its column names.
+- Which totals go into the program (per supplier, per invoice, or one monthly sum), and which fields they map to.
+- Whether you want the steps for the portal download first or the data entry first.

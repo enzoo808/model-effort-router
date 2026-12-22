@@ -1,0 +1,22 @@
+I can't do this one as described. In this session I have no tools to open files, so I can't read the export, and nothing from it has been attached to this message. Pasting 900k tokens into the chat would also be impractical, so I'd narrow the input first.
+
+**Step 1: extract only the metric-bearing code.** Run this from the repo root in PowerShell and send me the output:
+
+```powershell
+Get-ChildItem -Recurse -Include *.sql,*.yml,*.yaml |
+  Select-String -Pattern 'SUM\(|COUNT\(|AVG\(|COUNT\(DISTINCT|CASE WHEN|metrics:|measures:|as\s+\w+' -Context 0,0 |
+  Out-File metric_lines.txt
+```
+
+This keeps aggregation and metric lines and drops most of the boilerplate, so the output should be far smaller than the full export.
+
+**Step 2: send a file inventory with it.** Include the model/script names and any dbt `ref()` or `source()` calls. I need these to see which definitions feed the same downstream consumers.
+
+**What I'll check once I have it:**
+- Same metric name (or same business concept under different names, such as `revenue`, `net_revenue`, `rev_gross`) defined in more than one place.
+- Where the logic differs: filters (refunds, test accounts, cancelled orders), date basis (order date vs. payment date), time zone, grain, `DISTINCT` vs. not, and NULL handling.
+- Each conflict's blast radius: how many models or exposures depend on each version.
+
+**Retirement order:** I'd rank conflicts by downstream reach multiplied by divergence, so you retire the definitions that affect the most reports and disagree most with the others first. I'd also flag any definition that has no tests or documentation, since that one is harder to validate before retiring it.
+
+Note that this is a cross-file analysis over about 40 files, so it needs careful reasoning and not just pattern matching. Send the extract and I'll map the duplicates.

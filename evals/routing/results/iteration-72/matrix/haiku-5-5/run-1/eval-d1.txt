@@ -1,0 +1,20 @@
+I can't find the race condition yet because I don't have the code. I have no tools to read or run files here, and your message doesn't include any source.
+
+To track it down, please send:
+
+1. **The code involved:** the functions, the modules they live in, and any shared state (globals, caches, singletons, DB rows, files, queues).
+2. **The failure:** the error message, stack trace, or log lines from a failing prod run, and roughly how often it happens.
+3. **The concurrency model:** threads, async tasks, goroutines, multiple processes or pods, workers, or cron jobs, and the locks or transactions already in place.
+4. **Recent changes:** whether it started after a particular deploy, config change, or traffic change.
+
+Paste the code or upload the files and I'll look for these common causes:
+
+- **Check-then-act:** `if not exists: create`, or read a balance then write it back, with no lock or atomic operation.
+- **Lost update:** read-modify-write on a shared value or DB row without a transaction, `SELECT ... FOR UPDATE`, or optimistic version checks.
+- **Unsynchronized shared state:** lazy initialisation, caches, counters, or lists touched from several threads or tasks.
+- **Double execution:** jobs or messages processed twice because of retries, a missing idempotency key, or several workers picking up the same item.
+- **Async hazards:** a shared object mutated across `await` points, or a lock held across an await.
+- **Timing-dependent ordering:** code that assumes event A finishes before event B when nothing enforces it.
+- **Stale reads:** replica lag, cache invalidation races, or reads that happen before a write commits.
+
+If you can't share the code, the stack trace and the logs around a failure usually narrow it down enough to start.

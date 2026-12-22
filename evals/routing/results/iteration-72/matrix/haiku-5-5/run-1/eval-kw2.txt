@@ -1,0 +1,53 @@
+I don't have the three proposals yet. This environment has no file access, and nothing from sales, product or finance has been shared in this conversation. I won't invent their figures or positions, since a board paper built on made-up numbers would mislead the board.
+
+If you paste the three proposals (or their key numbers and assumptions), I'll write the full paper. Until then, here is the structure, with each section marked for the content it needs.
+
+---
+
+**Board paper: Go-to-market strategy for [product/segment], FY[xx]**
+
+**1. Decision requested**
+The board is asked to approve one go-to-market path covering pricing, primary channel and launch sequence, with a budget of [£/$ amount] and a review point at [date/milestone].
+
+**2. Summary recommendation**
+- **Pricing:** [recommended model and price points]
+- **Channel:** [primary channel, with secondary channels in what order]
+- **Sequencing:** [what launches first, what is gated on what]
+- **Why this path:** [one sentence on the trade-off it accepts]
+
+**3. The three proposals in brief**
+
+| | Sales | Product | Finance |
+|---|---|---|---|
+| Pricing | [position] | [position] | [position] |
+| Channel | [position] | [position] | [position] |
+| Sequencing | [position] | [position] | [position] |
+| Core assumption | [e.g. win rate] | [e.g. activation] | [e.g. payback period] |
+
+**4. Where they agree**
+[Shared assumptions and constraints. Stating agreement first narrows the real disagreement.]
+
+**5. Recommendation by decision**
+
+For each of pricing, channel and sequencing:
+- **Recommended option** and the reason it beats the alternatives on the evidence
+- **Strongest objection from each function**, stated in its strongest form, then answered
+  - *Sales:* [objection] → [response]
+  - *Product:* [objection] → [response]
+  - *Finance:* [objection] → [response]
+- **What would change our mind:** [the measurable signal that reverses the decision]
+
+**6. Financial case**
+[Revenue, cost and payback under the recommended path, with the sensitivity to the assumptions the three functions disagreed on. Show the downside case.]
+
+**7. Risks and mitigations**
+[Top three to five risks, each with an owner and a trigger.]
+
+**8. Sequencing and review**
+[Milestones, the go/no-go gates between phases, and the date of the next board review.]
+
+**Appendix:** [assumptions register, sources for each figure]
+
+---
+
+Paste the three proposals and I'll fill in each section, including the strongest objection from each side and a single recommended path.

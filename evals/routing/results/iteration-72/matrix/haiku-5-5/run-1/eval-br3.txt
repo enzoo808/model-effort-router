@@ -1,0 +1,28 @@
+I can't do this one as described. I have no tool here that opens your planner, drags objects, or shows me screenshots, so I can't test layouts in the 3D tool. What I can do is work out candidate layouts from the constraints so you can place them quickly and check the results yourself.
+
+**Assumptions** (change them if your room differs):
+- Room is 6 m × 10 m (60 m²), with the 10 m wall facing the daylight (south, y = 0).
+- Daylight strip: keep the first 1.0 m along the window wall empty.
+- Escape route: a clear 1.2 m path from every display zone to an exit door.
+- Checkout: at the back wall, centred at (3, 9.3), with no tall units between it and the aisles.
+- Displays are about 1.0 × 0.6 m. Keep units 1.2 m or lower where they block sightlines.
+
+**Three drafts**
+
+| | A: Perimeter loop | B: Central spine | C: Islands and wall |
+|---|---|---|---|
+| Layout | 8 units on the side and back walls, 6 freestanding units in a ring around a 1.2 m open centre aisle | Central 1.2 m aisle from the entrance (x 2.4–3.6) to the checkout. 6 units each side, 2 flanking the checkout | 8 wall units on the west and north walls, 6 islands in two rows of three at mid-depth, 1.2 m gaps |
+| Escape (1.2 m) | Good. The loop gives two routes | Good, but one main route | Tightest. Check the gaps between islands |
+| Daylight strip | Clear | Clear | Clear |
+| Checkout sightline | Good from the loop, but the inner islands block some views | Best. Straight line down the spine | Weak from the far west aisle |
+| Verdict | Solid fallback | **Recommended** | Use only if the spine fails |
+
+**Recommended: B (Central spine)**
+1. Put the entrance on the window wall at x = 3, in the daylight strip. Leave the strip otherwise empty.
+2. Put the checkout at (3, 9.3) on the back wall.
+3. Keep the spine x 2.4–3.6 clear from y = 1 to y = 9.
+4. Place 6 displays against the west wall (x = 0.1) and 6 against the east wall (x = 5.9), with fronts facing the spine. Leave 1.2 m between units where possible.
+5. Place the last 2 displays on the back wall at x ≈ 0.8 and x ≈ 5.2, leaving the checkout area and corners open.
+6. Put one exit door in each back corner so no display zone is more than about 6 m from a door.
+
+**Checking it yourself:** after dragging, look for three things in the screenshots: any gap under 1.2 m, any display in the daylight strip, and any unit above about 1.2 m that blocks the view to the checkout. If you send me the screenshots, I can critique them against these criteria and suggest specific moves.

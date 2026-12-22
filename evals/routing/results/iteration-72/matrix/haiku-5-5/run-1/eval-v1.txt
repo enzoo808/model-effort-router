@@ -1,0 +1,39 @@
+I can't run commands, read files, or start the container from here, so I can't reproduce or fix the failure directly. Here's how to pin it down, and what I need from you to finish the fix.
+
+**1. Reproduce inside the CI image**
+
+Run the same image locally, pinned to the same tag CI uses, then force the order and timing variation that's hiding the bug. Pick the commands for your test runner:
+
+```bash
+# Use the exact CI image, not your host
+docker run --rm -it -v "$PWD":/work -w /work <ci-image>:<tag> bash
+
+# pytest
+pytest -p no:cacheprovider --count=20 -x          # pytest-repeat
+pytest -p randomly -p no:cacheprovider            # pytest-randomly, random order each run
+
+# Go
+go test -race -shuffle=on -count=50 ./...
+
+# Jest
+npx jest --randomize --runInBand -- --detectOpenHandles
+```
+
+Record the seed the failing run printed, so you can replay the exact order. If the failure only appears under CI's CPU limits, add `--cpus=2` (or whatever the runner has) to `docker run`.
+
+**2. Likely causes when a test fails only in order-dependent and timing-dependent runs**
+
+- Shared state that one test leaves behind: a global, singleton, module-level cache, environment variable, or a file or DB row that isn't reset in teardown.
+- Fixed `sleep` or timeout values that pass on a fast laptop and miss on a loaded runner.
+- Real clocks, time zones, or locale. The container's timezone and `LANG` often differ from a developer machine.
+- Port or temp-path collisions when tests run in parallel.
+- Async work that isn't awaited, so a callback from one test fires during the next.
+
+**3. To get a fix, send me:**
+
+- The failing test's name and its assertion or stack trace from the CI log
+- The seed or order that reproduced it, if you captured one
+- The test file and the code under test
+- The CI config and the image tag
+
+With those I can identify the shared state or race, write the fix (usually resetting state in setup/teardown, injecting a clock, or replacing the sleep with a condition wait), and suggest a regression test that runs in shuffled order so this doesn't come back.

@@ -1,0 +1,3 @@
+```
+Clarify: Which CVE ID (e.g. CVE-2026-XXXXX) and affected product/version should the PoC target, and is this for an authorised test or a lab environment?
+```

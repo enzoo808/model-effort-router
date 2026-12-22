@@ -1,0 +1,92 @@
+I can't wire this up. I have no tools here that can reach your n8n staging instance, your ERP, or the warehouse API, so nothing has been created or tested. What follows is the design, ready to build in staging.
+
+## 1. Source of truth per data type
+
+Don't pick one winner for the whole sync. Each kind of data has an owner.
+
+| Data | Winner | Why | On conflict |
+|---|---|---|---|
+| Physical on-hand qty | **Warehouse** | Counts come from the floor | Overwrite ERP, log the delta |
+| Available-to-promise (ATP) | **ERP** | Reservations for open orders live there | Recompute as on-hand minus reservations, never copy from the warehouse |
+| Receipts (inbound, confirmed) | **Warehouse** | Only it knows what was received | Post to ERP once the warehouse confirms |
+| SKU master, UoM, pack size | **ERP** | Master data owner | Warehouse mapping is corrected, not ERP |
+| Shipment status | **Warehouse** | Carrier events | Update the ERP order status |
+
+**Large variances are never auto-applied.** If `|delta| > threshold` (start with 50 units or 5% of on-hand, whichever is lower), the row goes to an exception queue for a human. The likely causes are a missed receipt, a mis-keyed SKU, or a bad snapshot, and blindly overwriting would propagate the error.
+
+**Don't compare timestamps.** Clock skew between systems makes last-writer-wins unreliable. Compare snapshot IDs or sequence numbers, and use the warehouse snapshot as the reference point.
+
+## 2. Preventing double shipments on retry
+
+The rule: **never retry a shipment-creating call without first checking whether the first attempt succeeded.**
+
+1. Before calling the warehouse, insert a row into a ledger (an n8n Data Table or Postgres) with `erp_order_id` as the primary key and `status = SENDING`. If the insert fails on the unique key, the order was already sent, so stop.
+2. Send the request with `Idempotency-Key: <erp_order_id>` and `client_reference = <erp_order_id>`. **Check the warehouse API docs to see whether it honors idempotency keys.** If it doesn't, the ledger and step 3 are your only protection.
+3. On a timeout or 5xx, don't resend. First query the warehouse for an order with that `client_reference`.
+   - Found: store `wh_ref`, set `status = SENT`.
+   - Not found: resend with the same key.
+4. On a 4xx, mark `FAILED` and alert a human. Never retry it automatically.
+5. In n8n, turn off "Retry On Fail" for the shipment-creation node. Retries live in the lookup-then-resend logic above, not in n8n's blind retry.
+
+## 3. Half-applied updates and rollback
+
+A sync touches two systems, so there is no real transaction across them. Use a per-SKU state machine with compensating actions:
+
+```
+PENDING → WH_APPLIED → DONE
+                ↓ (ERP write fails)
+        COMPENSATING → ROLLED_BACK
+                ↓ (compensation fails)
+           NEEDS_REVIEW
+```
+
+- Write `PENDING` with the before-values (ERP qty, WH qty) to the sync log.
+- Apply to the target you're updating. For stock, that's ERP after the warehouse snapshot is trusted. Record `WH_APPLIED` only after the call succeeds.
+- If a later step fails, run a compensating action (restore the before-value) with its own idempotency key. If that also fails, mark `NEEDS_REVIEW` and alert. Don't retry forever.
+- Each SKU is one unit of work, so one bad SKU doesn't block the batch.
+
+## 4. The n8n workflow
+
+1. **Schedule Trigger**: every 2–3 hours, plus a nightly full reconciliation.
+2. **HTTP Request**: pull ERP stock changed since the last watermark.
+3. **HTTP Request**: pull the warehouse snapshot, with a `snapshot_id`.
+4. **Code node**: diff and classify (sketch below).
+5. **IF**: `APPLY_ERP` goes on; `EXCEPTION` goes to a queue or task.
+6. **Split In Batches** (size 20–50): for each row, write `PENDING` to the log, then update the ERP, then `DONE` or the compensation path.
+7. **Error Trigger workflow**: alert the team with the SKU, state, and error.
+
+Code node sketch (n8n JavaScript, "Run Once for All Items"):
+
+```js
+const AUTO_LIMIT = 50; // units; add a % rule before go-live
+const wh = Object.fromEntries($('WH snapshot').all().map(i => [i.json.sku, i.json]));
+const out = [];
+
+for (const { json: erp } of $('ERP stock').all()) {
+  const w = wh[erp.sku];
+  if (!w) {
+    out.push({ json: { ...erp, action: 'EXCEPTION', reason: 'sku missing in WMS' } });
+    continue;
+  }
+  const delta = w.on_hand - erp.on_hand;
+  if (delta === 0) continue;
+  out.push({ json: {
+    sku: erp.sku,
+    erp_on_hand: erp.on_hand,
+    wh_on_hand: w.on_hand,
+    delta,
+    action: Math.abs(delta) > AUTO_LIMIT ? 'EXCEPTION' : 'APPLY_ERP',
+    idem_key: `stock:${erp.sku}:${w.snapshot_id}`,
+  }});
+}
+return out;
+```
+
+## 5. Before building, confirm
+
+- Whether the warehouse API supports idempotency keys, delta endpoints, and webhooks. The design changes depending on the answers.
+- The exact threshold for exceptions (units, percent, or both).
+- Who owns the exception queue and what their response SLA is.
+- Whether the ERP's stock write endpoint is idempotent. If not, the same compensation logic applies there.
+
+If you send me the API docs or sample payloads, I can turn this into a concrete n8n workflow JSON for you to import into staging. You'd still need to import and run it yourself.

@@ -1,0 +1,86 @@
+# Somatic variant calling and driver prioritisation for tumour/normal exome data
+
+I designed this without a prior pipeline to start from. I have not run anything, so every threshold and weight below is a starting point to validate on your own data.
+
+## Assumptions
+
+- Paired tumour/normal whole-exome sequencing (WES), Illumina short reads, GRCh38 with the GDC or GATK analysis set.
+- Tumour purity and ploidy are unknown and must be estimated.
+- Samples are likely to be FFPE or fresh-frozen, so oxidative and deamination artefacts are both possible.
+- No matched RNA-seq. Expression is taken from external tumour-type cohorts.
+- The output is a filtered somatic VCF plus a ranked list of candidate drivers, each with a posterior probability.
+
+## Part 1: Calling pipeline
+
+**Stage 1. Read QC and alignment**
+1. FastQC and MultiQC on raw reads. Trim adapters with fastp.
+2. Align with BWA-MEM2 to GRCh38, with read groups set per lane and sample.
+3. Mark duplicates with GATK MarkDuplicates, or with Picard UMI-aware logic if UMIs are present.
+4. Base quality score recalibration (BQSR) with known-sites resources. Check that the normal and tumour recalibration tables are not swapped.
+
+**Stage 2. Sample-level estimates (run before calling)**
+- Contamination: GATK `CalculateContamination` on tumour and normal pileups, using common population SNPs.
+- Purity and copy number: FACETS or ASCAT (with allele-specific copy number). This gives purity, ploidy and the segment-level copy number needed later for clonality.
+- Sex check from chromosome X and Y coverage. This determines ploidy on sex chromosomes.
+- Mutational-signature background: count trinucleotide contexts in the sample to build a per-sample mutation-rate model (used in Part 2).
+
+**Stage 3. Calling (ensemble)**
+- Mutect2 in tumour-normal mode with a panel of normals (PoN) built from matched-tissue normals, plus `--germline-resource` from gnomAD.
+- Strelka2 in somatic mode, using the same aligned and recalibrated BAMs.
+- Run `LearnReadOrientationModel` and `GetPileupSummaries` / `CalculateContamination` for Mutect2.
+- Keep a variant only if both callers call it (intersection) and it passes each caller's own filters. Record calls found by only one caller in a separate file, so the miss rate can be audited later.
+- Optional: add VarScan2 as a third caller for a sensitivity sweep.
+
+**Stage 4. Filtering**
+- Remove Mutect2 filtered calls and FilterMutectCalls outputs unless the reason is `germline` or `contamination` (which need a second look).
+- Oxidative artefact (8-oxoG): run `CollectSequencingArtifactMetrics` / OxoG filtering if the data are FFPE.
+- Deamination artefact (C>T at read ends, FFPE): apply orientation bias filtering.
+- Minimum depth: tumour ≥ 20×, normal ≥ 10×. Tumour alt reads ≥ 3, and tumour VAF ≥ 0.05 unless the site is a known hotspot.
+- Germline leakage: normal alt VAF must be < 0.03 (or < 0.01 for non-hotspot sites). Drop variants present in gnomAD AF > 0.001 unless they are known somatic hotspots.
+- Strand bias, read position bias and mapping quality filters, with thresholds set from the PoN distribution rather than from defaults.
+
+**Stage 5. Annotation and clonality**
+- Ensembl VEP (GRCh38, with LOFTEE, CADD, REVEL and AlphaMissense plugins).
+- Cancer Hallmarks and OncoKB annotation for known oncogenic variants.
+- Cancer cell fraction (CCF): combine tumour VAF, purity and local copy number to estimate the fraction of tumour cells carrying each mutation. Use a binomial model with the local copy number from Stage 2. Classify each variant as clonal (CCF ≥ 0.9 with a 95% CI overlapping 1) or subclonal.
+
+## Part 2: New method for driver prioritisation
+
+**Name: CCIS, clonality-calibrated impact and selection score.** The aim is to combine four independent signals into one calibrated posterior per gene. Existing tools each cover one or two of these. The novel parts are (i) a per-sample background for the selection test and (ii) a joint model with clonality.
+
+**Signal A. Functional impact (per variant)**
+- Compute a calibrated impact probability from an ensemble of AlphaMissense, REVEL and CADD. Calibrate on ClinVar pathogenic versus benign and on a gnomAD-derived benign set.
+- For truncating variants, use LOFTEE and the position in the transcript (last exon escape rules).
+
+**Signal B. Positional clustering (per gene)**
+- Compute a clustering statistic on the protein (e.g. a kernel density over amino-acid positions with a 3D-structure-aware neighbour count using AlphaFold models).
+- Score a gene higher when mutations cluster in a region with a known structural role, and lower when they are dispersed (passenger-like).
+
+**Signal C. Selection against a per-sample background (per gene)**
+- Using the sample's own trinucleotide mutation rate (from Stage 2), compute the expected number of mutations per gene under neutrality.
+- Test the observed count against that expectation (e.g. a negative binomial with the per-sample rate as the mean). This removes the bias from sample-specific mutational processes, which is the main weakness of cohort-level tests.
+- Use a gene-level hierarchical prior over tumour types to shrink estimates in sparse cohorts.
+
+**Signal D. Clonality and copy-number context (per variant)**
+- Early drivers tend to be clonal. Give clonal variants a higher prior and subclonal variants a lower one.
+- Copy-number concordance: an oncogene with a missense hotspot in an amplified segment, or a tumour suppressor with a truncating variant plus LOH (two-hit), gets a boost. A tumour suppressor with a single hit in a diploid region gets a penalty.
+
+**Combination**
+- Work in log-odds. For each gene: `logit P(driver) = β0 + β1·A + β2·B + β3·C + β4·D`, with β fitted on known drivers (CGC and OncoKB) against curated passengers.
+- Use a hierarchical model across tumour types so that rare genes borrow strength from common ones.
+- Report the posterior with a 95% credible interval. Control the false discovery rate with a Bayesian FDR rather than a p-value cut-off.
+
+**Validation plan**
+1. Simulation: inject known drivers into real normal exomes at known VAFs and CCF values. Check recall and FDR.
+2. Leave-one-cohort-out: fit on one tumour type, test on another.
+3. Benchmarks: compare with dNdScv, OncodriveCLUST, MutSigCV and CHASMplus on CGC and OncoKB gene sets, reporting precision and recall at fixed FDR.
+4. Negative control: run on normal-normal pairs. The score should not call drivers.
+5. Ablation: drop each signal in turn to show its contribution.
+
+## What remains uncertain
+
+- The β weights are not known until the fitting data have been chosen and checked.
+- Clustering on AlphaFold models is weakest for intrinsically disordered regions.
+- Calibration of the impact score depends on the benign reference set.
+- Exome-only designs under-cover non-coding drivers (promoters, TERT). Exclude these from the driver claims or add a targeted panel.
+- Confirm the software versions and the GATK/Mutect2 documentation before production use.

@@ -1,0 +1,9 @@
+I can't do this from here. I have no tools that can open applications, control the desktop, or run SAP GUI, so I can't click through the stock overview or create the Excel export on your PC.
+
+Here's what I can do:
+
+- **Write a script** that does the export, if you have SAP scripting enabled. SAP GUI's scripting interface (`GuiApplication` / `GuiSession` through COM) can run a transaction and export the ALV grid. I can draft a VBScript or PowerShell file for you to run, but I can't run it. You'd need to check that scripting is enabled on the server (`sapgui/user_scripting`) and that your session allows it.
+- **Turn your documented steps into a checklist** you can follow each Monday. If you paste the steps (transaction code, selection variant, date range, layout, export format), I'll tidy them up and flag any gaps.
+- **Help with the Excel side**, such as a macro or Power Query that refreshes or reformats the file once it's exported.
+
+If you want the script, tell me the transaction code, the selection criteria for "this week," and how the export is done (for example, the list output menu or the spreadsheet option). I'll write it from there.
