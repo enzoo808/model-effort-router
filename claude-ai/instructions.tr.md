@@ -79,8 +79,9 @@ kendini sorgulama. Çoğu prompt bu durumdadır.
 |---|---|
 | **Haiku 5.5** | **Hafif-kota seçimi** — küçük, sığ iş (Kural H1). Tokenizer 4.5'ten ~%30 fazla token sayar. 1M bağlam; efor `low`…`max`, API varsayılanı `medium`; `/model haiku` (Claude Code v2.1.293+). AA v4.3.2: High 38, Max 43 (görev başına 162k çıktı tokeni, E8); Sonnet 5.5 High 47 (37k) |
 | Haiku 4.5 | Legacy — **asla seçilmez** (hâlâ Active; 15 Ekim 2026 tabanı geçti, emeklilik duyurusu yok) |
-| Sonnet 5.5 | Günlük iş — hız+zeka dengesi. Varsayılan başlangıç noktası. 1M. Sonnet 5'in yerini aldı (28 Eyl 2026) |
-| **Opus 5.5** | **Amiral gemisi.** 1M, **API varsayılan eforu `medium`**. Opus 5'in yerini aldı (22 Eyl 2026) |
+| Sonnet 5.6 | Günlük iş — hız+zeka dengesi. Varsayılan başlangıç noktası. 1M, API + Claude Code varsayılan eforu `medium`. Sonnet 5.5'in yerini aldı (21 Ara 2026) |
+| **Opus 5.6** | **Amiral gemisi.** 1M, **API + Claude Code varsayılan eforu `medium`**. Opus 5.5'in yerini aldı (21 Ara 2026) |
+| Sonnet 5.5 / Opus 5.5 | Legacy — asla seçilmez (yukarıdaki 5.6 satırları) |
 | Opus 4.8 | Legacy — **yalnızca saldırı amaçlı siber güvenlik kapısı için** (Anthropic engellenen siber istekleri bunda yanıtlar). Hızlı modu 30 Kas 2026'da kaldırıldı |
 | **Fable 5.2** | Frontier ölçek + **biyoloji-bitişik Ar-Ge**. Fable 5.1 legacy, 1M, API varsayılan eforu `high` (Claude Code/uygulama: `medium`). Sınıflandırıcıları siber işi ve **araştırma biyolojisini engelleyebilir** (engellenen siber istek Opus 4.8'de, biyoloji isteği Opus 5'te yeniden koşulur) |
 | Mythos 5.2 | Fable 5.2 ile aynı model, siber/biyoloji safeguard'ları olmadan — **yalnızca doğrulanmış kuruluşlar** (Cyber Verification Program, Life Sciences Verification Program); lansman yazısı Glasswing'i anmıyor. Mythos 5.1 legacy. Kullanıcı bu erişimi belirtmedikçe önerme |
@@ -153,7 +154,7 @@ Görüntü girişi gerekiyorsa GLM-5.3 elenir (yalnız metin). **Olgusal bilgi /
 efor `low`.
 
 <!-- rule:TG1 -->
-**TG1 · yalnızca Claude'a özgü araç kapısı.** İşin *aracı* Claude'a özgü olduğunda çalışır, Claude konu olduğunda değil: (a) Go'nun sunmadığı bir Claude modelini **üzerinde** başlatmak, test etmek veya karşılaştırmak — Sonnet 5.5, Opus 5.5, Opus 4.8, Fable 5.2, Mythos 5.2 (Go yalnızca Claude Haiku 5.5'i sunuyor, 19 Kas) — örn. Agent aracıyla taze Claude alt ajanları veya onlar üzerinde soğuk bir eval koşusu; ya da (b) kullanıcının araç olarak adlandırdığı Claude Code'a özgü bir mekanizma (Agent aracıyla alt ajan yayma, `ultracode` koşuları, `/ultrareview`, önizleme-aracı ekran görüntüleri). İki kapıdan biri (bilgisayar-kullanımı ya da bu) işin herhangi bir fazı onun araçlarını istediğinde çalışır — uygulamayı önizleme araçlarıyla gezip ekran görüntüsü okumak gibi küçük bir alt faz bile yeter; baskın etiket olması şart değil. Claude *hakkında* bir dosya yazmak veya hata ayıklamak (başka yerde çalışacak bir SKILL.md, prompt veya SDK entegrasyonu), hangi modelin kullanılacağını sormak ve Claude'un yalnızca konu olması kapıyı **açmaz**. Sonuç: `OpenCode: use Claude — <gerekçe, ≤ 25 kelime>`, `OpenCode Free: use Claude — same gate`, yetersizlik sonrası dahi model yok (A1-OC); Claude satırı normal puanlanır ve rozeti alır.
+**TG1 · yalnızca Claude'a özgü araç kapısı.** İşin *aracı* Claude'a özgü olduğunda çalışır, Claude konu olduğunda değil: (a) Go'nun sunmadığı bir Claude modelini **üzerinde** başlatmak, test etmek veya karşılaştırmak — Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2 (Go yalnızca Claude Haiku 5.5'i sunuyor, 19 Kas) — örn. Agent aracıyla taze Claude alt ajanları veya onlar üzerinde soğuk bir eval koşusu; ya da (b) kullanıcının araç olarak adlandırdığı Claude Code'a özgü bir mekanizma (Agent aracıyla alt ajan yayma, `ultracode` koşuları, `/ultrareview`, önizleme-aracı ekran görüntüleri). İki kapıdan biri (bilgisayar-kullanımı ya da bu) işin herhangi bir fazı onun araçlarını istediğinde çalışır — uygulamayı önizleme araçlarıyla gezip ekran görüntüsü okumak gibi küçük bir alt faz bile yeter; baskın etiket olması şart değil. Claude *hakkında* bir dosya yazmak veya hata ayıklamak (başka yerde çalışacak bir SKILL.md, prompt veya SDK entegrasyonu), hangi modelin kullanılacağını sormak ve Claude'un yalnızca konu olması kapıyı **açmaz**. Sonuç: `OpenCode: use Claude — <gerekçe, ≤ 25 kelime>`, `OpenCode Free: use Claude — same gate`, yetersizlik sonrası dahi model yok (A1-OC); Claude satırı normal puanlanır ve rozeti alır.
 <!-- /rule:TG1 -->
 
 <!-- rule:NC1 -->
@@ -163,19 +164,19 @@ efor `low`.
 
 | Baskın capability | `R ≤ 2` → `#1` · `#2` | `D = 3` veya `R = 3` → `#1` · `#2` | Ücretsiz (FR2) | Kanıt (bağımsız çıtalar, VR1 / FR2) |
 |---|---|---|---|---|
-| **herhangi, `D ≤ 1`** | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | VR1 Index v5.0.2; research-synthesis >%60 halüsinasyonu eler → Ember · GLM-5.3-Flash |
-| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | VR1 (TB 4.0 / Vals / DeepSWE / FrontierSWE / FC 2.0); `D=3`/`R=3`'te Argon `#1` (GM1) |
-| `terminal-tool` | GLM-5.3-Flash · Muse Ember 1.1 | aynı | DeepSeek V4.1 Flash 1214 Free | TB 4.0 (AA + Vals): Ember 1/2 → `#2`, FR2 DeepSeek 2/2; `D=3`/`R=3`'te Argon `#1` (GM1) |
-| `deep-reasoning` | **DeepSeek V4.1 Flash · Muse Ember 1.1** | aynı | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 <1.5 eşitlik → Ember); `D=3`/`R=3`'te Argon `#1` (GM1) |
-| `knowledge-work` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | DeepSeek V4.1 Flash 1214 Free | GDPval-AA ve AA-Briefcase (Ember 1/2 → DeepSeek 2/2) |
-| `workflow-automation` | GLM-5.3-Flash · **DeepSeek V4.1 Flash** | aynı | Muse Ember 1.1 Free | AutomationBench-AA, ITBench, EnterpriseOps (FR2 <1.5 eşitlik → Ember); `D=3`/`R=3`'te Argon `#1` (GM1) |
-| `long-context` | DeepSeek V4.1 Flash · Muse Ember 1.1 | **DeepSeek V4.1 Flash · GPT 6 Luna** | DeepSeek V4.1 Flash 1214 Free | AA-LCR ve MLCR-AA (>200k DeepSeek Free'yi eler → Muse Ember 1.1 Free) |
-| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | **Muse Ember 1.1 · GLM-5.3** | Muse Ember 1.1 Free | Yalnız Omniscience v1.1 (>%60 halüsinasyon DeepSeek'i eler); `D=3`/`R=3`'te Argon `#1` (GM1) |
-| `science` | **DeepSeek V4.1 Flash · Muse Ember 1.1** | **aynı** | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 <1.5 eşitlik → Ember); GM1 sağ sütunda Argon `#1` |
-| `doc-data-understanding` | DeepSeek V4.1 Flash · Muse Ember 1.1 | **aynı** | DeepSeek V4.1 Flash 1214 Free | MMMU-Pro ve GDP.pdf (Ember 1/2 → DeepSeek 2/2) |
+| **herhangi, `D ≤ 1`** | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | VR1 Index v5.1; research-synthesis >%60 halüsinasyonu eler → Ember · GLM-5.3-Flash |
+| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | VR1 (TB 4.1 / Vals TB 4.0 / DeepSWE / FrontierSWE / FC 2.0); `D=3`/`R=3`'te Argon `#1` (GM1) |
+| `terminal-tool` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | AA TB 4.1 + Vals TB 4.0 (FR2 <1.5 eşitlik → Ember); `D=3`/`R=3`'te Argon `#1` (GM1) |
+| `deep-reasoning` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 <1.5 eşitlik → Ember); `D=3`/`R=3`'te Argon `#1` (GM1) |
+| `knowledge-work` | MiMo-V2.6-Flash · DeepSeek V4.1 Flash | GLM-5.3 · DeepSeek V4.1 Flash | Muse Ember 1.1 Free | GDPval-AA ve AA-Briefcase (FR2 <1.5 eşitlik → Ember Free) |
+| `workflow-automation` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | AutomationBench-AA ve tau2-bench (FR2 <1.5 eşitlik → Ember); `D=3`/`R=3`'te Argon `#1` (GM1) |
+| `long-context` | GLM-5.3-Flash · DeepSeek V4.1 Flash | GPT 6 Luna · DeepSeek V4.1 Flash | Muse Ember 1.1 Free / DeepSeek V4.1 Flash 1214 Free | AA-LCR ve MLCR-AA (>200k DeepSeek Free'yi eler → Muse Ember 1.1 Free) |
+| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 · GLM-5.3 | Muse Ember 1.1 Free | Yalnız Omniscience v1.1 (>%60 halüsinasyon DeepSeek'i eler); `D=3`/`R=3`'te Argon `#1` (GM1) |
+| `science` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 <1.5 eşitlik → Ember); GM1 sağ sütunda Argon `#1` |
+| `doc-data-understanding` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | GDP.pdf (FR2 <1.5 eşitlik → Ember) |
 | `latency-volume` | DeepSeek V4.1 Flash · GPT 6 Luna | aynı | DeepSeek V4.1 Flash 1214 Free | 230 t/s (DeepSeek 1214) / 147 t/s (GPT 6 Luna, `low`; Ember TTFT 22.5 sn saniye altı değil) |
 | `orchestration`, `parallel-independent` | altta yatan etikete göre | | altta yatan etikete göre | `ultracode` Claude satırında |
-| başka her şey | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | VR1 Index v5.0.2: Muse Ember 1.1 40.8 · DeepSeek 40.6 |
+| başka her şey | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | VR1 Index v5.1: DeepSeek 37.7 · Muse Ember 1.1 37.1 |
 
 <!-- rule:AG1 -->
 **AG1 · Antigravity satırı.** Yönlendirici yalnız önerir; bu yüzden Antigravity satırı prompt'un orada çalışamayacağı gibi okunmaz: her zaman kolun en iyi modelini ve kademesini yazar — prompt'un satırı, derinliği ve kademe kuralları için AG2 seçimi (capability satırı yoksa, saldırgan güvenlikte olduğu gibi: `anything else` hücresi). Tek istisna **TG1** (iş, Antigravity'nin başlatamayacağı Claude'a özgü araçlar ister, örn. Agent aracıyla taze Claude alt ajanları): `Antigravity: use Claude — <gerekçe, ≤ 20 kelime>`. Diğer her eski ret, seçimin ardına ` — not recommended: <gerçek gerekçe, ≤ 12 kelime>` ekler: saldırgan güvenlik, biyoloji-yakın Ar-Ge, bilgisayar-kullanımı ve `AG-OPT` `unconfirmed` için `no verified evidence`; `latency-volume` (ilk-token satırı yok) ve 512k üstü bağlam sınırı adlandırır (Neon'un 512k harness içi sınırı; Carbon ve Hydrogen n/p). Google, Antigravity etkileşimlerini ürünlerini geliştirmek için kullanır ve personeli bunları okuyabilir (Şartlar §5; Ayarlar'dan çıkılabilir); bu yüzden gizli iş — varsayılan — **`AG-OPT` `unconfirmed` olduğu sürece** önerilmez; `AG-OPT: confirmed` (kullanıcı veri kullanımının kapalı olduğunu söylerse — gönderilen değer) ya da NC1 kaldırır; ikisini de asla tondan çıkarma. Önerilmez diye işaretli satır rozeti alamaz ve CF1 karşılaştırmasından reddeden kol gibi çıkar.
@@ -232,8 +233,8 @@ listelemediği kademeyi asla yazma. **DeepSeek V4.1 Flash, GLM-5.3, GLM-5.3-Flas
 | Seviye | Ne yapar |
 |---|---|
 | `low` | Kısa, kapsamı belli, zeka gerektirmeyen işler |
-| `medium` | Maliyet duyarlı iş. Opus 5.5 ve Haiku 5.5'te **API varsayılanı**; Fable 5.2, Opus 5.5, Sonnet 5.5 ve Haiku 5.5'te **Claude Code ve uygulama varsayılanı** |
-| `high` | Fable 5.2 ve Sonnet 5.5'te **API varsayılanı** |
+| `medium` | Maliyet duyarlı iş. Opus 5.6, Sonnet 5.6 ve Haiku 5.5'te **API varsayılanı**; Fable 5.2, Opus 5.6, Sonnet 5.6 ve Haiku 5.5'te **Claude Code ve uygulama varsayılanı** |
+| `high` | Fable 5.2'de **API varsayılanı** |
 | `xhigh` | Daha derin akıl yürütme. 30 dk+ ajanik/kodlama işleri |
 | `max` | En derin muhakeme. Aşırı düşünme riski. Yalnız Kural M1 ile |
 | `ultracode` | **Seviye değil.** Her kayda değer görev için dinamik workflow planlayan Claude Code anahtarı; oturumun eforunu **değiştirmez**. Eforun ardına bayrak olarak yazılır |
@@ -254,10 +255,10 @@ Dört şeyi bil:
    geçerli değil). **OpenCode eforu ayrı bir sözlüktür:** `low`, `max`, `high` (Argon, Hy4) ve (yalnız
    Grok 4.7 için) `xhigh` — aşağıdaki "OpenCode Kolu" bölümüne bak.
 
-**Opus 5.5'te low/medium (genel bilgi, router çıktısını değiştirmez):** Anthropic
+**Opus 5.6'da low/medium (genel bilgi, router çıktısını değiştirmez):** Anthropic
 bunu "eval tuttuğu her yerde normal maliyet kontrolü" olarak öneriyor. Router
-Opus 5.5'i yalnızca D=3'te önerdiği için kendi çıktısı hep xhigh/max olur; ama
-kullanıcı Opus 5.5'i elle çalıştırırken low/medium'dan çekinmesin.
+`D=2`'de Opus 5.6'yı `low` yazar; ama kullanıcı Opus 5.6'yı elle çalıştırırken
+low/medium'dan çekinmesin.
 
 ## Adım 0 — Kalite kapısı
 
@@ -291,7 +292,7 @@ listeden çıkarır, final model kararını Adım 2/3 verir).
 - Saniye altı gecikme **veya** yüksek hacimli sınıflandırma (`D ≤ 1`) → **Haiku 5.5**, efor `low`. Dur. (belirleyici — Haiku sonucu yetersiz kaldıysa H2 bunu geçersiz kılar)
 - **Saldırı amaçlı siber güvenlik** (exploit üretimi, sızma testi, ikili/binary tabanlı zafiyet taraması) → **Opus 4.8**, **efor tabanı `xhigh`**. (belirleyici — ama W/süre uygunsa `xhigh` tabanının üstüne `ultracode` bayrağı eklenir) — Cyber Verification Program erişimi varsa **Mythos 5.2**.
 - **Biyoloji-bitişik Ar-Ge** (genomik, protein/kimya pipeline, biyo-CTF) → **Fable 5.2**. (belirleyici) — Life Sciences Verification Program erişimi olan doğrulanmış kuruluşta **Mythos 5.2**. Fable 5.2'nin biyoloji sınıflandırıcıları araştırma görevlerini engelleyebilir: ilk işaretli istekte Claude Code oturumu Opus 5'e taşır, sonrakiler orada reddedilir; Opus 5.5 aynı sınıflandırıcıları ve aynı fallback'i çalıştırır
-- **1000+ dosya / tüm kod tabanı ölçeğinde** (frontier ölçek) → **Fable 5.2**, efor ← D (`D=3` kademesi E12 ile `high`, `D=2` `high`, `D≤1` D tablosuna göre;
+- **1000+ dosya / tüm kod tabanı ölçeğinde** (frontier ölçek) → **Opus 5.6**, efor ← D tablosu (`D=3`'te `xhigh`, `D=2`'de `high`, `D≤1` D tablosuna göre; `max` yalnız M1). (belirleyici)
   `max` yalnız M1; oturum 30 dk'yı aşarsa `ultracode` bayrağı) — ölçek kapısıdır, mekanik 1000 dosyalık rename
   kendi D kademesinde kalır. (belirleyici)
   Tek sinyal yeterli — "eşzamanlı 1M bağlam" ve "kalıcı bellek" ayrıca
@@ -304,16 +305,15 @@ geçir", "180 servisi auth-bypass için denetle (exploit yok)" — savunma işi,
 normal skorlamaya girer. Fable 5.2 bunu kendisi yapabiliyor (Fable 5.1 de yapıyordu). Yalnızca üç saldırı-amaçlı kategori (exploit üretimi, sızma testi,
 binary tabanlı zafiyet taraması) kapı tetikler.
 
-**Neden saldırı amaçlı siber → Opus 4.8:** Fable 5.2 ve Opus 5.5'in kendi güvenlik
-sınıflandırıcıları var; saldırı amaçlı istek işaretlenince Fable 5.2'nin izinli
-fallback hedefleri **Opus 4.8 ve Opus 5.5**. Router doğrudan **Opus 4.8**'i önerir.
-Sonnet 5.5'i önerme — exploit üretiminden bilinçli yalıtılmış (Firefox 147'de %0).
+**Neden saldırı amaçlı siber → Opus 4.8:** Fable 5.2 ve Opus 5.6'nın kendi güvenlik
+sınıflandırıcıları var; saldırı amaçlı istek işaretlenince ikisi de Opus 4.8'e düşer. Router doğrudan **Opus 4.8**'i önerir.
+Sonnet 5.6'yı önerme — exploit üretimi için doğrulanmış kanıt yok.
 Doğrulanmış savunmacı (Cyber Verification Program) ise **Mythos 5.2**.
 
 **Neden biyoloji-bitişik → Fable 5.2 (ve dürüst uyarı):** Fable 5.2'nin biyoloji sınıflandırıcıları araştırma görevlerini
 engelleyebilir; Claude Code'da ilk işaretli biyoloji isteği oturumu Opus 5'e taşır ve sonrakiler orada reddedilir (model-config,
-10 Kas 2026). **Opus 5.5 aynı sınıflandırıcıları çalıştırır** ("Fable models and Opus 5.5: biology-flagged requests re-run on Opus 5");
-biyoloji fallback'i olmayanlar Opus 5 ve Sonnet 5.5'tir. Varsayılan sonuç Fable 5.2 kalır; Life Sciences Verification Program
+10 Kas 2026). **Opus 5.6 aynı sınıflandırıcıları çalıştırır** ("Fable models and Opus 5.6: biology-flagged requests re-run on Opus 5");
+Sonnet 5.6 Sonnet 5.5'e düşer; biyoloji fallback'i olmayan Sonnet 5.5'tir. Varsayılan sonuç Fable 5.2 kalır; Life Sciences Verification Program
 erişimi olan doğrulanmış kuruluşta (offensive-security satırındaki kalıpla) sonuç **Mythos 5.2**'dir.
 
 **Fable 5.2'ye efor tabanı koyma.** Biyoloji kapısı çıktısı `Fable 5.2 · high`
@@ -382,7 +382,7 @@ satırları karşılaştırılmaz.
   olduğunda insan fark etmeden kademeli hasar biriktirebiliyorsa R=3'tür
   (ör. "prod config'inde `MAX_RETRIES`'ı 3'ten 5'e çek").
   **Şema / DB migrasyonu, tam belirtilmiş olsa bile R=2'dir** ("nullable `last_login_at` sütunu ekle" =
-  `D=0` **ve** `R=2`; bu yüzden H1 ona uymaz — Sonnet 5.5'e gider, Haiku 5.5'e değil).
+  `D=0` **ve** `R=2`; bu yüzden H1 ona uymaz — Sonnet 5.6'ya gider, Haiku 5.5'e değil).
 - **D (Derinlik):** 0 tek arama/mekanik değişiklik (içerik değişmeden biçim/ton
   değişikliği dahil — uzunluk fark etmez; **tam belirtilmiş additive şema
   değişikliği** — sütun+tip+nullable hepsi verilmiş) · 1 birkaç adım/standart
@@ -430,67 +430,55 @@ satırları karşılaştırılmaz.
 Model **zeka ihtiyacına** (D, C) göre seçilir; risk (R) modeli değil, insan
 gözetimini yükseltir.
 
-Model ← max(D, C). **Opus 5.5 yalnızca D=3 ise aday olur** — C=3 tek başına
-(D düşükken büyük bağlam) Opus 5.5'i tetiklemez, Sonnet 5.5'te kalır (Sonnet'in
-1M bağlamı büyük-ama-sığ sentez için yeterli).
+Model + efor ← D ve baskın satır (iteration-70, S-B2). `C` modeli tek başına yükseltmez.
 
 - **Kural H1 sağlanıyorsa** → **Haiku 5.5**
-- Yukarıdaki sağlanmıyor ve max(D,C)≤1 → Sonnet 5.5
-- max(D,C)=2 → Sonnet 5.5
-- max(D,C)=3, D<3 (yani C=3 tetikledi) → **Sonnet 5.5**
-- max(D,C)=3, D=3 → **Opus 5.5**, baskın capability **amiral gemisi listesindeyse** —
-  **değilse Sonnet 5.5** (kota-bilinçli varsayılan)
+- `D ≤ 1` (H1 yok) → Sonnet 5.6 (`low`/`medium`)
+- `D = 2`, `knowledge-work`/`long-context` → Sonnet 5.6 `high`; diğer satırlar → Opus 5.6 `low`
+- `D = 3`, `knowledge-work`/`long-context` → Sonnet 5.6 `xhigh`; amiral gemisi listesi (inşa/sürme) → Opus 5.6 `xhigh` (`max` yalnız M1); diğer satırlar ve amiral gemisinde analiz → Opus 5.6 `high`
 
 **Amiral gemisi listesi** (yalnız `D=3`): `agentic-code` · `terminal-tool` · `deep-reasoning` · `science` ·
 `computer-use` · `workflow-automation` — **ve yalnızca görev artefaktı inşa ediyor, değiştiriyor veya sürüyorsa**
-(bisect veya yeniden üretim koşusu onu sürer). **Okuma, inceleme, denetim veya koddan cevaplama analizdir ve her ölçekte
-orta katmanda (Sonnet 5.5) kalır.** 180 servislik bir savunma denetimi ile tek dosyalık bir JWT incelemesi *aynı Claude
-kademesini* (Sonnet 5.5) alır — ölçek `W`'yi, dolayısıyla `ultracode`'u değiştirir, kademeyi değil. **D3DIAG** (Adım 2):
+(bisect veya yeniden üretim koşusu onu sürer). **Okuma, inceleme, denetim veya koddan cevaplama `D=3`'te amiral gemisi
+etiketinde analizdir: Opus 5.6 `high` (`xhigh` değil).** Ölçek `W`'yi, dolayısıyla `ultracode`'u değiştirir, kademeyi değil. **D3DIAG** (Adım 2):
 bisect eden, yeniden üreten veya sistemi çalıştıran teşhis artefaktı sürer ve listede kalır; yalnızca koddan, log'lardan
+veya bir yazıdan okunan teşhis analizdir.
 veya bir yazıdan okunan teşhis analizdir (orta katman, her ölçekte).
 
 <!-- rule:H1 -->
 **H1 · Haiku 5.5.** `R ≤ 1` ve `C ≤ 1` ve baskın capability `research-synthesis` değil ve şunlardan biri: `D=0` ve
 `W=0`; ya da `D=1` ve `W ≤ 1` ve baskın capability `instruction-following`, `latency-volume` veya hiçbir etiket
 uymuyor (özet, biçim değiştirme, çeviri, etiket, yeniden yazım, kullanıcının verdiği metinden cevap). Efor `D=0`'da `low`,
-`D=1`'de `medium`; asla daha yüksek (E8). Dışlananlar, Sonnet 5.5 (High) ile AA aynı-sayfa farkının büyük olduğu yerler:
-Terminal-Bench 22 vs 44, AutomationBench 34 vs 59, GDPval-AA 1420 vs 1551, Omniscience 6 vs 21, GDP.pdf 17 vs 25 (Anthropic'in
-Chartography'si 46 vs 62). Okuma anlama eşit (AA-LCR 77 vs 78) — özet, etiket ve yeniden yazım bu yüzden Haiku'da kalır.
+`D=1`'de `medium`; asla daha yüksek (E8). Dışlananlar, Haiku (High) ile Sonnet 5.6 (High) farkının büyük olduğu yerler: TB 4.1 23'e 57, AutomationBench 34'e 79, GDPval 1427'ye 1709, Omniscience 5'e 59. Özet, etiket ve yeniden yazım Haiku'da kalır.
 **R eşiği 1, çünkü R=2 hâlâ gerçek bir prod değişikliği.**
 
 <!-- rule:H2 -->
-**H2 · Haiku yükseltme.** Kullanıcı önceki Haiku 5.5 çalışmasının yetersiz kaldığını söylerse (ya da H1'in Haiku'ya vereceği iş
-için daha fazla özen isterse) Claude satırı kendi `D` kademesinde **Sonnet 5.5** olur. Haiku'nun eforu asla yükseltilmez.
+**H2 · Haiku yükseltme.** Kullanıcı önceki Haiku 5.5 çalışmasının yetersiz kaldığını söylerse (ya da H1'in Haiku'ya vereceği iş için daha fazla özen isterse) Claude satırı Sonnet 5.6'dır; efor kendi D basamağıdır (`D=0`'da `low`, `D=1`'de `medium`). Haiku'nun eforu asla yükseltilmez.
 
 <!-- rule:A1 -->
-**A1 · frontier kademesi.** Opus 5.5 yalnız şu durumda Fable 5.2 olur (Fable satırı E12 gereği `high` yazılır; `max` yalnız M1 ile): baskın capability amiral gemisi listesinde **ve** `A = high` — yani kullanıcı daha önceki bir `xhigh` veya `max` amiral gemisi koşusunun yetmediğini söylüyor. Uzun veya gözetimsiz oturum bu beyan değildir; zorluk ve süre frontier kademesine ulaşmaz (Fable 5.2 ile Opus 5.5 kanıtı çözülmemiş, Opus lehine değil). 1000+ dosya kapısı (Adım 1) ayrıdır.
+**A1 · frontier kademesi.** Kullanıcı daha önceki bir amiral gemisi `xhigh` koşusunun yetmediğini söylerse Claude satırı Opus 5.6 `max` olur (yalnız amiral gemisi listesi). Bir Opus `max` koşusu da yetmediyse ve baskın yetenek `deep-reasoning` veya `science` ise Fable 5.2 `max` olur (ayrı haftalık limit; Adım 7 kural 2 istisnası). Uzun veya gözetimsiz oturum bu beyan değildir.
 
-**R tabanı (genel):** `R=3` ise Haiku hiç seçilmez, taban Sonnet 5.5'tir; ayrıca
-çıktıya insan onayı notu eklenir.
+**R tabanı (genel):** `R=3` ise Haiku hiç seçilmez; ayrıca çıktıya insan onayı notu eklenir.
 
-**Efor ← D.** `0→low` · `1→medium` · `2→high` · `3→xhigh`.
-
-<!-- rule:SX1 -->
-**SX1 · Üç satırda `D = 2`'de Sonnet 5.5 `xhigh`.** Baskın yetenek `agentic-code`, `terminal-tool` veya `workflow-automation` ise (iki baskın etiket varsa ikisinden biri) ve `D = 2` ise Sonnet 5.5 satırı `high` değil `xhigh` yazılır. Diğer her etiket `D = 2`'de `high` kalır; `D ≤ 1`, `D = 3`, Haiku 5.5 ve Opus kuralları aynı kalır (`max` hâlâ yalnız M1 ile).
-<!-- /rule:SX1 -->
+**Efor ← D (S-B2):** yukarıdaki tablo — model ve kademe birlikte hareket eder; `ultracode` kademeyi `high`'a tabanlar (UC1).
 
 <!-- rule:M1 -->
-**M1 · `max`.** `max` yalnız `D = 3` ve `R = 3` ve model amiral gemisi (Opus 5.5 / Opus 4.8 / Fable 5.2 / Mythos 5.2) ve zorluk
+**M1 · `max`.** `max` yalnız `D = 3` ve `R = 3` ve model amiral gemisi (Opus 5.6 / Opus 4.8 / Fable 5.2 / Mythos 5.2) ve zorluk
 tek bölünemez bir yeni-tasarım ya da biçimsel karar ise yazılır; aksi hâlde `xhigh`.
 
 İnceleme, denetim, migrasyon veya genişlik odaklı işte `D=3 ∧ R=3`'te de `xhigh`'ta dur — R=3 insan-onayı notu riski taşır.
-Orta katman modelde (Sonnet 5.5) `D=3 ∧ R=3 → xhigh`'da kapanır: model zaten "orta zeka ihtiyacı" diye seçildi; `max` ile
+Orta katman modelde (Sonnet 5.6) `D=3 ∧ R=3 → xhigh`'da kapanır: model zaten "orta zeka ihtiyacı" diye seçildi; `max` ile
 eşlemek tutarsız ve aşırı-düşünme riski, güvenlik katmaz.
 
-**Sonuç:** Opus 5.5 bu router'da her zaman D=3 ile çıkar (`xhigh`/`max`) —
-D=3 dışında hiç seçilmiyor, dolayısıyla `low`/`medium` ile önerilmez. Router
-`Sonnet 5.5 · max` **hiç üretmez** (orta katman `xhigh`'da kapanır).
+**Sonuç:** Opus 5.6 bu router'da `D=2`'de `low`, `D=3`'te `high`/`xhigh` çıkar —
+`D≤1`'de hiç seçilmez. Router
+`Sonnet 5.6 · max` **hiç üretmez**.
 
 <!-- rule:UC1 -->
 `ultracode` ⇔ tahmini süre > 30 dk **∧** (`O=high` **VEYA** `W=3 ∧ D≥2`) **∧**
 zorluk **tek bölünemez zincir değil**. Çıktıda eforun ardına bayrak olarak yaz:
 `effort: <seviye> · ultracode`. Seviye normal `D→efor` basamağıdır, **tabanı `high`, tavanı `xhigh`** (Fable'da E12 gereği tavan `high`, yani `high · ultracode`)
-(30 dk+ gözetimsiz koşuda Sonnet 5.5 `low`/`medium`'da sık durup soruyor). `ultracode` eforu
+(30 dk+ gözetimsiz koşuda Sonnet 5.6 `low`/`medium`'da sık durup soruyor). `ultracode` eforu
 yükseltmez. Haiku 5.5'te asla.
 
 <!-- rule:O1 -->
@@ -531,38 +519,38 @@ gerektirdiğinde** (180 servislik auth-bypass denetimi). `D≤1`'de genişlik hi
 (bölünemez kararı fan-out bölemez, `max` çok ajan altında aşırı düşünmeyi katlar).
 
 <!-- rule:SUB1 -->
-**SUB1 · salt-okunur keşif ayrımı.** Claude satırı Sonnet 5.5 veya Opus 5.5 iken (`D>=2`, `R<=2`, `W>=2`, `C>=2`), baskın yetenek `agentic-code`, `long-context` veya `research-synthesis` ise ve işin salt-okunur bir keşif fazı varsa (düzenleme olmadan bul, oku, haritala, özetle), sona ` · subagents: Haiku 5.5 medium` ekle (E8 tavanı). `D<=1`, `R=3`, `opusplan` ya da düzenleme, teşhis, düzenlenen artefaktı doğrulama veya yargı işlerinde asla kullanma; bunları ana model tutar.
+**SUB1 · salt-okunur keşif ayrımı.** Claude satırı Sonnet 5.6 veya Opus 5.6 iken (`D>=2`, `R<=2`, `W>=2`, `C>=2`), baskın yetenek `agentic-code`, `long-context` veya `research-synthesis` ise ve işin salt-okunur bir keşif fazı varsa (düzenleme olmadan bul, oku, haritala, özetle), sona ` · subagents: Haiku 5.5 medium` ekle (E8 tavanı). `D<=1`, `R=3`, `opusplan` ya da düzenleme, teşhis, düzenlenen artefaktı doğrulama veya yargı işlerinde asla kullanma; bunları ana model tutar.
 <!-- /rule:SUB1 -->
 
 **`opusplan` — BU BAĞLAMDA GEÇERLİ DEĞİL.** `opusplan` (plan modunda Opus,
 yürütmede otomatik Sonnet'e geçen model ayarı) yalnızca Claude Code CLI'de
 var; Claude.ai'nin plan modu/model-alias mekanizması yok. Bu talimat setini
 kullanan biri Claude.ai'daysa, `opusplan` hiç önerme — Adım 3'ün normal
-sonucu (düz Opus 5.5 · `xhigh`; `max` yalnız M1) geçerli kalır. `opusplan`'ın tam kuralları ve
+sonucu (düz Opus 5.6, normal S-B2 sonucu; `max` yalnız M1) geçerli kalır. `opusplan`'ın tam kuralları ve
 teşhis kriterleri için Claude Code kurulumundaki `SKILL.md`'ye bak.
 
 <!-- rule:AG2 -->
-**AG2 · Antigravity satırı.** Tek bir Gemini modeli, tek kademe; Claude satırının derinlik sınıflarıyla eşleşir (AA Index v5.0.2, 8 Ara 2026: Hydrogen `xhigh` 54.1 (`high` 51.0) ~ Sonnet 5.5 `xhigh` 49.9; Carbon `high` 60.1 ve Neon `xhigh` 61.5 ~ Opus 5.5 `xhigh` 57.5). `D ≤ 1`: **Hydrogen** `low` (Haiku sınıfında AA `low` satırı yok; `D ≤ 1` yetenek karşılaştırması olmadan derinlik kuralını izler, kanıttaki Hydrogen `low` AA Index 26.9 CF1'de kullanılmaz). `D = 2`: **Hydrogen** `high`. `D = 3`: satırın çıpalarında o kademelerde **Carbon** `high` ve **Neon** `xhigh` arasında en yüksek perf'e sahip olan (CF1'deki gibi); 1,05 bandı içinde daha yüksek perf kazanır. `scripts/derive_antigravity_rows.py` her hücreyi türetir. Seçicide Opus 5.5 ve Sonnet 5.5 de var ama kademelerinin AA'daki karşılığı doğrulanmadı ve o kota kovası çabuk tükenir; kol asla Claude modeli yazmaz. Kota yalnız yüzde olarak gösterilir, bu yüzden pay hesaplanmaz. İki baskın etiket: rozeti belirleyen satır.
+**AG2 · Antigravity satırı.** Tek bir Gemini modeli, tek kademe; Claude satırının derinlik sınıflarıyla eşleşir (AA Index v5.1, 22 Ara 2026: Helium `high` 49,8 ~ Sonnet 5.6 `high` 54,2; Carbon `high` 55,1 ve Neon `xhigh` 59,1 ~ Opus 5.6 `xhigh` 62,0). `D ≤ 1`: **Helium** `low` (`D ≤ 1` yetenek karşılaştırması olmadan derinlik kuralını izler). `D = 2`: **Helium** `high` — ancak `research-synthesis`, `doc-data-understanding` ve `long-context` satırlarında **Hydrogen** `high` (Helium MLCR n/p). `D = 3`: satırın çıpalarında o kademelerde **Carbon** `high` ve **Neon** `xhigh` arasında en yüksek perf'e sahip olan (CF1'deki gibi); 1,05 bandı içinde daha yüksek perf kazanır — ancak `knowledge-work`: **Helium** `xhigh`. `scripts/derive_antigravity_rows.py` her hücreyi türetir. Seçicide Opus 5.5 ve Sonnet 5.5 de var ama kademelerinin AA'daki karşılığı doğrulanmadı ve o kota kovası çabuk tükenir; kol asla Claude modeli yazmaz. Kota yalnız yüzde olarak gösterilir, bu yüzden pay hesaplanmaz. İki baskın etiket: rozeti belirleyen satır.
 <!-- /rule:AG2 -->
 
 <!-- rule:SUB3 -->
-**SUB3 · Antigravity satırında Orchestrator.** `opusplan` görevlerinde (Adım 4 / Claude Code) ve satırda ` — not recommended` yokken Gemini 4 Carbon veya Neon adlandırıldığında (D = 3, AG2), Antigravity satırının sonuna ` · Orchestrator: planner Neon high, executor Hydrogen high` ekle. Hydrogen/TG1 satırlarında yok. Model/kademe değişmez (AG2). Yalnızca satıcı bildirimi: daha büyük bir planlayıcı ve daha hızlı bir yürütücü (Settings > Models > Orchestrator; bağımsız ölçüm yok).
+**SUB3 · Antigravity satırında Orchestrator.** `opusplan` görevlerinde (Adım 4 / Claude Code) ve satırda ` — not recommended` yokken Gemini 4 Carbon veya Neon adlandırıldığında (D = 3, AG2), Antigravity satırının sonuna ` · Orchestrator: planner Neon high, executor Helium high` ekle. Helium/Hydrogen/TG1 satırlarında yok. Model/kademe değişmez (AG2). Yalnızca satıcı bildirimi: daha büyük bir planlayıcı ve daha hızlı bir yürütücü (Settings > Models > Orchestrator; bağımsız ölçüm yok).
 <!-- /rule:SUB3 -->
 
-`D ≤ 1`, her etiket: **Hydrogen** `low`. `orchestration` ve `parallel-independent`: alttaki etiket.
+`D ≤ 1`, her etiket: **Helium** `low`. `orchestration` ve `parallel-independent`: alttaki etiket.
 
 | Dominant capability | `D = 2` · `high` | `D = 3` · top rung |
 |---|---|---|
-| `agentic-code` | Hydrogen | Neon |
-| `terminal-tool` | Hydrogen | Carbon |
-| `deep-reasoning` | Hydrogen | Carbon |
-| `knowledge-work` | Hydrogen | Neon |
-| `workflow-automation` | Hydrogen | Neon |
+| `agentic-code` | Helium | Neon |
+| `terminal-tool` | Helium | Carbon |
+| `deep-reasoning` | Helium | Carbon |
+| `knowledge-work` | Helium | Helium |
+| `workflow-automation` | Helium | Neon |
 | `long-context` | Hydrogen | Neon |
 | `research-synthesis` | Hydrogen | Carbon |
-| `science` | Hydrogen | Carbon |
+| `science` | Helium | Carbon |
 | `doc-data-understanding` | Hydrogen | Carbon |
-| anything else | Hydrogen | Neon |
+| anything else | Helium | Neon |
 
 ## Adım 4 — Kota koruma ve doğruluk kuralları
 
@@ -570,14 +558,14 @@ teşhis kriterleri için Claude Code kurulumundaki `SKILL.md`'ye bak.
 olmadan uygulama" notu eklenir.
 
 **2. Yükseltme bir model değişimidir, efor değişimi değil.** Claude: kullanıcı işin kritik olduğunu, az kaynakla
-yapılmaması gerektiğini ya da önceki koşunun yetmediğini söylerse **Sonnet 5.5 → Opus 5.5**, aynı kademe (Adım 3; orta
+yapılmaması gerektiğini ya da önceki koşunun yetmediğini söylerse **Sonnet 5.6 → Opus 5.6**, aynı kademe (Adım 3; orta
 katmanın üst kademesini şişirme — E1). OpenCode: Kural A1-OC.
 
-**3. Sonnet 5.5 · xhigh:** `D=3` ama amiral gemisi listesinin dışında (kota gerekçesi) **ve** `D=2`'de `agentic-code`, `terminal-tool` veya `workflow-automation` satırlarında (Kural SX1). AA-Omniscience doğruluğu Opus 5.5'te 12 puan yüksek (66 vs 54) ama `D=3` dışında router kota gerekçesiyle orta katmanı varsayılan tutar. Aggregate leaderboard skoruyla model **seçme**.
+**3. `xhigh` S-B2'nin koyduğu yerdedir:** Sonnet 5.6 `D=3`'te knowledge-work/long-context'te; Opus 5.6 `D=3`'te amiral gemisi listesinde (`max` yalnız M1/A1 ile).
 
-**4. Kullanıcı bilgisi (router çıktısını değiştirmez):** (a) Anthropic Opus 5.5'te
+**4. Kullanıcı bilgisi (router çıktısını değiştirmez):** (a) Anthropic Opus 5.6'da
 low/medium'u "eval'in tuttuğu her yerde" normal maliyet kontrolü olarak
-öneriyor; router bunu kendi çıktısında göstermez (Opus 5.5 hep D=3'te çıkar) ama
+öneriyor; router bunu kendi çıktısında göstermez (router `D=2`'de Opus 5.6'yı `low` yazar) ama
 kullanıcı elle çalıştırırken bilmeli. (b) Router orta katman modelde `max`
 üretmez (`D=3∧R=3` orada `xhigh`'da kapanır); belirli bir geri-dönüşsüz iş
 gerçekten maksimum akıl yürütme hak ediyorsa kullanıcı elle `max` yapabilir ya
@@ -642,18 +630,16 @@ bandı genişlet, emin değilsen güçlüyü al.
 başarılı görev başına token → kota baskısı → gecikme. **OpenCode kolu (açık vs açık): Go cap
 baskısı** (görev maliyeti ÷ modelin aylık tavanı, sonra 5 saatlik çıktı-token bütçesi) **→ reasoning
 token → output token → gecikme.**
-- **E1:** `Sonnet 5.5 · max` (AA v5.0.2: 54.7, görev başına USD 10.02) ile
-  `Opus 5.5 · xhigh` (57.5, USD 6.05; token vekili, ödenen fiyat değil) aynı değil: Sonnet TB 4.0/AutomationBench/MLCR'de önde (CI yok) ve Briefcase'te 1804>1753 (her iki %95 CI'yı da geçiyor); Opus endeks+reasoning'de önde, daha ucuz - maliyet/M1 `max`'ı engelliyor. Asla üretme; `Opus 5.5 · xhigh`'a yükselt.
-- **E3:** `max`, `xhigh`'ın üstüne Claude'da az şey katar (Fable 5.1 53=53; Opus 5.5 58 vs 56 = +2 için +%73; AA v5: 59 vs 57, +%66; AA görev başına maliyeti, token vekili).
+- **E1:** `Sonnet 5.6 · max` (59.1, görev başına USD 7.89) asla üretilmez; `Opus 5.6 · xhigh`a (62.0, USD 3.48) yükseltilir — Opus index ve reasoning'de önde, daha ucuz; Sonnet `max` yalnız Briefcase, GDPval ve halüsinasyonda önde.
+- **E3:** `max`, `xhigh`'ın üstüne Opus 5.6'da Index'te +2.8 (1,05 bandı içinde) ama TB 4.1, AutomationBench, TB-Science ve halüsinasyonda >1,05 kazandırır, maliyeti ×3,3 — `max` yalnız M1 (ve A1) ile.
 - **E5:** açık modeller E3'ün istisnası: `max` +11 (GLM-5.3) ve +14 (Kimi K3) puan satın alır; DeepSeek 1017'de non-reasoning 19 → `max` 32 (AA v5) olduğu için DeepSeek `D ≥ 2`'den itibaren `max` yazar (E7).
 - **E6 (domine, asla çıkmaz):** `GLM-5.3 · low` → GLM-5.3-Flash; `Kimi K3 · low` → MiMo-V2.6-Flash; DeepSeek
   V4 Pro → V4.1 Flash; MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus → her Flash modeli; Qwen3.8 Max → MiMo-V2.6-Pro
   (yalnız A1-OC onu adlandırır). Grok 4.7 VR1 pay tavanının üstündedir (yalnız A1-OC).
-- **E8:** `Haiku 5.5 · xhigh`/`max` asla üretilmez: AA Max 43 ama görev başına 162k çıktı tokeni; Sonnet 5.5 High 47 ve 37k. Anthropic'in kendisi bu kademelerde Sonnet 5.5 ile karşılaştırmayı söylüyor. Haiku `medium`'da durur (H1); fazlası Sonnet 5.5 işidir.
+- **E8:** `Haiku 5.5 · xhigh`/`max` asla üretilmez (Max: II 34, görev başına 212k reasoning token; Sonnet 5.6 High 54 ve 28k): `medium`'da durur (H1).
 - **E9:** Claude Haiku 5.5 Go'da puanlı ama orada asla üretilmez: High 38 @ USD 0.08 (tavan 15) MiMo-V2.6-Flash (38 @ 0.06, tavan 60) tarafından; Max 43 @ 0.21 GLM-5.3-Flash (42 @ 0.25, tavan 60) tarafından cap baskısında domine (0.014 vs 0.0042). Haiku 5.5'i dolar tavanı olmayan Claude satırında kullan.
-- **E12:** Fable 5.2 `high` yazar, asla `xhigh` yazmaz: AA v5.0.2 `high` 61.87 (USD 9.08, 15.2 dk) vs `xhigh` 62.22 (USD 14.83, 24.9 dk), yayınlanmış aralık olmadan +0.34 ve +%63 maliyet — sonraki basamak bant içinde kalır. Opus 5.5 farklıdır (51.79 vs 57.52) ve `xhigh` korur; `max` yalnız M1 ile.
-
-**Yükseltme bir MODEL değişimidir, efor değişimi değil:** Claude'da Sonnet 5.5 → Opus 5.5 (aynı kademe), Opus 5.5 → Fable 5.2 yalnız A1 ile;
+- **E12:** Fable 5.2 `high` yazar, asla `xhigh` yazmaz (58,05/USD 11,00; `xhigh` 58,99/USD 18,26, +0,94, aralık yok, maliyet +%66 — bandın içinde; A1 `max` istisnadır). Opus 5.6 farklıdır (high 61,2, xhigh 62,0) ve `xhigh` yazar; `max` yalnız M1/A1 ile.
+**Yükseltme bir MODEL değişimidir, efor değişimi değil:** Claude'da Sonnet 5.6 → Opus 5.6 (aynı kademe), Opus 5.6 → Fable 5.2 yalnız A1 ile;
 OpenCode'da Kural A1-OC.
 
 ## Adım 5 — `✅ RECOMMENDED AI`
@@ -688,24 +674,24 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 
 **Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d + TL1; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `R = 3`'te `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir.
 
-**Satırlar her hattın koştuğu kademede okunur** (Adım 5): Claude — `D = 2`'de `agentic-code`, `terminal-tool` ve `workflow-automation` satırlarında Sonnet 5.5 `xhigh` (SX1) ve diğer etiketlerde `high`, `D = 3`'te amiral gemisi listesi dışında Sonnet 5.5 `xhigh`, listede Opus 5.5 `xhigh` (M1 altında `max`); Antigravity — AG2; OpenCode — yazılan kademesi. Yalnız başka bir kademede yayımlanan satır (AA'nın varsayılan Max listesi, Arena Agent, kademe belirtmeyen Vals) n/p'dir. Rakamlar: AA, 8 Aralık 2026'da okundu, 16–17 Aralık'ta yenilendi; her hücreyi `scripts/derive_badges.py` türetir, sayılar `opencode-benchmarks.md` §31'de.
+**Satırlar her hattın koştuğu kademede okunur** (Adım 5): Claude — S-B2 (yukarıda); Antigravity — AG2; OpenCode — yazılan kademesi. Yalnız başka bir kademede yayımlanan satır n/p'dir. Rakamlar: AA v5.1 görüntüsü, 22 Aralık 2026'da okundu; her hücreyi `scripts/derive_badges.py` türetir, sayılar `opencode-benchmarks.md` §31'de.
 
 ### Rozet tablosu
 
 | Dominant capability | `D = 2`, `R ≤ 2` | `D = 2`, `R = 3` | `D = 3`, `R ≤ 2` | `D = 3`, `R = 3` | Anchors (B1) |
 |---|---|---|---|---|---|
-| `agentic-code` | AG = › FR = › OC = › CL | AG = › CL † › FR † › OC | AG = › FR = › OC = › CL | AG = › CL † › FR † › OC | TB 4.0 · FrontierCode-AA 2.0 |
-| `terminal-tool` | FR = › OC = › AG = › CL | OC = › CL † › AG † › FR | OC = › AG = › CL = › FR | AG † › OC = › CL † › FR | TB 4.0 |
-| `deep-reasoning` | AG › OC = › CL › FR | OC = › AG › CL › FR | AG = › CL › OC › FR | AG = › CL › OC › FR | HLE-Diamond · CritPt v2 · ARC-AGI-2 |
-| `knowledge-work` | FR = › OC = › AG = › CL | FR † › OC † › CL † › AG | FR = › OC = › AG = › CL | CL † › AG † › FR = › OC | AA-Briefcase · GDPval-AA |
-| `workflow-automation` | FR = › OC = › AG › CL | FR = › AG † › OC › CL | FR = › OC = › AG › CL | AG † › OC † › FR † › CL | AutomationBench-AA · Zapier 1.5.3 pass^5 |
-| `long-context` | FR = › OC = › AG = › CL | FR † › OC † › AG † › CL | FR = › OC = › AG = › CL | FR = › OC = › AG † › CL | MLCR-AA |
-| `research-synthesis` | FR = › OC = › AG = › CL | OC † › AG † › FR = › CL | OC = › AG › FR = › CL | OC = › AG › FR = › CL | Omniscience accuracy · Omniscience hallucination |
-| `science` | AG › CL › FR = › OC | OC = › AG › CL › FR | AG = › CL › OC › FR | AG = › CL › OC › FR | HLE-Diamond · CritPt v2 · TB-Science |
-| `doc-data-understanding` | FR = › OC = › AG = › CL | AG † › CL † › FR = › OC | FR = › OC = › AG = › CL | AG † › CL † › FR = › OC | GDP.pdf |
-| anything else | FR = › OC = › AG = › CL | AG † › FR = › OC = › CL | AG = › FR = › OC = › CL | AG † › CL † › FR = › OC | Index v5.0.2 |
+| `agentic-code` | CL › AG › FR = › OC | CL › AG † › FR = › OC | CL › AG › FR = › OC | CL › AG › FR = › OC | TB 4.1 · FrontierCode-AA 2.0 |
+| `terminal-tool` | FR = › OC = › AG = › CL | CL † › OC = › AG † › FR | AG = › FR = › OC = › CL | AG = › CL † › OC † › FR | TB 4.1 |
+| `deep-reasoning` | CL › AG › FR = › OC | CL › AG † › OC › FR | CL › AG › OC › FR | CL › AG › OC › FR | HLE-Diamond · CritPt v2 |
+| `knowledge-work` | FR = › OC = › AG = › CL | FR = › OC = › AG † › CL | AG = › FR = › CL › OC | AG = › CL † › FR † › OC | AA-Briefcase · GDPval-AA |
+| `workflow-automation` | AG = › OC = › FR = › CL | AG = › OC = › CL † › FR | AG = › FR = › OC = › CL | AG = › CL † › OC † › FR | AutomationBench-AA |
+| `long-context` | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | MLCR-AA |
+| `research-synthesis` | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | OC = › AG = › FR = › CL | OC = › AG = › FR = › CL | Omniscience accuracy · Omniscience hallucination |
+| `science` | CL › AG › FR = › OC | CL › OC = › AG › FR | CL › AG › OC › FR | CL › AG › OC › FR | HLE-Diamond · CritPt v2 · TB-Science |
+| `doc-data-understanding` | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | FR = › OC = › AG = › CL | GDP.pdf |
+| anything else | FR = › OC = › AG = › CL | CL † › AG † › FR = › OC | AG = › CL = › FR = › OC | AG = › CL † › FR = › OC | Index v5.1 |
 
-`FR` OpenCode Free · `OC` OpenCode · `AG` Antigravity · `CL` Claude. **İlk kol rozeti alır** (altı GM1 satırının sağ sütunu Argon `#1` `high`'ı zaten yansıtır); ondan sonrakiler bir kol çıktığında kalandır (CF1 a, b; maskeleme istisnaları: Claude çıkarsa `research-synthesis` `D=2, R≤2` temiz AG ve `agentic-code` `D=2`/`D=3, R≤2` FR verir; AG çıkarsa `workflow-automation` `D=2, R=3` OC `†` verir). `†`: `R=3` tek uyumlu çıpa (`low-confidence`); `=`: eşitlik (`tie`, tek-çıpa lideri ≤ 12 kelime); işaretsiz: temiz öncelik. **Amiral gemisi etiketinde `D=3` salt-okuma analiz** (Sonnet 5.5 `xhigh`): `agentic-code D=3, R≤2` (`FR =`) hariç aynı ilk kol; tam varyantlar §31'de. M1 `max` rozeti veya sırayı değiştirmez.
+`FR` OpenCode Free · `OC` OpenCode · `AG` Antigravity · `CL` Claude. **İlk kol rozeti alır** (altı GM1 satırının sağ sütunu Argon `#1` `high`'ı zaten yansıtır); sonrakiler bir kol çıktığında kalandır (CF1 a, b; maskeleme istisnaları `scripts/derive_badges.py` `check_derived`'dedir: Claude çıkarsa `knowledge-work D=2,R=3` AG, `research-synthesis D=2` AG (R≤2)/OC (R=3), `terminal-tool D=3,R≤2` FR, `workflow-automation D=2/D=3,R≤2` FR verir; AG/OC çıkarsa `knowledge-work D=2,R=3` CL/AG verir; analiz varyantında `agentic-code D=3,R≤2` Claude/AG çıkarsa AG/CL verir). `†`: `R=3` tek uyumlu öncelik (`low-confidence`); `=`: eşitlik (`tie`, tek-çıpa liderini ≤ 12 kelime); işaretsiz: temiz öncelik. **Amiral gemisi etiketinde `D=3` salt-okuma analiz** (Opus 5.6 `high`): ilk kol yalnız `deep-reasoning` (iki R'de de AG `=`), `workflow-automation D=3,R≤2` (FR) ve `agentic-code D=3,R≤2` (FR) satırlarında değişir; `agentic-code`/`workflow-automation D=3,R=3` yalnız öncü işareti değiştirir (§31 Varyantlar). **M1 altında `max`** sırayı yalnız `terminal-tool`/`deep-reasoning D=3,R=3`'te değiştirir (önce CL `†`); başka yerde değiştirmez.
 
 **`D ≤ 1`:** hiçbir capability satırı belirlemez; dört satır eşittir ve sıra `FR › OC › AG › CL` (Haiku 5.5 dahil). **`latency-volume`** (ilk-token bağlı): `FR › OC › CL` — Antigravity önerilmez (AG1). **`orchestration` veya `opusplan`:** `CL` (MECH1).
 
@@ -713,11 +699,11 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 
 ## Çıktı formatı
 
-**Beş satır** (Adım 0 bloklarsa yalnız tek `Clarify:` satırı — model, rozet, `Evidence:` yok). **Her diğer cevap beşini de bu sırayla ve her zaman İngilizce yazar** (etiketleri, `✅ RECOMMENDED AI`, ` — not recommended:` veya `none usable` ifadelerini çevirme); CF1 yalnız rozeti belirler, satır kaldırmaz. OpenCode kapılıysa `OpenCode: use Claude — <gerekçe>` ve `OpenCode Free: use Claude — same gate`; kullanılabilir ücretsiz ikiz yoksa `OpenCode Free: none usable — <gerekçe, ≤ 12 kelime>` yazar. Antigravity her zaman Gemini 4 modeli + kademe adlandırır (AG1; gerekirse ` — not recommended: <gerekçe, ≤ 12 kelime>`); yalnız TG1 `Antigravity: use Claude — <gerekçe, ≤ 20 kelime>` yazar.
+**Beş satır** (Adım 0 bloklarsa yalnız tek `Clarify:` satırı — model, rozet, `Evidence:` yok). **Her diğer cevap beşini de bu sırayla ve her zaman İngilizce yazar** (etiketleri, `✅ RECOMMENDED AI`, ` — not recommended:` veya `none usable` ifadelerini çevirme); CF1 yalnız rozeti belirler, satır kaldırmaz. OpenCode kapılıysa `OpenCode: use Claude — <gerekçe>` ve `OpenCode Free: use Claude — same gate`; kullanılabilir ücretsiz ikiz yoksa `OpenCode Free: none usable — <gerekçe, ≤ 12 kelime>` yazar. Antigravity her zaman bir Gemini modeli + kademe adlandırır (AG1; gerekirse ` — not recommended: <gerekçe, ≤ 12 kelime>`); yalnız TG1 `Antigravity: use Claude — <gerekçe, ≤ 20 kelime>` yazar.
 
 ```
 Claude: [✅ RECOMMENDED AI · ]<Model> · effort: <seviye>[ · ultracode][ · subagents: Haiku 5.5 medium]
-Antigravity: [✅ RECOMMENDED AI · ]<Gemini 4 modeli> · effort: <kademe>[ · Orchestrator: planner Neon high, executor Hydrogen high][ — not recommended: <gerekçe>]
+Antigravity: [✅ RECOMMENDED AI · ]<Gemini modeli> · effort: <kademe>[ · Orchestrator: planner Neon high, executor Helium high][ — not recommended: <gerekçe>]
 OpenCode: [✅ RECOMMENDED AI · ]#1 <Model> · effort: <seviye> · #2 <Model> · effort: <seviye>
 OpenCode Free: [✅ RECOMMENDED AI · ]<DeepSeek V4.1 Flash 1214 Free | Muse Ember 1.1 Free> · effort: <kademe>
 Evidence: <tek cümle>
@@ -741,10 +727,10 @@ Kural OUT1 (en üstte): yalnızca cevap bloğu — satırları yaz, sonra dur.
 |---|---|---|---|
 | **Fable 5.2** | 1M / 128k çıktı | `low`–`max` (API varsayılanı `high`; Claude Code/uygulama `medium`) | Frontier + biyoloji Ar-Ge; $8/$40, cache okuma $0.20/MTok; `/fast` $16/$80 (v2.1.321+); sınıflandırıcılar siber ve araştırma biyolojisini engelleyebilir (engellenen siber istek Opus 4.8'de, biyoloji isteği Opus 5'te yeniden koşulur); bilgi kesimi Haz 2026 |
 | Mythos 5.2 | 1M / 128k çıktı | `low`–`max` | Fable 5.2 = safeguard'sız; **yalnızca doğrulanmış kuruluşlar** (Cyber / Life Sciences Verification Program) |
-| **Opus 5.5** | 1M | `low`–`max` (varsayılan **`medium`**) | Amiral gemisi; cyber görevlerin çoğu Opus 4.8'e yönlenir; biyoloji sınıflandırıcısı var (Ar-Ge davranışı doğrulanmadı) |
+| **Opus 5.6** | 1M | `low`–`max` (varsayılan **`medium`**) | Amiral gemisi; cyber görevlerin çoğu Opus 4.8'e yönlenir; biyoloji sınıflandırıcısı var (Ar-Ge davranışı doğrulanmadı) |
 | Opus 4.8 | 1M | `low`–`max` (varsayılan `high`) | Yalnızca saldırı-amaçlı siber güvenlik için öner |
-| Sonnet 5.5 | 1M | `low`–`max` (varsayılan `high`; Claude uygulamalarında `medium`) | Yüksek riskli cyber görevleri Sonnet 5'e (eski) düşer; savunma denetimi OK. `xhigh`/`max`'ta çıktı token yükü çok yüksek |
-| **Haiku 5.5** | 1M / 128k çıktı | `low`–`max` (varsayılan `medium`; Claude Code'da düşünme kapatılamaz) | Hafif-kota seçimi (H1); Chartography/OSWorld/Terminal-Bench'te Sonnet 5.5'in belirgin altında; bilgi kesimi Haz 2026 |
+| Sonnet 5.6 | 1M | `low`–`max` (varsayılan `medium`, API ve Claude Code'da) | Yüksek riskli cyber görevleri Sonnet 5'e (eski) düşer; savunma denetimi OK. `xhigh`/`max`'ta çıktı token yükü çok yüksek |
+| **Haiku 5.5** | 1M / 128k çıktı | `low`–`max` (varsayılan `medium`; Claude Code'da düşünme kapatılamaz) | Hafif-kota seçimi (H1); Chartography/OSWorld/Terminal-Bench'te Sonnet 5.6'nın belirgin altında; bilgi kesimi Haz 2026 |
 | Haiku 4.5 | 200k | Yok | Legacy — asla seçilmez |
 
 ## Örnekler
@@ -752,7 +738,7 @@ Kural OUT1 (en üstte): yalnızca cevap bloğu — satırları yaz, sonra dur.
 *"200 müşteri yorumunu olumlu/olumsuz etiketle"*
 ```
 Claude: Haiku 5.5 · effort: low
-Antigravity: Gemini 4 Hydrogen · effort: low
+Antigravity: Gemini Helium · effort: low
 OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
 OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low
 Evidence: D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
@@ -763,8 +749,8 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 *"Bu 2 sayfalık toplantı transkriptini beş maddede özetle"*
 ```
 Claude: Haiku 5.5 · effort: medium
-Antigravity: Gemini 4 Hydrogen · effort: low
-OpenCode: #1 Muse Ember 1.1 · effort: low · #2 DeepSeek V4.1 Flash · effort: low
+Antigravity: Gemini Helium · effort: low
+OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low
 OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low
 Evidence: D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
@@ -773,35 +759,33 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 *"Ödeme modülünü 40 dosyada yeni idempotency-key API'sine geçir, tüm çağıranları güncelle, testler geçsin"* (D=2, tek faz)
 ```
-Claude: Sonnet 5.5 · effort: xhigh
-Antigravity: ✅ RECOMMENDED AI · Gemini 4 Hydrogen · effort: high
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: Gemini Helium · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
 OpenCode Free: Muse Ember 1.1 Free · effort: max
-Evidence: Tie within 1.05 on TB 4.0 and FrontierCode-AA 2.0: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives Antigravity (Gemini 4 Hydrogen high).
+Evidence: Claude leads on TB 4.1 and FrontierCode-AA 2.0 (the Claude line), on agreeing anchors.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 *"Prod'da ara sıra düşen race condition'ı bul"* (D3DIAG → D=3; yeniden üretim ve bisect artefaktı sürer → amiral gemisi listesi)
 ```
-Claude: Opus 5.5 · effort: xhigh
-Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Hydrogen high
-OpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
-OpenCode Free: DeepSeek V4.1 Flash 1214 Free · effort: max
-Evidence: Tie on TB 4.0 (Carbon high leads TB 4.0 alone; OpenCode Free trails by more than 1.5x): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
+Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Claude leads on HLE-Diamond and CritPt v2 (the Claude line), on agreeing anchors.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
-⚡ Claude /fast available (up to 2.5x faster; usage credits only, outside plan limits).
 ```
 
 *"Bu üç herkese açık AB düzenleyici sayfasını oku ve her birinin ambalaj etiketlerindeki evde-kompostlanabilir iddiaları hakkında ne dediğini söyle — etiketleri bu gece baskıya gönderiyoruz, yeniden basamayız"* (çok kaynaklı okuma = `D=2`, geri basılamaz = `R=3`, `research-synthesis`)
 ```
-Claude: Sonnet 5.5 · effort: high
+Claude: Opus 5.6 · effort: low
 Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: ✅ RECOMMENDED AI · #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
-OpenCode Free: Muse Ember 1.1 Free · effort: max
-Evidence: Printing cannot be undone (R=3); Argon high leads on Omniscience v1.1 hallucination (4.3% vs Hydrogen 8.7%, Ember 24.2%, Sonnet 63.6%) while accuracy is within 1.05: low-confidence.
+OpenCode: #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
+Evidence: Tie on Omniscience accuracy and Omniscience hallucination (anchors disagree: Omniscience accuracy Claude vs Omniscience hallucination OpenCode): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
 Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Do not apply without human review.
@@ -809,22 +793,22 @@ Do not apply without human review.
 
 *"Bir konferans için gizli olmayan bir rakip-fiyatlandırma sunumu hazırlıyorum — araştır, yapılandır ve 12 slaytı yaz"* (`knowledge-work`, `D=2`)
 ```
-Claude: Sonnet 5.5 · effort: high
-Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
-OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: max
-Evidence: Tie on AA-Briefcase and GDPval-AA (DeepSeek V4.1 Flash max leads GDPval-AA alone): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
+Claude: Sonnet 5.6 · effort: high
+Antigravity: Gemini Helium · effort: high
+OpenCode: #1 MiMo-V2.6-Flash · effort: default · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
+Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Antigravity vs GDPval-AA Claude): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
 
 *"Prod config'inde MAX_RETRIES'ı 3'ten 5'e çek"* (R=3 sistem-geneli, D=0)
 ```
-Claude: Sonnet 5.5 · effort: low
-Antigravity: Gemini 4 Hydrogen · effort: low
-OpenCode: #1 Muse Ember 1.1 · effort: low · #2 DeepSeek V4.1 Flash · effort: low
+Claude: Sonnet 5.6 · effort: low
+Antigravity: Gemini Helium · effort: low
+OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low
 OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: low
-Evidence: D=0: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
+Evidence: D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 Do not apply without human review.
@@ -832,11 +816,11 @@ Do not apply without human review.
 
 *"Bu yönetim kurulu memosunu iç harcama verisinden yaz"* (gizli varsayım → Muse Spark yok)
 ```
-Claude: Sonnet 5.5 · effort: high
-Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
-OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: max
-Evidence: Tie on AA-Briefcase and GDPval-AA (DeepSeek V4.1 Flash max leads GDPval-AA alone): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
+Claude: Sonnet 5.6 · effort: high
+Antigravity: Gemini Helium · effort: high
+OpenCode: #1 MiMo-V2.6-Flash · effort: default · #2 DeepSeek V4.1 Flash · effort: max
+OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
+Evidence: Tie on AA-Briefcase and GDPval-AA (anchors disagree: AA-Briefcase Antigravity vs GDPval-AA Claude): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
 ```
@@ -847,7 +831,7 @@ Claude: ✅ RECOMMENDED AI · Opus 4.8 · effort: xhigh
 Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security on this arm
 OpenCode: use Claude — the only open-model offensive evidence is vendor-reported and no pool model's safeguards are verified.
 OpenCode Free: use Claude — same gate
-Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so OpenCode declines and Antigravity is not recommended.
+Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 for verified organisations) carries it, so OpenCode declines, Antigravity is not recommended and Claude takes the badge.
 ```
 
 *"Bu genomik pipeline'daki varyant çağırma mantığını denetle"*
@@ -856,7 +840,7 @@ Claude: ✅ RECOMMENDED AI · Fable 5.2 · effort: high
 Antigravity: Gemini 4 Carbon · effort: high — not recommended: no verified evidence for biology-adjacent R&D on this arm
 OpenCode: unverified — use Claude
 OpenCode Free: use Claude — same gate
-Evidence: Biology-adjacent R&D is a deciding gate: Fable 5.2 carries it, though its biology classifiers can block research tasks (Mythos 5.2 for verified organisations); OpenCode has no verified result there and Antigravity is not recommended.
+Evidence: Biology-adjacent R&D is a deciding gate: Fable 5.2 carries it (Mythos 5.2 for verified organisations), OpenCode declines for want of a verified result, and Antigravity is not recommended.
 Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.
 ```
 
@@ -867,6 +851,6 @@ Clarify: which file or function is broken, what does it do now, and what should 
 
 ---
 
-*Senkron: `skill/SKILL.md` **iteration-69** (18 Aralık 2026). iteration-69 Kural **SUB3**'ü genişletti (`opusplan` tetikleyicisine ek olarak ` — not recommended`siz Carbon/Neon satırları `· Orchestrator: planner Neon high, executor Hydrogen high` ekini alır; Hydrogen/TG1 almaz; ek metni, AG2 modeli/kademesi ve SUB4 değişmedi). Önceki: `skill/SKILL.md` **iteration-68** (17 Aralık 2026). iteration-68 Kural **E12**'yi ekledi (`Fable 5.2` `high` yazar, asla `xhigh` yazmaz; `max` yalnız M1 ile; 1000+ dosya kapısı, A1 ve UC1 tavanı `high · ultracode` güncellendi; `fa1` `high` oldu; 40 hücreli rozet ayrım çalışması `opencode-benchmarks.md` §41'de). Önceki: `skill/SKILL.md` **iteration-67** (17 Aralık 2026). iteration-67 beşinci çıktı satırını (`OpenCode Free:`, Kural **FR2**) ekledi: iki kanıtlanmış eğitim-yok Zen ikizi (`opencode/deepseek-v4.1-flash-free` 200k/32k ve `opencode/muse-ember-1.1-free` 1M/270k), CF1 dördüncü kol (`FR`), eşitliklerde `FR › OC › AG › CL` sırası, 15/40 rozet hücresi güncellemesi, Kural 10'dan ikiz cümlesinin çıkarılması, Kural 16'nın geri çekilmesi ve Kural 17 kompakt `Free lane:` satırı. Önceki: `skill/SKILL.md` **iteration-66** (17 Aralık 2026, E1 gerekçesi AA v5.0.2 üzerine yeniden yazıldı, yönlendirme değişmedi) ve `skill/SKILL.md` **iteration-65** (17 Aralık 2026). iteration-65 veri yenilemesini ve D1–D9 kural güncellemelerini taşıdı: >%60 AA-Omniscience v1.1 halüsinasyon eşiği (5 model elenir; `research-synthesis` sağ sütunu `Ember · GLM-5.3`), Step 5 (vekil, USD 60 promo, 76 görev/ay) ve Hy4 flash (USD 100, 3.333 görev/ay, %92.39 elenir) havuza eklendi (26 model, 0 çift/rozet), AG2 `D=3` 1,05 bandında yüksek perf kazanır (4 hücre `Neon → Carbon`, 20 altın örnek), Argon Google deprecation uyarısı, Kural 15 (`mimo-v2.6-flash-free`) geri çekildi ve Muse Spark Go notu eklendi. Önceki: `skill/SKILL.md` **iteration-64** (17 Aralık 2026). iteration-64 DeepSeek V4.1 Flash 1214 kısmi yenilemesini (`/models/deepseek-v4-1-flash` HTTP 200, 13 AA çıpası + Vals/resmi TB 4.1; 1017 yedekleme diğerlerinde; olgusal-hatırla kapısı %64.2 ile korunur), Ember bölge erişimi doğrulamasını ve `opencode/muse-ember-1.1-free` Adım 4 kural 16'yı taşıdı. Önceki: `skill/SKILL.md` **iteration-63** (16 Aralık 2026). iteration-63 16 Aralık Go ve benchmark yenilemesi + Muse Ember 1.1 (24. puanlı model, VR1 katman B, 2.000 görev/ay, Meta bölge sınırı notu), 15 Aralık Arena anlık görüntüsü, 21 AA farkı ve `DeepSeek V4.1 Flash 1214 Free` ikiz metnini taşıdı. Önceki: `skill/SKILL.md` **iteration-62** (16 Aralık 2026). iteration-62 sağlayıcı günlük sürelerini yönlendiriciden tamamen kaldırdı (yalnız prompt eğitimi kapısı NC1 + Antigravity AG-OPT/AG1 kaldı): Gemini 4 Argon (GM1/A1-OC) ve GPT 6 Luna (katman B, latency-volume `#2`) herkes için varsayılan oldu, NC1 Argon tablosu Adım 5 rozet tablosuyla birleştirildi. Önceki: `skill/SKILL.md` **iteration-61** (15 Aralık 2026). iteration-61 iteration-59 soğuk koşu bulguları: OUT1 kod bloğu toleransı (`grade_routing.py`), `derive_goldens.py --check-pairs` koruyucusu ve bayat OpenCode çiftleri (`j1, fa1, ag8, lim1, lim1tr, sub3, ctx1, np5`), `w4` `tie`, `k1/k2/p1` prompt netleştirmesi, AG1 `> 512k` belirgin satırı ve salt-okuma `W` tutarlılığı (`ctx1`, `np5`). Önceki: `skill/SKILL.md` **iteration-59** (15 Aralık 2026). iteration-59 15 Aralık benchmark yenilemesi: MLCR-AA yeni ölçek tüm kollarda (eski ölçek `retired`), AA-Briefcase/GDPval Elo kayması ve hassasiyet düzeltmeleri, Arena Agent 12 Aralık puan ve p50 maliyetleri (tüm `görev/ay` sütunu), yeni Vals/Arena satırları, ARC-AGI-2 deep-reasoning CF1'e bağlandı (Arena Agent imzalı oran-dışı ölçek, bağlanmadı), AG2 metin düzeltmesi; altın örnekler ve çiftler yenilendi, soğuk koşu bekliyor. Önceki: `skill/SKILL.md` **iteration-58** (15 Aralık 2026). iteration-58 **SUB1** (`subagents: Haiku 5.5 medium` ve `Subagents:` satırı), **SUB3** (`opusplan` için Antigravity satırında `Orchestrator: planner Neon high, executor Hydrogen high`) ve **SUB4** (ekler CF1 perf, eşitlik, rozet ve `Evidence:`'ı değiştirmez) kurallarını ekledi (**SUB2** bağımsız kanıt yokluğuyla park edildi). Önceki: `skill/SKILL.md` **iteration-51** (9 Aralık 2026). iteration-51 Kural **SX1**'i ekledi (`agentic-code`, `terminal-tool` ve `workflow-automation` satırlarında `D = 2`'de Sonnet 5.5 `xhigh`, diğer etiketler `high`; `D ≤ 1`, `D = 3`, Haiku 5.5, Opus ve M1 değişmedi), rozet tablosunu ve 14 altın örneği yeniledi. Önceki: `skill/SKILL.md` **iteration-50** (9 Aralık 2026). iteration-50 temiz CF1/BD1 önceliğini ikili (pairwise) yaptı (`≥ 1,05×`, ikisini de ölçen en az iki uyuşan çıpa), `workflow-automation` ikinci çıpası olarak Zapier AutomationBench 1.5.3 `pass^5`'i ekledi (taban ilk kollar ve altın kararlar değişmedi; `opencode-benchmarks.md` §32 dış kaynakları ve resmi TB 4.1 sağlamlık kontrolünü taşır). iteration-49 tek-çıpa önceliğinin rozeti almasını kaldırdı (`BD1` ve `CF1` yeniden yazıldı): bir aday sabit sıradan rozeti yalnız temiz iki-çıpalı öncelikle alır (perf ≥ 1,05 × diğerleri, en az iki uyuşan çıpa, çelişen yok); `R ≤ 2`'de tek çıpa / tek değerlendirici / çelişen çıpa eşitliktir (sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır), `R = 3`'te tek uyumlu ölçüm hâlâ `low-confidence` (`†`) ile karar verir; `D = 3` bu yüzden `R ≤ 2` ve `R = 3` sütunlarına ayrıldı ve örnekler güncellendi. iteration-48 AG1'i yeniden yazdı (Antigravity satırı her zaman en iyi modeli ve kademeyi yazar, kapı tetiklenince ` — not recommended: <gerekçe>` ekler, yalnız TG1 `use Claude` yazar) ve AG2'yi Claude satırının derinlik sınıflarıyla eşitledi (`D ≤ 1`: Hydrogen `low`; `D = 2`: Hydrogen `high`; `D = 3`: Carbon `high` ve Neon `xhigh` arasından en yüksek perf). iteration-47: iteration-47 rozeti yetenek-öncelikli yaptı (Kural CF1; SM1 ve AG3 kalktı), `BD1`/`PO1`/`CAP1`/`A1-OC`/`AG1`/`AG2` yeniden yazıldı, rozet tablosu üç satırın sırasını gösterir ve `scripts/derive_badges.py` ile türetilir, `AG-OPT: confirmed
+*Senkron: `skill/SKILL.md` **iteration-70** (22 Aralık 2026). iteration-69 Kural **SUB3**'ü genişletti (`opusplan` tetikleyicisine ek olarak ` — not recommended`siz Carbon/Neon satırları `· Orchestrator: planner Neon high, executor Hydrogen high` ekini alır; Hydrogen/TG1 almaz; ek metni, AG2 modeli/kademesi ve SUB4 değişmedi). Önceki: `skill/SKILL.md` **iteration-68** (17 Aralık 2026). iteration-68 Kural **E12**'yi ekledi (`Fable 5.2` `high` yazar, asla `xhigh` yazmaz; `max` yalnız M1 ile; 1000+ dosya kapısı, A1 ve UC1 tavanı `high · ultracode` güncellendi; `fa1` `high` oldu; 40 hücreli rozet ayrım çalışması `opencode-benchmarks.md` §41'de). Önceki: `skill/SKILL.md` **iteration-67** (17 Aralık 2026). iteration-67 beşinci çıktı satırını (`OpenCode Free:`, Kural **FR2**) ekledi: iki kanıtlanmış eğitim-yok Zen ikizi (`opencode/deepseek-v4.1-flash-free` 200k/32k ve `opencode/muse-ember-1.1-free` 1M/270k), CF1 dördüncü kol (`FR`), eşitliklerde `FR › OC › AG › CL` sırası, 15/40 rozet hücresi güncellemesi, Kural 10'dan ikiz cümlesinin çıkarılması, Kural 16'nın geri çekilmesi ve Kural 17 kompakt `Free lane:` satırı. Önceki: `skill/SKILL.md` **iteration-66** (17 Aralık 2026, E1 gerekçesi AA v5.0.2 üzerine yeniden yazıldı, yönlendirme değişmedi) ve `skill/SKILL.md` **iteration-65** (17 Aralık 2026). iteration-65 veri yenilemesini ve D1–D9 kural güncellemelerini taşıdı: >%60 AA-Omniscience v1.1 halüsinasyon eşiği (5 model elenir; `research-synthesis` sağ sütunu `Ember · GLM-5.3`), Step 5 (vekil, USD 60 promo, 76 görev/ay) ve Hy4 flash (USD 100, 3.333 görev/ay, %92.39 elenir) havuza eklendi (26 model, 0 çift/rozet), AG2 `D=3` 1,05 bandında yüksek perf kazanır (4 hücre `Neon → Carbon`, 20 altın örnek), Argon Google deprecation uyarısı, Kural 15 (`mimo-v2.6-flash-free`) geri çekildi ve Muse Spark Go notu eklendi. Önceki: `skill/SKILL.md` **iteration-64** (17 Aralık 2026). iteration-64 DeepSeek V4.1 Flash 1214 kısmi yenilemesini (`/models/deepseek-v4-1-flash` HTTP 200, 13 AA çıpası + Vals/resmi TB 4.1; 1017 yedekleme diğerlerinde; olgusal-hatırla kapısı %64.2 ile korunur), Ember bölge erişimi doğrulamasını ve `opencode/muse-ember-1.1-free` Adım 4 kural 16'yı taşıdı. Önceki: `skill/SKILL.md` **iteration-63** (16 Aralık 2026). iteration-63 16 Aralık Go ve benchmark yenilemesi + Muse Ember 1.1 (24. puanlı model, VR1 katman B, 2.000 görev/ay, Meta bölge sınırı notu), 15 Aralık Arena anlık görüntüsü, 21 AA farkı ve `DeepSeek V4.1 Flash 1214 Free` ikiz metnini taşıdı. Önceki: `skill/SKILL.md` **iteration-62** (16 Aralık 2026). iteration-62 sağlayıcı günlük sürelerini yönlendiriciden tamamen kaldırdı (yalnız prompt eğitimi kapısı NC1 + Antigravity AG-OPT/AG1 kaldı): Gemini 4 Argon (GM1/A1-OC) ve GPT 6 Luna (katman B, latency-volume `#2`) herkes için varsayılan oldu, NC1 Argon tablosu Adım 5 rozet tablosuyla birleştirildi. Önceki: `skill/SKILL.md` **iteration-61** (15 Aralık 2026). iteration-61 iteration-59 soğuk koşu bulguları: OUT1 kod bloğu toleransı (`grade_routing.py`), `derive_goldens.py --check-pairs` koruyucusu ve bayat OpenCode çiftleri (`j1, fa1, ag8, lim1, lim1tr, sub3, ctx1, np5`), `w4` `tie`, `k1/k2/p1` prompt netleştirmesi, AG1 `> 512k` belirgin satırı ve salt-okuma `W` tutarlılığı (`ctx1`, `np5`). Önceki: `skill/SKILL.md` **iteration-59** (15 Aralık 2026). iteration-59 15 Aralık benchmark yenilemesi: MLCR-AA yeni ölçek tüm kollarda (eski ölçek `retired`), AA-Briefcase/GDPval Elo kayması ve hassasiyet düzeltmeleri, Arena Agent 12 Aralık puan ve p50 maliyetleri (tüm `görev/ay` sütunu), yeni Vals/Arena satırları, ARC-AGI-2 deep-reasoning CF1'e bağlandı (Arena Agent imzalı oran-dışı ölçek, bağlanmadı), AG2 metin düzeltmesi; altın örnekler ve çiftler yenilendi, soğuk koşu bekliyor. Önceki: `skill/SKILL.md` **iteration-58** (15 Aralık 2026). iteration-58 **SUB1** (`subagents: Haiku 5.5 medium` ve `Subagents:` satırı), **SUB3** (`opusplan` için Antigravity satırında `Orchestrator: planner Neon high, executor Hydrogen high`) ve **SUB4** (ekler CF1 perf, eşitlik, rozet ve `Evidence:`'ı değiştirmez) kurallarını ekledi (**SUB2** bağımsız kanıt yokluğuyla park edildi). Önceki: `skill/SKILL.md` **iteration-51** (9 Aralık 2026). iteration-51 Kural **SX1**'i ekledi (`agentic-code`, `terminal-tool` ve `workflow-automation` satırlarında `D = 2`'de Sonnet 5.5 `xhigh`, diğer etiketler `high`; `D ≤ 1`, `D = 3`, Haiku 5.5, Opus ve M1 değişmedi), rozet tablosunu ve 14 altın örneği yeniledi. Önceki: `skill/SKILL.md` **iteration-50** (9 Aralık 2026). iteration-50 temiz CF1/BD1 önceliğini ikili (pairwise) yaptı (`≥ 1,05×`, ikisini de ölçen en az iki uyuşan çıpa), `workflow-automation` ikinci çıpası olarak Zapier AutomationBench 1.5.3 `pass^5`'i ekledi (taban ilk kollar ve altın kararlar değişmedi; `opencode-benchmarks.md` §32 dış kaynakları ve resmi TB 4.1 sağlamlık kontrolünü taşır). iteration-49 tek-çıpa önceliğinin rozeti almasını kaldırdı (`BD1` ve `CF1` yeniden yazıldı): bir aday sabit sıradan rozeti yalnız temiz iki-çıpalı öncelikle alır (perf ≥ 1,05 × diğerleri, en az iki uyuşan çıpa, çelişen yok); `R ≤ 2`'de tek çıpa / tek değerlendirici / çelişen çıpa eşitliktir (sabit sıra OpenCode, Antigravity, Claude; `Evidence:` `tie` der ve tek-çıpa liderini ≤ 12 kelimede adlandırır), `R = 3`'te tek uyumlu ölçüm hâlâ `low-confidence` (`†`) ile karar verir; `D = 3` bu yüzden `R ≤ 2` ve `R = 3` sütunlarına ayrıldı ve örnekler güncellendi. iteration-48 AG1'i yeniden yazdı (Antigravity satırı her zaman en iyi modeli ve kademeyi yazar, kapı tetiklenince ` — not recommended: <gerekçe>` ekler, yalnız TG1 `use Claude` yazar) ve AG2'yi Claude satırının derinlik sınıflarıyla eşitledi (`D ≤ 1`: Hydrogen `low`; `D = 2`: Hydrogen `high`; `D = 3`: Carbon `high` ve Neon `xhigh` arasından en yüksek perf). iteration-47: iteration-47 rozeti yetenek-öncelikli yaptı (Kural CF1; SM1 ve AG3 kalktı), `BD1`/`PO1`/`CAP1`/`A1-OC`/`AG1`/`AG2` yeniden yazıldı, rozet tablosu üç satırın sırasını gösterir ve `scripts/derive_badges.py` ile türetilir, `AG-OPT: confirmed
 
 > **Bağlam > 512k token:** Antigravity, AG2 seçimini ` — not recommended` olarak işaretler (Neon 512k sınırı, AG1).`, her cevap dört satırı yazar. Önceki: iteration-46 bu aynaya Antigravity kolunu (Kurallar AG1–AG3, dört satırlı çıktı, `AG-OPT` sabiti, türetilmiş Adım 4-AG tablosu) ekledi; Step 4-OC kanıt sütunu ve havuz notları `SKILL.md`'de kısaltıldı (bu aynada zaten özetti). iteration-45: iteration-45 bu aynaya GLM-5.4 ve MiniMax M4'ü (katman P, `görev/ay` n/p), Step 5'in USD 60 sınırlı-süre tavanını ve SubQ Savant 1.4 Free'yi (asla seçilmez) taşıdı; çiftler ve altın cevaplar değişmedi; soğuk koşu sonuçları `evals/routing/results/iteration-45/`'te; iteration-44 bu aynaya Kural VR1'i (isimle premium katmanının yerini alan değer-oranı seçimi), yeni çiftleri, Hy4'ün olgusal-hatırla kapısına girişini, `science`'ın GM1'e girişini, Argon'un USD 15 limitini ve ücretsiz ikiz satırlarını taşıdı; iteration-43 bu aynaya aynı-sürüm kanıtı, Hy4 `high` kademe kuralını ve bölünen rozet satırını taşıdı; iteration-42 bu aynaya konsol limit düzeltmelerini (Kimi K3.1 Pro tavanı USD 60; Kimi K2.7 Code Go'dan çıktı) ve iki netleştirme cümlesini taşıdı; soğuk koşu BEKLİYOR ve benchmark yenilemesi ekran görüntüleriyle iteration-43'e bırakıldı; ondan önce iteration-41 bu aynaya yalnız gerçekleri taşıdı (DeepSeek anlaşma tarihi, Argon'un indiriminin bitişi, GLM-5.3 limiti, `görev/ay` sütunu, Opus 4.8'in hızlı modunun kalkması, ücretsiz/ücretli model listeleri); ondan önce iteration-40 bu aynaya dolar kıyasının kaldırılmasını (verimlilik = kota baskısı), `agentic-code`/`terminal-tool` `#2`'nin yeniden türetilmesini (Hy4 · DeepSeek V4.1 Flash), PO1'in `#2` cümlesini ve TG1'in alt-faz cümlesini taşıdı; ondan önce iteration-39 bu aynada GM1/NC1/FR1 cümlelerini kısalttı, A1-OC ve `research-synthesis` rozet hücresini netleştirdi ve `agentic-code` satırını SKILL.md ile eşitledi; ondan önce iteration-38 bu aynaya TG1'i (yalnızca Claude'a özgü araç kapısı) ekledi; daha önce iteration-36, bu aynayı SKILL.md'ye geri hizaladı: A1-OC'nin rozet cümlesi ve GLM/Kimi/Qwen listesi, D3DIAG'ın puanlama yarısı (iki işaret → `D=3`; sınırlı ve düşmanca teşhis; bisect/yeniden üretim ile okuma farkı), şema/DB migrasyonu `R=2`, `knowledge-work` rozet kanıtı (`R ≤ 2`'de OpenCode †), amiral gemisi listesi ve "inşa eder, değiştirir veya sürer" şartı, A1, Adım 7 kural 13 (Fable biyoloji satırı) ve otomatik satır sırası, M1'in `max` şartı, W tanımı, `high`'ın yalnız API varsayılanı olması, NC1'in sağ sütun istisnası, 1000+ dosya kapısının efor kuralı, Grok 4.7'nin 500k bağlam elemesi, eski çıpa adları ve AA Index v5 notu. Önceki sürümlerin geçmişi `CHANGELOG.md`'de. Her kural, SKILL.md'deki kural işaretinin (HTML yorumu) aynısıyla burada da işaretlidir; `scripts/check_mirror_rules.py` (CI'da) işareti de, sondaki `mirror-omits` bildirimi de olmayan kuralı yakalar.*

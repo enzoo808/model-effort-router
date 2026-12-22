@@ -6,21 +6,23 @@
     python scripts/derive_antigravity_rows.py --selftest # unit cases
 
 Input: the `antigravity` section of skill/opencode-evidence.json (Artificial
-Analysis rows for Gemini 4 Neon / Carbon / Hydrogen at every picker rung, read
-8 Dec 2026). The Claude line's rows live in the `claude` section and are used by
+Analysis rows for Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium at every
+picker rung, AA v5.1 image read 22 Dec 2026). The Claude line's rows live in the `claude` section and are used by
 scripts/derive_badges.py only.
 
 There is NO quota number for this arm (Antigravity shows percentages only), so no
 value ratio is computed. Selection per cell (iteration-48: depth-class tier matching):
 
-  1. Depth classes match the Claude line (AA Index v5.0.2, 8 Dec 2026:
-     Hydrogen xhigh 54 ~ Sonnet 5.5 55; Carbon high 60 and Neon xhigh 62 ~
-     Opus 5.5 59). A rung is never interpolated and every rung written is one
-     the picker lists:
-       - D <= 1: Gemini 4 Hydrogen `low` (fixed by depth rule; Haiku-class has
-         no AA low row and CF1 does not compare capabilities at D <= 1).
-       - D = 2: Gemini 4 Hydrogen `high` (fixed by depth rule, matching Sonnet 5.5 high).
-       - D = 3: best of Gemini 4 Carbon `high` and Gemini 4 Neon `xhigh`.
+  1. Depth classes match the Claude line (AA Index v5.1, 22 Dec 2026;
+     Rule AG2 as AG+H, iteration-70). A rung is never interpolated and every
+     rung written is one the picker lists:
+       - D <= 1: Gemini Helium `low` (fixed by depth rule; CF1 does not
+         compare capabilities at D <= 1).
+       - D = 2: Gemini Helium `high`, except research-synthesis,
+         doc-data-understanding and long-context (Hydrogen `high`: Helium
+         does not dominate Hydrogen there; long-context Helium MLCR is n/p).
+       - D = 3: best of Gemini 4 Carbon `high` and Gemini 4 Neon `xhigh`,
+         except knowledge-work (Gemini Helium `xhigh`).
   2. For D = 3, perf(m) = mean over the row's anchors that both candidates
      publish of m's score at that rung divided by the best candidate's score on
      the anchor (Elo rows: 2 / (1 + 10 ** ((best - m) / 400)); lower-better
@@ -40,13 +42,15 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "skill" / "opencode-evidence.json"
 
 BAND = 1.05
-INDEX = "AA Intelligence Index v5.0.2"
-NAME_ORDER = {"Gemini 4 Hydrogen": 0, "Gemini 4 Neon": 1, "Gemini 4 Carbon": 2}
+INDEX = "AA Intelligence Index v5.1"
+NAME_ORDER = {"Gemini 4 Hydrogen": 0, "Gemini 4 Neon": 1, "Gemini 4 Carbon": 2, "Gemini Helium": 3}
 D3_CANDS = ("Gemini 4 Neon", "Gemini 4 Carbon")
-SHORT = {"Gemini 4 Neon": "Neon", "Gemini 4 Carbon": "Carbon", "Gemini 4 Hydrogen": "Hydrogen"}
+SHORT = {"Gemini 4 Neon": "Neon", "Gemini 4 Carbon": "Carbon", "Gemini 4 Hydrogen": "Hydrogen",
+         "Gemini Helium": "Helium"}
+KEEPIH = {"research-synthesis", "doc-data-understanding", "long-context"}  # iteration-70 AG+H: Helium high does not dominate Hydrogen here
 ROWS = {
-    "agentic-code": ["AA Terminal-Bench 4.0", "AA FrontierCode-AA 2.0"],
-    "terminal-tool": ["AA Terminal-Bench 4.0"],
+    "agentic-code": ["AA Terminal-Bench 4.1", "AA FrontierCode-AA 2.0"],
+    "terminal-tool": ["AA Terminal-Bench 4.1"],
     "deep-reasoning": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)"],
     "knowledge-work": ["AA-Briefcase"],
     "workflow-automation": ["AA AutomationBench-AA"],
@@ -54,7 +58,7 @@ ROWS = {
     "research-synthesis": ["AA-Omniscience v1.1 accuracy", "AA-Omniscience v1.1 hallucination rate (lower better)"],
     "science": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "AA-Terminal-Bench-Science 0.1"],
     "doc-data-understanding": ["GDP.pdf"],
-    "other": ["AA Intelligence Index v5.0.2"],
+    "other": ["AA Intelligence Index v5.1"],
 }
 NONRATIO = {"AA-Omniscience v1.1 index"}
 FLAGSHIP = {"agentic-code", "terminal-tool", "deep-reasoning", "science", "workflow-automation"}
@@ -118,9 +122,12 @@ def derive(ag: dict) -> dict:
             if col == "le1" and row != "other":
                 continue
             if col == "le1":
-                out[(row, col)] = {"model": "Gemini 4 Hydrogen", "rung": "low", "perf": {}}
+                out[(row, col)] = {"model": "Gemini Helium", "rung": "low", "perf": {}}
             elif col == "2":
-                out[(row, col)] = {"model": "Gemini 4 Hydrogen", "rung": "high", "perf": {}}
+                m2 = "Gemini 4 Hydrogen" if row in KEEPIH else "Gemini Helium"
+                out[(row, col)] = {"model": m2, "rung": "high", "perf": {}}
+            elif row == "knowledge-work":
+                out[(row, col)] = {"model": "Gemini Helium", "rung": "xhigh", "perf": {}}
             else:
                 m, perf = pick(ag, row, col, cands=D3_CANDS)
                 out[(row, col)] = {"model": m, "rung": rung_for(ag, m, col),

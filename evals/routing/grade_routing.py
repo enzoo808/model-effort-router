@@ -42,8 +42,8 @@ import sys
 from pathlib import Path
 
 # Longer names that contain a shorter one must come first.
-CLAUDE_MODELS = ["Haiku 5.5", "Haiku 4.5", "Sonnet 5.5", "Opus 4.8", "Opus 5.5",
-                 "Fable 5.2", "Fable 5.1", "Fable 5", "Mythos 5.2", "Mythos 5.1"]
+CLAUDE_MODELS = ["Haiku 5.5", "Haiku 4.5", "Sonnet 5.6", "Opus 4.8", "Opus 5.6",
+                 "Sonnet 5.5", "Opus 5.5", "Fable 5.2", "Fable 5.1", "Fable 5", "Mythos 5.2", "Mythos 5.1"]
 
 # Every model the router rates or knowingly skips on the OpenCode side (Go page of 17 Nov 2026
 # plus the Gemini line and the Zen free models). The 15 with a routing role are routable; any
@@ -69,9 +69,9 @@ OPENCODE_MODELS = sorted([
 
 DECLINE_MARKERS = ("unverified", "use claude")
 # iteration-46: the Antigravity arm (Google AI Pro). It writes one Gemini 4 model and a picker rung, never a Claude model.
-ANTIGRAVITY_MODELS = ["Gemini 4 Carbon", "Gemini 4 Hydrogen", "Gemini 4 Neon"]
+ANTIGRAVITY_MODELS = ["Gemini 4 Carbon", "Gemini 4 Hydrogen", "Gemini 4 Neon", "Gemini Helium"]
 ANTIGRAVITY_RUNGS = {"Gemini 4 Neon": ("low", "medium", "high", "xhigh"), "Gemini 4 Carbon": ("low", "medium", "high"),
-                     "Gemini 4 Hydrogen": ("low", "medium", "high", "xhigh")}
+                     "Gemini 4 Hydrogen": ("low", "medium", "high", "xhigh"), "Gemini Helium": ("low", "medium", "high", "xhigh")}
 # Rule VR1 (iteration-44): the premium models are the ones above the share ceiling; they appear
 # on an OpenCode line only through A1-OC, i.e. in evals that set "allow_premium": true.
 # GLM-5.3 left the premium tier in iteration-44 (share 0.65%, routable under VR1) and is no longer gated.
@@ -164,6 +164,13 @@ def grade_claude(expected: str, actual_line: str | None) -> tuple[bool, str]:
     side = "Claude"
     if actual_line is None:
         return False, "no 'Claude:' line in the output"
+
+    if "||" in expected:  # paired alternatives: "A · effort: x || B · effort: y" — exactly one full pair must match
+        for alt in expected.split("||"):
+            ok, msg = grade_claude(alt.strip(), actual_line)
+            if ok:
+                return True, msg + " (paired alternative)"
+        return False, f"{side}: no paired alternative matched (expected one of {expected!r}), got: '{actual_line}'"
 
     exp_head, want_sub = split_subagents(expected)
     act_head, got_sub = split_subagents(actual_line)
@@ -308,7 +315,7 @@ def grade_antigravity(expected: str, actual_line: str | None) -> tuple[bool, str
     core_head, want_orch = split_orchestrator(core)
     want = first_model(core_head, ANTIGRAVITY_MODELS)
     if want is None:
-        return False, f"{side}: no Gemini 4 model in expected_antigravity (script bug)"
+        return False, f"{side}: no Gemini model in expected_antigravity (script bug)"
     if line.lower().startswith("use "):
         return False, f"{side}: only TG1 may print 'use ...'; this line must name {want}, got: '{actual_line}'"
     head, sep, reason = line.partition(NP_MARK)
@@ -434,7 +441,7 @@ def selftest_antigravity() -> list[str]:
     ok_cases = [
         ("Gemini 4 Neon · effort: xhigh — not recommended", "Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence for offensive security"),
         ("Gemini 4 Neon · effort: high", "✅ RECOMMENDED AI · Gemini 4 Neon · effort: high"),
-        ("Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high", "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high"),
+        ("Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high", "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"),
         ("use Claude", "use Claude — the work needs Claude-only means (TG1)."),
     ]
     bad_cases = [
@@ -446,8 +453,8 @@ def selftest_antigravity() -> list[str]:
         ("Gemini 4 Neon · effort: high", "Gemini 4 Neon · effort: high — not recommended: no verified evidence"),
         ("Gemini 4 Neon · effort: high", "use OpenCode — latency-volume has no first-token row (Rule AG1)."),
         ("Gemini 4 Neon · effort: high", "Gemini 4 Carbon · effort: high"),
-        ("Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high", "Gemini 4 Neon · effort: xhigh"),
-        ("Gemini 4 Neon · effort: xhigh", "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Hydrogen high"),
+        ("Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high", "Gemini 4 Neon · effort: xhigh"),
+        ("Gemini 4 Neon · effort: xhigh", "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high"),
         ("use Claude", "Gemini 4 Neon · effort: high"),
         ("use Claude", "use OpenCode — nothing"),
     ]
@@ -464,6 +471,13 @@ def selftest_antigravity() -> list[str]:
         fails.append("grade_claude accepted an unexpected SUB1 subagents suffix")
     if grade_claude("Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium", "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 high")[0]:
         fails.append("grade_claude accepted Haiku 5.5 high in SUB1 suffix (Rule E8 cap is medium)")
+    paired = "Sonnet 5.6 · effort: medium || Opus 5.6 · effort: low"
+    for act in ("Sonnet 5.6 · effort: medium", "Opus 5.6 · effort: low"):
+        if not grade_claude(paired, act)[0]:
+            fails.append(f"grade_claude rejected a valid paired alternative: {act!r}")
+    for act in ("Sonnet 5.6 · effort: low", "Opus 5.6 · effort: medium"):
+        if grade_claude(paired, act)[0]:
+            fails.append(f"grade_claude accepted a cross-pair combination: {act!r}")
     return fails
 
 
@@ -655,16 +669,16 @@ def main():
                 mutation_fail.append("the grader accepted an answer with two RECOMMENDED AI badges")
         mutation_fail.extend(selftest_antigravity())
         mutation_fail.extend(selftest_opencode_free())
-        # SX1 (iteration-51): tag in list at D=2 expects xhigh (rejects high); non-SX1 D=2 expects high; D=1/D=3 unchanged
+        # S-B2 (iteration-70; was SX1 iteration-51): D=2 other rows expect Opus low (reject xhigh); knowledge-work D=2 expects high; D=1/D=3 unchanged
         by_id = {e["id"]: e for e in evals}
         for eid in ("b1", "ter1", "m1"):
             g = by_id[eid]
-            if grade_one(g, g["golden_output"].replace("effort: xhigh", "effort: high", 1))[0]:
-                mutation_fail.append(f"SX1: {eid} accepted effort: high at D=2")
+            if grade_one(g, g["golden_output"].replace("effort: low", "effort: xhigh", 1))[0]:
+                mutation_fail.append(f"S-B2: {eid} accepted effort: xhigh at D=2")
         for eid, wrong in (("u1", "effort: xhigh"), ("a3", "effort: xhigh"), ("c2", "effort: high")):
             g = by_id[eid]
             if grade_one(g, g["golden_output"].splitlines()[0].replace(g["expected_claude"].split(" · ")[1], wrong, 1) + "\n" + "\n".join(g["golden_output"].splitlines()[1:]))[0]:
-                mutation_fail.append(f"SX1: {eid} accepted {wrong}")
+                mutation_fail.append(f"S-B2: {eid} accepted {wrong}")
         # OUT1 (iteration-55 / iteration-61): fence tolerance, trailing text, multiple blocks
         if gold:
             g_text = gold["golden_output"].strip()

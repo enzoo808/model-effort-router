@@ -3121,3 +3121,41 @@ Previously the two proven Zen free twins (`opencode/deepseek-v4.1-flash-free` an
 ## 29. Iteration-68 — Rule E12 & badge-discrimination study (17 December 2026)
 
 Rule **E12** (`Fable 5.2` writes `high`, never `xhigh`; `max` only through M1) and the 40-cell badge-discrimination study are recorded in `opencode-benchmarks.md` §41.
+
+## 30. Iteration-70 byte move — SKILL.md notes kept in full (22 December 2026)
+
+Iteration-70 freed SKILL.md space without changing any result: every block below moved here verbatim, and the result sentence stays in `SKILL.md` (the H1/A1/O1/UC1 rule blocks, Step 7 items 15–16, and the E-list result clauses).
+
+### H1 exclusion figures (was SKILL.md, Rule H1 note)
+
+> Exclusions = where Haiku trails Sonnet (High) widely — TB 22 vs 44, AutomationBench 34 vs 59, GDPval 1420 vs 1551, Omniscience 6 vs 21. Reading ties (AA-LCR 77 vs 78), so summaries, labels, rewrites stay on Haiku.
+
+### A1 frontier-rung note (was SKILL.md, Rule A1 note)
+
+> Fable 5.2 vs Opus 5.5 is unresolved (FrontierCode vendor-only; AA v5 `62` vs `59`, no interval; Vals TB 4.0 `65.15 = 65.15`; `reference.md` §23) and Fable draws a separate weekly limit, so only a stated `xhigh`/`max` shortfall switches (Fable line written at `high`, E12).
+
+### O1 phase glossary (was SKILL.md, after Rule O1)
+
+> **Phases (glossary in `reference.md` §10.5):** **Research** = before shape is known (finding files to edit is not research). **Implementation** (`locate → edit → test → fix`, CI, e2e/eval runs, README/CHANGELOG/mirrors) = **one** phase regardless of file count ("port 25 files, run CI, update README/CHANGELOG" = 1). **Independent verification** = check against something other than edited code (traffic replay, deployed smoke, data checksums). **Packaging / Migration / Triage**, or **Documentation** only when a later phase works from it.
+
+### UC1 rationale note (was SKILL.md, after Rule UC1)
+
+> `ultracode` buys **workflow orchestration**: the width limb (`100+` units that each need judgement — 180-service audit) and the O limb for deliverables that feed each other, kept narrow by O1; no measurement backs it (`D ≤ 1` width buys nothing: 150-file rename is `medium`). Since v2.1.284 `ultracode` does not force `xhigh`; `high` is the floor because 30-min unattended Sonnet `low`/`medium` stops to check in. Same indivisible-chain guard as M1 (`max` and `ultracode` never pair).
+
+### Step 7 withdrawn lines (was SKILL.md, Step 7)
+
+15. **MiMo line (withdrawn).** MiMo-V2.6-Flash Free docs say "collect feedback" with no no-training guarantee, so the free-twin line is withdrawn.
+16. **Ember line (withdrawn).** Replaced by the `OpenCode Free:` line (FR2) and rule 17.
+
+### E-list figures (was SKILL.md, Step 5)
+
+- **E1** `Sonnet 5.5 · max` (AA v5.0.2 54.7, USD 10.02/task) vs `Opus 5.5 · xhigh` (57.5, 6.05; token proxy): Sonnet leads TB 4.0/AutomationBench/MLCR (no CI) and Briefcase 1804>1753 (clears 95% CIs); Opus leads index+reasoning, cheaper - cost/M1 bar `max`. Never emit it; escalate to `Opus 5.5 · xhigh`.
+- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53=53; Opus 5.5 58 vs 56, +73% AA cost/task; AA v5 +66%) → `max` needs M1.
+- **E5** open models are the exception: `max` buys +11 (GLM-5.3 34→45; VR1 routable) and +14 (Kimi K3 30→44; A1-OC) — DeepSeek V4.1 Flash 1017 non-reasoning 19 → `max` 32 (AA v5), so DeepSeek writes `max` from `D ≥ 2` (E7).
+- **E6** dominated, never emitted: `GLM-5.3 · low` (→ GLM-5.3-Flash 42), `Kimi K3 · low` (→ MiMo-V2.6-Flash; Go offers Kimi `max` only), DeepSeek V4 Pro (→ V4.1 Flash), MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus (TB 2/1/1), Qwen3.8 Max (→ MiMo-V2.6-Pro) except via A1-OC. Grok 4.7 sits above the VR1 share ceiling (A1-OC only).
+- **E8** `Haiku 5.5 · xhigh`/`max` is never emitted (AA Max 43 @ 162k output tokens vs Sonnet 5.5 High 47 @ 37k): stops at `medium` (H1).
+- **E9** Claude Haiku 5.5 is never emitted on Go: High 38 @ USD 0.08 (USD 15 cap) is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60), Max 43 by GLM-5.3-Flash (42, USD 60). Use it on the Claude line.
+- **E10** Gemini 3.8 Flash is never emitted (41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not on Go).
+- **E11** Gemini 4 Argon writes `high` only (every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026).
+- **E12** Fable 5.2 writes `high`, never `xhigh`: AA v5.0.2 high 61.87 (USD 9.08, 15.2 min) vs xhigh 62.22 (USD 14.83, 24.9 min), +0.34 with no published interval and +63% cost, so the next rung sits inside the band. Opus 5.5 differs (51.79 vs 57.52) and keeps `xhigh`; `max` only through M1.
+

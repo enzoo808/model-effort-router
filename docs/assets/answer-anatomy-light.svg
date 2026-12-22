@@ -21,7 +21,7 @@
   <text x="40" y="72" font-size="14" class="muted">Five lines, one badge; suffixes and extras appear only when they apply. Golden eval lc1, read top to bottom.</text>
   <rect x="40" y="92" width="1020" height="302" rx="12" class="code border" stroke-width="1.2"/>
   <text x="60" y="124" font-size="13.5" class="muted">①</text>
-  <text x="86" y="124" font-size="13.5" class="mono"><tspan class="claude" font-weight="700">Claude:</tspan> Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium</text>
+  <text x="86" y="124" font-size="13.5" class="mono"><tspan class="claude" font-weight="700">Claude:</tspan> Sonnet 5.6 · effort: high · subagents: Haiku 5.5 medium</text>
   <text x="60" y="144" font-size="13.5" class="muted">②</text>
   <text x="86" y="144" font-size="13.5" class="mono"><tspan class="amber" font-weight="700">Antigravity:</tspan> Gemini 4 Hydrogen · effort: high</text>
   <text x="60" y="164" font-size="13.5" class="muted">③</text>
@@ -46,7 +46,7 @@
   <text x="60" y="487" font-size="12.5" class="muted">Subagents: line (Rule SUB1).</text>
   <text x="40" y="522" font-size="14.5" font-weight="700"><tspan class="amber">②</tspan>  Antigravity line</text>
   <text x="60" y="543" font-size="12.5" class="muted">One Gemini 4 model × picker rung. On opusplan tasks it</text>
-  <text x="60" y="560" font-size="12.5" class="muted">appends · Orchestrator: planner Neon high, executor Hydrogen</text>
+  <text x="60" y="560" font-size="12.5" class="muted">appends · Orchestrator: planner Neon high, executor Helium</text>
   <text x="60" y="577" font-size="12.5" class="muted">high (Rule SUB3).</text>
   <text x="40" y="612" font-size="14.5" font-weight="700"><tspan class="green">③</tspan>  OpenCode line</text>
   <text x="60" y="633" font-size="12.5" class="muted">Two ordered picks — #1 the pick, #2 the runner-up — each with</text>

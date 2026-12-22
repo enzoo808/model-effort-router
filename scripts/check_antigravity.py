@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prove that the Antigravity arm and the badge table in skill/SKILL.md are what the data derives.
 
-    DATA     skill/opencode-evidence.json  (`antigravity` + `claude` + `anchors`: AA rows, read 8 Dec 2026)
+    DATA     skill/opencode-evidence.json  (`antigravity` + `claude` + `anchors`: AA v5.1 image, read 22 Dec 2026)
     DERIVE   scripts/derive_antigravity_rows.py (Rule AG2), scripts/derive_badges.py (Rule CF1)
     MIRROR   evals/policy/routing_policy.json  (`antigravity`, `badge_cells`)
     RUNTIME  skill/SKILL.md                    the only file the router reads
@@ -42,11 +42,11 @@ GATE_WORDS = ["offensive security", "biology-adjacent", "computer-use", "TG1", "
 
 
 NP_MARK = " — not recommended"
-ORCH_PLANNERS = ("Neon", "Carbon", "Hydrogen", "Claude Opus 5.5")
-ORCH_EXECUTORS = ("Hydrogen", "Neon", "Claude Sonnet 5.5")
+ORCH_PLANNERS = ("Neon", "Carbon", "Hydrogen", "Helium", "Claude Opus 5.6")
+ORCH_EXECUTORS = ("Helium", "Hydrogen", "Neon", "Claude Sonnet 5.6")
 MODEL_LINE = re.compile(
-    r"(Gemini 4 (?:Neon|Carbon|Hydrogen)) · effort: (\w+)"
-    r"(?: · Orchestrator: planner (Neon|Carbon|Hydrogen|Claude Opus 5\.5) (\w+), executor (Hydrogen|Neon|Claude Sonnet 5\.5) (\w+))?"
+    r"((?:Gemini 4 (?:Neon|Carbon|Hydrogen)|Gemini Helium)) · effort: (\w+)"
+    r"(?: · Orchestrator: planner (Neon|Carbon|Hydrogen|Helium|Claude Opus 5\.6) (\w+), executor (Helium|Hydrogen|Neon|Claude Sonnet 5\.6) (\w+))?"
     r"(?:" + NP_MARK + r": (.+))?$"
 )
 
@@ -54,7 +54,7 @@ MODEL_LINE = re.compile(
 def ag_line_errors(raw: str, ag: dict) -> list[str]:
     """Rule AG1 (iteration-48): only TG1 prints `use ...` (as `use Claude — <reason, <= 20 words>`); every other
     Antigravity line names a Gemini 4 model at a picker rung; Rule SUB3 (iteration-69) appends the fixed
-    ` · Orchestrator: planner Neon high, executor Hydrogen high` exactly on Carbon/Neon lines with no
+    ` · Orchestrator: planner Neon high, executor Helium high` exactly on Carbon/Neon lines with no
     ` — not recommended` (never Hydrogen, TG1 or NP lines); ` — not recommended: <reason, <= 12 words>`
     where a gate fires; a line marked not recommended carries no badge."""
     body = raw.replace("✅ RECOMMENDED AI · ", "")
@@ -72,10 +72,10 @@ def ag_line_errors(raw: str, ag: dict) -> list[str]:
     if mm.group(3) is not None:
         if not want_orch:
             errs.append("Orchestrator suffix only on Carbon/Neon lines with no ` — not recommended` (SUB3): %r" % body)
-        if (mm.group(3), mm.group(4), mm.group(5), mm.group(6)) != ("Neon", "high", "Hydrogen", "high"):
-            errs.append("Orchestrator suffix must be exactly `planner Neon high, executor Hydrogen high` (SUB3): %r" % body)
+        if (mm.group(3), mm.group(4), mm.group(5), mm.group(6)) != ("Neon", "high", "Helium", "high"):
+            errs.append("Orchestrator suffix must be exactly `planner Neon high, executor Helium high` (SUB3): %r" % body)
         for role, model_short, rung in (("planner", mm.group(3), mm.group(4)), ("executor", mm.group(5), mm.group(6))):
-            full = "Gemini 4 " + model_short
+            full = "Gemini Helium" if model_short == "Helium" else "Gemini 4 " + model_short
             allowed = ag["models"][full]["picker_rungs"] if full in ag["models"] else ("low", "medium", "high")
             if rung not in allowed:
                 errs.append("Orchestrator %s %s rung %r not in %s" % (role, model_short, rung, allowed))
@@ -148,15 +148,25 @@ def main() -> int:
         for a in anchors:
             if a not in ag["anchors"]:
                 errors.append("anchor %r of row %s is missing from the evidence" % (a, row))
+    # iteration-70: require values only for the (anchor, model, rung) combos the
+    # derivation reads — the AG picks at their rungs plus the D=3 perf candidates
+    # (Helium MLCR/GDPval are n/p by design and read nowhere: AG+H keeps Hydrogen there).
+    used = set()
+    for (row, col), v in res.items():
+        for a in dag.ROWS[row]:
+            if a not in dag.NONRATIO:
+                used.add((a, v["model"], v["rung"]))
+    for row in dag.ROWS:
+        if row == "knowledge-work":
+            continue  # D=3 there is the fixed Helium pick, no perf comparison
+        for a in dag.ROWS[row]:
+            if a in dag.NONRATIO:
                 continue
-            for m in ag["models"]:
-                for col in dag.COLS:
-                    if col == "le1" and row != "other":
-                        continue
-                    if a in dag.NONRATIO:
-                        continue
-                    if dag.value(ag, a, m, dag.rung_for(ag, m, col)) is None:
-                        errors.append("no %s value for %s at %s (row %s)" % (a, m, dag.rung_for(ag, m, col), row))
+            for m in dag.D3_CANDS:
+                used.add((a, m, ag["models"][m]["top_rung"]))
+    for a, m, r in sorted(used):
+        if dag.value(ag, a, m, r) is None:
+            errors.append("no %s value for %s at %s (derivation reads it)" % (a, m, r))
     lf = mirror.get("line_forms") or {}
     if not all(k in lf for k in ("model", "not_recommended", "tg1_only")):
         errors.append("the mirror must carry antigravity.line_forms (model / not_recommended / tg1_only), Rule AG1")
@@ -208,7 +218,7 @@ def main() -> int:
             want = exp == "use Claude"
         else:
             np_here = spec.get("gate") in np_gates or bool(spec.get("np"))
-            want = exp.endswith(NP_MARK) == np_here and exp.startswith("Gemini 4 ")
+            want = exp.endswith(NP_MARK) == np_here and exp.startswith("Gemini ")
         if not want:
             errors.append("eval %s: expected_antigravity %r does not match its gates (suffix exactly where they fire; only TG1 `use Claude`)" % (it["id"], exp))
     tr = (root / "claude-ai" / "instructions.tr.md").read_text(encoding="utf-8").split("\n")

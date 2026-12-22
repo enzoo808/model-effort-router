@@ -38,14 +38,17 @@ DECIDING_GATES = ("offensive", "bio", "computer-use", "tg1")
 
 
 SUB1_TAGS = {"agentic-code", "long-context", "research-synthesis"}
-SUB1_MODELS = ("Sonnet 5.5", "Opus 5.5")
+SUB1_MODELS = ("Sonnet 5.6", "Opus 5.6")
 SUB1_SUF = " · subagents: Haiku 5.5 medium"
 SUB1_LINE = (
     "Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); "
     "do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). "
     "A quota choice, not a quality claim."
 )
-SUB3_SUF = " · Orchestrator: planner Neon high, executor Hydrogen high"
+SUB3_SUF = " · Orchestrator: planner Neon high, executor Helium high"
+
+def ag_name(short: str) -> str:
+    return "Gemini Helium" if short == "Helium" else f"Gemini 4 {short}"
 
 
 def derive_suffixes(item: dict, spec: dict, dec: dict | None = None) -> tuple[bool, bool]:
@@ -109,7 +112,8 @@ def ag_pick(ag_res, spec: dict, row: str | None = None):
 OC_EFFORT = {"DeepSeek V4.1 Flash": "max", "GLM-5.3-Flash": "max", "GLM-5.3": "max", "Hy4": "high",
              "MiMo-V2.6-Flash": "default", "Gemini 4 Argon": "high", "GPT 6 Luna": "max",
              "Muse Ember 1.1": "max",
-             "Kimi K3.1 Pro": "max", "Qwen3.8 Max": "xhigh", "Grok 4.7": "xhigh"}  # D >= 2 rungs (Step 4-OC)
+             "Kimi K3.1 Pro": "max", "Qwen3.8 Max": "xhigh", "Grok 4.7": "xhigh",
+             "MiMo-V2.6-Pro": "default", "Qwen4 Max": "xhigh"}  # D >= 2 rungs (Step 4-OC); last two added iteration-70 (policy variants)
 A1_OC_PREM = {
     "agentic-code": "GLM-5.3", "terminal-tool": "GLM-5.3",
     "workflow-automation": "GLM-5.3", "research-synthesis": "GLM-5.3",
@@ -304,7 +308,7 @@ def evidence(spec: dict, dec: dict) -> str | None:
         return "D≤1: no capability row decides, so the four lines tie and the fixed order OpenCode Free, OpenCode, Antigravity, Claude puts OpenCode Free first."
     an = " and ".join(B.SHORT_ANCHOR[a] for a in B.anchors_of(dec["row"]))
     who = ("OpenCode Free" if arm == "OpenCode Free" else "OpenCode `#1`" if arm == "OpenCode"
-           else "the Claude line" if arm == "Claude" else "Gemini 4 %s %s" % dec["ag"][1])
+           else "the Claude line" if arm == "Claude" else "%s %s" % (ag_name(dec["ag"][1][0]), dec["ag"][1][1]))
     if mark == "=":
         if dec.get("unrated"):
             return pre + "No anchor is published for two lines at the rungs they run (%s), so the cell is a tie: the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives %s." % (an, arm)
@@ -375,7 +379,7 @@ def rewrite_golden(item: dict, spec: dict, dec: dict, want_sub1: bool = False, w
     kind, val = dec["ag"]
     if kind == "model":
         lines[idx["Antigravity:"]] = (
-            "Antigravity: Gemini 4 %s · effort: %s" % val
+            "Antigravity: %s · effort: %s" % (ag_name(val[0]), val[1])
             + (SUB3_SUF if want_sub3 else "")
             + (NP + ": " + NP_REASON[dec["np"]] if dec.get("np") else "")
         )
@@ -409,7 +413,7 @@ def expectations(spec: dict, dec: dict, want_sub3: bool = False) -> dict:
     if spec.get("expected_low") is not None:
         low = spec["expected_low"]
     return {"expected_recommended": arm.lower(), "expected_low_confidence": low, "expected_tie": tie,
-            "expected_antigravity": ("Gemini 4 %s · effort: %s" % val + (SUB3_SUF if want_sub3 else "") + (NP if dec.get("np") else "")) if kind == "model" else val}
+            "expected_antigravity": ("%s · effort: %s" % (ag_name(val[0]), val[1]) + (SUB3_SUF if want_sub3 else "") + (NP if dec.get("np") else "")) if kind == "model" else val}
 
 
 def build() -> tuple[dict, list[str]]:

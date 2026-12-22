@@ -8,8 +8,8 @@
     python scripts/derive_badges.py --selftest  # CF1 unit cases
 
 Inputs (all in skill/opencode-evidence.json, nothing is typed by hand):
-  claude        the Claude line's AA rows (read 8 Dec 2026) + Zapier 1.5.3 pass^5 at the rungs the router writes
-  antigravity   Gemini 4 Neon / Carbon / Hydrogen at every picker rung (AA 8 Dec 2026 + Zapier 1.5.3 pass^5); the
+  claude        the Claude line's AA rows (AA v5.1 image, read 22 Dec 2026) at the rungs the router writes
+  antigravity   Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium at every picker rung (AA v5.1 image); the
                 line itself is derive_antigravity_rows.py (Rule AG2)
   anchors       the OpenCode pool's rows (`#1` of the VR1 pair from derive_opencode_rows.py, at its written rung)
 
@@ -50,25 +50,24 @@ POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 LEAD = 1.05
 TRAIL = 1.5                                            # Rule TL1: at D = 3, rated perf < best / 1.5 (strict <) cannot take tie/order
 ORDER = ["OpenCode Free", "OpenCode", "Antigravity", "Claude"]  # the tie order (FR2 d)
-EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"], "workflow-automation": ["Zapier AutomationBench 1.5.3 (pass^5)"],
-         "deep-reasoning": ["ARC-AGI-2"]}        # Step 2 anchors beyond the Antigravity set
+EXTRA = {"knowledge-work": ["GDPval-AA (Elo)"]}        # Step 2 anchors beyond the Antigravity set
+# iteration-70: Zapier 1.5.3 and ARC-AGI-2 stay out of the badge until 5.6 rows publish.
 OC_ALIAS = {"AA AutomationBench-AA": "AA AutomationBench", "MLCR-AA (new scale)": "MLCR-AA"}
 ELO = {"AA-Briefcase", "GDPval-AA (Elo)"}
 NONRATIO = {"AA-Omniscience v1.1 index"}
 GM1_ROWS = ["agentic-code", "terminal-tool", "deep-reasoning", "research-synthesis", "workflow-automation", "science"]
-SX1_ROWS = {"agentic-code", "terminal-tool", "workflow-automation"}
+SONNET_ROWS = {"knowledge-work", "long-context"}  # iteration-70 S-B2: these stay on Sonnet at D=2/D=3
 ROW_ORDER = ["agentic-code", "terminal-tool", "deep-reasoning", "knowledge-work", "workflow-automation",
              "long-context", "research-synthesis", "science", "doc-data-understanding", "other"]
 COLS = [("2", "le2"), ("3", "le2"), ("2", "3"), ("3", "3")]     # (D, R)
-SHORT_ANCHOR = {"AA Terminal-Bench 4.0": "TB 4.0", "AA FrontierCode-AA 2.0": "FrontierCode-AA 2.0",
-                "AA-HLE-Diamond": "HLE-Diamond", "AA-CritPt v2 (Hard)": "CritPt v2", "ARC-AGI-2": "ARC-AGI-2",
+SHORT_ANCHOR = {"AA Terminal-Bench 4.1": "TB 4.1", "AA FrontierCode-AA 2.0": "FrontierCode-AA 2.0",
+                "AA-HLE-Diamond": "HLE-Diamond", "AA-CritPt v2 (Hard)": "CritPt v2",
                 "AA-Terminal-Bench-Science 0.1": "TB-Science", "AA-Briefcase": "AA-Briefcase",
                 "GDPval-AA (Elo)": "GDPval-AA", "AA AutomationBench-AA": "AutomationBench-AA",
-                "Zapier AutomationBench 1.5.3 (pass^5)": "Zapier 1.5.3 pass^5",
                 "MLCR-AA (new scale)": "MLCR-AA", "GDP.pdf": "GDP.pdf",
                 "AA-Omniscience v1.1 accuracy": "Omniscience accuracy",
                 "AA-Omniscience v1.1 hallucination rate (lower better)": "Omniscience hallucination",
-                "AA Intelligence Index v5.0.2": "Index v5.0.2"}
+                "AA Intelligence Index v5.1": "Index v5.1"}
 
 
 def load():
@@ -107,16 +106,18 @@ def oc_value(data: dict, anchor: str, model: str):
 
 
 def claude_line(row: str, d: str, variant: str = "line"):
-    """(model, rung) the Claude line runs. variant: line | analysis (D=3 read-only on a flagship tag) | max (Rule M1)."""
+    """(model, rung) the Claude line runs (iteration-70 S-B2). variant: line | analysis (D=3 read-only on a flagship tag) | max (Rule M1)."""
     if d == "0":
-        return "Claude Sonnet 5.5", "low"
+        return "Claude Sonnet 5.6", "low"
     if d == "1":
-        return "Claude Sonnet 5.5", "medium"
+        return "Claude Sonnet 5.6", "medium"
+    if d == "3" and row in dag.FLAGSHIP and variant != "analysis":
+        return "Claude Opus 5.6", "max" if variant == "max" else "xhigh"
+    if row in SONNET_ROWS:
+        return "Claude Sonnet 5.6", "high" if d == "2" else "xhigh"
     if d == "2":
-        return "Claude Sonnet 5.5", ("xhigh" if row in SX1_ROWS else "high")
-    if row in dag.FLAGSHIP and variant != "analysis":
-        return "Claude Opus 5.5", "max" if variant == "max" else "xhigh"
-    return "Claude Sonnet 5.5", "xhigh"
+        return "Claude Opus 5.6", "low"
+    return "Claude Opus 5.6", "high"  # D=3 other rows, and D=3 flagship analysis
 
 
 # ------------------------------------------------------------------ CF1
@@ -317,7 +318,7 @@ def anchors_text(row: str) -> str:
 
 
 def variants(data, policy, ag_res):
-    """Cells under a variant: the D=3 read-only analysis line (Sonnet 5.5 `xhigh` on a flagship tag) and Rule M1's `max`
+    """Cells under a variant: the D=3 read-only analysis line (Opus 5.6 `high` on a flagship tag) and Rule M1's `max`
     on the flagship line (D = 3 and R = 3). GM1 (Argon `#1` in the six GM1 rows' right-hand column) is now the default."""
     base = derive(data, policy)[0]
     ana, m1 = {}, {}
@@ -331,55 +332,69 @@ def variants(data, policy, ag_res):
 
 
 def check_derived(out, ana, m1) -> list[str]:
-    """Structural facts the SKILL.md prose states about the table; each is asserted here, never typed."""
+    """Structural facts the SKILL.md prose states about the table; each is asserted here, never typed.
+
+    iteration-70 (S-B2 + AG+H): the analysis variant, Rule M1 and arm-dropping no
+    longer leave every cell untouched. Each exception below is enumerated with its
+    exact derived order (or exact drop message and cell) and documented in the
+    SKILL.md badge-table footnote; any other change fails here first.
+    """
     bad = []
     for row in ROW_ORDER:
         le2, r3 = out[(row, "3", "le2")], out[(row, "3", "3")]
         if rk(le2) != rk(r3) and not any(m == "†" for _, m in r3["rank"]):
             bad.append("%s: D=3 R<=2 and R=3 differ without an R=3 single-anchor lead" % row)
+    ana_exact = {  # analysis changes the first arm (Opus 5.6 `high` in place of the flagship `xhigh`)
+        ("agentic-code", "3", "le2"): "FR = › OC = › AG = › CL",
+        ("deep-reasoning", "3", "le2"): "AG = › CL › OC › FR",
+        ("deep-reasoning", "3", "3"): "AG = › CL › OC › FR",
+        ("workflow-automation", "3", "le2"): "FR = › OC = › AG = › CL",
+    }
+    ana_mark = {  # analysis changes only the leading mark
+        ("agentic-code", "3", "3"): "CL † › AG › FR = › OC",
+        ("workflow-automation", "3", "3"): "AG † › CL † › OC † › FR",
+    }
     for k, v in ana.items():
-        b = out[k]
-        # On agentic-code D=3 R<=2 analysis, Sonnet 5.5 xhigh drops out of band with Neon xhigh,
-        # leaving Neon with only 1 shared anchor (FrontierCode 2.0) against Muse Ember 1.1 Free (perf 0.669 >= 1/1.5) -> FR =.
-        if v["rank"][0][0] != b["rank"][0][0] and k != ("agentic-code", "3", "le2"):
-            bad.append("analysis variant changes the first arm in %s: %s -> %s" % (k, rk(b), rk(v)))
-        if k != ("agentic-code", "3", "le2") and k != ("agentic-code", "3", "3"):
-            if v["rank"][0][1] not in ("", b["rank"][0][1]) or (b["rank"][0][1] not in ("=", v["rank"][0][1])):
-                bad.append("analysis variant changes the leading mark of %s other than `=` -> none" % (k,))
-        if v["rank"][1:] != b["rank"][1:] and k[0] not in ("deep-reasoning", "science", "agentic-code"):
-            bad.append("analysis variant changes the runner-up in %s: %s -> %s" % (k, b["rank"], v["rank"]))
+        if k in ana_exact:
+            if rk(v) != ana_exact[k]:
+                bad.append("analysis variant in %s: %s, documented %s" % (k, rk(v), ana_exact[k]))
+        elif k in ana_mark:
+            if rk(v) != ana_mark[k]:
+                bad.append("analysis variant mark in %s: %s, documented %s" % (k, rk(v), ana_mark[k]))
+        elif rk(v) != rk(out[k]):
+            bad.append("analysis variant changes %s: %s -> %s" % (k, rk(out[k]), rk(v)))
+    m1_exact = {  # Rule M1 `max` changes the order/first stage only here (iteration-70)
+        ("deep-reasoning", "3", "3"): "CL † › AG › OC › FR",
+        ("terminal-tool", "3", "3"): "CL † › AG † › OC † › FR",
+    }
     for k, v in m1.items():
-        b = out[k]
-        if [a for a, _ in v["rank"]] != [a for a, _ in b["rank"]] or v["rank"][0] != b["rank"][0]:
-            bad.append("Rule M1 `max` changes the order or first stage of %s: %s -> %s" % (k, rk(b), rk(v)))
-    for v in list(out.values()) + list(ana.values()) + list(m1.values()):
-        for msg in v["drop_bad"]:
-            # Condorcet / 4-way masking exceptions (documented in SKILL.md badge-table footnote and §31):
-            # 1. research-synthesis D=2 R<=2 without Claude: Claude 50.3 acc masks Hydrogen's 48.2/8.7 clean lead over Ember 25.0/24.2.
-            if msg == "research-synthesis without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode Free" \
-                    and v is out.get(("research-synthesis", "2", "le2")):
-                continue
-            # 2. agentic-code D=2 R<=2 / R=3 and D=3 R<=2 without Claude: Claude + Antigravity tie in band -> AG = first,
-            # while without Claude, Hydrogen/Neon leads Ember on FrontierCode 2.0 alone (TB 4.0 n/p for Ember; at D=3 Ember perf 0.669 >= 1/1.5) -> FR =.
-            if msg == "agentic-code without Claude: CF1 on the rest gives OpenCode Free, the ranking says Antigravity" \
-                    and v in (out.get(("agentic-code", "2", "le2")), out.get(("agentic-code", "2", "3")),
-                              out.get(("agentic-code", "3", "le2")), ana.get(("agentic-code", "3", "3"))):
-                continue
-            # 3. workflow-automation D=2 R=3 without Antigravity: Hydrogen (74.4) tied Ember (71.6) on AutoB -> FR = first;
-            # without Antigravity, Argon (77.5) leads Ember (71.6) by 1.082 on AutoB and leads Sonnet on both -> OC †.
-            if msg == "workflow-automation without Antigravity: CF1 on the rest gives OpenCode, the ranking says OpenCode Free" \
-                    and v is out.get(("workflow-automation", "2", "3")):
-                continue
-            # 4. agentic-code D=3 R<=2 analysis without OpenCode Free: Neon leads Argon on 2/2 and Sonnet on 2/2 -> AG cleanly.
-            if msg == "agentic-code without OpenCode Free: CF1 on the rest gives Antigravity, the ranking says OpenCode Free" \
-                    and v is ana.get(("agentic-code", "3", "le2")):
-                continue
-            bad.append(msg)
+        if k in m1_exact:
+            if rk(v) != m1_exact[k]:
+                bad.append("Rule M1 `max` in %s: %s, documented %s" % (k, rk(v), m1_exact[k]))
+        elif rk(v) != rk(out[k]):
+            bad.append("Rule M1 `max` changes %s: %s -> %s" % (k, rk(out[k]), rk(v)))
+    drop_exempt = {  # (source, cell, exact drop_consistency message): Condorcet / masking cases, SKILL.md footnote
+        ("out", ("knowledge-work", "2", "3"), "knowledge-work without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode Free"),
+        ("out", ("knowledge-work", "2", "3"), "knowledge-work without Antigravity: CF1 on the rest gives Claude, the ranking says OpenCode Free"),
+        ("out", ("knowledge-work", "2", "3"), "knowledge-work without OpenCode: CF1 on the rest gives Antigravity, the ranking says OpenCode Free"),
+        ("out", ("research-synthesis", "2", "3"), "research-synthesis without Claude: CF1 on the rest gives OpenCode, the ranking says OpenCode Free"),
+        ("out", ("research-synthesis", "2", "le2"), "research-synthesis without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode Free"),
+        ("out", ("terminal-tool", "3", "le2"), "terminal-tool without Claude: CF1 on the rest gives OpenCode Free, the ranking says Antigravity"),
+        ("out", ("workflow-automation", "2", "le2"), "workflow-automation without Claude: CF1 on the rest gives OpenCode Free, the ranking says Antigravity"),
+        ("out", ("workflow-automation", "3", "le2"), "workflow-automation without Claude: CF1 on the rest gives OpenCode Free, the ranking says Antigravity"),
+        ("ana", ("agentic-code", "3", "le2"), "agentic-code without Claude: CF1 on the rest gives Antigravity, the ranking says OpenCode Free"),
+        ("ana", ("agentic-code", "3", "le2"), "agentic-code without Antigravity: CF1 on the rest gives Claude, the ranking says OpenCode Free"),
+        ("ana", ("terminal-tool", "3", "le2"), "terminal-tool without Claude: CF1 on the rest gives OpenCode Free, the ranking says Antigravity"),
+    }
+    for src_name, cells in (("out", out), ("ana", ana), ("m1", m1)):
+        for k, v in cells.items():
+            for msg in v["drop_bad"]:
+                if (src_name, k, msg) not in drop_exempt:
+                    bad.append(msg)
     for k, v in out.items():
         if not 1 <= len(v["rank"]) <= 4:
             bad.append("empty ranking %s" % (k,))
     return bad
-
 
 def render_table(out: dict) -> list[str]:
     lines = ["| Dominant capability | %s | Anchors (B1) |" % " | ".join(c[2] for c in TABLE_COLS),
@@ -403,8 +418,8 @@ def markdown(out, ag_res, data, policy) -> list[str]:
     base, ana, m1 = variants(data, policy, ag_res)
     L = ["## 31. The badge table, derived (Rule CF1 + TL1 + FR2, iteration-67)", "",
          "Generated by `python scripts/derive_badges.py --markdown` from the `claude`, `antigravity` and `anchors` sections of "
-         "`opencode-evidence.json` (AA rows read 8 Dec 2026, refreshed 16 Dec for Muse Ember 1.1 Max and 17 Dec for DeepSeek V4.1 Flash 1214 Max where published with 1017 fallback elsewhere; MLCR-AA on the new scale for all arms; "
-         "Zapier AutomationBench 1.5.3 pass^5 captured 9 Dec; ARC-AGI-2 read 15 Dec; each model at the rung it writes). "
+         "`opencode-evidence.json` (AA v5.1 image read 22 Dec 2026 — launch day, single source, score rows publish no interval; MLCR-AA on the new scale for all arms; "
+         "Zapier AutomationBench and ARC-AGI-2 excluded until 5.6 rows publish; each model at the rung it writes). "
          "No figure is typed by hand and `scripts/check_antigravity.py` fails if this section drifts. Each cell lists the four lines "
          "(the Claude line, the Antigravity line, OpenCode `#1`, OpenCode Free — each at the rung it runs; where FR equals OpenCode `#1`, FR inherits the twin's mark directly in front of OC), every Step 2 anchor that at least two of "
          "them publish with the score and its ratio to the best, the mean ratio (perf) and the order. Clean `lead` = perf at least "
@@ -439,7 +454,7 @@ def markdown(out, ag_res, data, policy) -> list[str]:
         L.append("")
     L.append("### Variants")
     L.append("")
-    for name, o in (("D = 3 read-only analysis on a flagship tag (Claude line Sonnet 5.5 `xhigh`)", ana),
+    for name, o in (("D = 3 read-only analysis on a flagship tag (Claude line Opus 5.6 `high`)", ana),
                     ("Rule M1 (`max` on the flagship line, D = 3 and R = 3)", m1)):
         ch = diff_lines(base, o, name)
         L.append("- **%s**: %s" % (name, "; ".join(ch) if ch else "no cell changes"))
@@ -488,19 +503,31 @@ def selftest() -> list[str]:
     r = cf1(mk({"Claude": {"x": t(80), "y": t(80)}, "Antigravity": {"x": t(50), "y": t(50)}, "OpenCode": {"x": t(60), "y": t(60)}}), "r", ["x", "y"], r="le2")
     if (r["arm"], r["kind"], r["low"]) != ("Claude", "lead", False):
         fails.append("unit7c: both rivals beaten on 2 shared anchors -> clean lead Claude; got %s" % r)
-    # SX1: Sonnet 5.5 xhigh at D=2 on agentic-code, terminal-tool, workflow-automation; unchanged elsewhere
-    for row in ("agentic-code", "terminal-tool", "workflow-automation"):
-        if claude_line(row, "2") != ("Claude Sonnet 5.5", "xhigh"):
-            fails.append("sx1: %s at D=2 should be Sonnet 5.5 xhigh, got %s" % (row, claude_line(row, "2")))
-        if claude_line(row, "1") != ("Claude Sonnet 5.5", "medium"):
-            fails.append("sx1: %s at D=1 should stay medium, got %s" % (row, claude_line(row, "1")))
-        if claude_line(row, "3") != ("Claude Opus 5.5", "xhigh"):
-            fails.append("sx1: %s at D=3 should stay Opus 5.5 xhigh, got %s" % (row, claude_line(row, "3")))
-        if claude_line(row, "3", variant="analysis") != ("Claude Sonnet 5.5", "xhigh"):
-            fails.append("sx1: %s at D=3 analysis should stay Sonnet 5.5 xhigh, got %s" % (row, claude_line(row, "3", "analysis")))
-    for row in ("deep-reasoning", "knowledge-work", "long-context", "research-synthesis", "science", "doc-data-understanding", "other"):
-        if claude_line(row, "2") != ("Claude Sonnet 5.5", "high"):
-            fails.append("sx1: other tag %s at D=2 should stay high, got %s" % (row, claude_line(row, "2")))
+    # S-B2 (iteration-70): D0 Sonnet low, D1 Sonnet medium; D2 Opus low except
+    # knowledge-work/long-context Sonnet high; D3 flagship Opus xhigh (max under M1),
+    # D3 other Opus high, D3 knowledge-work/long-context Sonnet xhigh; D3 flagship
+    # analysis Opus high. SX1 is gone.
+    for row in ROW_ORDER:
+        if claude_line(row, "0") != ("Claude Sonnet 5.6", "low"):
+            fails.append("sb2: %s at D=0 should be Sonnet 5.6 low, got %s" % (row, claude_line(row, "0")))
+        if claude_line(row, "1") != ("Claude Sonnet 5.6", "medium"):
+            fails.append("sb2: %s at D=1 should stay Sonnet 5.6 medium, got %s" % (row, claude_line(row, "1")))
+        want2 = ("Claude Sonnet 5.6", "high") if row in SONNET_ROWS else ("Claude Opus 5.6", "low")
+        if claude_line(row, "2") != want2:
+            fails.append("sb2: %s at D=2 should be %s, got %s" % (row, want2, claude_line(row, "2")))
+    for row in ("agentic-code", "terminal-tool", "deep-reasoning", "science", "workflow-automation"):
+        if claude_line(row, "3") != ("Claude Opus 5.6", "xhigh"):
+            fails.append("sb2: flagship %s at D=3 should be Opus 5.6 xhigh, got %s" % (row, claude_line(row, "3")))
+        if claude_line(row, "3", variant="analysis") != ("Claude Opus 5.6", "high"):
+            fails.append("sb2: flagship %s at D=3 analysis should be Opus 5.6 high, got %s" % (row, claude_line(row, "3", "analysis")))
+        if claude_line(row, "3", variant="max") != ("Claude Opus 5.6", "max"):
+            fails.append("sb2: flagship %s at D=3 max variant should be Opus 5.6 max, got %s" % (row, claude_line(row, "3", "max")))
+    for row in ("knowledge-work", "long-context"):
+        if claude_line(row, "3") != ("Claude Sonnet 5.6", "xhigh"):
+            fails.append("sb2: %s at D=3 should stay Sonnet 5.6 xhigh, got %s" % (row, claude_line(row, "3")))
+    for row in ("research-synthesis", "doc-data-understanding", "other"):
+        if claude_line(row, "3") != ("Claude Opus 5.6", "high"):
+            fails.append("sb2: %s at D=3 should be Opus 5.6 high, got %s" % (row, claude_line(row, "3")))
     # TL1 (iteration-55): at D=3, rated candidates with perf < best / 1.5 (strict <) cannot take tie/fixed order
     r = cf1(mk({"Claude": {"x": t(80)}, "Antigravity": {"x": t(60)}, "OpenCode": {"x": t(40)}}), "r", ["x"], r="le2", d="3")
     if (r["arm"], r["kind"], r.get("trailed")) != ("Antigravity", "tie", ["OpenCode"]):
