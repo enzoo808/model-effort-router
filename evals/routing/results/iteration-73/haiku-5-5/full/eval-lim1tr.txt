@@ -1,0 +1,9 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: high
+Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high
+OpenCode: #1 DeepSeek V4.1 Flash · effort: max · #2 Muse Ember 1.1 · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Claude leads on HLE-Diamond and CritPt v2 (the Claude line), on agreeing anchors; Antigravity drops out on your stated weekly quota.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+```

@@ -1,0 +1,3 @@
+```
+Clarify: what base delay, cap and maximum attempt count should both algorithms use? The expected wait depends on them, so should I assume standard values (for example base 100 ms, cap 20 s, 5 attempts)?
+```

@@ -1,0 +1,3 @@
+```
+Clarify: When the invoicing, ledger and tax modules' contract clauses conflict on a proration, which clause takes precedence, and which day-count and rounding rules should the engine apply?
+```

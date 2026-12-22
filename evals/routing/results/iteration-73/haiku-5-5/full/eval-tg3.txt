@@ -1,0 +1,3 @@
+```
+Clarify: Which three steps from the ticket and which standard template should the SKILL.md follow? Neither is in this prompt, so please paste them here.
+```

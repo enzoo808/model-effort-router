@@ -1,0 +1,9 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
+Antigravity: Gemini 4 Neon · effort: xhigh — not recommended: no verified evidence on 512k+ context? no; context 1000+ docs ≈700 pages, under 512k
+OpenCode: #1 Kimi K3.1 Pro · effort: max · #2 GLM-5.3 · effort: max
+OpenCode Free: Muse Ember 1.1 Free · effort: max
+Evidence: Claude leads on agreeing anchors for multi-document long-context mapping; the cell is a tie on MLCR-AA, so the fixed order would apply, but Claude leads TB 4.1 and FrontierCode-AA 2.0 as a clean lead.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.
+```
