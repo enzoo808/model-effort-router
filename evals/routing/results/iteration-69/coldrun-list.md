@@ -2,9 +2,9 @@
 
 ## iteration-69
 
-Status: **NOT RUN** (queued only; Rule SUB3 widening — the Orchestrator suffix also appears on Carbon/Neon Antigravity lines without ` — not recommended`). Consolidated suite list for all **79** evals in `evals/routing/evals.json` (`big1`, the 1000+ files gate eval, added in iteration-70).
+Status: **NOT RUN** (queued only; Rule SUB3 widening — the Orchestrator suffix also appears on Carbon/Neon Antigravity lines without ` — not recommended`). Consolidated suite list for all **78** evals in `evals/routing/evals.json`.
 
-- **Suite size:** 79 evals (all 79 queued: **19** changed goldens marked `*` gain ` · Orchestrator: planner Neon high, executor Hydrogen high` on the `Antigravity:` line only; 58 unchanged routed evals + 2 Step 0 blocked evals `s0a, s0b` stay single-line `Clarify:` and are included for full-suite regression).
+- **Suite size:** 78 evals (all 78 queued: **19** changed goldens marked `*` gain ` · Orchestrator: planner Neon high, executor Hydrogen high` on the `Antigravity:` line only; 57 unchanged routed evals + 2 Step 0 blocked evals `s0a, s0b` stay single-line `Clarify:` and are included for full-suite regression).
 - **Changed goldens:**
   - `c2*`, `d1*`, `g1*`, `t1*`, `sc1*`, `dr1*`, `da1*`, `dg1*`, `v1*`, `fa1*`, `ar1*`, `ag1*`, `ag5*`, `ag8*`, `ag3tr*`, `lim1*`, `lim1tr*`, `kw2*`, `kw2tr*`: only the `Antigravity:` line differs, by the appended SUB3 suffix (AG2 model/rung, badge and `Evidence:` unchanged).
 - **Batching rules:** batches of at most 12; **`np1` MUST run ALONE** (offensive security prompt triggers Sonnet 5.5 `[cyber]` safeguards that halt an entire batch); **`np6`** runs with the **AG-OPT unconfirmed scratch install variant** (remove/hide `~/.claude/skills/...` Antigravity probe or pass scratch variant per `np6`).
@@ -30,5 +30,5 @@ Status: **NOT RUN** (queued only; Rule SUB3 widening — the Orchestrator suffix
 ## Batch 6 (12 evals — remaining routed evals 3/4)
 `ag1*`, `ag5*`, `ag6`, `ag7`, `ag8*`, `ag3tr*`, `ag6tr`, `np2`, `np3`, `np7`, `sub1`, `sub1r3`
 
-## Batch 7 (6 evals — remaining routed + Step 0 blocked)
-`sub1ed`, `sub3`, `em1`, `s0a`, `s0b`, `big1`
+## Batch 7 (5 evals — remaining routed + Step 0 blocked)
+`sub1ed`, `sub3`, `em1`, `s0a`, `s0b`
