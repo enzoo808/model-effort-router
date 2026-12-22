@@ -1,7 +1,7 @@
 {
   "name": "model-secici",
   "displayName": "Model Seçici",
-  "description": "Routes a prompt to the best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free. It never runs the task.",
+  "description": "Routes a prompt to the best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free. It never runs the task. Best run with Opus 5.6 or Sonnet 5.6.",
   "author": {
     "name": "enzoo808",
     "url": "https://github.com/enzoo808"

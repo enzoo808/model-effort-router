@@ -1,6 +1,6 @@
 # model-effort-router
 
-> Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity (Gemini 4), OpenCode Go and OpenCode Free (Rule FR2). It replies in five lines: one Claude model × effort, one Antigravity model and rung, two ordered OpenCode Go picks, one proven no-training Zen free twin, and one Evidence sentence — plus one capability-first RECOMMENDED AI badge. It never runs the task.
+> Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity (Gemini 4), OpenCode Go and OpenCode Free (Rule FR2). It replies in five lines: one Claude model × effort, one Antigravity model and rung, two ordered OpenCode Go picks, one proven no-training Zen free twin, and one Evidence sentence — plus one capability-first RECOMMENDED AI badge. It never runs the task. Run it with Opus 5.6 or Sonnet 5.6. Browser work can go to Antigravity (Rule BR1); desktop control goes to Claude.
 
 ## Start
 
@@ -23,6 +23,7 @@
 
 ## Evidence and history
 
+- [Reliability](https://enzoo808.github.io/model-effort-router/#reliability): cold-run results per model on the 86 regression prompts (Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86; 4 exploit-code prompts stopped by a classifier on Opus and Sonnet), generated from the result files.
 - [Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html): per capability row, the compared OpenCode models (tasks/month, share, perf, E), badge cells, and each anchor's DeepSeek revision tag (1214 or 1017 fallback).
 - [CHANGELOG](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/CHANGELOG.md): every routing-policy iteration, newest first.
 - [OpenCode benchmarks](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/opencode-benchmarks.md): evidence per model, with sources.

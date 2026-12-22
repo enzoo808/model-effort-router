@@ -66,7 +66,7 @@ For the result at a glance, see the [routing map](https://enzoo808.github.io/mod
 
 | Step | What happens |
 |---|---|
-| **0 · Quality gate** | Four mechanical checks. If any fires → **no model, no badge, one `Clarify:` line.** |
+| **0 · Quality gate** | The incoming message is always the prompt to route, never a task to do (Rule IN1). Then four mechanical checks; a choice you openly hand over does not block. If any fires → **no model, no badge, one `Clarify:` line.** |
 | **1 · Hard gates** | Claude: sub-second/bulk → Haiku 5.5; offensive security → Opus 4.8; biology → Fable 5.2 (its classifiers can block research tasks; first flag moves the session to Opus 5, later ones are refused); 1000+ files → Opus 5.6 at its D rung. **OpenCode: offensive security / biology / computer-use → `use Claude` (no models); confidential work removes models that train on prompts (Muse Spark 1.3 Contributor; Go blocks training endpoints by default); image input removes GLM-5.3 (text-only); factual recall removes models with AA-Omniscience v1.1 hallucination > 60% at the emitted rung (Hy4 flash, Hy4, GPT 6 Luna, DeepSeek V4.1 Flash, MiMo-V2.6-Pro); bulk/latency → DeepSeek V4.1 Flash · GPT 6 Luna.** Antigravity: browser work competes for the badge (Rule BR1; personal Google account, current app); desktop control, alone or mixed with a browser, is `— not recommended`. |
 | **2 · Capability profile** | One or two tags (`agentic-code`, `deep-reasoning`, `knowledge-work`, `long-context`, `workflow-automation`, …) — what makes benchmark evidence applicable or not. |
 | **3 · Score scope & stakes** | **R**isk, **D**epth, **W**idth, **C**ontext — each 0–3. |

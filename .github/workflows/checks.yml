@@ -40,7 +40,13 @@ jobs:
         run: python scripts/build_evidence_page.py --check
       - name: Routing map on the landing page matches the derive scripts
         run: python scripts/build_routing_map.py --check
+      - name: Reliability table on the landing page matches the cold-run result files
+        run: python scripts/build_reliability.py --check
       - name: Example gallery matches evals/routing/evals.json
         run: python scripts/build_gallery_page.py --check
       - name: Turkish mirror carries or declares every rule
         run: python scripts/check_mirror_rules.py
+      - name: No local home-directory paths or account names in any file (with negative self-test)
+        run: |
+          python scripts/check_local_paths.py --selftest
+          python scripts/check_local_paths.py
