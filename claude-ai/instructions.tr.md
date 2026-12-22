@@ -453,7 +453,7 @@ uymuyor (özet, biçim değiştirme, çeviri, etiket, yeniden yazım, kullanıc�
 **R eşiği 1, çünkü R=2 hâlâ gerçek bir prod değişikliği.**
 
 <!-- rule:H2 -->
-**H2 · Haiku yükseltme.** Kullanıcı önceki Haiku 5.5 çalışmasının yetersiz kaldığını söylerse (ya da H1'in Haiku'ya vereceği iş için daha fazla özen isterse) Claude satırı S-B2'ye göre normal puanlanır (yukarıdaki tabloda kendi `D` ve satırı için). Haiku'nun eforu asla yükseltilmez.
+**H2 · Haiku yükseltme.** Kullanıcı önceki Haiku 5.5 çalışmasının yetersiz kaldığını söylerse (ya da H1'in Haiku'ya vereceği iş için daha fazla özen isterse) Claude satırı Sonnet 5.6'dır; efor kendi D basamağıdır (`D=0`'da `low`, `D=1`'de `medium`). Haiku'nun eforu asla yükseltilmez.
 
 <!-- rule:A1 -->
 **A1 · frontier kademesi.** Kullanıcı daha önceki bir amiral gemisi `xhigh` koşusunun yetmediğini söylerse Claude satırı Opus 5.6 `max` olur (yalnız amiral gemisi listesi). Bir Opus `max` koşusu da yetmediyse ve baskın yetenek `deep-reasoning` veya `science` ise Fable 5.2 `max` olur (ayrı haftalık limit; Adım 7 kural 2 istisnası). Uzun veya gözetimsiz oturum bu beyan değildir.

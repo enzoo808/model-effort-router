@@ -13,7 +13,7 @@
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
 [![Policy](https://img.shields.io/badge/politika-iteration--70-8b949e?style=flat-square)](CHANGELOG.md)
-[![Regression evals](https://img.shields.io/badge/regresyon_eval-78-8b949e?style=flat-square)](#doğrulama)
+[![Regression evals](https://img.shields.io/badge/regresyon_eval-79-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
 
@@ -164,7 +164,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 ## Örnekler
 
-`evals/routing/evals.json` içinden beş gerçek altın örnek; metin birebir. Çıktı İngilizcedir; promptlar her dilde olabilir. Tüm 78 altın örneği [örnek galerisinde](https://enzoo808.github.io/model-effort-router/gallery.html) incele.
+`evals/routing/evals.json` içinden beş gerçek altın örnek; metin birebir. Çıktı İngilizcedir; promptlar her dilde olabilir. Tüm 79 altın örneği [örnek galerisinde](https://enzoo808.github.io/model-effort-router/gallery.html) incele.
 
 <details>
 <summary><b>eval x1 — Omniscience eşitliği; rozet OpenCode Free'ye gider</b></summary>
@@ -405,7 +405,7 @@ Ham sayılar [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.md), [`s
 
 ## Doğrulama
 
-`evals/routing/evals.json` deterministik bir regresyon kümesidir — **78 prompt** — saf regex'li bir değerlendiriciyle notlanır (döngüde LLM yok). Claude modelini ve eforunu, **iki OpenCode seçimini de** (model, efor, sıra), rozetin hangi tarafta olduğunu, anlamlı bir `Evidence:` satırını, prompt-eğitimi kapısı için istenen / yasak metni ve Kural OUT1'in blok sonu korumasını kontrol eder.
+`evals/routing/evals.json` deterministik bir regresyon kümesidir — **79 prompt** — saf regex'li bir değerlendiriciyle notlanır (döngüde LLM yok). Claude modelini ve eforunu, **iki OpenCode seçimini de** (model, efor, sıra), rozetin hangi tarafta olduğunu, anlamlı bir `Evidence:` satırını, prompt-eğitimi kapısı için istenen / yasak metni ve Kural OUT1'in blok sonu korumasını kontrol eder.
 
 ```bash
 python evals/routing/grade_routing.py --selftest --results-dir /tmp/x   # altın örnekler vs değerlendirici
@@ -422,7 +422,7 @@ python scripts/build_gallery_page.py --check   # docs/gallery.html evals/routing
 python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe aynada (claude-ai/) taşınır veya beyan edilir
 ```
 
-Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 78 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
+Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 79 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
 **Durum (22 Aralık 2026, iteration-70):** Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
 

@@ -165,6 +165,13 @@ def grade_claude(expected: str, actual_line: str | None) -> tuple[bool, str]:
     if actual_line is None:
         return False, "no 'Claude:' line in the output"
 
+    if "||" in expected:  # paired alternatives: "A · effort: x || B · effort: y" — exactly one full pair must match
+        for alt in expected.split("||"):
+            ok, msg = grade_claude(alt.strip(), actual_line)
+            if ok:
+                return True, msg + " (paired alternative)"
+        return False, f"{side}: no paired alternative matched (expected one of {expected!r}), got: '{actual_line}'"
+
     exp_head, want_sub = split_subagents(expected)
     act_head, got_sub = split_subagents(actual_line)
 
@@ -464,6 +471,13 @@ def selftest_antigravity() -> list[str]:
         fails.append("grade_claude accepted an unexpected SUB1 subagents suffix")
     if grade_claude("Sonnet 5.5 · effort: high · subagents: Haiku 5.5 medium", "Sonnet 5.5 · effort: high · subagents: Haiku 5.5 high")[0]:
         fails.append("grade_claude accepted Haiku 5.5 high in SUB1 suffix (Rule E8 cap is medium)")
+    paired = "Sonnet 5.6 · effort: medium || Opus 5.6 · effort: low"
+    for act in ("Sonnet 5.6 · effort: medium", "Opus 5.6 · effort: low"):
+        if not grade_claude(paired, act)[0]:
+            fails.append(f"grade_claude rejected a valid paired alternative: {act!r}")
+    for act in ("Sonnet 5.6 · effort: low", "Opus 5.6 · effort: medium"):
+        if grade_claude(paired, act)[0]:
+            fails.append(f"grade_claude accepted a cross-pair combination: {act!r}")
     return fails
 
 

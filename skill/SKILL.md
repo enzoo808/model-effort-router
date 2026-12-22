@@ -432,7 +432,7 @@ is critical, must not be under-resourced, or that an earlier run fell short →
 shows its top rung loses on index and cost to the next tier.
 
 <!-- rule:H2 -->
-**H2 · Haiku escalation.** When the user says an earlier Haiku 5.5 run fell short, or asks for more care on work H1 would give Haiku, the Claude line scores normally under S-B2 (the table above for its `D` and row). Haiku's effort is never raised instead.
+**H2 · Haiku escalation.** When the user says an earlier Haiku 5.5 run fell short, or asks for more care on work H1 would give Haiku, the Claude line is Sonnet 5.6 at its own `D` rung (`low` at `D=0`, `medium` at `D=1`). Haiku's effort is never raised instead.
 <!-- /rule:H2 -->
 <!-- rule:A1 -->
 **A1 · frontier rung.** When the user states that an earlier flagship-tier run at `xhigh` fell short, the Claude line becomes Opus 5.6 at `max` (flagship list only). When an Opus `max` run also fell short and the dominant capability is `deep-reasoning` or `science`, it becomes Fable 5.2 at `max` (separate weekly limit; Step 7 rule 2 exception). A long or unattended session is not that statement.

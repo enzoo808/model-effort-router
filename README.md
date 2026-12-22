@@ -13,7 +13,7 @@
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
 [![Policy](https://img.shields.io/badge/policy-iteration--70-8b949e?style=flat-square)](CHANGELOG.md)
-[![Regression evals](https://img.shields.io/badge/regression_evals-78-8b949e?style=flat-square)](#validation)
+[![Regression evals](https://img.shields.io/badge/regression_evals-79-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
 
@@ -163,7 +163,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 ## Examples
 
-Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language. Browse all 78 goldens in the [example gallery](https://enzoo808.github.io/model-effort-router/gallery.html).
+Five real goldens from `evals/routing/evals.json`, text verbatim. Output is English; prompts can be any language. Browse all 79 goldens in the [example gallery](https://enzoo808.github.io/model-effort-router/gallery.html).
 
 <details>
 <summary><b>eval x1 — tie on Omniscience; badge goes to OpenCode Free</b></summary>
@@ -404,7 +404,7 @@ Raw numbers live in [`skill/opencode-benchmarks.md`](skill/opencode-benchmarks.m
 
 ## Validation
 
-`evals/routing/evals.json` is a deterministic regression set — **78 prompts** — graded by a pure-regex grader (no LLM in the loop). It checks the Claude model and effort, **both OpenCode picks** (model, effort, order), which side holds the badge, a non-trivial `Evidence:` line, required / forbidden text for the prompt-training gate, and the Rule OUT1 trailing-line guard.
+`evals/routing/evals.json` is a deterministic regression set — **79 prompts** — graded by a pure-regex grader (no LLM in the loop). It checks the Claude model and effort, **both OpenCode picks** (model, effort, order), which side holds the badge, a non-trivial `Evidence:` line, required / forbidden text for the prompt-training gate, and the Rule OUT1 trailing-line guard.
 
 ```bash
 python evals/routing/grade_routing.py --selftest --results-dir /tmp/x   # goldens vs grader
@@ -421,7 +421,7 @@ python scripts/build_gallery_page.py --check   # docs/gallery.html matches evals
 python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or declared in the Turkish mirror (claude-ai/)
 ```
 
-These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 78 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
+These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 79 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
 **Where it stands (22 Dec 2026, iteration-70):** Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
 

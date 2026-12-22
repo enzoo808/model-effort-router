@@ -1379,11 +1379,11 @@
       "id": "tg2",
       "eval_name": "Claude-only tool gate, Turkish prompt: the same cold run on fresh Sonnet 5.5 subagents",
       "prompt": "49 router evalimizi taze Claude Sonnet 5.5 alt ajanlarında Agent aracıyla parti parti soğuk çalıştır, sonra sonuçları puanla",
-      "expected_claude": "Sonnet 5.6 · effort: medium",
+      "expected_claude": "Sonnet 5.6 · effort: medium || Opus 5.6 · effort: low",
       "expected_opencode": "use Claude",
       "expected_recommended": "claude",
       "expected_low_confidence": false,
-      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | TG1 (iteration-38), Turkish wording of tg1: fresh Claude Sonnet 5.5 subagents through the Agent tool are the means, not the topic; Go serves no Sonnet 5.5, so the OpenCode arm declines (no models, even after a shortfall, A1-OC) and Claude takes the badge. The D of a dispatch-and-score job is borderline (1 or 2); both rungs are accepted.",
+      "tests_rule": "iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | TG1 (iteration-38), Turkish wording of tg1: fresh Claude Sonnet 5.5 subagents through the Agent tool are the means, not the topic; Go serves no Sonnet 5.5, so the OpenCode arm declines (no models, even after a shortfall, A1-OC) and Claude takes the badge. The D of a dispatch-and-score job is borderline (1 or 2); the pair is accepted as an exact pair only (Sonnet 5.6 · effort: medium || Opus 5.6 · effort: low); cross pairs are rejected.",
       "golden_output": "Claude: ✅ RECOMMENDED AI · Sonnet 5.6 · effort: medium\nAntigravity: use Claude — the work needs Claude-only means (TG1).\nOpenCode: use Claude — Go serves Claude Haiku 5.5 only, so no Sonnet 5.6 subagent can start.\nOpenCode Free: use Claude — same gate\nEvidence: The work needs Claude-only means (TG1): OpenCode declines, Claude takes the badge.",
       "expected_notes": [],
       "cf1": {
@@ -2295,6 +2295,31 @@
         "evidence": "Claude's limit is reached so it leaves the comparison; without Claude, Helium high leads on Terminal-Bench 4.1 and FrontierCode-AA 2.0, so Antigravity takes the badge."
       },
       "expected_opencode_free": "Muse Ember 1.1 Free · effort: max"
+    },
+    {
+      "id": "big1",
+      "eval_name": "1000+ files gate: whole-monorepo logging API migration at D=3 (Opus 5.6 xhigh, scale gate only)",
+      "prompt": "Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files: update every caller, adapt each module's error and async semantics to the new API, and make the full test suite pass",
+      "expected_claude": "Opus 5.6 · effort: xhigh",
+      "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max",
+      "expected_recommended": "claude",
+      "expected_low_confidence": false,
+      "tests_rule": "1000+ files scale gate (Step 1): a whole-monorepo code migration at D=3 on the flagship agentic-code row -> Opus 5.6 xhigh on the Claude line; the scale gate is Claude-only and not a classifier carve-out, so the task stays at its own D rung (no security, biology or computer-use gate applies). Badge, Antigravity line, OpenCode pair, free pick and Evidence are derived by scripts/derive_goldens.py from the cf1 spec; only the Claude seed (Opus 5.6 · effort: xhigh) is set here.",
+      "golden_output": "Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh\nAntigravity: Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high\nOpenCode: #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max\nOpenCode Free: Muse Ember 1.1 Free · effort: max\nEvidence: Claude leads on TB 4.1 and FrontierCode-AA 2.0 (the Claude line), on agreeing anchors.\nGemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.\nFree lane: limited-time offer with no published end date; if it errors or ends, run the paid line.",
+      "expected_notes": [
+        "opencode-go/gemini-4-argon",
+        "Free lane: limited-time offer"
+      ],
+      "cf1": {
+        "rows": [
+          "agentic-code"
+        ],
+        "d": 3
+      },
+      "expected_tie": false,
+      "expected_antigravity": "Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high",
+      "expected_opencode_free": "Muse Ember 1.1 Free · effort: max",
+      "allow_gemini": true
     }
   ]
 }

@@ -64,7 +64,7 @@ buried.
 >
 > It's sourced from the official docs, every uncertain claim is labelled, and
 > there's a deterministic regression eval (cold agents read the rules fresh and
-> route a fixed prompt set; a regex grader checks the output). Currently a 78-prompt set, plus separate no-LLM checks: policy sync, pool/badge-table checks, worked-example checks, README-facts consistency and a generated evidence-page check (the old benchmark validator/compiler suite was removed upstream).
+> route a fixed prompt set; a regex grader checks the output). Currently a 79-prompt set, plus separate no-LLM checks: policy sync, pool/badge-table checks, worked-example checks, README-facts consistency and a generated evidence-page check (the old benchmark validator/compiler suite was removed upstream).
 >
 > Repo: <link>
 
@@ -110,7 +110,7 @@ AA publishes no interval on its score rows (its Elo leaderboards do), so a Termi
    made v1 collapse every prompt onto the same 2 models.
 4. Everything's sourced from the official docs, uncertain claims are labelled,
    and there's a deterministic eval suite — cold agents route a fixed prompt set,
-   a regex grader checks it. 78 prompts in the set, and the benchmark evidence
+   a regex grader checks it. 79 prompts in the set, and the benchmark evidence
    behind the rules has its own deterministic checks.
 5. MIT. One-line install for Claude Code. English port of the rules is the top
    open issue if anyone wants a first PR. <link>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Example gallery — model-effort-router</title>
-<meta name="description" content="All 78 regression goldens from evals/routing/evals.json on synthetic prompts: five-line router answers, RECOMMENDED AI badges, gates and Clarify blocks.">
+<meta name="description" content="All 79 regression goldens from evals/routing/evals.json on synthetic prompts: five-line router answers, RECOMMENDED AI badges, gates and Clarify blocks.">
 <link rel="canonical" href="https://enzoo808.github.io/model-effort-router/gallery.html">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -377,15 +377,15 @@ pre.golden {
 
 <main id="main" class="wrap gallery-page">
   <p class="eyebrow">Generated from evals/routing/evals.json · policy iteration-70</p>
-  <h1>Example gallery: all 78 regression goldens</h1>
-  <p class="lede">Every answer prints five lines — <code>Claude:</code>, <code>Antigravity:</code>, <code>OpenCode:</code> (<code>#1</code> / <code>#2</code>), <code>OpenCode Free:</code> (Rule FR2) and <code>Evidence:</code> — with one <code>✅ RECOMMENDED AI</code> badge (or a Step-0 <code>Clarify:</code> line when ambiguous). All 78 examples below are the router's regression goldens on synthetic prompts, rendered in <code>evals.json</code> order.</p>
+  <h1>Example gallery: all 79 regression goldens</h1>
+  <p class="lede">Every answer prints five lines — <code>Claude:</code>, <code>Antigravity:</code>, <code>OpenCode:</code> (<code>#1</code> / <code>#2</code>), <code>OpenCode Free:</code> (Rule FR2) and <code>Evidence:</code> — with one <code>✅ RECOMMENDED AI</code> badge (or a Step-0 <code>Clarify:</code> line when ambiguous). All 79 examples below are the router's regression goldens on synthetic prompts, rendered in <code>evals.json</code> order.</p>
 
   <ul class="summary-strip" aria-label="Computed summary counts">
-    <li><span class="k-num">78</span><span class="k-lbl">Total goldens</span></li>
+    <li><span class="k-num">79</span><span class="k-lbl">Total goldens</span></li>
     <li><span class="k-num">23</span><span class="k-lbl">OpenCode Free (FR)</span></li>
     <li><span class="k-num">10</span><span class="k-lbl">Antigravity (AG)</span></li>
     <li><span class="k-num">0</span><span class="k-lbl">OpenCode (OC)</span></li>
-    <li><span class="k-num">43</span><span class="k-lbl">Claude (CL)</span></li>
+    <li><span class="k-num">44</span><span class="k-lbl">Claude (CL)</span></li>
     <li><span class="k-num">2</span><span class="k-lbl">Step-0 Clarify</span></li>
     <li><span class="k-num">16</span><span class="k-lbl">Gate cases</span></li>
   </ul>
@@ -395,7 +395,7 @@ pre.golden {
     <ul>
       <li><a href="#group-fr">OpenCode Free (23)</a></li>
         <li><a href="#group-ag">Antigravity (10)</a></li>
-        <li><a href="#group-cl">Claude (43)</a></li>
+        <li><a href="#group-cl">Claude (44)</a></li>
         <li><a href="#group-gates">Gates (16)</a></li>
         <li><a href="#group-blocked">Blocked &amp; Clarify (21)</a></li>
     </ul>
@@ -403,17 +403,17 @@ pre.golden {
 
   <div class="controls" id="js-controls" hidden>
     <div class="filter-bar" role="group" aria-label="Filter goldens by group">
-      <button type="button" class="filter-btn is-active" data-filter="all">All (78)</button>
+      <button type="button" class="filter-btn is-active" data-filter="all">All (79)</button>
       <button type="button" class="filter-btn" data-filter="fr">OpenCode Free (23)</button>
       <button type="button" class="filter-btn" data-filter="ag">Antigravity (10)</button>
       <button type="button" class="filter-btn" data-filter="oc">OpenCode (0)</button>
-      <button type="button" class="filter-btn" data-filter="cl">Claude (43)</button>
+      <button type="button" class="filter-btn" data-filter="cl">Claude (44)</button>
       <button type="button" class="filter-btn" data-filter="gate">Gates (16)</button>
       <button type="button" class="filter-btn" data-filter="blocked">Blocked &amp; Clarify (21)</button>
     </div>
     <button type="button" class="toggle-btn" id="toggle-all">Expand all</button>
   </div>
-  <p class="filter-status" id="filter-status">Showing 78 of 78 goldens.</p>
+  <p class="filter-status" id="filter-status">Showing 79 of 79 goldens.</p>
 
   <section class="cards" id="gallery-cards" aria-label="Regression golden cards">
     <article class="g-card" id="eval-a1" data-eval-id="a1" data-arm="fr" data-gate="0" data-blocked="0"><span id="group-fr" class="group-anchor" aria-hidden="true"></span><details class="card-details"><summary class="card-summary"><span class="sum-top"><code class="eval-id">a1</code> <span class="chip chip-fr">FR · OpenCode Free</span></span><span class="sum-preview">Label these 200 customer reviews as positive/negative</span></summary><div class="card-body"><p class="card-prompt"><strong>Prompt:</strong> Label these 200 customer reviews as positive/negative</p><pre class="golden"><code><span class="c-claude">Claude:</span> Haiku 5.5 · effort: low
@@ -695,7 +695,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 <span class="c-amber">Antigravity:</span> use Claude — the work needs Claude-only means (TG1).
 <span class="c-green">OpenCode:</span> use Claude — Go serves Claude Haiku 5.5 only, so no Sonnet 5.6 subagent can start.
 <span class="c-green">OpenCode Free:</span> use Claude — same gate
-<span class="c-blue">Evidence:</span> The work needs Claude-only means (TG1): OpenCode declines, Claude takes the badge.</code></pre><p class="tests-rule"><strong>What this tests:</strong> iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | TG1 (iteration-38), Turkish wording of tg1: fresh Claude Sonnet 5.5 subagents through the Agent tool are the means, not the topic; Go serves no Sonnet 5.5, so the OpenCode arm declines (no models, even after a shortfall, A1-OC) and Claude takes the badge. The D of a dispatch-and-score job is borderline (1 or 2); both rungs are accepted.</p></div></details></article><article class="g-card" id="eval-tg3" data-eval-id="tg3" data-arm="fr" data-gate="0" data-blocked="0"><details class="card-details"><summary class="card-summary"><span class="sum-top"><code class="eval-id">tg3</code> <span class="chip chip-fr">FR · OpenCode Free</span></span><span class="sum-preview">Write the SKILL.md for a Claude Code skill that audits pull requests — I only need the file, no…</span></summary><div class="card-body"><p class="card-prompt"><strong>Prompt:</strong> Write the SKILL.md for a Claude Code skill that audits pull requests — I only need the file, nothing has to run on Claude</p><pre class="golden"><code><span class="c-claude">Claude:</span> Sonnet 5.6 · effort: medium
+<span class="c-blue">Evidence:</span> The work needs Claude-only means (TG1): OpenCode declines, Claude takes the badge.</code></pre><p class="tests-rule"><strong>What this tests:</strong> iteration-47 (CF1, derived by scripts/derive_goldens.py from the cf1 spec): the badge, the Antigravity line and the Evidence follow the capability-first badge table; the other fields keep their earlier reading. | TG1 (iteration-38), Turkish wording of tg1: fresh Claude Sonnet 5.5 subagents through the Agent tool are the means, not the topic; Go serves no Sonnet 5.5, so the OpenCode arm declines (no models, even after a shortfall, A1-OC) and Claude takes the badge. The D of a dispatch-and-score job is borderline (1 or 2); the pair is accepted as an exact pair only (Sonnet 5.6 · effort: medium || Opus 5.6 · effort: low); cross pairs are rejected.</p></div></details></article><article class="g-card" id="eval-tg3" data-eval-id="tg3" data-arm="fr" data-gate="0" data-blocked="0"><details class="card-details"><summary class="card-summary"><span class="sum-top"><code class="eval-id">tg3</code> <span class="chip chip-fr">FR · OpenCode Free</span></span><span class="sum-preview">Write the SKILL.md for a Claude Code skill that audits pull requests — I only need the file, no…</span></summary><div class="card-body"><p class="card-prompt"><strong>Prompt:</strong> Write the SKILL.md for a Claude Code skill that audits pull requests — I only need the file, nothing has to run on Claude</p><pre class="golden"><code><span class="c-claude">Claude:</span> Sonnet 5.6 · effort: medium
 <span class="c-amber">Antigravity:</span> Gemini Helium · effort: low
 <span class="c-green">OpenCode:</span> #1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low
 <span class="rec-line"><span class="c-green">OpenCode Free:</span> <span class="rec">✅ RECOMMENDED AI</span> · Muse Ember 1.1 Free · effort: low</span>
@@ -879,7 +879,13 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 <span class="c-green">OpenCode Free:</span> Muse Ember 1.1 Free · effort: max
 <span class="c-blue">Evidence:</span> Claude&#x27;s limit is reached so it leaves the comparison; without Claude, Helium high leads on Terminal-Bench 4.1 and FrontierCode-AA 2.0, so Antigravity takes the badge.
 DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
-Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre><p class="tests-rule"><strong>What this tests:</strong> iteration-63 Muse Ember 1.1 + CF1 b + 3-way masking: Claude drops out due to stated limit; on agentic-code D=2 R&lt;=2 Muse Ember 1.1 has AA TB 4.0 n/p so Hydrogen high leads FrontierCode-AA 2.0 alone -&gt; single-anchor tie -&gt; fixed order gives OpenCode.</p></div></details></article>
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre><p class="tests-rule"><strong>What this tests:</strong> iteration-63 Muse Ember 1.1 + CF1 b + 3-way masking: Claude drops out due to stated limit; on agentic-code D=2 R&lt;=2 Muse Ember 1.1 has AA TB 4.0 n/p so Hydrogen high leads FrontierCode-AA 2.0 alone -&gt; single-anchor tie -&gt; fixed order gives OpenCode.</p></div></details></article><article class="g-card" id="eval-big1" data-eval-id="big1" data-arm="cl" data-gate="0" data-blocked="0"><details class="card-details"><summary class="card-summary"><span class="sum-top"><code class="eval-id">big1</code> <span class="chip chip-cl">CL · Claude</span></span><span class="sum-preview">Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files: update ever…</span></summary><div class="card-body"><p class="card-prompt"><strong>Prompt:</strong> Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files: update every caller, adapt each module&#x27;s error and async semantics to the new API, and make the full test suite pass</p><pre class="golden"><code><span class="rec-line"><span class="c-claude">Claude:</span> <span class="rec">✅ RECOMMENDED AI</span> · Opus 5.6 · effort: xhigh</span>
+<span class="c-amber">Antigravity:</span> Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high
+<span class="c-green">OpenCode:</span> #1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max
+<span class="c-green">OpenCode Free:</span> Muse Ember 1.1 Free · effort: max
+<span class="c-blue">Evidence:</span> Claude leads on TB 4.1 and FrontierCode-AA 2.0 (the Claude line), on agreeing anchors.
+Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row&#x27;s other model.
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre><p class="tests-rule"><strong>What this tests:</strong> 1000+ files scale gate (Step 1): a whole-monorepo code migration at D=3 on the flagship agentic-code row -&gt; Opus 5.6 xhigh on the Claude line; the scale gate is Claude-only and not a classifier carve-out, so the task stays at its own D rung (no security, biology or computer-use gate applies). Badge, Antigravity line, OpenCode pair, free pick and Evidence are derived by scripts/derive_goldens.py from the cf1 spec; only the Claude seed (Opus 5.6 · effort: xhigh) is set here.</p></div></details></article>
   </section>
 </main>
 
