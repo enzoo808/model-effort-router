@@ -1,0 +1,8 @@
+```
+Claude: Opus 5.6 · effort: low
+Antigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: high
+OpenCode: use Claude — unverified: no independent OSWorld row exists for any pool model.
+OpenCode Free: use Claude — same gate
+Evidence: Browser work has no comparable benchmark rating both arms, so it is a tie; OpenCode arms are gated and the fixed order gives Antigravity.
+Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```

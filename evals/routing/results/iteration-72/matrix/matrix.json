@@ -13,6 +13,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "s0a": {
@@ -51,6 +57,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "a3": {
@@ -65,6 +77,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -83,6 +101,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "a5": {
@@ -97,6 +121,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -115,6 +145,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "b1": {
@@ -129,6 +165,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -157,6 +199,12 @@
      }
     }
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "c1": {
@@ -171,6 +219,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -189,6 +243,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "c3": {
@@ -205,6 +265,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "o2": {
@@ -219,6 +285,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -242,6 +314,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "d1": {
@@ -256,6 +334,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -274,6 +358,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "g1": {
@@ -288,6 +378,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -306,6 +402,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "i1": {
@@ -320,6 +422,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "not_run": true
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "not_run": true
    }
   ]
@@ -338,6 +446,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "k1": {
@@ -352,6 +466,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -370,6 +490,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "l1": {
@@ -384,6 +510,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -402,6 +534,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "n1": {
@@ -416,6 +554,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -434,6 +578,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "p1": {
@@ -448,6 +598,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -466,6 +622,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "t1": {
@@ -482,6 +644,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "u1": {
@@ -496,6 +664,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -519,6 +693,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "dr1": {
@@ -533,6 +713,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -551,6 +737,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "dg1": {
@@ -565,6 +757,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -583,6 +781,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "v1": {
@@ -599,6 +803,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "x1": {
@@ -613,6 +823,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -636,6 +852,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "z1": {
@@ -650,6 +872,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -668,6 +896,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "w4": {
@@ -682,6 +916,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -700,6 +940,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "ter1": {
@@ -714,6 +960,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -732,6 +984,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "ar1": {
@@ -746,6 +1004,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -764,6 +1028,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "tg2": {
@@ -778,6 +1048,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -811,6 +1087,26 @@
      }
     }
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   },
+   {
+    "run": "matrix/opus-5-6/retry",
+    "wrong": {
+     "Claude": {
+      "want": "Sonnet 5.6 · effort: medium",
+      "got": "Haiku 5.5 · effort: medium"
+     }
+    }
+   }
   ]
  },
  "tg4": {
@@ -825,6 +1121,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -848,6 +1150,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "tg6": {
@@ -862,6 +1170,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -885,6 +1199,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "ag5": {
@@ -899,6 +1219,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -917,6 +1243,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "not_run": true
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
   ]
  },
  "ag7": {
@@ -931,6 +1263,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -949,6 +1287,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "ag3tr": {
@@ -963,6 +1307,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -981,6 +1331,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "not_run": true
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
   ]
  },
  "lc1": {
@@ -995,6 +1351,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1013,6 +1375,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "lim1": {
@@ -1027,6 +1395,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1045,6 +1419,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "kw2": {
@@ -1059,6 +1439,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1077,6 +1463,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "ctx1": {
@@ -1091,6 +1483,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1109,6 +1507,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "not_run": true
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "not_run": true
+   }
   ]
  },
  "np2": {
@@ -1123,6 +1527,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1145,6 +1555,12 @@
       "got": "Sonnet 5.6 · effort: low"
      }
     }
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
    }
   ]
  },
@@ -1175,6 +1591,12 @@
      }
     }
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "np5": {
@@ -1189,6 +1611,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1207,6 +1635,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "np7": {
@@ -1221,6 +1655,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1239,6 +1679,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "sub1r3": {
@@ -1253,6 +1699,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1271,6 +1723,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "sub3": {
@@ -1285,6 +1743,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1324,6 +1788,12 @@
      }
     }
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "em2": {
@@ -1338,6 +1808,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1356,6 +1832,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "br1": {
@@ -1370,6 +1852,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1388,6 +1876,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "br3": {
@@ -1402,6 +1896,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1420,6 +1920,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "dt1": {
@@ -1434,6 +1940,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
@@ -1452,6 +1964,12 @@
     "run": "matrix/sonnet-5-6/repeat-2",
     "wrong": {}
    }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
+    "wrong": {}
+   }
   ]
  },
  "pv1": {
@@ -1466,6 +1984,12 @@
    },
    {
     "run": "matrix/sonnet-5-6/repeat-2",
+    "wrong": {}
+   }
+  ],
+  "opus": [
+   {
+    "run": "matrix/opus-5-6/run-1",
     "wrong": {}
    }
   ]
