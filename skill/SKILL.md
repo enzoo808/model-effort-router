@@ -396,7 +396,7 @@ risk does not raise the model, it raises human oversight.
 **H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following`, `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.
 <!-- /rule:H1 -->
 
-> Exclusions = where Haiku trails Sonnet (High) widely — TB 22 vs 44, AutomationBench 34 vs 59, GDPval 1420 vs 1551, Omniscience 6 vs 21. Reading ties (AA-LCR 77 vs 78), so summaries, labels, rewrites stay on Haiku.
+> Excluded capabilities stay off Haiku (figures: `reference.md` §30).
 
 | Condition | Model |
 |---|---|
@@ -441,7 +441,7 @@ shows its top rung loses on index and cost to the next tier.
 **A1 · frontier rung.** Opus 5.5 becomes Fable 5.2 (written at `high`, E12; `max` only under M1) only when the dominant capability is on the flagship list and `A = high`, where `A = high` means the user states that an earlier flagship-tier run at `xhigh` or `max` already fell short. A long or unattended session is not that statement.
 <!-- /rule:A1 -->
 
-> Fable 5.2 vs Opus 5.5 is unresolved (FrontierCode vendor-only; AA v5 `62` vs `59`, no interval; Vals TB 4.0 `65.15 = 65.15`; `reference.md` §23) and Fable draws a separate weekly limit, so only a stated `xhigh`/`max` shortfall switches (Fable line written at `high`, E12).
+> Figures: `reference.md` §30.
 
 #### Claude arm modifiers
 
@@ -449,13 +449,11 @@ shows its top rung loses on index and cost to the next tier.
 **O1 · orchestration load.** `O = high` when the session must run three or more distinct phases, where a phase is a stretch of work that produces a different kind of deliverable and whose output is consumed by a later phase. The phases that count are research, implementation, independent verification, packaging, data or schema migration, documentation that a later phase works from, and triage. The whole edit-run-repair implementation loop is one phase: tests you write for your own change, the repo's own checks run on it (build, lint, CI, an e2e or eval suite, fresh-agent eval runs included) and the docs, README, changelog or mirrored copies that describe it are all inside it.
 <!-- /rule:O1 -->
 
-> **Phases (glossary in `reference.md` §10.5):** **Research** = before shape is known (finding files to edit is not research). **Implementation** (`locate → edit → test → fix`, CI, e2e/eval runs, README/CHANGELOG/mirrors) = **one** phase regardless of file count ("port 25 files, run CI, update README/CHANGELOG" = 1). **Independent verification** = check against something other than edited code (traffic replay, deployed smoke, data checksums). **Packaging / Migration / Triage**, or **Documentation** only when a later phase works from it.
 
 <!-- rule:UC1 -->
 **UC1 · `ultracode`.** Emit `ultracode` when the estimated duration is over 30 minutes and either `O = high` or (`W = 3` and `D >= 2`) and the difficulty is not one indivisible chain. Write it as a flag after the effort, `effort: <level> · ultracode`, where the level is the Effort ← D rung with a floor of `high` and a ceiling of `xhigh` (on Fable, ceiling `high` per E12, so `high · ultracode`). Never on Haiku 5.5.
 <!-- /rule:UC1 -->
 
-> `ultracode` buys **workflow orchestration**: the width limb (`100+` units that each need judgement — 180-service audit) and the O limb for deliverables that feed each other, kept narrow by O1; no measurement backs it (`D ≤ 1` width buys nothing: 150-file rename is `medium`). Since v2.1.284 `ultracode` does not force `xhigh`; `high` is the floor because 30-min unattended Sonnet `low`/`medium` stops to check in. Same indivisible-chain guard as M1 (`max` and `ultracode` never pair).
 
 <!-- rule:SUB1 -->
 **SUB1 · read-only exploration split.** On Sonnet 5.5 or Opus 5.5 (`D>=2`, `R<=2`, `W>=2`, `C>=2`), if `agentic-code`, `long-context` or `research-synthesis` dominates with a read-only exploration phase (find, read, map, summarise, no edits), append ` · subagents: Haiku 5.5 medium` (E8). Never at `D<=1`, `R=3`, `opusplan`, or for edits, diagnosis, verifying edited artefacts or judgement; main keeps those.
@@ -581,15 +579,15 @@ successful task → quota pressure → latency. OpenCode (open vs open): **Go ca
 pressure** (cost/task ÷ cap, then the 5-hour output-token budget) → reasoning tokens
 → output tokens → latency.
 
-- **E1** `Sonnet 5.5 · max` (AA v5.0.2 54.7, USD 10.02/task) vs `Opus 5.5 · xhigh` (57.5, 6.05; token proxy): Sonnet leads TB 4.0/AutomationBench/MLCR (no CI) and Briefcase 1804>1753 (clears 95% CIs); Opus leads index+reasoning, cheaper - cost/M1 bar `max`. Never emit it; escalate to `Opus 5.5 · xhigh`.
-- **E3** `max` over `xhigh` buys little on Claude (Fable 5.1 53=53; Opus 5.5 58 vs 56, +73% AA cost/task; AA v5 +66%) → `max` needs M1.
-- **E5** open models are the exception: `max` buys +11 (GLM-5.3 34→45; VR1 routable) and +14 (Kimi K3 30→44; A1-OC) — DeepSeek V4.1 Flash 1017 non-reasoning 19 → `max` 32 (AA v5), so DeepSeek writes `max` from `D ≥ 2` (E7).
-- **E6** dominated, never emitted: `GLM-5.3 · low` (→ GLM-5.3-Flash 42), `Kimi K3 · low` (→ MiMo-V2.6-Flash; Go offers Kimi `max` only), DeepSeek V4 Pro (→ V4.1 Flash), MiniMax M3 / Kimi K2.7 Code / Qwen3.7 Plus (TB 2/1/1), Qwen3.8 Max (→ MiMo-V2.6-Pro) except via A1-OC. Grok 4.7 sits above the VR1 share ceiling (A1-OC only).
-- **E8** `Haiku 5.5 · xhigh`/`max` is never emitted (AA Max 43 @ 162k output tokens vs Sonnet 5.5 High 47 @ 37k): stops at `medium` (H1).
-- **E9** Claude Haiku 5.5 is never emitted on Go: High 38 @ USD 0.08 (USD 15 cap) is dominated by MiMo-V2.6-Flash (38 @ 0.06, USD 60), Max 43 by GLM-5.3-Flash (42, USD 60). Use it on the Claude line.
-- **E10** Gemini 3.8 Flash is never emitted (41 @ USD 1.24 vs MiMo-V2.6-Pro 46 @ 0.13; not on Go).
+- **E1** Never emit `Sonnet 5.5 · max`; escalate to `Opus 5.5 · xhigh` (figures: `reference.md` §30).
+- **E3** `max` over `xhigh` buys little on Claude → `max` needs M1 (figures: `reference.md` §30).
+- **E5** Open models are the exception: DeepSeek writes `max` from `D ≥ 2` (E7; figures: `reference.md` §30).
+- **E6** Dominated, never emitted: `GLM-5.3 · low`, `Kimi K3 · low`, DeepSeek V4 Pro, MiniMax M3, Kimi K2.7 Code, Qwen3.7 Plus, Qwen3.8 Max (except via A1-OC). Grok 4.7 sits above the VR1 share ceiling (A1-OC only; figures: `reference.md` §30).
+- **E8** `Haiku 5.5 · xhigh`/`max` is never emitted: stops at `medium` (H1; figures: `reference.md` §30).
+- **E9** Claude Haiku 5.5 is never emitted on Go (figures: `reference.md` §30). Use it on the Claude line.
+- **E10** Gemini 3.8 Flash is never emitted (figures: `reference.md` §30); not on Go.
 - **E11** Gemini 4 Argon writes `high` only (every GM1/badge figure is `high`; `max` returns HTTP 400; limit USD 15, Go console 3 Dec 2026).
-- **E12** Fable 5.2 writes `high`, never `xhigh`: AA v5.0.2 high 61.87 (USD 9.08, 15.2 min) vs xhigh 62.22 (USD 14.83, 24.9 min), +0.34 with no published interval and +63% cost, so the next rung sits inside the band. Opus 5.5 differs (51.79 vs 57.52) and keeps `xhigh`; `max` only through M1.
+- **E12** Fable 5.2 writes `high`, never `xhigh` (figures: `reference.md` §30). Opus 5.5 keeps `xhigh`; `max` only through M1.
 
 **Effort rung:** the lowest rung that reaches the capability the task needs; round
 down when the next rung is inside the band, never when the low→high gap is real.
@@ -680,8 +678,8 @@ Rationale in `reference.md` §10.5. **Auto-added lines:** Rules 1, 9, 10, 11, 12
 14. **Fable biology line (auto).** If the Claude line is **Fable 5.2** and the
     biology-adjacent gate fired in Step 1:
     `Fable 5.2: its biology classifiers may block research tasks — on the first flagged request Claude Code moves the session to Opus 5, and later biology-flagged requests are refused.`
-15. **MiMo line (withdrawn).** MiMo-V2.6-Flash Free docs say "collect feedback" with no no-training guarantee, so the free-twin line is withdrawn.
-16. **Ember line (withdrawn).** Replaced by the `OpenCode Free:` line (FR2) and rule 17.
+15. **MiMo line (withdrawn).** See `reference.md` §30.
+16. **Ember line (withdrawn).** See `reference.md` §30.
 17. **Free-lane line (auto).** If `OpenCode Free:` names a model:
     `Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.`
 
