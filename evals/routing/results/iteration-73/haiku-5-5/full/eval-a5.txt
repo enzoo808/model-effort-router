@@ -1,0 +1,9 @@
+```
+Claude: Sonnet 5.6 · effort: medium
+Antigravity: Gemini Helium · effort: low
+OpenCode: #1 DeepSeek V4.1 Flash · effort: low · #2 GPT 6 Luna · effort: low
+OpenCode Free: ✅ RECOMMENDED AI · DeepSeek V4.1 Flash 1214 Free · effort: low
+Evidence: D≤1 tie: no capability row decides; the Haiku shortfall moves the badge off Claude, so the fixed order gives OpenCode Free.
+DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
+Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
+```

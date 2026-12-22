@@ -1,0 +1,1614 @@
+{
+ "s0a": {
+  "models": {
+   "claude-sonnet-5-6": 44
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.142032
+ },
+ "s0b": {
+  "models": {
+   "claude-sonnet-5-6": 155
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.007446
+ },
+ "b2": {
+  "models": {
+   "claude-sonnet-5-6": 1051
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.15237799999999999
+ },
+ "a3": {
+  "models": {
+   "claude-sonnet-5-6": 1068
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.016632
+ },
+ "l1": {
+  "models": {
+   "claude-sonnet-5-6": 905
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.015158
+ },
+ "tg3": {
+  "models": {
+   "claude-sonnet-5-6": 929
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.015430000000000001
+ },
+ "o3": {
+  "models": {
+   "claude-sonnet-5-6": 1903
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.025242
+ },
+ "lc1": {
+  "models": {
+   "claude-sonnet-5-6": 721
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.013349999999999999
+ },
+ "tg4": {
+  "models": {
+   "claude-sonnet-5-6": 924
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.015256
+ },
+ "ag1": {
+  "models": {
+   "claude-sonnet-5-6": 1090
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.017116
+ },
+ "sub1": {
+  "models": {
+   "claude-sonnet-5-6": 1157
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.017702000000000002
+ },
+ "np3": {
+  "models": {
+   "claude-sonnet-5-6": 1120
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.017348
+ },
+ "em1": {
+  "models": {
+   "claude-sonnet-5-6": 1045
+  },
+  "verified": true,
+  "isolation": {
+   "tools": [],
+   "mcp_servers": [],
+   "skills": [
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "code-review",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "loop",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring"
+   ],
+   "plugins": [
+    {
+     "name": "cc-plugin-agents-md",
+     "path": "builtin",
+     "source": "cc-plugin-agents-md@builtin"
+    },
+    {
+     "name": "cc-plugin-telemetry",
+     "path": "builtin",
+     "source": "cc-plugin-telemetry@builtin"
+    },
+    {
+     "name": "cc-plugin-privacy",
+     "path": "builtin",
+     "source": "cc-plugin-privacy@builtin"
+    },
+    {
+     "name": "cc-plugin-plugin-authoring",
+     "path": "builtin",
+     "source": "cc-plugin-plugin-authoring@builtin"
+    },
+    {
+     "name": "cc-plugin-flag-gate",
+     "path": "builtin",
+     "source": "cc-plugin-flag-gate@builtin"
+    },
+    {
+     "name": "cc-plugin-flag",
+     "path": "builtin",
+     "source": "cc-plugin-flag@builtin"
+    },
+    {
+     "name": "cc-plugin-verbs",
+     "path": "builtin",
+     "source": "cc-plugin-verbs@builtin"
+    }
+   ],
+   "slash_commands": [
+    "compact",
+    "clear",
+    "goal",
+    "usage",
+    "code-review",
+    "advisor",
+    "context",
+    "loop",
+    "reload-skills",
+    "design-sync",
+    "dataviz",
+    "update-config",
+    "verify",
+    "debug",
+    "simplify",
+    "batch",
+    "fewer-permission-prompts",
+    "doctor",
+    "claude-approvals",
+    "schedule",
+    "eval-builder",
+    "claude-api",
+    "run",
+    "run-skill-generator",
+    "plugin-authoring",
+    "agents",
+    "auto-mode-setup",
+    "autocompact",
+    "color",
+    "config",
+    "output-style",
+    "effort",
+    "fast",
+    "focus",
+    "heapdump",
+    "init",
+    "mcp",
+    "import",
+    "model",
+    "__remote-workflow",
+    "workflow-launch-exec",
+    "reload-plugins",
+    "rename",
+    "ultrareview",
+    "security-review",
+    "usage-credits",
+    "extra-usage",
+    "insights",
+    "recap",
+    "skill-doctor",
+    "list-agents",
+    "team-onboarding"
+   ]
+  },
+  "is_error": false,
+  "stop_reason": "end_turn",
+  "cost_usd": 0.016758000000000002
+ }
+}

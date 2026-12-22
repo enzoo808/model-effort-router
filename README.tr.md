@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--72-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/politika-iteration--73-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-86-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
@@ -141,7 +141,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 | Satır | Sana ne söyler |
 |---|---|
-| `Claude:` | Claude'u seçersen kullanılacak tek Claude modeli ve eforu — ayrıca salt-okuma keşif aşaması uygunsa (`Sonnet 5.6`/`Opus 5.6`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) Kural SUB1 ile `· subagents: Haiku 5.5 medium`. |
+| `Claude:` | Claude'u seçersen kullanılacak tek Claude modeli ve eforu — ayrıca prompt salt-okunur bir aşama istiyorsa (`Sonnet 5.6`/`Opus 5.6`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) Kural SUB1 ile `· subagents: Haiku 5.5 medium`. |
 | `Antigravity:` | Bir Gemini 4 modeli ve seçici basamağı (`Neon` / `Carbon` / `Hydrogen` / `Helium`), her zaman — yalnızca önerir, bu yüzden satır promptun orada çalışamayacağını asla söylemez. `opusplan` görevlerinde ve Gemini 4 Carbon veya Neon adlandıran, `— not recommended` olmayan satırlarda `· Orchestrator: planner Neon high, executor Helium high` ekler (Kural SUB3; Hydrogen/TG1 satırlarında yok). Bir kapı `— not recommended: <reason>` ekler ve rozeti engeller; yalnızca Claude'a özel araçlar (TG1) `use Claude` yazar. Tarayıcı işi önerilebilir (Kural BR1: kişisel Google hesabı, güncel uygulama); masaüstü kontrolü önerilmez. `AG-OPT: confirmed` ile gelir. |
 | `OpenCode:` | Sırayla **iki** Go modeli — `#1` seçim, `#2` yedek — her biri OpenCode'un gerçekten sunduğu eforla (`low` / `high` / `max`, `xhigh` veya `default`). |
 | `OpenCode Free:` | **Tek** kanıtlanmış eğitim-yok Zen ücretsiz ikizi (`DeepSeek V4.1 Flash 1214 Free` veya `Muse Ember 1.1 Free`) ve eforu (`D ≤ 1` `low`, `D ≥ 2` `max`) — ya da `none usable — <gerekçe>` / `use Claude — same gate` (Kural FR2). Kullanılabilirse rozeti alabilir. |
@@ -158,7 +158,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 <summary><b>İsteğe bağlı son ekler ve ekstralar ayrıntılı</b></summary>
 <br>
 
-- **`· subagents: Haiku 5.5 medium`** — `agentic-code` / `long-context` / `research-synthesis` üzerinde salt-okuma keşif aşaması olan `D ≥ 2, R ≤ 2, W ≥ 2, C ≥ 2` düzeyindeki `Sonnet 5.6`/`Opus 5.6` görevlerinde Claude satırına eklenir; `CLAUDE_CODE_SUBAGENT_MODEL` yerine her çağrıda `model: haiku` öneren otomatik bir `Subagents:` satırıyla birlikte gelir. Düzenlemeler, tanı, doğrulama ve yargı ana modelde kalır. Kota seçimi, kalite iddiası değil.
+- **`· subagents: Haiku 5.5 medium`** — `agentic-code` / `long-context` / `research-synthesis` üzerinde promptun kendisinin salt-okunur bir aşama istediği `D ≥ 2, R ≤ 2, W ≥ 2, C ≥ 2` düzeyindeki `Sonnet 5.6`/`Opus 5.6` görevlerinde Claude satırına eklenir; `CLAUDE_CODE_SUBAGENT_MODEL` yerine her çağrıda `model: haiku` öneren otomatik bir `Subagents:` satırıyla birlikte gelir. Düzenlemeler, tanı, doğrulama ve yargı ana modelde kalır. Kota seçimi, kalite iddiası değil.
 - **`· Orchestrator: planner Neon high, executor Helium high`** — `opusplan` görevlerinde ve Gemini 4 Carbon veya Neon adlandıran, `— not recommended` olmayan Antigravity satırına eklenir (AG2 modeli ve basamağı değişmez; Hydrogen/TG1 satırlarında yok). Settings → Models → Orchestrator altındaki belgelenmiş tek-ajan devir varsayılanları; paralel değil; daha büyük bir planlayıcı ve daha hızlı bir yürütücü, yalnızca satıcı bildirimi.
 - **Kural SUB4** iki son ekin de CF1 performansını, eşitlikleri, rozeti veya `Evidence:` satırını değiştirmesini yasaklar; Opus+Sonnet yelpazesi (`SUB2`) bağımsız benchmark'lar gelene kadar parkta.
 
@@ -429,7 +429,7 @@ python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe 
 
 Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 86 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (22 Aralık 2026, iteration-72):** Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. OpenCode kuralları değişmedi. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
+**Durum (22 Aralık 2026, iteration-73):** 86 vakalık soğuk koşu matrisinin düzeltmeleri: gelen mesaj her zaman yönlendirilecek prompttur (Kural IN1); verdiğin şablonu doldurma işi Haiku 5.5'e gider; açıkça bıraktığın seçim artık engellemez; `subagents:` ipucu yalnız prompt salt-okunur bir aşama istediğinde yazılır. Hiçbir rozet hücresi değişmedi. Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. OpenCode kuralları değişmedi. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında. 40 rozet hücresinden 32'si değişti; 63 altın yeniden türetildi.
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -479,7 +479,7 @@ Altı Claude modeli (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mytho
 <details>
 <summary><b>Alt ajanları (subagents) veya Orchestrator'ı önerir mi?</b></summary>
 <br>
-Evet, mevcut satırların içinde isteğe bağlı kota/mekanizma son ekleri olarak — asla kalite iddiası olarak değil, çünkü ana+ucuz-alt-ajan veya Orchestrator çiftlerinin bağımsız ölçümü yok. Claude Sonnet 5.6 veya Opus 5.6 iken (`D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) `agentic-code`, `long-context` veya `research-synthesis` üzerinde salt-okuma keşif aşaması varsa `· subagents: Haiku 5.5 medium` ve her çağrıda `model: haiku` öneren ( `CLAUDE_CODE_SUBAGENT_MODEL` yerine) otomatik bir `Subagents:` satırı ekler. Görev `opusplan`'a yönleniyorsa veya Antigravity satırı `— not recommended` olmadan Gemini 4 Carbon veya Neon adlandırıyorsa Antigravity satırı AG2 modelini veya basamağını değiştirmeden `· Orchestrator: planner Neon high, executor Helium high` ekler; Hydrogen ve TG1 satırlarında yoktur. Kural SUB4 iki son ekin de CF1 performansını, eşitlikleri, rozeti veya `Evidence:` satırını etkilemesini yasaklar; Opus+Sonnet yelpazesi (`SUB2`) bağımsız benchmark'lar gelene kadar parkta.
+Evet, mevcut satırların içinde isteğe bağlı kota/mekanizma son ekleri olarak — asla kalite iddiası olarak değil, çünkü ana+ucuz-alt-ajan veya Orchestrator çiftlerinin bağımsız ölçümü yok. Claude Sonnet 5.6 veya Opus 5.6 iken (`D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) `agentic-code`, `long-context` veya `research-synthesis` üzerinde prompt salt-okunur bir aşama istiyorsa `· subagents: Haiku 5.5 medium` ve her çağrıda `model: haiku` öneren ( `CLAUDE_CODE_SUBAGENT_MODEL` yerine) otomatik bir `Subagents:` satırı ekler. Görev `opusplan`'a yönleniyorsa veya Antigravity satırı `— not recommended` olmadan Gemini 4 Carbon veya Neon adlandırıyorsa Antigravity satırı AG2 modelini veya basamağını değiştirmeden `· Orchestrator: planner Neon high, executor Helium high` ekler; Hydrogen ve TG1 satırlarında yoktur. Kural SUB4 iki son ekin de CF1 performansını, eşitlikleri, rozeti veya `Evidence:` satırını etkilemesini yasaklar; Opus+Sonnet yelpazesi (`SUB2`) bağımsız benchmark'lar gelene kadar parkta.
 </details>
 
 <details>
@@ -497,7 +497,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-72** (22 Aralık 2026) ve AA Intelligence Index sütunu **v5.1** (22 Ara 2026, çıkış günü tek kaynak); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-73** (22 Aralık 2026) ve AA Intelligence Index sütunu **v5.1** (22 Ara 2026, çıkış günü tek kaynak); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası

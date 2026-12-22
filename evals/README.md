@@ -1,5 +1,7 @@
 # model-secici eval set
 
+> **iteration-73 (22 Dec 2026): cold-run matrix fixes, 86 evals.** `tg3` golden moves to Haiku 5.5 `medium` (H1: one file filled from a given template and content). Prompts of `em1`, `np3`, `l1` now state their depth; goldens unchanged. `subagents.read_only_explore` in a spec means the prompt itself asks for a read-only stage (SUB1); no golden suffix changed. `results/iteration-73/run_cold.py` adds the `args` input form (skill body plus `ARGUMENTS:`), which is how `/model-secici` arrives in Claude Code.
+
 > **iteration-72 (22 Dec 2026): browser and desktop split (Rule BR1), 86 evals.** `cf1.gate: "browser"` derives Antigravity against Claude with both OpenCode arms gated (add `rows` when the browser check is only a phase); `cf1.gate: "computer-use"` now means desktop or mixed work. New: `br1`–`br4`, `dt1`, `mx1`, `pv1`. Changed: `l1`, `np3`. Cold run: `results/iteration-72/`.
 
 > **iteration-67 (17 Dec 2026): fifth output line `OpenCode Free:` (Rule FR2), 78 evals.**

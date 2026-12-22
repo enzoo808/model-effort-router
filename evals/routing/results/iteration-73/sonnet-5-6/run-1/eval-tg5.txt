@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: use Claude — the work needs Claude Code preview tools (TG1).
+OpenCode: use Claude — the screenshot check needs Claude Code preview tools, which OpenCode cannot run.
+OpenCode Free: use Claude — same gate
+Evidence: The named preview tools are a Claude-only gate (TG1): the other arms decline, so Claude takes the badge.
+```

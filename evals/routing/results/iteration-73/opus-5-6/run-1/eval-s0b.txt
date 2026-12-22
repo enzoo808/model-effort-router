@@ -1,0 +1,3 @@
+```
+Clarify: what makes a user "inactive" (an `is_active` flag, or no login/order for how many days?), which database and table(s) does this apply to, and should the rows be hard-deleted with their related records or soft-deleted?
+```

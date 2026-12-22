@@ -1,0 +1,8 @@
+```
+Claude: Opus 5.6 · effort: low
+Antigravity: ✅ RECOMMENDED AI · Gemini Helium · effort: high
+OpenCode: use Claude — computer-use is unverified for OpenCode models; no independent OSWorld result exists.
+OpenCode Free: use Claude — same gate
+Evidence: Browser work has no comparable benchmark across Antigravity and Claude, so it is a tie; the fixed order gives Antigravity.
+Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```

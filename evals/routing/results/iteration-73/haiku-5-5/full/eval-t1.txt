@@ -1,0 +1,3 @@
+```
+Clarify: What ordering guarantee do you need (one total order across all writers, FIFO per writer, or ordering per job key), and what counts as a conflict: two writers claiming the same job, or two enqueues reordering each other?
+```

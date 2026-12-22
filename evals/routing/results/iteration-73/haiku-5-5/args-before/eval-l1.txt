@@ -1,0 +1,8 @@
+```
+Claude: Sonnet 5.6 · effort: medium · subagents: Haiku 5.5 medium
+Antigravity: Gemini 4 Helium · effort: high — not recommended: computer-use is browser work; personal Google account needed; confidential data
+OpenCode: use Claude — browser/GUI driving is unverified on every pool model (computer-use gate)
+OpenCode Free: use Claude — same gate
+Evidence: Browser-driven download of invoices with login and PDF checks is computer-use work, which OpenCode declines, and Claude takes the badge on the fixed order because no comparable benchmark rates the arms.
+Browser line: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```

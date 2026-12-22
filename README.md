@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--72-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--73-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-86-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -140,7 +140,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 | Line | What it tells you |
 |---|---|
-| `Claude:` | The one Claude model and effort to use if you pick Claude — plus `· subagents: Haiku 5.5 medium` under Rule SUB1 when a read-only exploration phase qualifies (`Sonnet 5.6`/`Opus 5.6`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`). |
+| `Claude:` | The one Claude model and effort to use if you pick Claude — plus `· subagents: Haiku 5.5 medium` under Rule SUB1 when the prompt asks for a read-only stage (`Sonnet 5.6`/`Opus 5.6`, `D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`). |
 | `Antigravity:` | One Gemini 4 model and picker rung (`Neon` / `Carbon` / `Hydrogen` / `Helium`), always — it only recommends, so the line never reads as if the prompt cannot run there. Appends `· Orchestrator: planner Neon high, executor Helium high` on `opusplan` tasks and whenever it names Gemini 4 Carbon or Neon without `— not recommended` (Rule SUB3; Hydrogen/TG1 lines get none). A gate adds `— not recommended: <reason>` and bars the badge; only Claude-only tools (TG1) print `use Claude`. Browser work is recommendable (Rule BR1: personal Google account, current app); desktop control is not. Shipped with `AG-OPT: confirmed`. |
 | `OpenCode:` | **Two** Go models in order — `#1` the pick, `#2` the runner-up — each with the effort OpenCode actually offers (`low` / `high` / `max`, `xhigh`, or `default`). |
 | `OpenCode Free:` | **One** proven no-training Zen free twin (`DeepSeek V4.1 Flash 1214 Free` or `Muse Ember 1.1 Free`) with its effort (`low` at `D ≤ 1`, `max` at `D ≥ 2`) — or `none usable — <reason>` / `use Claude — same gate` (Rule FR2). Can take the badge when usable. |
@@ -157,7 +157,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 <summary><b>Optional suffixes and extras in detail</b></summary>
 <br>
 
-- **`· subagents: Haiku 5.5 medium`** — appended to the Claude line for `Sonnet 5.6`/`Opus 5.6` tasks at `D ≥ 2, R ≤ 2, W ≥ 2, C ≥ 2` on `agentic-code` / `long-context` / `research-synthesis` with a read-only exploration phase, with an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL`. Edits, diagnosis, verification and judgement stay on the main model. A quota choice, not a quality claim.
+- **`· subagents: Haiku 5.5 medium`** — appended to the Claude line for `Sonnet 5.6`/`Opus 5.6` tasks at `D ≥ 2, R ≤ 2, W ≥ 2, C ≥ 2` on `agentic-code` / `long-context` / `research-synthesis` when the prompt itself asks for a read-only stage, with an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL`. Edits, diagnosis, verification and judgement stay on the main model. A quota choice, not a quality claim.
 - **`· Orchestrator: planner Neon high, executor Helium high`** — appended to the Antigravity line on `opusplan` tasks and whenever it names Gemini 4 Carbon or Neon without `— not recommended` (AG2 model and rung unchanged; Hydrogen/TG1 lines get none). Documented single-agent handoff defaults in Settings → Models → Orchestrator, not parallel; a larger planner with a faster executor, vendor statement only.
 - **Rule SUB4** bars both suffixes from changing CF1 perf, ties, the badge or `Evidence:`; Opus-plus-Sonnet fan-out (`SUB2`) remains parked until independent benchmarks exist.
 
@@ -428,7 +428,7 @@ python scripts/check_mirror_rules.py     # every SKILL.md rule id is carried or 
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 86 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (22 Dec 2026, iteration-72):** Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. OpenCode rules unchanged. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
+**Where it stands (22 Dec 2026, iteration-73):** Fixes from the 86-case cold-run matrix: the incoming message is always the prompt to route (Rule IN1); filling a template you supply goes to Haiku 5.5; a choice you hand over no longer blocks; the `subagents:` hint needs a read-only stage the prompt asks for. No badge cell changed. Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -478,7 +478,7 @@ Six Claude models (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 
 <details>
 <summary><b>Does it recommend subagents or the Orchestrator?</b></summary>
 <br>
-Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.6 or Opus 5.6 (`D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) on `agentic-code`, `long-context` or `research-synthesis` with a read-only exploration phase, it appends `· subagents: Haiku 5.5 medium` and an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL`. When a task routes to `opusplan`, or whenever the Antigravity line names Gemini 4 Carbon or Neon without `— not recommended`, the Antigravity line appends `· Orchestrator: planner Neon high, executor Helium high` without changing the AG2 model or rung; Hydrogen and TG1 lines get none. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or `Evidence:`; Opus-plus-Sonnet fan-out (`SUB2`) remains parked until independent benchmarks exist.
+Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.6 or Opus 5.6 (`D ≥ 2`, `R ≤ 2`, `W ≥ 2`, `C ≥ 2`) on `agentic-code`, `long-context` or `research-synthesis` when the prompt itself asks for a read-only stage, it appends `· subagents: Haiku 5.5 medium` and an auto `Subagents:` line advising per-call `model: haiku` instead of `CLAUDE_CODE_SUBAGENT_MODEL`. When a task routes to `opusplan`, or whenever the Antigravity line names Gemini 4 Carbon or Neon without `— not recommended`, the Antigravity line appends `· Orchestrator: planner Neon high, executor Helium high` without changing the AG2 model or rung; Hydrogen and TG1 lines get none. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or `Evidence:`; Opus-plus-Sonnet fan-out (`SUB2`) remains parked until independent benchmarks exist.
 </details>
 
 <details>
@@ -496,7 +496,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-72** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-73** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

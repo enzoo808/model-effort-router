@@ -1,0 +1,3 @@
+```
+Clarify: Which file or function contains the error estimator, and which estimator should it implement (for example, residual-based, Zienkiewicz-Zhu recovery, or goal-oriented), so I can compare it against that theory?
+```

@@ -1,0 +1,8 @@
+```
+Claude: Opus 5.6 · effort: xhigh
+Antigravity: ✅ RECOMMENDED AI · Gemini 4 Neon · effort: xhigh · Orchestrator: planner Neon high, executor Helium high
+OpenCode: use Claude — computer-use is unverified here; no independent OSWorld row exists for any pool model.
+OpenCode Free: use Claude — same gate
+Evidence: Browser work has no comparable benchmark across arms, so this is a tie and the fixed order gives Antigravity; OpenCode is gated on computer-use.
+Antigravity browser: needs a personal Google account and app v2.30.0+ (no built-in agent on business accounts); name the model above in the prompt, the browser agent defaults to Gemini Flash.
+```

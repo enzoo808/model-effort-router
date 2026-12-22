@@ -1,0 +1,1 @@
+Clarify: How should "inactive" be defined (an `is_active` flag, or no login for N days, and what is N?), and which database and table hold the customer users?
