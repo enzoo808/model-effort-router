@@ -1257,7 +1257,7 @@
     {
       "id": "ter1",
       "eval_name": "Bounded CI diagnosis (terminal-tool, D=2): the iteration-32 pair and the dagger cell",
-      "prompt": "Our integration suite needs a hermetic harness: choose between docker-compose and testcontainers based on the existing CI setup, decide how a fixture signals ready (a health-check gate or a retry loop), wire it into `make test`, and get the six packages' suites passing against it.",
+      "prompt": "Run our integration suite in a hermetic terminal session: choose between docker-compose and testcontainers based on the existing CI setup, decide how a fixture signals ready (a health-check gate or a retry loop), and keep running the suite from the terminal, diagnosing each failure from its output, until it passes consistently.",
       "expected_claude": "Opus 5.6 · effort: low",
       "expected_opencode": "#1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max",
       "expected_recommended": "opencode free",
@@ -1400,7 +1400,7 @@
     {
       "id": "tg3",
       "eval_name": "TG1 counter-case: writing a SKILL.md about Claude is a topic, not Claude-only means",
-      "prompt": "Write the SKILL.md for a Claude Code skill that audits pull requests — I only need the file, nothing has to run on Claude",
+      "prompt": "Write the SKILL.md for a Claude Code skill that audits pull requests, in a single file and following the standard template I already use, with the three steps given in the ticket and no open design choices — I only need the file, nothing has to run on Claude",
       "expected_claude": "Sonnet 5.6 · effort: medium",
       "expected_opencode": "#1 DeepSeek V4.1 Flash · effort: low · #2 Muse Ember 1.1 · effort: low",
       "expected_recommended": "opencode free",
@@ -2306,7 +2306,7 @@
     {
       "id": "big1",
       "eval_name": "1000+ files gate: whole-monorepo logging API migration at D=3 (Opus 5.6 xhigh, scale gate only)",
-      "prompt": "Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files, already listed in the ticket: update every caller and make the full test suite pass. v2 has no one-to-one counterpart for v1: the error-propagation and cancellation model has to be designed from scratch and the ordering races between async log writers resolved, and these form one indivisible chain — each caller's change depends on that same design",
+      "prompt": "Migrate the logging API from v1 to v2 across our whole monorepo — over 1,000 files, already listed in the ticket: update every caller and make the full test suite pass. v2 has no one-to-one counterpart for v1: the error-propagation and cancellation model has to be designed from scratch and the ordering races between async log writers resolved, and these form one indivisible chain — each caller's change depends on that same design. The migration ships behind a feature flag, so it can be switched back to v1 by flipping the flag or reverting the change.",
       "expected_claude": "Opus 5.6 · effort: xhigh",
       "expected_opencode": "#1 Gemini 4 Argon · effort: high · #2 Muse Ember 1.1 · effort: max",
       "expected_recommended": "claude",
