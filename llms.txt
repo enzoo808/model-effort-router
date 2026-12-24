@@ -17,7 +17,7 @@
 - [Routing map](https://enzoo808.github.io/model-effort-router/#routing-map): task type × depth, the model and effort on every arm, and which arm holds the badge (generated from the derive scripts).
 - [How it decides (raw Markdown)](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/docs/how-it-works.md): source of the page above.
 - [SKILL.md](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/skill/SKILL.md): the routing rules, single source of truth.
-- [Model pool and tiers](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): six Claude models, 26 rated OpenCode Go models, Gemini 4 Neon / Carbon / Hydrogen, Gemini Helium.
+- [Model pool and tiers](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): six Claude models, 25 rated OpenCode Go models, Gemini 4 Neon / Carbon / Hydrogen, Gemini Helium.
 - [Worked examples](https://raw.githubusercontent.com/enzoo808/model-effort-router/main/README.md): tasks with Claude, Antigravity, OpenCode and OpenCode Free picks and the badge.
 - [Example gallery](https://enzoo808.github.io/model-effort-router/gallery.html): all 86 deterministic regression goldens from evals/routing/evals.json with summary counts and arm/gate filters.
 

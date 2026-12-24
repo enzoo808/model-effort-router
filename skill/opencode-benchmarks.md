@@ -2320,3 +2320,74 @@ No row is comparable at the rungs the router writes, so Rule BR1 treats browser 
 - **Why excluded:** all are vendor self-reported; no row states its rung (Anthropic's page only says scores are "at each model's highest effort setting where reported"); Google does not say whether "Offline subset" is partial or strict; the two models the browser cell runs on Antigravity (Helium, Neon) have no row at all.
 - **Secondary source:** the Claude 5.6 figures come from llm-stats, which cites Anthropic's system card (Table 8.1.A, §8.13.3). The card itself was not read (PDF over the fetch limit). The OSWorld leaderboard was not read (TLS certificate error).
 - **OSWorld is a desktop benchmark:** it covers desktop applications as well as a browser, so even a comparable row would be indirect evidence for browser-only work.
+
+## 44. Iteration-75 — OpenCode Go catalogue update (24 December 2026)
+
+Reader report of 24 Dec 2026 (Go console screenshot cross-checked against https://opencode.ai/go,
+https://opencode.ai/docs/go/, https://opencode.ai/inference/go/v1/models (42 records: 34 chat + 5 decision
++ 3 embedding), models.dev `opencode-go`, Zen docs/endpoint, and plain-GET Artificial Analysis pages).
+No figure below comes from a third-party cross-check repo. AA values are recorded as totals only;
+sub-rows that a plain GET could not separate stay **n/p** (browser/screenshot needed).
+
+### 44.1 Catalogue and limits
+
+- **34 chat models** on the Go page/endpoint; the 5-hour (20%) and weekly (50%) windows and the shared
+  USD 10/month allowance are unchanged (CAP1 stands). Go Plus USD 40; Go Teams USD 20/member (each
+  model's limit USD 5 over Go) is noted in the pool header only — the router's Go USD 10 basis is unchanged.
+- **Muse Spark 1.3 Contributor left Go** (absent from the console and the endpoint; models.dev marks
+  `muse-spark-1.3-contributor` Deprecated; the paid Zen `muse-spark-1.3` is outside the Go allowance and
+  was not added). Removed from the pool (26 → 25 rated); tier **N is empty**. Rule NC1 keeps only its
+  Antigravity part (`AG-OPT` unlock); Step 1's confidential row is now generic (models that train on
+  prompts), and Step 7 rule 9 (the Spark data-policy line) is withdrawn. No golden ever named it.
+- **Step 5: Go limit USD 60 (promo) → USD 15** (Go Plus USD 60, Teams USD 20; 426 req/5h). The Arena
+  cost is still the old **proxy** snapshot ("Step 5 Preview" p50 USD 0.79, 12 Dec 2026), so
+  `tasks/mo = round(15 / 0.79) = 19`, share **5.27%** — above the VR1 2% ceiling, so the tier moves
+  **B → P** by the derivation script (marked proxy/old wherever the figure stands).
+- **Derivation effect (report expected none; the script says otherwise):** Step 5 leaving the VR1
+  candidate set renormalises `perf` on `research-synthesis`, and the right column's `#2` moves
+  **GLM-5.3 → GLM-5.3-Flash** (tie E-ratio 1.15 < 1.5 → higher perf; GLM-5.3-Flash perf 75.1%).
+  The left column, every GM1 row (Argon `#1`, former `#1` stays `#2`), all badge cells and every
+  golden/output are unchanged (`derive_goldens.py --check` and `--check-pairs` pass unchanged).
+- Unchanged limits spot-checked: Muse Ember 1.1 USD 60, DeepSeek V4.1 Flash 1214 USD 100,
+  GLM-5.3 USD 200, Hy4 flash USD 100, Argon USD 15 (GM1 stands).
+
+### 44.2 New models — unrated / never selected (watch only)
+
+- **Kimi K3.2 Flash** (Go cap USD 15; 1M/1M; efforts low·high·max, default high; training false, ZDR).
+  AA Intelligence Index **43.65 on v5.1.1** (plain GET meta/JSON) — but the pool is frozen on v5.1 and
+  there is no Arena p50, so `tasks/mo` is n/p and it is **unrated/never selected**. Watch: revisit only
+  with a full AA v5.1.1 pool re-read plus an Arena read. TB/hallucination/tok-s sub-rows: n/p.
+- **SubQ Savant 1.5** (cap USD 30; 4M context; beta; limited regions; 30-day retention, no training).
+  AA II **37.52 on v5.1.1** — same treatment: **unrated/never selected**, watch only.
+- **SubQ Savant 1.4** (paid beta now listed, cap USD 30; no AA page, 404) — **unrated/never selected**;
+  its Free form was already never selected. The 4M context makes 1.5 a future `long-context` candidate
+  only after the v5.1.1 re-read and an Arena row.
+- **Fast variants** (GLM-5.3 Fast and Kimi K3.1 Pro Fast, cap USD 20 at twice the base price; DeepSeek
+  V4.1 Flash 1214 Fast, cap USD 20): same canonical models as their bases, no separate AA/Arena row,
+  request counts far below the bases — **never selected** stands (D5).
+- **GPT-5.6 Luna** is in the console (cap USD 15) but is a different model from GPT 6 Luna
+  (canonical `openai/gpt-5.6-luna`, USD 0.20/1.20 vs 0.10/0.50) and its AA page is a comparison page
+  with no verifiable served match — **legacy never selected** stands (D6; the pool note now says
+  "not GPT 6 Luna").
+- **MiniMax M3.1 Flash and LongCat-2.5** are console-listed but unrated (AA II n/p for both; no AA
+  slug for LongCat 2.5) — **never selected** stands (D8).
+
+### 44.3 Names, free lane, and the AA version freeze
+
+- **Hy4 flash:** the Go endpoint display name is now "Hy4.1 flash" (same `id: hy4-flash`, cap USD 100,
+  same model). The pool keeps the name `Hy4 flash` (all evidence keys) with the endpoint name noted in
+  its row; no selection effect. FR1's `hy4-flash-free` exclusion already rested on the >60% hall gate,
+  not on training (Zen docs now also state no-training/ZDR for it) — exclusion stands (D7).
+- **Free lane (D10, notes only — the candidate pair is unchanged):** Zen docs now state
+  `muse-ember-1.1-free` is certain-regions only with 30-day retention, and its endpoint modality is
+  text+image+video+pdf (FR2's "unverified" note narrowed to DeepSeek Free). Go's FAQ says free models
+  carry a daily request limit (number n/p); a stated free-quota problem already removes FR in FR2 (d).
+  The Go ∞ models (Beam Contributor, Iceman Contributor Free) train on prompts and stay never selected.
+- **AA v5.1.1 is not adopted** (D9/owner decision): AA pages now publish Intelligence Index **v5.1.1**.
+  The pool stays on the frozen v5.1 image (22 Dec 2026); v5.1.1 totals for the two new models above are
+  recorded here as n/p for the pool, never mixed into a v5.1 row. A switch needs one full re-read
+  (whole pool, single version, plus Arena) — deferred to the next scheduled read (1 Jan 2026 per the
+  owner decision), not this iteration.
+- **Still n/p:** Arena p50 for Kimi K3.2 Flash, SubQ 1.5/1.4, Fast variants, GPT-5.6 Luna, LongCat-2.5;
+  AA sub-rows and Vals TB 4.1 for Kimi K3.2 Flash / SubQ 1.5; GPT-5.6 Luna served-match; the free daily
+  limit count and free-offer end dates; LongCat-2.5 effort steps.

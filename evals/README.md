@@ -1,5 +1,7 @@
 # model-secici eval set
 
+> **iteration-75 (24 Dec 2026): OpenCode Go catalogue update.** Muse Spark 1.3 Contributor removed from the pool (left Go; 26 → 25 rated, NC1 keeps its AG-OPT part); Step 5 cap USD 60 → 15 moves it to VR1 tier P on the old Arena Preview proxy (19 tasks/mo), which renormalises the `research-synthesis` right column `#2` to GLM-5.3-Flash in SKILL.md/policy — no golden output changed (`derive_goldens.py --check/--check-pairs` green). Kimi K3.2 Flash and SubQ Savant 1.5/1.4 are unrated/never selected (watch); AA v5.1.1 not adopted. Cold run not run: pending cases in `routing/results/iteration-75/coldrun-list.md`.
+
 > **iteration-73 (22 Dec 2026): cold-run matrix fixes, 86 evals.** `tg3` golden moves to Haiku 5.5 `medium` (H1: one file filled from a given template and content). Prompts of `em1`, `np3`, `l1` now state their depth; goldens unchanged. `subagents.read_only_explore` in a spec means the prompt itself asks for a read-only stage (SUB1); no golden suffix changed. `results/iteration-73/run_cold.py` adds the `args` input form (skill body plus `ARGUMENTS:`), which is how `/model-secici` arrives in Claude Code.
 
 > **iteration-72 (22 Dec 2026): browser and desktop split (Rule BR1), 86 evals.** `cf1.gate: "browser"` derives Antigravity against Claude with both OpenCode arms gated (add `rows` when the browser check is only a phase); `cf1.gate: "computer-use"` now means desktop or mixed work. New: `br1`–`br4`, `dt1`, `mx1`, `pv1`. Changed: `l1`, `np3`. Cold run: `results/iteration-72/`.

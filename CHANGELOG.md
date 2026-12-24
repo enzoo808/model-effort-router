@@ -4,6 +4,16 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-75 (24 Dec 2026): OpenCode Go catalogue update — Spark out, Step 5 to tier P
+
+- **Go re-read (34 chat models; opencode.ai/go + endpoint + models.dev, 24 Dec 2026).** **Muse Spark 1.3 Contributor left Go** and is removed from the rated pool (**26 → 25**, tier N empty; `opencode-benchmarks.md` §44.1). Rule NC1 keeps only its Antigravity `AG-OPT` unlock; Step 1's confidential gate is generic now and Step 7 rule 9 is withdrawn. No golden ever named it.
+- **Step 5:** Go limit USD 60 promo → **USD 15** (Go read 24 Dec 2026). On the old Arena Preview proxy p50 USD 0.79 that is **19 tasks/mo, share 5.27%**, so Rule VR1 moves it **B → P**. Derivation effect, against the reader report's expectation: removing Step 5 from the candidate set renormalises `research-synthesis`, whose right-hand `#2` becomes **GLM-5.3-Flash** (was GLM-5.3); every GM1 row, badge cell and golden output is unchanged (`derive_goldens.py --check/--check-pairs` green unchanged).
+- **Unrated/never selected (watch):** Kimi K3.2 Flash and SubQ Savant 1.5/1.4 — AA v5.1.1 totals exist for the first two but there is no Arena p50, so no `tasks/mo`. **AA v5.1.1 is not adopted**; the pool stays on frozen v5.1 and a full re-read is deferred. Fast variants and GPT-5.6 Luna (not GPT 6 Luna) stay never selected.
+- **Notes only (no selection change):** Hy4 flash's endpoint name is Hy4.1 flash (id unchanged); Ember Free is certain-regions with 30-day retention and verified modality, and Go free models carry a daily request limit (n/p) — recorded in FR2. Go Teams noted in the pool header.
+- **Cold run not done:** pending cases in `evals/routing/results/iteration-75/coldrun-list.md`.
+
+---
+
 ## presentation-refresh-5 (22 Dec 2026): reliability section, local-path guard
 
 - **No policy change; `routing-policy-version` stays `iteration-73`.** No rule, golden, evidence row or `skill/` file changed.

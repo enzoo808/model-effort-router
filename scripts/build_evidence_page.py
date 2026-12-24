@@ -280,7 +280,7 @@ def build() -> str:
   <p class="lede">Every capability row's OpenCode VR1 comparison, the anchors behind it with DeepSeek V4.1 Flash revision tags, and the derived CF1 badge cells. The page is built by <code>scripts/build_evidence_page.py</code> from the evidence JSON and the derive scripts; nothing here is typed by hand.</p>
 
   <ul class="ev-kpis">
-    <li><strong>Confidential default:</strong> models that train on prompts (Muse Spark 1.3 Contributor) are excluded from every comparison.</li>
+    <li><strong>Confidential default:</strong> no Go paid model trains on prompts; training endpoints are never selected.</li>
     <li><strong>Shared Go allowance:</strong> paid Go models share one monthly allowance; each model's limit is its weight — shown as tasks/mo and share = 100 ÷ tasks/mo (ceiling {doc.CEILING:g}%).</li>
     <li><strong>Gemini 4 Argon is GM1-only:</strong> an overlay for the six GM1 rows' right-hand column (and A1-OC #2 after a shortfall), never a VR1 pair slot.</li>
   </ul>
