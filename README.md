@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--73-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--75-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-86-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Reliability](https://enzoo808.github.io/model-effort-router/#reliability)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -151,7 +151,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 > **If the Claude line ends in `· ultracode`**, the router adds an `Ultracode:` line. Start the prompt you then run in Claude Code with `ultracode:` to run *only that task* as a workflow; `/effort ultracode` would keep it on for the whole session and spend your limits faster. It appears only on jobs over 30 minutes where 100+ units each need judgement, or where three workloads feed each other.
 
-**Writing a good prompt:** the router scores **R**isk, **D**epth, **W**idth and **C**ontext from your wording, so say **what and how big** ("40 files", "400 pages"), **what done looks like** ("make the test suite pass"), and **the stakes** ("goes to prod tonight"). Words that change the answer: *"this is non-confidential"* unlocks models that train on prompts — Muse Spark 1.3 Contributor (never assumed from tone); *"an earlier OpenCode attempt fell short"* escalates `#2` to a premium OpenCode model (or Gemini 4 Argon on GM1 rows); *"my Go allowance is used up"* names what still helps (a Zen free twin, Extra Usage, or the Claude line).
+**Writing a good prompt:** the router scores **R**isk, **D**epth, **W**idth and **C**ontext from your wording, so say **what and how big** ("40 files", "400 pages"), **what done looks like** ("make the test suite pass"), and **the stakes** ("goes to prod tonight"). Words that change the answer: *"this is non-confidential"* unlocks Antigravity data use (Rule NC1; never assumed from tone; no Go paid model trains on prompts); *"an earlier OpenCode attempt fell short"* escalates `#2` to a premium OpenCode model (or Gemini 4 Argon on GM1 rows); *"my Go allowance is used up"* names what still helps (a Zen free twin, Extra Usage, or the Claude line).
 
 <details>
 <summary><b>Optional suffixes and extras in detail</b></summary>
@@ -376,13 +376,12 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 | **Fable 5.2** | Biology-adjacent R&D, and the last escalation after an Opus `max` shortfall on `deep-reasoning` / `science` (`/fast` available) |
 | **Mythos 5.2** | Fable 5.2 with permissive safeguards — Life Sciences Verification Program only |
 
-**OpenCode Go arm** — the **26 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by data** (Rule VR1: share = `100 ÷ tasks_mo` at or below the 2% ceiling); the task counts below are from the 15 Dec 2026 HF snapshot plus 12 Dec Arena pages (Step 5 Preview proxy, Hy4 flash, DeepSeek 1214 p50 USD 0.15):
+**OpenCode Go arm** — the **25 rated models**, in tiers. Go's paid models share **one** allowance, counted over 5-hour, weekly and monthly windows; each model's monthly limit is its weight on it, so what matters is how many *real* agent tasks the allowance buys on that model (Go Plus, USD 40, raises each limit 2–4×). Tier membership is **by data** (Rule VR1: share = `100 ÷ tasks_mo` at or below the 2% ceiling); the task counts below are from the 15 Dec 2026 HF snapshot plus 12 Dec Arena pages (Step 5 Preview proxy, Hy4 flash, DeepSeek 1214 p50 USD 0.15):
 
 | Tier | Models | Role |
 |---|---|---|
-| **Routable** — the default pairs | Hy4 flash 3333 · Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 667 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 · Step 5 76 | 76–3,333 tasks a month on the allowance (share at or below the 2% ceiling — VR1; Step 5 uses Preview p50 USD 0.79 on Go promo USD 60; Muse Ember 1.1 is verified working from Türkiye and still region-limited by Meta's Geographic Use Policy, Zen free twin `opencode/muse-ember-1.1-free` 1M / 270k; Rule 15 `mimo-v2.6-flash-free` withdrawn) |
-| **Non-confidential only** | Muse Spark 1.3 100 | Offered only if you say the work isn't confidential — trains on prompts (Go blocks training endpoints by default; Meta API dropped 16 Dec, absent from `/zen/go/v1/models`) |
-| **Premium** — escalation only | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 23 | 4–40 tasks a month (above the VR1 ceiling — Kimi K3.1 Pro 2.5%); never in a routed pair, only as `#2` after a stated shortfall |
+| **Routable** — the default pairs | Hy4 flash 3333 · Muse Ember 1.1 2000 · MiMo-V2.6-Flash 857 · DeepSeek V4.1 Flash 667 · GLM-5.3-Flash 316 · GLM-5.3 159 · GPT 6 Luna 150 · Hy4 105 · MiMo-V2.6-Pro 88 | 88–3,333 tasks a month on the allowance (share at or below the 2% ceiling — VR1; Muse Ember 1.1 is verified working from Türkiye and still region-limited by Meta's Geographic Use Policy, Zen free twin `opencode/muse-ember-1.1-free` 1M / 270k; Rule 15 `mimo-v2.6-flash-free` withdrawn) |
+| **Premium** — escalation only | Qwen4 Max 8 · Qwen3.8 Max 9 · Kimi K3 11 · Grok 4.7 4 · Kimi K3.1 Pro 40 · GLM-5.4 15 · MiniMax M4 23 · Step 5 19 | 4–40 tasks a month (above the VR1 ceiling — Kimi K3.1 Pro 2.5%, Step 5 5.27% on the old Preview proxy); never in a routed pair, only as `#2` after a stated shortfall |
 | **Gemini (GM1)** — overlay (GM1-only, never a VR1 pair slot) | Gemini 4 Argon | Go's plain `gemini-4-argon` (not trained on — docs/go), open by default: `#1` at `D = 3` / `R = 3` on six rows and `#2` after a shortfall at `D = 2`, never at `D ≤ 2` with `R ≤ 2`; USD 15 limit (about 12 tasks/month, ~8.3% share; Google deprecated `gemini-4-argon` 15 Dec — Go equivalence unverified) |
 | **Unrated** — never selected | Qwen3.8 Flash | Every row under that name is "Qwen3.8-Flash-Next", a different open-weights model; `n/p` |
 | **Dominated** | DeepSeek V4 Pro · MiniMax M3 · Kimi K2.7 Code · Qwen3.7 Plus · Claude Haiku 5.5 · Gemini 3.8 Flash | Rated and tracked; no row ever emits them |
@@ -398,7 +397,7 @@ Plugin skills are namespaced under the plugin name; after install, the skill run
 - **Official Terminal-Bench 4.1.** AA's data now carries TB 4.1 (same 66 tasks, updated verifiers, scores moved ≤ 3 points), but per-vendor agent harnesses differ per arm and Claude is listed at `max` only, so official 4.1 serves only as a within-arm sanity check — never a cross-arm anchor for the badge.
 - **ARC Prize — ARC-AGI-2.** Router-rung rows (read 15 Dec 2026) were wired into `deep-reasoning` CF1 where all three arms have a row; **out of the badge since iteration-70** until 5.6 rows publish; Arena Agent stays non-decisive because its signed, non-ratio score is excluded from performance.
 - **Zapier AutomationBench 1.5.3 (`pass^5`).** Captured 9 Dec 2026; **out of the badge since iteration-70** until 5.6 rows publish (formerly the second `workflow-automation` anchor). Legacy Sonnet 5.5 `pass^5`: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).
-- **Arena — Agent Arena, 12–15 Dec 2026** (HF dataset + Arena pages, cost p50): refreshes the informational `tasks/mo` column for all 26 rated models (including `Step 5` Preview proxy at USD 0.79 → 76 tasks/mo on promo USD 60, `Hy4 flash` at USD 0.03 → 3,333 tasks/mo, and `DeepSeek 1214` p50 USD 0.15 → 667 tasks/mo); no existing tier flipped, Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.
+- **Arena — Agent Arena, 12–15 Dec 2026** (HF dataset + Arena pages, cost p50): refreshes the informational `tasks/mo` column for the rated models (including `Step 5` Preview proxy at USD 0.79 → 19 tasks/mo on the USD 15 cap read 24 Dec 2026, was 76 on promo USD 60, `Hy4 flash` at USD 0.03 → 3,333 tasks/mo, and `DeepSeek 1214` p50 USD 0.15 → 667 tasks/mo); no existing tier flipped then; since 24 Dec 2026 Muse Spark 1.3 Contributor has left Go (pool 26 → 25) and Step 5 sits in Premium at 19 tasks/month.
 - **Independent sources set the direction:** Artificial Analysis, DeepSWE v1.1 (with error margins), Agent Arena, Vals, FrontierSWE v2, ARC-AGI, Gray Swan. One vendor re-citing the same figure is one number, not two. **A direction needs two independent measurements that agree**; a single one decides only at `R = 3`. No interpolation between effort rungs; `n/p` is an answer; AA Elo intervals decide ties; the aggregate index only licenses the efficiency tie-break.
 - **Revision watch:** Go console and Zen's `DeepSeek V4.1 Flash 1214 Free` twin both serve the **1214** build (verified 17 Dec 2026). AA (`artificialanalysis.ai/models/deepseek-v4-1-flash`), Vals TB 4.1 and official TB 4.1 now use **1214** where published; AA TB 4.0, Vals TB 4.0, GDPval-AA, AA-LCR, ARC-AGI-2, Zapier and Arena Agent keep **1017** fallbacks (`scripts/revision_watch.py` tracks missing 1214 anchors, networked, not in CI). Per-anchor revision tags are on the [evidence page](https://enzoo808.github.io/model-effort-router/evidence.html).
 
@@ -431,7 +430,7 @@ python scripts/check_local_paths.py --selftest # negative self-test of that guar
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 86 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (22 Dec 2026, iteration-73):** Fixes from the 86-case cold-run matrix: the incoming message is always the prompt to route (Rule IN1); filling a template you supply goes to Haiku 5.5; a choice you hand over no longer blocks; the `subagents:` hint needs a read-only stage the prompt asks for. No badge cell changed. Cold run: Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Reliability](https://enzoo808.github.io/model-effort-router/#reliability)). Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish. 32 of 40 badge cells changed; 63 goldens re-derived.
+**Where it stands (24 Dec 2026, iteration-75):** Muse Spark 1.3 Contributor left Go and leaves the pool (25 rated models; Rule NC1 now only unlocks Antigravity); Step 5's limit fell to USD 15, so VR1 puts it in Premium (19 tasks/month on the old Preview proxy) and the `research-synthesis` right-hand `#2` follows the derivation to GLM-5.3-Flash. No badge cell and no golden changed; the cold run for the touched cases is pending (`evals/routing/results/iteration-75/coldrun-list.md`). Cold run (iteration-73): Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Reliability](https://enzoo808.github.io/model-effort-router/#reliability)). Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish.
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -481,7 +480,7 @@ Opus 5.6 or Sonnet 5.6. In the iteration-73 cold run (22 Dec 2026, one run per c
 <details>
 <summary><b>Which models does it cover?</b></summary>
 <br>
-Six Claude models (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), 26 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in [The model pool](#the-model-pool).
+Six Claude models (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), 25 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in [The model pool](#the-model-pool).
 </details>
 
 <details>
@@ -511,7 +510,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-73** (22 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-75** (24 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

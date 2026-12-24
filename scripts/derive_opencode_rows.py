@@ -50,15 +50,15 @@ POLICY = ROOT / "evals" / "policy" / "routing_policy.json"
 
 # ---------------------------------------------------------------- model universe
 CANDIDATES = [
-    "MiMo-V2.6-Pro", "GLM-5.3", "Kimi K3", "Grok 4.7", "Muse Spark 1.3 Contributor",
+    "MiMo-V2.6-Pro", "GLM-5.3", "Kimi K3", "Grok 4.7",
     "GLM-5.3-Flash", "MiMo-V2.6-Flash", "DeepSeek V4.1 Flash", "GPT 6 Luna",
     "Qwen3.8 Max", "Gemini 4 Argon", "Qwen4 Max", "Hy4", "GLM-5.4", "MiniMax M4",
     "Muse Ember 1.1", "Step 5", "Hy4 flash",
 ]
-EVIDENCE_ALIAS = {"Muse Spark 1.3 Contributor": "Muse Spark 1.3"}
-# Step 1 gates per case: default removes models that train on prompts (Muse Spark 1.3 Contributor);
+EVIDENCE_ALIAS = {}
+# Step 1 gates per case: no Go paid model trains on prompts since iteration-75 (Muse Spark 1.3 Contributor left Go);
 # image also removes GLM-5.3; long-context removes Grok 4.7.
-CONF_REMOVE = {"Muse Spark 1.3 Contributor"}
+CONF_REMOVE = set()
 CASES = {
     "confidential": [m for m in CANDIDATES if m not in CONF_REMOVE],
     "nc1": list(CANDIDATES),

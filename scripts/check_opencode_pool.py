@@ -126,7 +126,7 @@ def main() -> int:
     # (above the ceiling) stay at or below 35 tasks/month.
     evidence = json.loads((ROOT / "skill" / "opencode-evidence.json").read_text(encoding="utf-8"))
     arena = evidence["anchors"]["Arena Agent Arena (net outcome vs avg model, %)"]["cost_per_task_p50_usd"]
-    alias = {"Muse Spark 1.3 Contributor": "Muse Spark 1.3"}
+    alias = {}
     for m, meta in pool.items():
         key = alias.get(m, m)
         if key in arena and meta["tasks_per_month"] is not None and meta["cap_usd"]:
