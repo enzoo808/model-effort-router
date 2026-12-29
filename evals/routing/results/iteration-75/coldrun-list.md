@@ -1,6 +1,7 @@
 # Cold-run list — iteration-75 (24 Dec 2026)
 
-Status: **NOT RUN** (queued only; no cold run was made for this iteration).
+Status: **RUN** on 29 Dec 2026 on the iteration-76 policy (Sonnet 5.6 and Opus 5.6, 3 runs per case): Opus 7/7 cases,
+Sonnet 6/7; `y1` fails on Sonnet (0/3). Results: [`../iteration-76/README.md`](../iteration-76/README.md).
 
 Why these cases: iteration-75 changed no golden, badge cell or pair output, but it changed rule text
 these cases exercise — Muse Spark 1.3 Contributor leaves the pool (Step 1 confidential gate and
