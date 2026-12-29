@@ -4,6 +4,15 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-76 (29 Dec 2026): SubQ Savant limits doubled — watch models only
+
+- **Go limits re-read (user console screenshot + opencode.ai/go + endpoint, 29 Dec 2026).** The only change vs iteration-75: **SubQ Savant 1.4 and 1.5** monthly limits doubled — Go **USD 30 → 60**, Go Plus **USD 120 → 240** (Teams USD 35 → 65), estimated requests/5h **7,020 → 14,000** (Go Plus 28,100 → 56,100) (`opencode-benchmarks.md` §45). All other 32 chat models, prices, effort variants, the 5h/weekly windows and both Zen free twins (145 records / 93 chat) are unchanged.
+- **No routing effect:** SubQ 1.4/1.5 stay **unrated/never selected** — no Arena p50, so `tasks/mo` is n/p and VR1 never emits them; a cap change alone moves no share. No `#1`/`#2` pair, badge cell, Free pick or golden changed (`derive_goldens.py --check/--check-pairs` green unchanged).
+- **AA v5.1.1 still not adopted** (plain GET: still v5.1.1, rounded totals unchanged); the pool stays on frozen v5.1 and the full re-read stays deferred to 1 Jan.
+- **Cold run not done** (per brief; facts-only iteration, no golden or rule output changed).
+
+---
+
 ## iteration-75 (24 Dec 2026): OpenCode Go catalogue update — Spark out, Step 5 to tier P
 
 - **Go re-read (34 chat models; opencode.ai/go + endpoint + models.dev, 24 Dec 2026).** **Muse Spark 1.3 Contributor left Go** and is removed from the rated pool (**26 → 25**, tier N empty; `opencode-benchmarks.md` §44.1). Rule NC1 keeps only its Antigravity `AG-OPT` unlock; Step 1's confidential gate is generic now and Step 7 rule 9 is withdrawn. No golden ever named it.

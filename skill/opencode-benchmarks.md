@@ -2391,3 +2391,37 @@ sub-rows that a plain GET could not separate stay **n/p** (browser/screenshot ne
 - **Still n/p:** Arena p50 for Kimi K3.2 Flash, SubQ 1.5/1.4, Fast variants, GPT-5.6 Luna, LongCat-2.5;
   AA sub-rows and Vals TB 4.1 for Kimi K3.2 Flash / SubQ 1.5; GPT-5.6 Luna served-match; the free daily
   limit count and free-offer end dates; LongCat-2.5 effort steps.
+
+## 45. Iteration-76 — SubQ Savant limits doubled (29 December 2026)
+
+Go re-read of 29 Dec 2026: the user's console screenshot (Go Limits tab, TR) cross-checked against
+https://opencode.ai/go , https://opencode.ai/docs/go/ , https://opencode.ai/inference/go/v1/models ,
+https://opencode.ai/inference/v1/models (Zen catalogue), https://models.dev/providers/opencode-go
+(56 records, unchanged), and plain-GET Artificial Analysis pages. No figure below comes from a
+third-party cross-check; unreadable values stay **n/p**.
+
+- **Only change vs the 24 Dec read (§44): SubQ Savant 1.4 and 1.5 limits doubled.** Monthly limit
+  Go **USD 30 → 60**, Go Plus **USD 120 → 240** (endpoint Teams USD 35 → 65; go page + endpoint
+  `go.monthly_usage`); estimated requests/5h Go **7,020 → 14,000**, Go Plus **28,100 → 56,100**
+  (go page + screenshot). In the console order they now sit after LongCat-2.5 (11,400/5h).
+- **Unchanged (verified row by row against §44.2):** the other 32 chat models' limits, including
+  every rated-pool cap (Step 5 USD 15, Muse Ember 1.1 USD 60, GLM-5.3 USD 200, Hy4 flash USD 100,
+  Gemini 4 Argon USD 15) — 34 chat models / 42 endpoint records, Go USD 10 / Go Plus USD 40, the
+  5-hour 20% and weekly 50% windows. SubQ price (USD 0.10/0.50 per 1M), 4,194,304 context, efforts
+  low·high·max, beta status, limited regions and 30-day no-training retention all stand
+  (endpoint + docs/go privacy table). The Zen catalogue is still 145 records / 93 chat and both
+  proven free twins are unchanged (`deepseek-v4.1-flash-free` 200k/32k,
+  `muse-ember-1.1-free` 1M/270k); no new free id, and the Go ∞ training models (Beam Contributor,
+  Iceman Contributor Free) stay never selected.
+- **AA still publishes v5.1.1** (plain GET meta: SubQ Savant 1.5 scores 38, Kimi K3.2 Flash 44,
+  rounded — the same totals as §44); SubQ Savant 1.4's AA page is still 404. Per the owner decision
+  v5.1.1 is **not adopted** (pool re-read deferred to 1 Jan); the pool stays on frozen v5.1, so no
+  AA figure here enters a pool row.
+- **Effect: none on routing.** SubQ Savant 1.4/1.5 stay **unrated/never selected**: with no Arena
+  p50 their `tasks/mo` is n/p, so VR1 never emits them as `#1`/`#2`, and the doubled cap alone
+  changes no share. No pair, badge cell, Free pick or golden moves (`derive_goldens.py --check`
+  and `--check-pairs` pass unchanged). §44.2's "cap USD 30" for both SubQ models is superseded
+  by this section; everything else in §44 stands.
+- **Still n/p:** the §44.3 list (Arena p50 for the watch models, AA sub-rows for Kimi K3.2 Flash /
+  SubQ 1.5, GPT-5.6 Luna served-match, the free daily-limit count and free-offer end dates,
+  LongCat-2.5 effort steps). No cold run was made for this facts-only iteration.

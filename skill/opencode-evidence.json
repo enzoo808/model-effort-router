@@ -9243,5 +9243,16 @@
       "GPT-5.6 Luna served-match on AA (comparison page only)",
       "Go free daily request limit count; free-offer end dates"
     ]
+  },
+  "iteration_76": {
+    "date": "2026-12-29",
+    "scope": "iteration-76: OpenCode Go limits re-read 29 Dec 2026 (user console screenshot, Limits tab; opencode.ai/go, docs/go, /inference/go/v1/models, /inference/v1/models Zen catalogue, models.dev opencode-go, plain-GET AA pages). Only change vs the 24 Dec 2026 read (iteration-75): SubQ Savant 1.4 and 1.5 monthly limits doubled (Go USD 30 -> 60, Go Plus USD 120 -> 240, Teams USD 35 -> 65; est. requests/5h 7,020 -> 14,000 Go, 28,100 -> 56,100 Go Plus). All other 32 chat models' limits, prices, effort variants, the 5h 20% / weekly 50% windows, Go USD 10 / Go Plus USD 40 and both proven Zen free twins unchanged (Zen still 145 records / 93 chat; no new free id). SubQ 1.4/1.5 stay unrated/never selected (no Arena p50, so tasks/mo n/p and VR1 never emits them; the cap change alone moves no pair). AA still publishes v5.1.1 (plain-GET rounded totals unchanged: SubQ 1.5 scores 38, Kimi K3.2 Flash 44; SubQ 1.4 AA page still 404) — not adopted per owner decision, pool stays on frozen v5.1, full re-read deferred to 1 Jan. No pair, badge cell, Free pick or golden changed; no cold run (facts-only iteration).",
+    "n_p": [
+      "Arena Agent p50 for Kimi K3.2 Flash, SubQ Savant 1.5/1.4, the Fast variants, GPT-5.6 Luna and LongCat-2.5 (browser read needed)",
+      "AA sub-rows (TB 4.1, Omniscience accuracy/hallucination, tok/s, TTFT) for Kimi K3.2 Flash and SubQ Savant 1.5 (plain GET gave totals only)",
+      "GPT-5.6 Luna served-match on AA (comparison page only)",
+      "Go free daily request limit count; free-offer end dates",
+      "LongCat-2.5 effort steps (no effort list in the Go endpoint)"
+    ]
   }
 }

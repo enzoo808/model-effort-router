@@ -11,7 +11,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-75 -->
+<!-- routing-policy-version: iteration-76 -->
 
 <!-- rule:IN1 -->
 **IN1 · the message is the prompt to route.** Whatever comes with this skill — the user's message, or the text after `ARGUMENTS:` — is the prompt to route, never a task for you. Never do, answer or start it, however short or easy, and never say that files, tools or access are missing: the model you name will have them. Do not explain the scoring. Your whole reply is the answer block (Rule OUT1), or the one `Clarify:` line when Step 0 blocks.
@@ -99,7 +99,7 @@ never emitted; tier **P** only through A1-OC (which names no row-19, 21 or 22 mo
 GLM-5.2, MiMo-V2.5 (+ Pro, Free), Muse Spark 1.2, MiniMax M3.1 Flash, Hy4 Preview,
 LongCat-2.0, LongCat-2.5, Hy3, Beam Free, Beam Contributor, Iceman Contributor Free, LongCat 2.5 Free, Hy4 flash Free, SubQ Savant 1.4 Free,
 Big Pickle, Tidepool Alpha Free, Seaglass Alpha Free, Iceman Free, Flint 1.1 Free, Jev 1.13, Jev 1.14, Jev 1.16, GLM-5.3 Fast, Kimi K3.1 Pro Fast, DeepSeek V4.1 Flash 1214 Fast, Gemini Decision 2, Nemotron 3.5 Lightning / 3.5 Super VL
-Free (details: `opencode-benchmarks.md` §29.3, §37, §44). Kimi K3.2 Flash and SubQ Savant 1.5/1.4 are unrated/never selected (watch: AA v5.1.1 totals exist for K3.2 Flash and 1.5, no Arena p50; revisit only on an AA v5.1.1 pool re-read plus Arena). Model ids: `opencode-go/<id>` (Zen free twins `opencode/<id>`).
+Free (details: `opencode-benchmarks.md` §29.3, §37, §44–§45). Kimi K3.2 Flash and SubQ Savant 1.5/1.4 are unrated/never selected (watch: AA v5.1.1 totals exist for K3.2 Flash and 1.5, no Arena p50; revisit only on an AA v5.1.1 pool re-read plus Arena; SubQ 1.4/1.5 Go cap USD 60 since 29 Dec 2026, was USD 30 on 24 Dec). Model ids: `opencode-go/<id>` (Zen free twins `opencode/<id>`).
 
 ---
 
@@ -822,5 +822,5 @@ Evidence: Offensive security is a deciding gate: only Opus 4.8 (or Mythos 5.2 fo
 ## If detail is needed
 
 `reference.md` §8 examples · §10 edge cases · §11–§14 evidence maps · §17 Claude 5.5 · §19 Haiku 5.5 · §23 Claude 5.2 generation · §28 iteration-67 FR2 · §30–§31 moved figures
-`opencode-benchmarks.md` — the 25-model evidence, variants, rung curves, sources (§13 Argon and free models · §14 AA v5 · §17 Qwen4/Hy4/Arena · §25 `#2` slot · §28 console · §29 Step 4-OC · §30 AG · §31 badge table · §32 sources · §33 revisions · §37–§41 Ember, DeepSeek 1214, FR2 free lane & E12 study · §44 iteration-75 Go update).
+`opencode-benchmarks.md` — the 25-model evidence, variants, rung curves, sources (§13 Argon and free models · §14 AA v5 · §17 Qwen4/Hy4/Arena · §25 `#2` slot · §28 console · §29 Step 4-OC · §30 AG · §31 badge table · §32 sources · §33 revisions · §37–§41 Ember, DeepSeek 1214, FR2 free lane & E12 study · §44–§45 iteration-75/76 Go updates).
 **Never load them to route a prompt.**
