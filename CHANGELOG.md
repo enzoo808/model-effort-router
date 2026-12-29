@@ -12,6 +12,15 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-77 (29 Dec 2026): Rule H1 covers fact look-ups at D = 0
+
+- **Problem:** in the iteration-76 cold run Sonnet 5.6 gave the `y1` look-up ("which year … started to apply") to Haiku 5.5 `low` in 3 of 3 runs; expected Sonnet 5.6 `low`. H1 excludes `research-synthesis`, but did not say that a `D = 0` knowledge question carries that tag.
+- **Fix (one sentence in H1):** "Looking up or recalling a fact the user's text does not contain is `research-synthesis` at every `D`, `D = 0` included, so never Haiku." Answers from text the user provides stay on Haiku. Mirrored in the policy JSON and the Turkish mirror.
+- **Cold run:** `y1`, every case whose Claude line is Haiku (`a1`, `a2`, `a4`, `w4`, `tg3`, `np4`) and the `research-synthesis` cases (`x1`, `z1`), 3 times each on Sonnet 5.6 and Opus 5.6: 54/54 passed (`evals/routing/results/iteration-77/`).
+- No other rule, golden, badge cell, pair or grader change.
+
+---
+
 ## iteration-76 (29 Dec 2026): SubQ Savant limits doubled — watch models only
 
 - **Go limits re-read (user console screenshot + opencode.ai/go + endpoint, 29 Dec 2026).** The only change vs iteration-75: **SubQ Savant 1.4 and 1.5** monthly limits doubled — Go **USD 30 → 60**, Go Plus **USD 120 → 240** (Teams USD 35 → 65), estimated requests/5h **7,020 → 14,000** (Go Plus 28,100 → 56,100) (`opencode-benchmarks.md` §45). All other 32 chat models, prices, effort variants, the 5h/weekly windows and both Zen free twins (145 records / 93 chat) are unchanged.

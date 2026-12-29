@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#kurulum)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#kurulum)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#kurulum)
-[![Policy](https://img.shields.io/badge/politika-iteration--76-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/politika-iteration--77-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regresyon_eval-86-8b949e?style=flat-square)](#doğrulama)
 
 **[Hızlı başlangıç](#hızlı-başlangıç)** · **[Kurulum](#kurulum)** · **[Cevabı okumak](#cevabı-okumak)** · **[Nasıl karar verir](#nasıl-karar-verir)** · **[Örnekler](#örnekler)** · **[Galeri](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Kanıt](#kontrol-edebileceğiniz-kanıtlar)** · **[Güvenilirlik](https://enzoo808.github.io/model-effort-router/#reliability)** · **[Kanıt sayfası](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[SSS](#sss)** · **[Değişiklik günlüğü](CHANGELOG.md)** · **[🇬🇧 English](README.md)**
@@ -431,7 +431,7 @@ python scripts/check_mirror_rules.py     # her SKILL.md kural kimliği Türkçe 
 
 Bunlar tam olarak [`checks.yml`](.github/workflows/checks.yml) dosyasının her push ve pull request'te çalıştırdıklarıdır. 86 deterministik regresyon promptu yönlendirme kurallarını korur; tetikleme değerlendirmesi bir vekildir (iç içe `claude -p` yapı ortamında kimlik doğrulayamaz).
 
-**Durum (29 Aralık 2026, iteration-76):** SubQ Savant 1.4/1.5 Go limitleri ikiye katlandı (USD 30 → 60; puanlanmayan izleme modelleri olarak kalırlar, seçim/rozet/altın değişmez). Öncesi (iteration-75): Muse Spark 1.3 Contributor Go'dan çıktı ve havuzdan çıkarıldı (25 puanlanan model; Kural NC1 artık yalnız Antigravity'yi açar); Step 5'in limiti USD 15'e düştü, VR1 onu Premium'a koyar (eski Preview vekiliyle ayda 19 görev) ve `research-synthesis` sağ sütun `#2` türetmeyi izleyerek GLM-5.3-Flash olur. Hiçbir rozet hücresi ve hiçbir altın değişmedi; iteration-75'te dokunulan vakaların soğuk koşusu bekliyor (`evals/routing/results/iteration-75/coldrun-list.md`). Soğuk koşu (iteration-73): Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Güvenilirlik](https://enzoo808.github.io/model-effort-router/#reliability)). Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında.
+**Durum (29 Aralık 2026, iteration-77):** Kural H1 artık olgu aramanın veya hatırlamanın her derinlikte `research-synthesis` olduğunu söyler, yani Haiku 5.5'e gitmez (Sonnet 5.6 ve Opus 5.6'da 54 soğuk koşu, hepsi geçti; altın değişmedi). Öncesi (iteration-76): SubQ Savant 1.4/1.5 Go limitleri ikiye katlandı (USD 30 → 60; puanlanmayan izleme modelleri olarak kalırlar, seçim/rozet/altın değişmez). Öncesi (iteration-75): Muse Spark 1.3 Contributor Go'dan çıktı ve havuzdan çıkarıldı (25 puanlanan model; Kural NC1 artık yalnız Antigravity'yi açar); Step 5'in limiti USD 15'e düştü, VR1 onu Premium'a koyar (eski Preview vekiliyle ayda 19 görev) ve `research-synthesis` sağ sütun `#2` türetmeyi izleyerek GLM-5.3-Flash olur. Hiçbir rozet hücresi ve hiçbir altın değişmedi; iteration-75'te dokunulan vakaların soğuk koşusu bekliyor (`evals/routing/results/iteration-75/coldrun-list.md`). Soğuk koşu (iteration-73): Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Güvenilirlik](https://enzoo808.github.io/model-effort-router/#reliability)). Tarayıcı işi Antigravity'de önerilebilir (Kural BR1); masaüstü kontrolü Claude'da kalır. iteration-70'ten beri: Roster Sonnet/Opus 5.6 (5.5 legacy) S-B2 altında, TB 4.1 çıpasıyla AA v5.1 görüntüsü, AG+H (Helium), Kural A1'de Opus `max` sonra Fable `max` yolu; Zapier/ARC, 5.6 satırları yayımlanana dek rozet dışında.
 
 <details>
 <summary><b>Bilinen sınırlar, açıkça</b></summary>
@@ -511,7 +511,7 @@ Rozet yönlendiricinin önerisidir ve sohbet modelleri bazen kendi yorumlarını
 <details>
 <summary><b>Benchmark verisi ne kadar güncel?</b></summary>
 <br>
-Yönlendirme politikası **iteration-76** (29 Aralık 2026) ve AA Intelligence Index sütunu **v5.1** (22 Ara 2026, çıkış günü tek kaynak); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
+Yönlendirme politikası **iteration-77** (29 Aralık 2026) ve AA Intelligence Index sütunu **v5.1** (22 Ara 2026, çıkış günü tek kaynak); fiyatlar, limitler ve eğitim koşulları satır bazında tarihlidir. Bkz. [Kontrol edebileceğiniz kanıtlar](#kontrol-edebileceğiniz-kanıtlar).
 </details>
 
 ## Depo haritası
