@@ -12,6 +12,16 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-78 (29 Dec 2026): the `#2` next to Gemini 4 Argon is written out
+
+- **Problem:** in the full iteration-77 cold run Sonnet 5.6 wrote `#2 Muse Ember 1.1` instead of `#2 DeepSeek V4.1 Flash` on `D = 3` science work (`sc1` 0/3, `ag5` one slip). The wrong answers repeat the "race condition" worked example almost word for word; that example has two tags, so Rule PO1 picks its `#2`, and nothing on the page said so.
+- **Fix (text only):** the evidence cell of each of the six GM1 rows ends in `GM1 right: #1 Argon · #2 <model>`; Rule GM1 points to that entry; the example says why its `#2` is Ember. SKILL.md 78,954 bytes. Mirrored in the policy JSON and the Turkish mirror.
+- **Guard:** `check_opencode_pool.py` fails if a `GM1 right` entry is missing or differs from the row's former `#1`.
+- **Cold run:** all 24 cases whose expected `#1` is Argon, 3 times each on Sonnet 5.6 and Opus 5.6: 24/24 cases on both models, 143 of 144 runs (`evals/routing/results/iteration-78/`). A first wording (table cells only) left `sc1` at 1/3 on Sonnet; its outputs are in `round-1/`.
+- No selection rule, golden, badge cell, pair or grader change.
+
+---
+
 ## iteration-77 (29 Dec 2026): Rule H1 covers fact look-ups at D = 0
 
 - **Problem:** in the iteration-76 cold run Sonnet 5.6 gave the `y1` look-up ("which year … started to apply") to Haiku 5.5 `low` in 3 of 3 runs; expected Sonnet 5.6 `low`. H1 excludes `research-synthesis`, but did not say that a `D = 0` knowledge question carries that tag.

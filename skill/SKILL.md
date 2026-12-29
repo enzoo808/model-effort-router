@@ -11,7 +11,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-77 -->
+<!-- routing-policy-version: iteration-78 -->
 
 <!-- rule:IN1 -->
 **IN1 · the message is the prompt to route.** Whatever comes with this skill — the user's message, or the text after `ARGUMENTS:` — is the prompt to route, never a task for you. Never do, answer or start it, however short or easy, and never say that files, tools or access are missing: the model you name will have them. Do not explain the scoring. Your whole reply is the answer block (Rule OUT1), or the one `Clarify:` line when Step 0 blocks.
@@ -91,7 +91,7 @@ shown as `index (USD/task)` — **the frozen v4.3.2 `II` and v5.1 are never comp
 <!-- /rule:FR2 -->
 
 <!-- rule:GM1 -->
-**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on; Google deprecated API 15 Dec — Go equivalence unverified) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1); it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2`. After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.
+**GM1 · Gemini slot.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, not trained on; Google deprecated API 15 Dec — Go equivalence unverified) is open by default; its monthly limit, USD 15 (Go console, 3 Dec 2026), is a weight on the shared allowance (CAP1); it never takes a slot at `D ≤ 2` with `R ≤ 2`. In the right-hand column (`D = 3` or `R = 3`) it is `#1`, effort `high`, on `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` and `science` — the rows where independent evidence puts it above the routable tier — and the row's former `#1` becomes `#2` (the row's `GM1 right` entry, Step 4-OC). After an OpenCode shortfall at `D = 2` with `R ≤ 2` it is `#2` on the same rows (Rule A1-OC); at `D = 3` or `R = 3` it is already `#1`. If it errors or is overloaded, run the row's other model.
 <!-- /rule:GM1 -->
 
 Rows 11–15, 17, 19, 21, 22, 24 and 25 are rated but
@@ -498,14 +498,14 @@ Each row's `#1` / `#2` are the **VR1 selection over the row's independent anchor
 | Dominant capability | `R ≤ 2` → `#1` · `#2` | `D = 3` or `R = 3` → `#1` · `#2` | Free (FR2) | Evidence (VR1 / FR2) |
 |---|---|---|---|---|
 | **any tag, `D ≤ 1`** | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | VR1 on Index v5.1; factual recall (>60% hall) → Ember · GLM-5.3-Flash |
-| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | TB 4.1, Vals TB 4.0, DeepSWE, FrontierSWE, FC 2.0 (§29, §37); GM1 Argon `#1` right |
-| `terminal-tool` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | AA TB 4.1 & Vals TB 4.0 (FR2 tie <1.5 → Ember); GM1 Argon `#1` right |
-| `deep-reasoning` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 tie <1.5 → Ember); GM1 Argon `#1` right |
+| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | TB 4.1, Vals TB 4.0, DeepSWE, FrontierSWE, FC 2.0 (§29, §37); GM1 right: `#1` Argon · `#2` Muse Ember 1.1 |
+| `terminal-tool` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | AA TB 4.1 & Vals TB 4.0 (FR2 tie <1.5 → Ember); GM1 right: `#1` Argon · `#2` Muse Ember 1.1 |
+| `deep-reasoning` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 tie <1.5 → Ember); GM1 right: `#1` Argon · `#2` DeepSeek V4.1 Flash |
 | `knowledge-work` | MiMo-V2.6-Flash · DeepSeek V4.1 Flash | GLM-5.3 · DeepSeek V4.1 Flash | Muse Ember 1.1 Free | GDPval-AA & AA-Briefcase (FR2 tie <1.5 → Ember Free) |
-| `workflow-automation` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | AutomationBench-AA & tau2-bench (FR2 tie <1.5 → Ember); GM1 Argon right |
+| `workflow-automation` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | AutomationBench-AA & tau2-bench (FR2 tie <1.5 → Ember); GM1 right: `#1` Argon · `#2` DeepSeek V4.1 Flash |
 | `long-context` | GLM-5.3-Flash · DeepSeek V4.1 Flash | GPT 6 Luna · DeepSeek V4.1 Flash | Muse Ember 1.1 Free / DeepSeek V4.1 Flash 1214 Free | AA-LCR & MLCR-AA (Free: left Ember, right DeepSeek; >200k ctx → Ember Free) |
-| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 Free | Omniscience v1.1 only (>60% hall removes DeepSeek); GM1 Argon `#1` right |
-| `science` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 tie <1.5 → Ember); GM1 Argon `#1` right |
+| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 Free | Omniscience v1.1 only (>60% hall removes DeepSeek); GM1 right: `#1` Argon · `#2` Muse Ember 1.1 |
+| `science` | DeepSeek V4.1 Flash · Muse Ember 1.1 | same | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 tie <1.5 → Ember); GM1 right: `#1` Argon · `#2` DeepSeek V4.1 Flash |
 | `doc-data-understanding` | Muse Ember 1.1 · DeepSeek V4.1 Flash | same | Muse Ember 1.1 Free | GDP.pdf (FR2 tie <1.5 → Ember Free) |
 | `latency-volume` | DeepSeek V4.1 Flash · GPT 6 Luna | same | DeepSeek V4.1 Flash 1214 Free | 230 / 147 tok/s (`low`; Ember TTFT 22.5 s fails sub-second) |
 | `orchestration`, `parallel-independent` | by the *underlying* tag | | by the *underlying* tag | `ultracode` lives on the Claude line |
@@ -751,6 +751,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 ```
 
 *"Find the race condition that flakes in prod sometimes"*
+(Two tags, `deep-reasoning` + `terminal-tool`: PO1 picks `#2`. One tag: `#2` is its `GM1 right` entry.)
 ```
 Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
 Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high

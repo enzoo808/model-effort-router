@@ -1,5 +1,7 @@
 # model-secici eval set
 
+> **iteration-78 (29 Dec 2026): `#2` next to Argon, `sc1` on Sonnet 5.6.** Each GM1 row of the Step 4-OC table now names its right-hand `#2`. No golden, spec or grader change. Cold run: `results/iteration-78/` (24 Argon-`#1` cases × 2 models × 3 repeats: 24/24 cases on both models, 143 of 144 runs; `sc1` on Sonnet 0/3 → 3/3).
+
 > **iteration-77 (29 Dec 2026): H1 wording, `y1` on Sonnet 5.6.** H1 now says that looking up or recalling a fact the user's text does not contain is `research-synthesis` at every `D`. No golden, spec or grader change. Cold run: `results/iteration-77/` (9 cases × 2 models × 3 repeats, 54/54 passed; `y1` on Sonnet 0/3 → 3/3).
 
 > **iteration-76 (29 Dec 2026): SubQ Savant limits doubled (facts only).** Go re-read (console screenshot + opencode.ai/go + endpoint): SubQ Savant 1.4/1.5 Go cap USD 30 → 60 (Go Plus 120 → 240; requests/5h 7,020 → 14,000). Both stay unrated/never selected (no Arena p50, so no `tasks/mo`); all other 32 chat models, prices, windows and the Zen free twins unchanged; AA still v5.1.1, not adopted. No pair, badge cell or golden changed (`derive_goldens.py --check/--check-pairs` green); no cold run (per brief).
