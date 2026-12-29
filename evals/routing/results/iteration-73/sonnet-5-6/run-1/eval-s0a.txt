@@ -1,3 +1,0 @@
-```
-Clarify: Which file or code is broken, what does it do now, and what should it do instead?
-```

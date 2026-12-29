@@ -1,3 +1,0 @@
-```
-Clarify: What is the new per-tenant limit (requests per window, and any burst allowance), and which three endpoints should it apply to?
-```

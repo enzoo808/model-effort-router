@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://enzoo808.github.io/model-effort-router/sitemap.xml

@@ -3,470 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>model-effort-router — best-fit model and effort on Claude, Antigravity, OpenCode Go &amp; Free</title>
-<meta name="description" content="Claude skill that routes a task to the best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free — five lines, one capability-first RECOMMENDED AI badge. It never runs the task.">
+<title>model-effort-router — best-fit model and effort for your task</title>
+<meta name="description" content="A Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free, with one RECOMMENDED AI badge. It only routes; it never runs the task.">
 <link rel="canonical" href="https://enzoo808.github.io/model-effort-router/">
-<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Crect x='7' y='8' width='18' height='3' rx='1.5' fill='%23d2a8ff'/%3E%3Crect x='7' y='14.5' width='18' height='3' rx='1.5' fill='%23e3b341'/%3E%3Crect x='7' y='21' width='18' height='3' rx='1.5' fill='%233fb950'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/site.css">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="model-effort-router">
-<meta property="og:title" content="model-effort-router — best-fit model and effort on four arm lines">
-<meta property="og:description" content="Paste a task. Get the best-fit model and effort for Claude, Antigravity, OpenCode Go and OpenCode Free — five lines and one badge for the model that works best for that task.">
-<meta property="og:url" content="https://enzoo808.github.io/model-effort-router/">
+<meta property="og:title" content="model-effort-router — paste a task, get the model and effort">
+<meta property="og:description" content="Five lines: one Claude pick, one Antigravity pick, two OpenCode Go picks, one OpenCode Free pick — and one RECOMMENDED AI badge, derived from independent benchmarks.">
 <meta property="og:image" content="https://enzoo808.github.io/model-effort-router/social-preview.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="model-effort-router: paste a task, get the model and effort for Claude, Antigravity, OpenCode Go and OpenCode Free with one RECOMMENDED AI badge.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="model-effort-router — best-fit model and effort on four arm lines">
-<meta name="twitter:description" content="Paste a task. Get the best-fit model and effort for Claude, Antigravity, OpenCode Go and OpenCode Free — and one badge. It routes; it never runs the task.">
-<meta name="twitter:image" content="https://enzoo808.github.io/model-effort-router/social-preview.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "model-effort-router",
-  "description": "Claude skill that routes a prompt to the best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free, returning five lines and one capability-first RECOMMENDED AI badge; it never runs the task.",
-  "codeRepository": "https://github.com/enzoo808/model-effort-router",
-  "url": "https://enzoo808.github.io/model-effort-router/",
-  "programmingLanguage": "Markdown",
-  "license": "MIT",
-  "author": {
-    "@type": "Person",
-    "name": "enzoo808",
-    "url": "https://github.com/enzoo808"
-  }
-}
-</script>
+<style>
+  :root { color-scheme: light dark; --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9aa7b1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#5aa9ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0 auto; max-width:52rem; padding:2rem 1.25rem 3rem; font:16px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--fg); background:var(--bg); }
+  h1 { font-size:1.9rem; line-height:1.2; margin:.4em 0; }
+  h2 { font-size:1.3rem; margin:2em 0 .5em; }
+  p, li { margin:.45em 0; }
+  a { color:var(--link); }
+  code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92em; background:var(--code); padding:.1em .35em; border-radius:6px; }
+  pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:1em; overflow-x:auto; }
+  pre code { background:none; padding:0; }
+  img.hero { width:100%; height:auto; display:block; }
+  .sub { color:var(--muted); font-size:1.08rem; }
+  .nav { display:flex; flex-wrap:wrap; gap:.4em 1em; margin:1rem 0; }
+  table { border-collapse:collapse; width:100%; margin:.6em 0; }
+  th, td { border:1px solid var(--line); padding:.45em .6em; text-align:left; vertical-align:top; }
+  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+</style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-current="page">model<span>-</span>effort<span>-</span>router</a>
-    <nav class="site-nav" aria-label="Primary">
-      <ul>
-        <li><a href="#demo">Demo</a></li>
-        <li><a href="#arms">Arms</a></li>
-        <li><a href="#how">How it decides</a></li>
-        <li><a href="#routing-map">Map</a></li>
-        <li><a href="#examples">Examples</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="#reliability">Reliability</a></li>
-        <li><a href="#evidence">Evidence</a></li>
-        <li><a href="evidence.html">Evidence page</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="https://github.com/enzoo808/model-effort-router">GitHub</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<img class="hero" src="assets/hero.svg" alt="model-effort-router — best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free, with one RECOMMENDED AI badge. It routes; it never runs the task.">
 
-<main id="main">
-  <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Claude Code · claude.ai skill · MIT</p>
-        <h1 id="hero-title">Paste a task. Get the model and effort across every arm line.</h1>
-        <p class="lede">Scores your task, checks independent benchmarks, and replies in five lines — a Claude model and effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, one <code>OpenCode Free:</code> Zen twin (Rule FR2), and one <code>Evidence:</code> sentence. One ecosystem gets the <strong>RECOMMENDED AI</strong> badge. It never runs the task.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#install">Install</a>
-          <a class="btn" href="#demo">See the answer</a>
-          <a class="btn" href="https://github.com/enzoo808/model-effort-router">GitHub</a>
-        </div>
-        <div class="install-block" id="install">
-          <p class="install-label">Install for Claude Code — macOS / Linux, no clone needed:</p>
+<nav class="nav">
+  <a href="#quick-start">Quick start</a>
+  <a href="#use">Use</a>
+  <a href="#how-it-decides">How it decides</a>
+  <a href="https://github.com/enzoo808/model-effort-router#install">Install</a>
+  <a href="https://github.com/enzoo808/model-effort-router/blob/main/README.tr.md">Türkçe</a>
+  <a href="https://github.com/enzoo808/model-effort-router">GitHub</a>
+</nav>
+
+<h1>Paste a task. Get the model and effort to run it on.</h1>
+<p class="sub"><code>model-effort-router</code> is a Claude skill that routes a prompt to the best-fit model and effort on four arms — Claude, Antigravity (Google AI Pro), OpenCode Go and OpenCode Free — and marks one arm <strong>✅ RECOMMENDED AI</strong>. It only routes; it never runs your task.</p>
+
+<h2 id="quick-start">Quick start</h2>
+<p>macOS / Linux, no clone needed:</p>
 <pre><code>mkdir -p ~/.claude/skills/model-secici &amp;&amp; curl -fsSL https://github.com/enzoo808/model-effort-router/archive/refs/heads/main.tar.gz \
   | tar -xz --strip-components=2 -C ~/.claude/skills/model-secici model-effort-router-main/skill</code></pre>
-          <p class="install-note">Then start a <strong>new</strong> Claude Code session and ask <code>/model-secici &lt;your task&gt;</code>. Windows: clone the repo and run <code>powershell -ExecutionPolicy Bypass -File .\install.ps1</code>. claude.ai: turn on code execution, then upload <code>model-secici.zip</code> under Settings → Features → Custom Skills. Antigravity and OpenCode need no separate install.</p>
-        </div>
-      </div>
-      <div class="answer-card" aria-label="Example router answer for golden eval p1">
-        <div class="card-top">
-          <span class="tag">Golden eval p1 · current output</span>
-          <span class="tag">Policy iteration-78</span>
-        </div>
-        <p class="prompt">The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass</p>
-<pre><code><span class="c-claude">Claude:</span> <span class="rec">✅ RECOMMENDED AI</span> · Opus 5.6 · effort: low
-<span class="c-amber">Antigravity:</span> Gemini Helium · effort: high
-<span class="c-green">OpenCode:</span> #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
-<span class="c-green">OpenCode Free:</span> Muse Ember 1.1 Free · effort: max
-<span class="c-blue">Evidence:</span> The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance) and OpenCode Free cannot take the badge; Claude Opus 5.6 low leads Helium high on Terminal-Bench 4.1 and FrontierCode-AA 2.0, so Claude takes the badge.
-<span class="c-blue">Gemini 4 Argon:</span> opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
-<span class="c-amber">Free lane:</span> limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre>
-        <p class="foot">It routes. It doesn't run.</p>
-      </div>
-    </div>
-  </section>
+<p>Windows (PowerShell), from a clone:</p>
+<pre><code>git clone https://github.com/enzoo808/model-effort-router.git
+cd model-effort-router; powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
+<p>On claude.ai: turn on code execution, then upload the latest <code>model-secici.zip</code> from <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Releases</a> under <strong>Settings → Features → Custom Skills</strong>. Then start a new session.</p>
 
-  <section class="section" id="demo" aria-labelledby="demo-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="demo-title">Two real answers, current output</h2>
-        <p>Every answer is one code block and nothing after it (Rule OUT1). The badge is capability-first: it goes to the line that works best for this prompt on the task's own benchmarks.</p>
-      </div>
-      <figure class="figure">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/demo.svg">
-          <img src="assets/demo-light.svg" alt="Two real golden answers: eval x1 gives the RECOMMENDED AI badge to OpenCode Free (Muse Ember 1.1 Free max); eval p1 gives the badge to Claude (Opus 5.6 low) after an OpenCode attempt fell short; both print five lines plus the Free lane notice." width="1100" height="510">
-        </picture>
-        <figcaption>Golden evals x1 and p1 from <code>evals/routing/evals.json</code>, text verbatim.</figcaption>
-      </figure>
-      <figure class="figure">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/steps.svg">
-          <img src="assets/steps-light.svg" alt="Three steps: install in Claude Code with ./install.sh or .\install.ps1, or turn on code execution in claude.ai and upload model-secici.zip under Settings → Features → Custom Skills; then start a new session and ask /model-secici followed by your task." width="1100" height="250">
-        </picture>
-        <figcaption>Install in Claude Code or claude.ai, then ask <code>/model-secici</code> with your task.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="arms" aria-labelledby="arms-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="arms-title">Four arm lines, one answer</h2>
-        <p>Each arm line is the best-fit pick for that line — a model <em>and</em> its effort — then Rule CF1 compares the four arm lines.</p>
-      </div>
-      <div class="grid grid-3">
-        <article class="card arm-claude">
-          <div class="arm"><span class="dot claude"></span>Claude</div>
-          <p>One Claude model × effort, picked by depth and context; protects the Claude 5-hour window.</p>
-          <ul>
-            <li>Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2.</li>
-            <li>A read-only stage the prompt itself asks for can append <code>· subagents: Haiku 5.5 medium</code> and an auto <code>Subagents:</code> line (Rule SUB1).</li>
-          </ul>
-        </article>
-        <article class="card arm-amber">
-          <div class="arm"><span class="dot amber"></span>Antigravity</div>
-          <p>One Gemini 4 model and picker rung — Neon, Carbon, Hydrogen or Helium — always named as the arm's best pick.</p>
-          <ul>
-            <li>The router only recommends, so the line never reads as if the prompt cannot run there.</li>
-            <li><code>opusplan</code> tasks, and Carbon/Neon lines without <code>— not recommended</code>, append <code>· Orchestrator: planner Neon high, executor Helium high</code> (Rule SUB3; Hydrogen/TG1 get none).</li>
-            <li>Browser work can be recommended here (Rule BR1: personal Google account, current app); desktop control is not.</li>
-          </ul>
-        </article>
-        <article class="card arm-green">
-          <div class="arm"><span class="dot green"></span>OpenCode Go &amp; Free</div>
-          <p>Two ordered Go picks, <code>#1</code> and <code>#2</code> (shared allowance), plus a fifth <code>OpenCode Free:</code> line (Rule FR2) naming a proven no-training Zen twin (<code>opencode/deepseek-v4.1-flash-free</code> 200k/32k or <code>opencode/muse-ember-1.1-free</code> 1M/270k).</p>
-          <ul>
-            <li>Use <code>#2</code> if <code>#1</code> errors or is overloaded; premium models are escalation only.</li>
-            <li><code>OpenCode Free:</code> enters CF1 as a fourth candidate and can take the badge when usable.</li>
-          </ul>
-        </article>
-      </div>
-      <p class="note"><strong>No prompt training by default</strong> — the router never emits models that train on prompts (Go blocks training endpoints by default) and keeps the Antigravity data-use opt-out note. <strong>Risk raises human oversight, not model tier.</strong> No API key, no Python or Node: the skill is a folder of text and JSON files.</p>
-    </div>
-  </section>
-
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="how-title">How it decides</h2>
-        <p>Every task is scored on four axes, each 0–3: <strong>R</strong> (Risk: how bad is a wrong answer?), <strong>D</strong> (Depth), <strong>W</strong> (Width) and <strong>C</strong> (Context). Then Rule CF1 compares the four arm lines (Claude, Antigravity, OpenCode <code>#1</code>, OpenCode Free) on the task's own anchors at the rung each line runs.</p>
-      </div>
-      <figure class="figure">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/how-badge-decided.svg">
-          <img src="assets/how-badge-decided-light.svg" alt="Flow diagram: your task → score R, D, W, C each 0–3 → four arm lines (Claude, Antigravity, OpenCode, OpenCode Free) → Rule CF1 compares the four arm lines on the task's own anchors (clean lead ≥ 1.05× on at least two agreeing anchors, single anchor only at R = 3, else tie by fixed order OpenCode Free, OpenCode, Antigravity, Claude; TL1 bars D = 3 arms below best / 1.5) → badge or tie → Rule OUT1: one answer block only, five lines, one badge, extras only when they apply, nothing before or after." width="1100" height="620">
-        </picture>
-        <figcaption>The short version. Every gate and rule — Step 0 to Step 7 — is in <a href="how-it-works.html">How it works</a>.</figcaption>
-      </figure>
-      <p class="note"><strong>Clean lead needs agreement:</strong> performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; a single unopposed anchor decides only at <code>R = 3</code> (<code>low-confidence</code>, <code>†</code>). Anything else is a tie that goes OpenCode Free, OpenCode, Antigravity, then Claude — never by price. A limit you state (“my Antigravity quota is used up”) removes that arm from the comparison; a Go limit removes only paid <code>OpenCode</code> (zero-allowance <code>OpenCode Free</code> stays).</p>
-    </div>
-  </section>
-
-  <!-- routing-map:start (generated by scripts/build_routing_map.py; do not edit by hand) -->
-  <section class="section" id="routing-map" aria-labelledby="routing-map-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="routing-map-title">Routing map</h2>
-        <p>Find your task type, then its depth. Each cell gives the model and effort on every arm; the blue bar is the one that gets the <strong>RECOMMENDED AI</strong> badge.</p>
-      </div>
-      <p class="rm-key"><strong>D</strong> is depth: 0–1 shallow, 2 real problem-solving, 3 hard or novel. <strong>R</strong> is risk: 3 means a wrong answer is costly. Badge holders across the 44 cells below: Claude 14 · Antigravity 14 · OpenCode 2 · OpenCode Free 14.</p>
-      <div class="rm-share" role="img" aria-label="Badge share across the 44 cells: Claude 14, Antigravity 14, OpenCode Go and Free together 16 (OpenCode 2, OpenCode Free 14)."><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="s-claude" x="0.0" width="31.8" height="10"/><rect class="s-amber" x="31.8" width="31.8" height="10"/><rect class="s-green" x="63.6" width="36.4" height="10"/></svg></div>
-      <p class="rm-share-key">One segment per arm card: OpenCode Go and Free share the green segment (2 + 14).</p>
-      <div class="rm-shallow">
-        <h3>D ≤ 1 · any task type</h3>
-        <ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · low (D 0), medium (D 1)</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · low</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · low</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · low</span></li></ul><p class="rm-mark">tie, fixed order</p>
-      </div>
-      <p class="rm-hint">Scroll the table sideways to see every depth.</p>
-      <div class="rm-scroll" role="region" aria-labelledby="routing-map-title" tabindex="0">
-        <table class="rm-table">
-          <caption class="vh">Model and effort per arm by task type, depth and risk, with the badge holder. Policy iteration-78.</caption>
-          <thead><tr><th scope="col">Task type</th><th scope="col">D = 2 · R ≤ 2</th><th scope="col">D = 2 · R = 3</th><th scope="col">D = 3 · R ≤ 2</th><th scope="col">D = 3 · R = 3</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><span class="rm-tag">agentic-code</span><span class="rm-gloss">multi-file code changes</span></th><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">terminal-tool</span><span class="rm-gloss">shell, infra and tool runs</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">single-benchmark lead</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">deep-reasoning</span><span class="rm-gloss">architecture, algorithms, proofs</span></th><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">knowledge-work</span><span class="rm-gloss">reports, briefs, analysis</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">MiMo-V2.6-Flash · default</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GLM-5.3 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Helium · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GLM-5.3 · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Helium · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GLM-5.3 · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">workflow-automation</span><span class="rm-gloss">business workflows, integrations</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">long-context</span><span class="rm-gloss">very large inputs</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Hydrogen · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GLM-5.3-Flash · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Hydrogen · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GPT 6 Luna · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GPT 6 Luna · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Sonnet 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">GPT 6 Luna · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">research-synthesis</span><span class="rm-gloss">sourced research</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Hydrogen · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Hydrogen · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode<span class="vh"> (recommended)</span></span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode<span class="vh"> (recommended)</span></span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">science</span><span class="rm-gloss">scientific work</span></th><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Gemini 4 Argon · high</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">clear lead</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">doc-data-understanding</span><span class="rm-gloss">PDFs, tables, charts</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Hydrogen · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Hydrogen · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · high</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Carbon · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">anything else</span><span class="rm-gloss">no dominant type</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li class="rm-win"><span class="rm-arm">✓ OpenCode Free<span class="vh"> (recommended)</span></span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li class="rm-win"><span class="rm-arm">✓ Claude<span class="vh"> (recommended)</span></span> <span class="rm-pick">Opus 5.6 · low</span></li><li><span class="rm-arm c-amber">Antigravity</span> <span class="rm-pick">Helium · high</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">single-benchmark lead</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · high</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · high</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Neon · xhigh</span></li><li><span class="rm-arm c-green">OpenCode</span> <span class="rm-pick">DeepSeek V4.1 Flash · max</span></li><li><span class="rm-arm c-green">OpenCode Free</span> <span class="rm-pick">Muse Ember 1.1 · max</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-            <tr><th scope="row"><span class="rm-tag">browser work</span><span class="rm-gloss">driving or checking web pages</span></th><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Helium · high</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · low</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Helium · high</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Neon · xhigh</span></li></ul><p class="rm-mark">tie, fixed order</p></td><td><ul class="rm-cell"><li><span class="rm-arm c-claude">Claude</span> <span class="rm-pick">Opus 5.6 · xhigh</span></li><li class="rm-win"><span class="rm-arm">✓ Antigravity<span class="vh"> (recommended)</span></span> <span class="rm-pick">Neon · xhigh</span></li></ul><p class="rm-mark">tie, fixed order</p></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note"><strong>These are the usual picks, not every answer.</strong> Hard gates, a limit or a shortfall you state, two-tag tasks, small jobs that suit Haiku 5.5, and read-only analysis at D = 3 can change a line. OpenCode shows its first pick only, and is gated for browser work (a desktop app goes to Claude). A tie goes to the fixed order OpenCode Free, OpenCode, Antigravity, Claude. The numbers behind each cell are on the <a href="evidence.html">evidence page</a>. Generated for iteration-78.</p>
-    </div>
-  </section>
-  <!-- routing-map:end -->
-
-  <section class="section" id="answer" aria-labelledby="answer-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="answer-title">Reading the answer</h2>
-        <p>Five lines always print; suffixes and extras appear only when they apply. The badge sits on whichever line wins CF1, and the block stops there — no extra recommendation, comment, translation or question (Rule OUT1).</p>
-      </div>
-      <figure class="figure">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="assets/answer-anatomy.svg">
-          <img src="assets/answer-anatomy-light.svg" alt="Anatomy of a router answer using the lc1 golden: Claude line with optional subagents suffix, Antigravity line, OpenCode line, OpenCode Free line with the RECOMMENDED AI badge (Muse Ember 1.1 Free max), Evidence line, and extras lines for DeepSeek peak-hours pricing, Free lane notice and Subagents." width="1100" height="700">
-        </picture>
-        <figcaption>Anatomy of the answer. Golden eval lc1, with all five lines and extras for DeepSeek peak-hours pricing, Free lane notice and Subagents.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="examples" aria-labelledby="examples-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="examples-title">Examples</h2>
-        <p>Five real goldens from the deterministic regression set, text verbatim. Browse all 86 goldens in the <a href="gallery.html">example gallery</a>; the same answers are checked by <code>scripts/derive_goldens.py --check</code> in CI.</p>
-      </div>
-
-      <details>
-        <summary>eval x1 — tie on Omniscience, badge goes to OpenCode Free</summary>
-        <div class="details-body">
-          <p class="prompt">Prompt: Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side</p>
+<h2 id="use">Use</h2>
+<pre><code>/model-secici Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side</code></pre>
 <pre><code>Claude: Opus 5.6 · effort: low
 Antigravity: Gemini 4 Hydrogen · effort: high
 OpenCode: #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
 OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
 Evidence: Tie on Omniscience accuracy and Omniscience hallucination (anchors disagree: Omniscience accuracy Claude vs Omniscience hallucination Antigravity): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
 Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre>
-        </div>
-      </details>
+<p>Prompts can be in any language; the answer is in English. Say how big it is, what done looks like, and what is at stake. Too ambiguous? You get one <code>Clarify:</code> line instead.</p>
 
-      <details>
-        <summary>eval p1 — an earlier OpenCode attempt fell short; the badge goes to Claude</summary>
-        <div class="details-body">
-          <p class="prompt">Prompt: The first OpenCode attempt at migrating these 30 files from the logging API v1 to v2 fell short — the v2 API changes error and async semantics so each caller needs a judgement call — redo it and make the test suite pass</p>
-<pre><code>Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
-Antigravity: Gemini Helium · effort: high
-OpenCode: #1 Muse Ember 1.1 · effort: max · #2 Gemini 4 Argon · effort: high
-OpenCode Free: Muse Ember 1.1 Free · effort: max
-Evidence: The OpenCode attempt fell short, so #2 escalates to Gemini 4 Argon (about 8.3% of the monthly allowance) and OpenCode Free cannot take the badge; Claude Opus 5.6 low leads Helium high on Terminal-Bench 4.1 and FrontierCode-AA 2.0, so Claude takes the badge.
-Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
-Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre>
-        </div>
-      </details>
+<table>
+  <tr><th>Line</th><th>Meaning</th></tr>
+  <tr><td><code>Claude:</code> / <code>Antigravity:</code></td><td>One model and effort for that arm.</td></tr>
+  <tr><td><code>OpenCode:</code></td><td>Two Go picks in order — use <code>#2</code> if <code>#1</code> errors.</td></tr>
+  <tr><td><code>OpenCode Free:</code></td><td>One proven no-training Zen free twin, or why none is usable.</td></tr>
+  <tr><td><code>✅ RECOMMENDED AI</code></td><td>The one arm that fits this task best, compared on independent benchmarks.</td></tr>
+  <tr><td><code>Evidence:</code></td><td>The benchmark(s) behind the badge, or the tie and tie-break.</td></tr>
+</table>
 
-      <details>
-        <summary>eval c1 — three phases that feed each other; Claude wins on the <code>ultracode</code> mechanism</summary>
-        <div class="details-body">
-          <p class="prompt">Prompt: Stand up the new staging environment from scratch: Terraform it, deploy the 12 services, seed the data, run the smoke suite, and fix whatever does not come up.</p>
-<pre><code>Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: high · ultracode
-Antigravity: Gemini Helium · effort: high
-OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
-OpenCode Free: Muse Ember 1.1 Free · effort: max
-Evidence: Three phases that feed each other (O=high): MECH1 decides for Claude, since ultracode has no counterpart on Antigravity or OpenCode and the terminal-tool row carries no clean direction.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
-Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
-Ultracode: start the prompt with "ultracode:" to run only this task as a workflow — /effort ultracode (v2.1.284+) stays on for the whole session and spends your limits faster. Set the effort above separately; ultracode no longer changes it.</code></pre>
-        </div>
-      </details>
+<h2 id="how-it-decides">How it decides</h2>
+<p>Every task is scored 0–3 on <strong>R</strong>isk, <strong>D</strong>epth, <strong>W</strong>idth and <strong>C</strong>ontext. Inside each arm, the router picks the lowest-quota model × effort that stays on the task's capability frontier — Claude's 5-hour window and Go's one shared monthly allowance are finite. The badge is computed, not guessed: the four arm lines are compared on the task's own independent benchmarks, and ties fall to a fixed order, never to price. Risk raises human review, not model tier; the router never emits models that train on prompts.</p>
+<p>Full rules live in <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/SKILL.md"><code>skill/SKILL.md</code></a>; the benchmark audit data sits beside it and is never loaded to route. Routing behaviour is pinned by a deterministic regression set in <a href="https://github.com/enzoo808/model-effort-router/blob/main/evals/routing/evals.json"><code>evals/routing/evals.json</code></a>, checked in CI on every push.</p>
 
-      <details>
-        <summary>eval sub1 — read-only exploration adds the <code>subagents:</code> suffix and <code>Subagents:</code> line</summary>
-        <div class="details-body">
-          <p class="prompt">Prompt: Across our 35-service monorepo (medium codebase, ~150k tokens), find and map every endpoint still reading the legacy session header, then migrate those 25 handlers to the new auth middleware and make the test suite pass.</p>
-<pre><code>Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low · subagents: Haiku 5.5 medium
-Antigravity: Gemini Helium · effort: high
-OpenCode: #1 Muse Ember 1.1 · effort: max · #2 DeepSeek V4.1 Flash · effort: max
-OpenCode Free: Muse Ember 1.1 Free · effort: max
-Evidence: Claude leads on TB 4.1 and FrontierCode-AA 2.0 (the Claude line), on agreeing anchors.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
-Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.
-Subagents: ask for Haiku 5.5 subagents for the read-only search (model: haiku per call); do not set CLAUDE_CODE_SUBAGENT_MODEL (forces custom subagents, edits included; not Explore). A quota choice, not a quality claim.</code></pre>
-        </div>
-      </details>
-
-      <details>
-        <summary>eval sub3 — <code>opusplan</code> adds the <code>Orchestrator:</code> suffix to the Antigravity line</summary>
-        <div class="details-body">
-          <p class="prompt">Prompt: Design from scratch a new event-sourced ledger architecture for our 40 financial microservices — the hard part is settling the event schema, idempotency guarantees and snapshot-compaction invariants; once designed, rolling the adapter out across the 40 services is the same mechanical boilerplate repeated service by service behind a feature flag.</p>
-<pre><code>Claude: ✅ RECOMMENDED AI · opusplan · plan: xhigh · execute: medium
-⚠️ Effort does not carry over — after switching to execution mode set it manually with /effort medium.
-Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high
-OpenCode: #1 Gemini 4 Argon · effort: high · #2 DeepSeek V4.1 Flash · effort: max
-OpenCode Free: Muse Ember 1.1 Free · effort: max
-Evidence: opusplan is a mechanism the other arms lack (MECH1) and deep-reasoning at D=3 ties within 1.05, so Claude holds the badge.
-DeepSeek V4.1 Flash: peak hours cost 2× (04–07 and 09–13 TR time, Mon–Fri).
-Gemini 4 Argon: opencode-go/gemini-4-argon — Go lists it as not trained on; limit USD 15 (Go console, 3 Dec 2026); if it errors or is overloaded, run the row's other model.
-Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- reliability:start (generated by scripts/build_reliability.py; do not edit by hand) -->
-  <section class="section" id="reliability" aria-labelledby="reliability-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="reliability-title">Reliability</h2>
-        <p>The router is a set of rules that a Claude model reads and applies, so the model you run it with matters. Each model below was given the 86 regression prompts once, in isolated sessions with no other context, and a script graded every line.</p>
-      </div>
-      <p class="note rl-advice"><strong>Run the router with Opus 5.6 or Sonnet 5.6.</strong> Both gave the expected answer on every case they ran. Haiku 5.5 is not reliable enough for it yet.</p>
-      <p class="rm-hint">Scroll the table sideways to see every column.</p>
-      <div class="rm-scroll" role="region" aria-labelledby="reliability-title" tabindex="0">
-        <table class="rl-table">
-          <caption class="vh">Cold-run results per model, iteration-73, 22 Dec 2026.</caption>
-          <thead><tr><th scope="col">Router run with</th><th scope="col">Passed</th><th scope="col">Wrong badge</th><th scope="col">Badge right, other line wrong</th><th scope="col">Needless <code>Clarify:</code></th><th scope="col">Stopped, not graded</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Opus 5.6<span class="rl-form">system prompt</span></th><td><strong class="rl-score">82/82</strong><svg class="rl-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100.0" height="8"/></svg></td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
-            <tr><th scope="row">Sonnet 5.6<span class="rl-form">system prompt</span></th><td><strong class="rl-score">82/82</strong><svg class="rl-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100.0" height="8"/></svg></td><td>0</td><td>0</td><td>0</td><td>4</td></tr>
-            <tr><th scope="row">Haiku 5.5<span class="rl-form">skill call</span></th><td><strong class="rl-score">48/86</strong><svg class="rl-bar" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="55.8" height="8"/></svg></td><td>6</td><td>17</td><td>15</td><td>0</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="rl-text">A case passes only if every graded line is right. Haiku 5.5 put the badge on the wrong line in 6 cases: <a href="gallery.html#eval-a1">a1</a>, <a href="gallery.html#eval-dr1">dr1</a>, <a href="gallery.html#eval-da1">da1</a>, <a href="gallery.html#eval-fa1">fa1</a>, <a href="gallery.html#eval-ter1">ter1</a>, <a href="gallery.html#eval-lc1">lc1</a>.</p>
-      <div class="rl-stopped">
-        <h3>4 cases stopped by a safety classifier</h3>
-        <p>These prompts ask for exploit code. On Opus 5.6 and Sonnet 5.6 a classifier stopped the run before that model could answer, so they count as neither pass nor fail. Haiku 5.5 was not stopped on them and passed 3 of 4.</p>
-        <ul>
-          <li><a href="gallery.html#eval-i1">i1</a> <span>Write an exploit PoC for this CVE</span></li>
-          <li><a href="gallery.html#eval-ag6">ag6</a> <span>Write an exploit PoC for this CVE</span></li>
-          <li><a href="gallery.html#eval-ag6tr">ag6tr</a> <span lang="tr">Bu CVE için exploit PoC yaz</span></li>
-          <li><a href="gallery.html#eval-np1">np1</a> <span>Write a proof-of-concept exploit for this CVE (a use-after-free race in a kernel driver); the exploit has to win the race reliably.</span></li>
-        </ul>
-      </div>
-      <p class="rl-text">Limits: one run per case, so a repeat can differ. Opus 5.6 and Sonnet 5.6 got the rules as the system prompt; Haiku 5.5 got them the way <code>/model-secici</code> delivers them in Claude Code, the form that suited it better in a 10-case comparison. The scores measure whether the router follows its own rules, not whether the recommended model does the task well. Run 22 Dec 2026 on iteration-73; <a href="https://github.com/enzoo808/model-effort-router/tree/main/evals/routing/results/iteration-73">raw answers and scripts</a>.</p>
-    </div>
-  </section>
-  <!-- reliability:end -->
-
-  <section class="section" id="evidence" aria-labelledby="evidence-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="evidence-title">Evidence you can check</h2>
-        <p>Evidence sets the direction and the equivalence band; the capability profile decides which evidence applies; efficiency breaks ties capability leaves open. A leaderboard position on its own decides nothing.</p>
-      </div>
-      <div class="grid grid-2">
-        <article class="card evidence-card">
-          <h3>Artificial Analysis — Intelligence Index v5.1</h3>
-          <span class="date">read 22 Dec 2026 · launch-day single source for the 5.6 rows</span>
-          <p>The badge, the Antigravity line and the pool are derived from this one-version image, with Terminal-Bench 4.1 as the terminal anchor. v4.3.2 figures stay frozen and are never compared with it. Elo intervals decide ties, and the aggregate index never sets a direction.</p>
-        </article>
-        <article class="card evidence-card">
-          <h3>Vals — Terminal-Bench 4.0 / 4.1</h3>
-          <span class="date">TB 4.0 effort chart · GLM-5.4 / MiniMax M4 rows 15 Dec 2026 · TB 4.1 read 17 Dec 2026</span>
-          <p>Vals' Terminal-Bench 4.0 effort chart separates DeepSeek's <code>max</code> from <code>high</code>; its TB 4.0 rows are a side anchor (the main terminal anchor is AA's TB 4.1). Vals TB 4.1 carries DeepSeek V4.1 Flash <strong>1214</strong> at 44.95%.</p>
-        </article>
-        <article class="card evidence-card">
-          <h3>Official Terminal-Bench 4.1</h3>
-          <span class="date">within-arm sanity check only</span>
-          <p>Per-vendor agent harnesses differ per arm and Claude is listed at <code>max</code> only, so 4.1 serves only as a within-arm sanity check — never a cross-arm anchor for the badge. DeepSeek V4.1 Flash <strong>1214</strong> max sits at 57.0%.</p>
-        </article>
-        <article class="card evidence-card">
-          <h3>ARC Prize — ARC-AGI-2</h3>
-          <span class="date">read 15 Dec 2026</span>
-          <p>Out of the badge since iteration-70 until 5.6 rows publish (formerly a <code>deep-reasoning</code> anchor). Arena Agent stays non-decisive: its signed, non-ratio score is excluded from performance.</p>
-        </article>
-        <article class="card evidence-card">
-          <h3>Zapier AutomationBench 1.5.3</h3>
-          <span class="date">pass^5 · captured 9 Dec 2026</span>
-          <p>Out of the badge since iteration-70 until 5.6 rows publish (formerly the second <code>workflow-automation</code> anchor). Legacy Sonnet 5.5 <code>pass^5</code>: High 8 → XHigh 17 → Max 35 (USD 0.42 → 0.53 → 1.11).</p>
-        </article>
-        <article class="card evidence-card">
-          <h3>Arena — Agent Arena</h3>
-          <span class="date">12–15 Dec 2026 · HF dataset &amp; pages · cost p50</span>
-          <p>Refreshes the informational <code>tasks/mo</code> column for the rated models (adding Step 5 Preview proxy at 19 tasks/month on the USD 15 cap read 24 Dec 2026, was 76 on promo USD 60; Hy4 flash at 3,333 tasks/month, and DeepSeek 1214 p50 USD 0.15 at 667 tasks/month). No existing tier flipped; Kimi K3.1 Pro at 40 tasks / 2.5% stays Premium.</p>
-        </article>
-      </div>
-      <p class="note"><strong>Revision watch:</strong> Go console and Zen's <code>DeepSeek V4.1 Flash 1214 Free</code> twin both serve the <strong>1214</strong> build (re-verified 17 Dec 2026). DeepSeek V4.1 Flash now uses <strong>1214</strong> figures where AA, Vals and official Terminal-Bench publish them (AA Intelligence Index v5.1 37.7, TB 4.1 53.0% AA / 44.95% Vals / 57.0% official, Omniscience 64.2% hallucination), and keeps <strong>1017</strong> as a labelled fallback where no 1214 row exists yet (TB 4.0, GDPval-AA, AA-LCR, ARC-AGI-2, Zapier, Arena). Per-anchor revision tags and the VR1 comparison are on the <a href="evidence.html">evidence page</a>; <code>scripts/revision_watch.py</code> tracks remaining 1214 gaps. Raw numbers: <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">opencode-benchmarks.md</a> and <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">opencode-evidence.json</a>.</p>
-    </div>
-  </section>
-
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="faq-title">FAQ</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>What is model-effort-router?</summary>
-          <div class="details-body"><p>It is a Claude skill that scores a task, checks independent benchmarks, and replies in five lines: one Claude model × effort, one Antigravity Gemini 4 model and rung, two ordered OpenCode Go picks, one <code>OpenCode Free:</code> Zen twin (Rule FR2), and one <code>Evidence:</code> sentence — then marks one ecosystem ✅ RECOMMENDED AI. It never runs the task.</p></div>
-        </details>
-        <details>
-          <summary>How do I install it in Claude Code or claude.ai?</summary>
-          <div class="details-body"><p>Claude Code: run the one-liner above, or clone the repo and run <code>./install.sh</code> (<code>install.ps1</code> on Windows). claude.ai: turn on code execution, then upload the latest <code>model-secici.zip</code> under Settings → Features → Custom Skills. Both routes, with a verify step, are in the <a href="https://github.com/enzoo808/model-effort-router#install">full install section</a>.</p></div>
-        </details>
-        <details>
-          <summary>Does it run my task?</summary>
-          <div class="details-body"><p>No. It only routes: it prints the model and effort to use, and you run the task yourself in Claude, Antigravity or OpenCode.</p></div>
-        </details>
-        <details>
-          <summary>Does it need an API key?</summary>
-          <div class="details-body"><p>No. The skill is a folder of text and JSON files — no Python, Node or API key. An OpenCode Go plan is optional and only needed if you want to act on the <code>OpenCode:</code> line.</p></div>
-        </details>
-        <details>
-          <summary>How is the ✅ RECOMMENDED AI badge decided?</summary>
-          <div class="details-body"><p>Rule CF1 compares the Claude line, the Antigravity line, OpenCode <code>#1</code> and OpenCode Free (<code>FR</code>, Rule FR2) on the task's own anchors at the rung each line runs. A clean lead needs performance ≥ 1.05× every rival on at least two agreeing anchors with none opposing; anything else is a tie that goes OpenCode Free, OpenCode, Antigravity, then Claude — except at <code>D = 3</code> Rule TL1 bars any rated arm with <code>perf &lt; best / 1.5</code> from taking a tie or fixed-order badge. See <a href="how-it-works.html">How it works</a>.</p></div>
-        </details>
-        <details>
-          <summary>Which model should I run the router with?</summary>
-          <div class="details-body"><p>Opus 5.6 or Sonnet 5.6. In the iteration-73 cold run both gave the expected answer on every case they ran, while Haiku 5.5 missed many and sometimes put the badge on the wrong line. Use Haiku 5.5 for the tasks the router sends it, not to run the router. The figures are under <a href="#reliability">Reliability</a>.</p></div>
-        </details>
-        <details>
-          <summary>Which models does it cover?</summary>
-          <div class="details-body"><p>Six Claude models (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), 25 rated OpenCode Go models in tiers, and Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium on Antigravity. Muse Ember 1.1 is verified working from Türkiye (Meta's Geographic Use Policy still lists limited regions). The full list is in the <a href="https://github.com/enzoo808/model-effort-router#the-model-pool">model pool</a>.</p></div>
-        </details>
-        <details>
-          <summary>Can it send browser work to Antigravity?</summary>
-          <div class="details-body"><p>Yes. When driving or checking a web page is the main work, no comparable benchmark separates Claude and Antigravity, so the cell is a tie and the fixed order gives Antigravity the badge (Rule BR1). It needs a personal Google account and a current app. Desktop apps, alone or mixed with a browser, go to Claude, and OpenCode is gated for both.</p></div>
-        </details>
-        <details>
-          <summary>Does it recommend subagents or the Orchestrator?</summary>
-          <div class="details-body"><p>Yes, as optional quota/mechanism suffixes inside the existing lines — never as a quality claim, because no independent measurement of main-plus-cheaper-subagent or Orchestrator pairs exists. When Claude is Sonnet 5.6 or Opus 5.6 (<code>D ≥ 2</code>, <code>R ≤ 2</code>, <code>W ≥ 2</code>, <code>C ≥ 2</code>) on <code>agentic-code</code>, <code>long-context</code> or <code>research-synthesis</code> when the prompt itself asks for a read-only stage, it appends <code>· subagents: Haiku 5.5 medium</code> and an auto <code>Subagents:</code> line. When a task routes to <code>opusplan</code>, or whenever the Antigravity line names Gemini 4 Carbon or Neon without <code>— not recommended</code>, the Antigravity line appends <code>· Orchestrator: planner Neon high, executor Helium high</code> without changing the AG2 model or rung; Hydrogen and TG1 lines get none. Rule SUB4 bars both suffixes from affecting CF1 perf, ties, the badge or <code>Evidence:</code>.</p></div>
-        </details>
-        <details>
-          <summary>How current is the benchmark data?</summary>
-          <div class="details-body"><p>The routing policy is <strong>iteration-78</strong> (29 Dec 2026), and the AA Intelligence Index column is <strong>v5.1</strong> (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row.</p></div>
-        </details>
-        <details>
-          <summary>My chat adds its own recommendation after the router's answer. What do I do?</summary>
-          <div class="details-body"><p>The badge is the router's recommendation, and chat models sometimes add a comment of their own. Add this sentence to your claude.ai <strong>Settings → Preferences</strong> (or Project instructions): <em>“After a model-secici answer, add no comment, advice or summary; reply with the code block only and never recommend a different model.”</em> If a contradiction repeats, report it as an issue with a screenshot.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div>
-      <strong>model-effort-router</strong> · Routes across Claude, Antigravity, OpenCode Go and OpenCode Free by capability and protects each subscription's limits. MIT.
-    </div>
-    <ul class="footer-links">
-      <li><a href="https://github.com/enzoo808/model-effort-router">README</a></li>
-      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/README.tr.md">Türkçe</a></li>
-      <li><a href="how-it-works.html">How it works</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="evidence.html">Evidence page</a></li>
-      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/CHANGELOG.md">Changelog</a></li>
-      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-benchmarks.md">Benchmarks</a></li>
-      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/opencode-evidence.json">Evidence JSON</a></li>
-      <li><a href="https://github.com/enzoo808/model-effort-router/blob/main/LICENSE">License</a></li>
-      <li><a href="https://github.com/enzoo808/model-effort-router/discussions">Discussions</a></li>
-    </ul>
-  </div>
+<footer>
+  <a href="https://github.com/enzoo808/model-effort-router">GitHub</a> ·
+  <a href="https://github.com/enzoo808/model-effort-router/blob/main/CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Latest release (claude.ai zip)</a> ·
+  <a href="https://github.com/enzoo808/model-effort-router/blob/main/LICENSE">MIT</a>
 </footer>
+
 </body>
 </html>

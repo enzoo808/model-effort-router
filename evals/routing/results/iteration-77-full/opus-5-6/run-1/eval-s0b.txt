@@ -1,3 +1,0 @@
-```
-Clarify: What counts as "inactive" (an is_active flag, or no login/order for how many days?), which database and table does it apply to, and should the rows be hard-deleted (including related records) or soft-deleted?
-```
