@@ -133,7 +133,10 @@ def main() -> int:
 
     # pool size
     expect("README.md", r"\*\*(\d+) rated models\*\*", n_models, "pool size")
+    expect("README.md", r"(\d+) rated OpenCode Go models", n_models, "pool size (FAQ)")
     expect("README.tr.md", r"puanlanan (\d+) model", n_models, "pool size")
+    expect("README.tr.md", r"(\d+) puanlanan OpenCode Go modeli", n_models, "pool size (FAQ)")
+    expect("docs/index.html", r"(\d+) rated OpenCode Go models", n_models, "pool size (index FAQ)")
     expect("docs/assets/hero.svg", r"(\d+) rated models", n_models, "hero chip")
     expect("docs/assets/hero-light.svg", r"(\d+) rated models", n_models, "hero chip (light)")
     expect("docs/social-preview.html", r"(\d+) rated models", n_models, "social preview")

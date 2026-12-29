@@ -120,6 +120,15 @@ def section() -> str:
     heads = "".join(f'<th scope="col">D = {d} · {RISK[r]}</th>' for d, r, _t in db.TABLE_COLS)
     tally = " · ".join(f"{arm} {wins[arm]}" for arm, _s, _c in ARMS)
     total = sum(wins.values())
+    # Share bar: one segment per arm card (OpenCode Go + Free share the green arm colour).
+    share_groups = [("s-claude", wins["Claude"]), ("s-amber", wins["Antigravity"]),
+                    ("s-green", wins["OpenCode"] + wins["OpenCode Free"])]
+    rects, x = [], 0.0
+    for cls, count in share_groups:
+        w = round(100.0 * count / total, 1) if cls != "s-green" else round(100.0 - x, 1)
+        rects.append(f'<rect class="{cls}" x="{x:.1f}" width="{w:.1f}" height="10"/>')
+        x = round(x + w, 1)
+    share = "".join(rects)
     return f'''{START}
   <section class="section" id="routing-map" aria-labelledby="routing-map-title">
     <div class="wrap">
@@ -128,6 +137,8 @@ def section() -> str:
         <p>Find your task type, then its depth. Each cell gives the model and effort on every arm; the blue bar is the one that gets the <strong>RECOMMENDED AI</strong> badge.</p>
       </div>
       <p class="rm-key"><strong>D</strong> is depth: 0–1 shallow, 2 real problem-solving, 3 hard or novel. <strong>R</strong> is risk: 3 means a wrong answer is costly. Badge holders across the {total} cells below: {esc(tally)}.</p>
+      <div class="rm-share" role="img" aria-label="Badge share across the {total} cells: Claude {wins['Claude']}, Antigravity {wins['Antigravity']}, OpenCode Go and Free together {wins['OpenCode'] + wins['OpenCode Free']} (OpenCode {wins['OpenCode']}, OpenCode Free {wins['OpenCode Free']})."><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">{share}</svg></div>
+      <p class="rm-share-key">One segment per arm card: OpenCode Go and Free share the green segment ({wins['OpenCode']} + {wins['OpenCode Free']}).</p>
       <div class="rm-shallow">
         <h3>D ≤ 1 · any task type</h3>
         {shallow(ag_res, data, policy)}
