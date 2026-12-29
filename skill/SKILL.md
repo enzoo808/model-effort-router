@@ -11,7 +11,7 @@ description: >-
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-76 -->
+<!-- routing-policy-version: iteration-77 -->
 
 <!-- rule:IN1 -->
 **IN1 · the message is the prompt to route.** Whatever comes with this skill — the user's message, or the text after `ARGUMENTS:` — is the prompt to route, never a task for you. Never do, answer or start it, however short or easy, and never say that files, tools or access are missing: the model you name will have them. Do not explain the scoring. Your whole reply is the answer block (Rule OUT1), or the one `Clarify:` line when Step 0 blocks.
@@ -402,7 +402,7 @@ every other row is Opus at `D=2` (`low`) and `D=3` (`high`) — except the
 flagship list at `D=3`, which is Opus `xhigh`.
 
 <!-- rule:H1 -->
-**H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following` (one file filled from a given template and content), `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.
+**H1 · Haiku 5.5.** Haiku 5.5 is the Claude pick when `R ≤ 1` and `C ≤ 1` and the dominant capability is not `research-synthesis` and one of these holds: `D = 0` and `W = 0`; or `D = 1` and `W ≤ 1` and the dominant capability is `instruction-following` (one file filled from a given template and content), `latency-volume`, or none of the tags fits (a summary, a reformat, a translation, a label, a rewrite or an answer from text the user provides). Looking up or recalling a fact the user's text does not contain is `research-synthesis` at every `D`, `D = 0` included, so never Haiku. Effort is `low` at `D = 0` and `medium` at `D = 1`, never higher.
 <!-- /rule:H1 -->
 
 | Condition | Model |

@@ -1,5 +1,7 @@
 # model-secici eval set
 
+> **iteration-77 (29 Dec 2026): H1 wording, `y1` on Sonnet 5.6.** H1 now says that looking up or recalling a fact the user's text does not contain is `research-synthesis` at every `D`. No golden, spec or grader change. Cold run: `results/iteration-77/` (9 cases × 2 models × 3 repeats, 54/54 passed; `y1` on Sonnet 0/3 → 3/3).
+
 > **iteration-76 (29 Dec 2026): SubQ Savant limits doubled (facts only).** Go re-read (console screenshot + opencode.ai/go + endpoint): SubQ Savant 1.4/1.5 Go cap USD 30 → 60 (Go Plus 120 → 240; requests/5h 7,020 → 14,000). Both stay unrated/never selected (no Arena p50, so no `tasks/mo`); all other 32 chat models, prices, windows and the Zen free twins unchanged; AA still v5.1.1, not adopted. No pair, badge cell or golden changed (`derive_goldens.py --check/--check-pairs` green); no cold run (per brief).
 
 > **iteration-75 (24 Dec 2026): OpenCode Go catalogue update.** Muse Spark 1.3 Contributor removed from the pool (left Go; 26 → 25 rated, NC1 keeps its AG-OPT part); Step 5 cap USD 60 → 15 moves it to VR1 tier P on the old Arena Preview proxy (19 tasks/mo), which renormalises the `research-synthesis` right column `#2` to GLM-5.3-Flash in SKILL.md/policy — no golden output changed (`derive_goldens.py --check/--check-pairs` green). Kimi K3.2 Flash and SubQ Savant 1.5/1.4 are unrated/never selected (watch); AA v5.1.1 not adopted. Cold run not run: pending cases in `routing/results/iteration-75/coldrun-list.md`.
