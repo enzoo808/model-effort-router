@@ -1,0 +1,7 @@
+```
+Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: low
+Antigravity: use Claude — the task names Claude Code's preview tools, which Antigravity cannot start (TG1).
+OpenCode: use Claude — the screenshot phase needs Claude Code's preview tools, which OpenCode does not have (TG1).
+OpenCode Free: use Claude — same gate
+Evidence: The named preview tools are Claude-only means (TG1): Antigravity and OpenCode decline, so Claude takes the badge.
+```
