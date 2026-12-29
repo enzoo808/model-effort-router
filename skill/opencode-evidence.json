@@ -207,6 +207,12 @@
         "arena": "Arena 'Hy4 flash' 2026-12-12 (Arena, Gemini-transcribed: Elo 1,055 +-16, 11,802 sessions, p50 USD 0.03 -> 3,333 tasks/mo on USD 100 cap)"
       },
       "note": "Go cap USD 100 / Go Plus USD 200 / Teams USD 105, 60,700 / 121,000 req per 5h; /zen/go/v1/models efforts none|high; privacy 0 days, training: false, zdr: true; Zen free twin opencode/hy4-flash-free (0 days, no training); endpoint display name Hy4.1 flash (id hy4-flash unchanged, 24 Dec 2026 read)."
+    },
+    "Kimi K3.2 Flash": {
+      "go_id": "kimi-k3.2-flash",
+      "console_label": "Kimi K3.2 Flash",
+      "served_revision": "moonshotai/kimi-k3.2-flash",
+      "measured_revision": "moonshotai/kimi-k3.2-flash"
     }
   },
   "iteration_45": {
@@ -434,7 +440,7 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "HLE-Diamond n/p; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "HLE-Diamond n/p; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
         "Claude Haiku 5.5": 29.6,
         "DeepSeek V4.1 Flash": 33.1,
@@ -454,10 +460,11 @@
         "Qwen4 Max": 44.9,
         "Step 5": 43.5,
         "Hy4 flash": 17.9,
-        "Hy4": 32.7
+        "Hy4": 32.7,
+        "Kimi K3.2 Flash": 39.3
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA-CritPt v2 (Hard)": {
@@ -469,7 +476,7 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "CritPt (agentic hard) n/p; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "CritPt (agentic hard) n/p; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
         "Claude Haiku 5.5": 43.5,
         "DeepSeek V4.1 Flash": 42.0,
@@ -479,7 +486,7 @@
         "GLM-5.4": 52.0,
         "GPT 6 Luna": 42.5,
         "Grok 4.7": 33.5,
-        "Kimi K3.1 Pro": 49.5,
+        "Kimi K3.1 Pro": 39.0,
         "Kimi K3": 40.5,
         "MiMo-V2.6-Flash": 29.5,
         "MiMo-V2.6-Pro": 34.0,
@@ -489,10 +496,11 @@
         "Qwen4 Max": 43.0,
         "Step 5": 47.0,
         "Hy4 flash": 31.0,
-        "Hy4": 39.0
+        "Hy4": 39.0,
+        "Kimi K3.2 Flash": 35.5
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA-Terminal-Bench-Science 0.1": {
@@ -503,30 +511,29 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "Terminal-Bench-Science 0.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "Terminal-Bench-Science 0.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026); AA re-ran this benchmark on 23 Dec 2026 (mini-swe-agent 3.1.0), so 22 Dec rows are kept apart in iteration_79.superseded_22dec",
       "values": {
         "Claude Haiku 5.5": 20.0,
-        "DeepSeek V4.1 Flash": 30.48,
-        "Gemini 4 Argon": 52.86,
-        "GLM-5.3-Flash": 4.76,
-        "GLM-5.3": 9.52,
-        "GLM-5.4": 24.76,
-        "GPT 6 Luna": 8.57,
-        "Grok 4.7": 11.43,
-        "Kimi K3.1 Pro": 34.29,
-        "Kimi K3": 8.1,
-        "MiMo-V2.6-Flash": 4.29,
-        "MiMo-V2.6-Pro": 5.71,
-        "MiniMax M4": 43.33,
-        "Muse Ember 1.1": 27.14,
-        "Qwen3.8 Max": 11.9,
-        "Qwen4 Max": 23.33,
-        "Step 5": 22.86,
-        "Hy4 flash": 4.29,
-        "Hy4": 12.86
+        "DeepSeek V4.1 Flash": 41.4,
+        "Gemini 4 Argon": 52.9,
+        "GLM-5.3-Flash": 4.8,
+        "GLM-5.3": 9.5,
+        "GLM-5.4": 24.8,
+        "GPT 6 Luna": 8.6,
+        "Grok 4.7": 13.3,
+        "Kimi K3.1 Pro": 34.3,
+        "MiMo-V2.6-Flash": 4.3,
+        "MiMo-V2.6-Pro": 5.7,
+        "MiniMax M4": 46.2,
+        "Muse Ember 1.1": 29.0,
+        "Qwen4 Max": 23.3,
+        "Step 5": 22.9,
+        "Hy4 flash": 4.3,
+        "Hy4": 12.9,
+        "Kimi K3.2 Flash": 37.6
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA Terminal-Bench 4.1": {
@@ -537,30 +544,29 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "Terminal-Bench 4.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "Terminal-Bench 4.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026); AA re-ran this benchmark on 23 Dec 2026 (mini-swe-agent 3.1.0), so 22 Dec rows are kept apart in iteration_79.superseded_22dec",
       "values": {
-        "Claude Haiku 5.5": 33.33,
-        "DeepSeek V4.1 Flash": 53.03,
-        "Gemini 4 Argon": 58.08,
-        "GLM-5.3-Flash": 32.83,
-        "GLM-5.3": 40.91,
-        "GLM-5.4": 46.46,
-        "GPT 6 Luna": 12.63,
-        "Grok 4.7": 24.24,
-        "Kimi K3.1 Pro": 68.18,
-        "Kimi K3": 12.63,
-        "MiMo-V2.6-Flash": 23.74,
-        "MiMo-V2.6-Pro": 35.35,
-        "MiniMax M4": 56.06,
-        "Muse Ember 1.1": 54.04,
-        "Qwen3.8 Max": 38.89,
-        "Qwen4 Max": 47.47,
-        "Step 5": 44.44,
-        "Hy4 flash": 17.17,
-        "Hy4": 37.88
+        "Claude Haiku 5.5": 34.3,
+        "DeepSeek V4.1 Flash": 55.6,
+        "Gemini 4 Argon": 58.1,
+        "GLM-5.3-Flash": 32.8,
+        "GLM-5.3": 40.9,
+        "GLM-5.4": 46.5,
+        "GPT 6 Luna": 12.6,
+        "Grok 4.7": 25.3,
+        "Kimi K3.1 Pro": 69.2,
+        "MiMo-V2.6-Flash": 23.7,
+        "MiMo-V2.6-Pro": 35.9,
+        "MiniMax M4": 58.6,
+        "Muse Ember 1.1": 54.0,
+        "Qwen4 Max": 49.5,
+        "Step 5": 45.5,
+        "Hy4 flash": 17.2,
+        "Hy4": 37.9,
+        "Kimi K3.2 Flash": 58.6
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA FrontierCode-AA 2.0": {
@@ -571,7 +577,7 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "FrontierCode-AA 2.0; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "FrontierCode-AA 2.0; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
         "Claude Haiku 5.5": 34.93,
         "DeepSeek V4.1 Flash": 28.4,
@@ -590,10 +596,11 @@
         "Qwen4 Max": 26.45,
         "Step 5": 25.05,
         "Hy4 flash": 19.96,
-        "Hy4": 31.22
+        "Hy4": 31.22,
+        "Kimi K3.2 Flash": 30.3
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA-Omniscience v1.1 index": {
@@ -604,7 +611,7 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "AA-Omniscience (index) v1.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "AA-Omniscience (index) v1.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
         "Claude Haiku 5.5": 12.3,
         "DeepSeek V4.1 Flash": -0.53,
@@ -623,10 +630,11 @@
         "Qwen4 Max": 27.7,
         "Step 5": 32.13,
         "Hy4 flash": -24.67,
-        "Hy4": 5.4
+        "Hy4": 5.4,
+        "Kimi K3.2 Flash": 16
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA-Omniscience v1.1 accuracy": {
@@ -637,7 +645,7 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "AA-Omniscience (accuracy) v1.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "AA-Omniscience (accuracy) v1.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
         "Claude Haiku 5.5": 34.67,
         "DeepSeek V4.1 Flash": 38.77,
@@ -656,10 +664,11 @@
         "Qwen4 Max": 43.7,
         "Step 5": 50.13,
         "Hy4 flash": 35.2,
-        "Hy4": 49.97
+        "Hy4": 49.97,
+        "Kimi K3.2 Flash": 36
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA-Omniscience v1.1 hallucination rate (lower better)": {
@@ -670,7 +679,7 @@
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "AA-Omniscience (hallucination) v1.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "AA-Omniscience (hallucination) v1.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
         "Claude Haiku 5.5": 34.23,
         "DeepSeek V4.1 Flash": 64.18,
@@ -689,10 +698,11 @@
         "Qwen4 Max": 28.42,
         "Step 5": 36.1,
         "Hy4 flash": 92.39,
-        "Hy4": 89.07
+        "Hy4": 89.07,
+        "Kimi K3.2 Flash": 31
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     },
     "AA Terminal-Bench 4.0": {
@@ -733,7 +743,7 @@
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       },
-      "version": "Terminal-Bench 4.0; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)"
+      "version": "Terminal-Bench 4.0; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)"
     },
     "DeepSWE v1.1 (Mercor/Datacurve)": {
       "tags": [
@@ -816,33 +826,34 @@
         "Muse Ember 1.1": 1.81
       },
       "cost_per_task_p50_usd": {
-        "Claude Opus 5.5": 7.93,
-        "Claude Sonnet 5.5": 4.91,
-        "Gemini 4 Argon": 1.2,
-        "MiniMax M3": 0.43,
-        "Qwen4 Max": 1.91,
+        "Claude Opus 5.5": 2.25,
+        "Claude Sonnet 5.5": 4.33,
+        "Gemini 4 Argon": 1.02,
+        "MiniMax M3": 0.53,
+        "Qwen4 Max": 1.9,
         "Hy4": 0.57,
-        "Kimi K3.1 Pro": 1.51,
-        "GLM-5.3-Flash": 0.19,
-        "Grok 4.7": 3.53,
-        "MiMo-V2.6-Pro": 0.17,
-        "Gemini 3.8 Flash": 0.86,
-        "Muse Spark 1.3": 0.6,
-        "DeepSeek V4.1 Flash": 0.15,
-        "Qwen3.8 Max": 1.65,
+        "Kimi K3.1 Pro": 1.32,
+        "GLM-5.3-Flash": 0.16,
+        "Grok 4.7": 3.47,
+        "MiMo-V2.6-Pro": 0.16,
+        "Gemini 3.8 Flash": 0.81,
+        "Muse Spark 1.3": 0.56,
+        "DeepSeek V4.1 Flash": 0.16,
+        "Qwen3.8 Max": 1.55,
         "GPT 6 Luna": 0.1,
         "MiMo-V2.6-Flash": 0.07,
-        "Claude Haiku 5.5": 0.14,
-        "Kimi K3": 1.34,
-        "GLM-5.3": 1.26,
-        "GLM-5.4": 0.99,
+        "Claude Haiku 5.5": 0.11,
+        "Kimi K3": 1.19,
+        "GLM-5.3": 1.05,
+        "GLM-5.4": 1.01,
         "MiniMax M4": 0.66,
-        "Qwen3.7 Plus": 0.18,
-        "Muse Ember 1.1": 0.03,
-        "Step 5": 0.79,
-        "Hy4 flash": 0.03
+        "Qwen3.7 Plus": 0.17,
+        "Muse Ember 1.1": 0.06,
+        "Step 5": 0.77,
+        "Hy4 flash": 0.07,
+        "Kimi K3.2 Flash": 0.31
       },
-      "note": "Single-date snapshot: lmarena-ai/leaderboard-dataset (config=agent, split=latest), leaderboard_publish_date 2026-12-15 (read 2026-12-16; live arena.ai/leaderboard/agent HTTP 403). Scores are net outcome vs average model in % (signed, non-ratio: excluded from VR1/CF1 perf). cost_per_task_p50_usd drives pool tasks_per_month = round(cap_usd / cost_p50).",
+      "note": "cost_per_task_p50_usd: arena.ai/leaderboard/agent, 'AGENT ARENA INDEX, Dec 28, 2026, 5,729,549 sessions' (83 rows, read 2026-12-29); it drives pool tasks_per_month = round(cap_usd / cost_p50). Preliminary rows on that page: Kimi K3.2 Flash (Max), Hy4, Muse Ember 1.1 (Max), Hy4.1 Flash (High). 'Step 5' is the row 'Step 5 Preview'; 'Hy4 flash' is 'Hy4.1 Flash (High)' (the older 'Hy4 Flash' row reads USD 0.03); Opus 5.5 is its High row, Sonnet 5.5 its Max row. `values` stay the 2026-12-15 snapshot (net outcome vs average model in %, signed, non-ratio: excluded from VR1/CF1 perf): the 28 Dec page prints an Index (e.g. 1,225) instead and the two scales are never mixed.",
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
         "DeepSeek V4.1 Flash": 4.02,
@@ -964,6 +975,33 @@
         "Kimi K3": 1.6,
         "GLM-5.3": 1.29,
         "Qwen3.7 Plus": 0.17
+      },
+      "cost_per_task_p50_usd_15dec_superseded": {
+        "Claude Opus 5.5": 7.93,
+        "Claude Sonnet 5.5": 4.91,
+        "Gemini 4 Argon": 1.2,
+        "MiniMax M3": 0.43,
+        "Qwen4 Max": 1.91,
+        "Hy4": 0.57,
+        "Kimi K3.1 Pro": 1.51,
+        "GLM-5.3-Flash": 0.19,
+        "Grok 4.7": 3.53,
+        "MiMo-V2.6-Pro": 0.17,
+        "Gemini 3.8 Flash": 0.86,
+        "Muse Spark 1.3": 0.6,
+        "DeepSeek V4.1 Flash": 0.15,
+        "Qwen3.8 Max": 1.65,
+        "GPT 6 Luna": 0.1,
+        "MiMo-V2.6-Flash": 0.07,
+        "Claude Haiku 5.5": 0.14,
+        "Kimi K3": 1.34,
+        "GLM-5.3": 1.26,
+        "GLM-5.4": 0.99,
+        "MiniMax M4": 0.66,
+        "Qwen3.7 Plus": 0.18,
+        "Muse Ember 1.1": 0.03,
+        "Step 5": 0.79,
+        "Hy4 flash": 0.03
       }
     },
     "Terminal-Bench 2.1 (Vals)": {
@@ -1187,18 +1225,18 @@
       "indep": true,
       "ci": null,
       "values": {
-        "Claude Haiku 5.5": 1629.15,
+        "Claude Haiku 5.5": 1632,
         "Gemini 4 Argon": 1636.15,
         "GLM-5.3-Flash": 1649.45,
-        "GLM-5.3": 1658.58,
+        "GLM-5.3": 1665,
         "GPT 6 Luna": 1446.36,
-        "Grok 4.7": 1719.17,
-        "Kimi K3.1 Pro": 1856.85,
+        "Grok 4.7": 1719,
+        "Kimi K3.1 Pro": 1857,
         "Kimi K3": 1521.12,
-        "MiMo-V2.6-Flash": 1620.98,
-        "MiMo-V2.6-Pro": 1692.43,
+        "MiMo-V2.6-Flash": 1625,
+        "MiMo-V2.6-Pro": 1693,
         "Qwen3.8 Max": 1677.99,
-        "Qwen4 Max": 1808.9
+        "Qwen4 Max": 1815
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
@@ -1208,7 +1246,7 @@
         "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)",
         "_dates": "1017 and MiMo-V2.6-Pro re-read 2026-11-11 (the 11 Nov MiMo value is 1692.05 against the stored 1686: Elo drift); other rows are the 6 Oct / 10 Nov reads"
       },
-      "version": "GDPval-AA (Elo) n/p; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "GDPval-AA (Elo) n/p; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026); a model without a 29 Dec 2026 reading keeps its 22 Dec 2026 value",
       "ci_95": {}
     },
     "AA-Briefcase": {
@@ -1220,37 +1258,38 @@
       "indep": true,
       "ci": null,
       "values": {
-        "Claude Haiku 5.5": 1567.27,
-        "DeepSeek V4.1 Flash": 1632.11,
-        "Gemini 4 Argon": 1481.06,
-        "GLM-5.3-Flash": 1445.6,
-        "GLM-5.3": 1493.54,
-        "GLM-5.4": 1652.8,
-        "GPT 6 Luna": 1334.86,
-        "Grok 4.7": 1629.4,
-        "Kimi K3.1 Pro": 1662.63,
+        "Claude Haiku 5.5": 1567,
+        "DeepSeek V4.1 Flash": 1632,
+        "Gemini 4 Argon": 1480,
+        "GLM-5.3-Flash": 1443,
+        "GLM-5.3": 1491,
+        "GLM-5.4": 1653,
+        "GPT 6 Luna": 1334,
+        "Grok 4.7": 1629,
+        "Kimi K3.1 Pro": 1663,
         "Kimi K3": 1493.38,
-        "MiMo-V2.6-Flash": 1486.9,
-        "MiMo-V2.6-Pro": 1508.11,
-        "MiniMax M4": 1623.41,
-        "Muse Ember 1.1": 1568.3,
+        "MiMo-V2.6-Flash": 1487,
+        "MiMo-V2.6-Pro": 1508,
+        "MiniMax M4": 1623,
+        "Muse Ember 1.1": 1568,
         "Qwen3.8 Max": 1594.1,
-        "Qwen4 Max": 1678.79,
-        "Step 5": 1475.46,
-        "Hy4 flash": 1324.92,
-        "Hy4": 1441.59
+        "Qwen4 Max": 1679,
+        "Step 5": 1473,
+        "Hy4 flash": 1324,
+        "Hy4": 1441,
+        "Kimi K3.2 Flash": 1747
       },
       "previous_revision": {
         "_label": "DeepSeek V4.1 Flash, PREVIOUS REVISION (pre-1017 build; measured Sep-Oct 2026). Go has served the 1017 build since 2026-10-20, so these figures never back a routing row or a badge cell.",
         "DeepSeek V4.1 Flash": 1420
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)",
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1",
         "_dates": "1017 and MiMo-V2.6-Pro re-read 2026-11-11 (MiMo 1511.68 against the stored 1516); other rows are earlier reads; Elo drifts a few points as models are added",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       },
-      "version": "AA-Briefcase (Elo) v1.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "AA-Briefcase (Elo) v1.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026); a model without a 29 Dec 2026 reading keeps its 22 Dec 2026 value",
       "ci_95": {}
     },
     "AA AutomationBench": {
@@ -1277,7 +1316,8 @@
         "Qwen4 Max": 73.63,
         "Step 5": 63.26,
         "Hy4 flash": 59.74,
-        "Hy4": 68.95
+        "Hy4": 68.95,
+        "Kimi K3.2 Flash": 75.7
       },
       "iteration_27_note": {
         "Kimi K3.1 Pro": "AA live data 2026-11-10, same benchmark version as the other rows"
@@ -1287,11 +1327,11 @@
         "DeepSeek V4.1 Flash": 68.9
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)",
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       },
-      "version": "AutomationBench-AA (partial score) v1.5; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)"
+      "version": "AutomationBench-AA (partial score) v1.5; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)"
     },
     "tau2-bench": {
       "tags": [
@@ -1337,7 +1377,7 @@
       "revision_notes": {
         "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       },
-      "version": "AA-LCR n/p; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)"
+      "version": "AA-LCR n/p; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)"
     },
     "MLCR-AA": {
       "tags": [
@@ -1365,7 +1405,8 @@
         "Qwen3.8 Max": 20.0,
         "Qwen4 Max": 19.44,
         "Step 5": 32.78,
-        "Hy4": 32.78
+        "Hy4": 32.78,
+        "Kimi K3.2 Flash": 25.6
       },
       "retired": {
         "date": "2026-12-15",
@@ -1389,9 +1430,9 @@
       },
       "note": "New MLCR-AA scale (re-read 2026-12-15 across all three arms; Qwen3.8 Flash and DeepSeek V4 Pro are n/p). Old-scale rows moved to `retired`.",
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       },
-      "version": "MLCR-AA n/p; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)"
+      "version": "MLCR-AA n/p; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)"
     },
     "AA-SciCode": {
       "tags": [
@@ -1454,7 +1495,8 @@
         "Qwen4 Max": 35.0,
         "Step 5": 33.2,
         "Hy4 flash": 37.8,
-        "Hy4": 40.0
+        "Hy4": 40.0,
+        "Kimi K3.2 Flash": 49.0
       },
       "iteration_27_note": {
         "Kimi K3.1 Pro": "AA live data 2026-11-10, same benchmark version as the other rows"
@@ -1464,11 +1506,11 @@
         "DeepSeek V4.1 Flash": 12.8
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)",
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1",
         "Qwen4 Max": "same-page comparison qwen4-max-vs-tencent-hy4, read 2026-11-17 (xhigh rung, per AA's 2026-11-16 post)",
         "Hy4": "same comparison page, read 2026-11-17; rung n/p (AA labels none; Hy4 offers none/high)"
       },
-      "version": "GDP.pdf (all-pass) v1.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)"
+      "version": "GDP.pdf (all-pass) v1.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)"
     },
     "Gray Swan IPI (prompt-injection attack success, 15 attempts; lower better)": {
       "tags": [
@@ -1563,31 +1605,32 @@
         "DeepSeek V4.1 Flash": "1017 fallback (nearest same-family measurement; no 1214 row published as of 2026-12-17)"
       }
     },
-    "AA Intelligence Index v5.1": {
+    "AA Intelligence Index v5.1.1": {
       "tags": [],
       "higher_better": true,
       "evaluator": "Artificial Analysis",
       "indep": true,
       "ci": null,
-      "version": "Artificial Analysis Intelligence Index v5.1; AA v5.1 image read 22 Dec 2026 (iteration-70; launch day, single source)",
+      "version": "Artificial Analysis Intelligence Index v5.1.1; AA v5.1.1 pages read 29 Dec 2026 (iteration-79; second read after 22 Dec 2026)",
       "values": {
-        "Claude Haiku 5.5": 34.05,
-        "DeepSeek V4.1 Flash": 37.67,
-        "GLM-5.3-Flash": 25.9,
-        "GLM-5.4": 37.17,
-        "GPT 6 Luna": 24.39,
-        "Grok 4.7": 34.01,
-        "Kimi K3.1 Pro": 43.06,
-        "MiMo-V2.6-Pro": 27.43,
-        "MiniMax M4": 42.71,
-        "Muse Ember 1.1": 37.09,
-        "Qwen4 Max": 39.24,
-        "Step 5": 36.45,
-        "Hy4 flash": 22.25,
-        "Hy4": 32.22
+        "Claude Haiku 5.5": 34,
+        "DeepSeek V4.1 Flash": 40,
+        "GLM-5.3-Flash": 26,
+        "GLM-5.4": 37,
+        "GPT 6 Luna": 24,
+        "Grok 4.7": 34,
+        "Kimi K3.1 Pro": 43,
+        "MiMo-V2.6-Pro": 27,
+        "MiniMax M4": 43,
+        "Muse Ember 1.1": 37,
+        "Qwen4 Max": 39,
+        "Step 5": 37,
+        "Hy4 flash": 22,
+        "Hy4": 32,
+        "Kimi K3.2 Flash": 44
       },
       "revision_notes": {
-        "DeepSeek V4.1 Flash": "1214 revision (Max, artificialanalysis.ai/models/deepseek-v4-1-flash, read 2026-12-17)"
+        "DeepSeek V4.1 Flash": "1214 revision (Max), re-read 2026-12-29 on AA v5.1.1"
       }
     }
   },
@@ -3979,7 +4022,7 @@
   },
   "antigravity": {
     "date": "2026-12-08 (date run: 8 Dec 2026)",
-    "scope": "iteration-70: Antigravity rows in the AA v5.1 image (read 22 Dec 2026) for Gemini 4 Neon / Carbon / Hydrogen plus Gemini Helium (picker Low/Medium/High/Extra; default executor). Rule AG2 as AG+H: D<=1 Helium low; D=2 Helium high except research-synthesis, doc-data-understanding and long-context (Hydrogen high); D=3 best of Carbon high / Neon xhigh except knowledge-work (Helium xhigh). Derived by scripts/derive_antigravity_rows.py.",
+    "scope": "iteration-70: Antigravity rows (re-read 29 Dec 2026 on AA v5.1.1, iteration-79) for Gemini 4 Neon / Carbon / Hydrogen plus Gemini Helium (picker Low/Medium/High/Extra; default executor). Rule AG2 as AG+H: D<=1 Helium low; D=2 Helium high except research-synthesis, doc-data-understanding and long-context (Hydrogen high); D=3 best of Carbon high / Neon xhigh except knowledge-work (Helium xhigh). Derived by scripts/derive_antigravity_rows.py.",
     "models": {
       "Gemini 4 Neon": {
         "aa_slug": "gemini-4-neon",
@@ -4065,31 +4108,29 @@
       }
     },
     "anchors": {
-      "AA Intelligence Index v5.1": {
+      "AA Intelligence Index v5.1.1": {
         "higher_better": true,
         "values": {
           "Gemini 4 Neon": {
-            "low": 38.8,
-            "medium": 50.51,
-            "high": 56.83,
-            "xhigh": 59.1
+            "low": 39,
+            "medium": 51,
+            "high": 57,
+            "xhigh": 59
           },
           "Gemini 4 Carbon": {
-            "low": 50.22,
-            "medium": 53.39,
-            "high": 55.12
+            "low": 50,
+            "medium": 53,
+            "high": 55
           },
           "Gemini 4 Hydrogen": {
-            "low": 22.03,
-            "medium": 35.98,
-            "high": 46.77,
-            "xhigh": 49.93
+            "high": 47,
+            "xhigh": 51
           },
           "Gemini Helium": {
-            "low": 25.11,
-            "medium": 39.92,
-            "high": 49.81,
-            "xhigh": 54.76
+            "low": 25,
+            "medium": 40,
+            "high": 50,
+            "xhigh": 55
           }
         }
       },
@@ -4097,27 +4138,20 @@
         "higher_better": true,
         "values": {
           "Gemini 4 Neon": {
-            "low": 32.83,
-            "medium": 55.05,
-            "high": 63.64,
-            "xhigh": 65.15
+            "high": 63.6,
+            "xhigh": 65.2
           },
           "Gemini 4 Carbon": {
-            "low": 62.12,
-            "medium": 61.62,
-            "high": 66.16
+            "high": 66.7
           },
           "Gemini 4 Hydrogen": {
-            "low": 6.57,
-            "medium": 28.28,
-            "high": 56.06,
-            "xhigh": 55.05
+            "high": 56.1,
+            "xhigh": 56.1
           },
           "Gemini Helium": {
             "low": 9.6,
-            "medium": 39.39,
-            "high": 58.08,
-            "xhigh": 61.62
+            "high": 58.6,
+            "xhigh": 62.1
           }
         }
       },
@@ -4214,14 +4248,14 @@
               1526.46
             ],
             "high": [
-              1626.81,
-              1617.0,
-              1637.2
+              1624,
+              null,
+              null
             ],
             "xhigh": [
-              1690.75,
-              1681.95,
-              1700.64
+              1691,
+              null,
+              null
             ]
           },
           "Gemini 4 Carbon": {
@@ -4236,9 +4270,9 @@
               1612.33
             ],
             "high": [
-              1610.63,
-              1600.75,
-              1621.24
+              1611,
+              null,
+              null
             ]
           },
           "Gemini 4 Hydrogen": {
@@ -4253,21 +4287,21 @@
               1305.68
             ],
             "high": [
-              1495.86,
-              1486.02,
-              1505.59
+              1494,
+              null,
+              null
             ],
             "xhigh": [
-              1562.77,
-              1553.15,
-              1572.97
+              1560,
+              null,
+              null
             ]
           },
           "Gemini Helium": {
             "low": [
-              1197.4,
-              1187.77,
-              1207.03
+              1198,
+              null,
+              null
             ],
             "medium": [
               1518.12,
@@ -4275,14 +4309,14 @@
               1528.25
             ],
             "high": [
-              1652.5,
-              1641.91,
-              1663.1
+              1653,
+              null,
+              null
             ],
             "xhigh": [
-              1752.8,
-              1741.14,
-              1764.47
+              1751,
+              1739,
+              1764
             ]
           }
         }
@@ -4292,9 +4326,9 @@
         "values": {
           "Gemini 4 Carbon": {
             "high": [
-              1732.68,
-              1708.36,
-              1757.01
+              1733,
+              null,
+              null
             ]
           }
         }
@@ -4387,27 +4421,20 @@
         "higher_better": true,
         "values": {
           "Gemini 4 Neon": {
-            "low": 27.14,
-            "medium": 54.76,
-            "high": 65.71,
-            "xhigh": 70.0
+            "high": 65.7,
+            "xhigh": 71.9
           },
           "Gemini 4 Carbon": {
-            "low": 61.9,
-            "medium": 62.38,
-            "high": 64.76
+            "high": 65.7
           },
           "Gemini 4 Hydrogen": {
-            "low": 2.38,
-            "medium": 15.24,
-            "high": 41.43,
-            "xhigh": 49.52
+            "high": 44.8,
+            "xhigh": 55.2
           },
           "Gemini Helium": {
-            "low": 2.38,
-            "medium": 31.43,
-            "high": 50.0,
-            "xhigh": 59.05
+            "low": 2.4,
+            "high": 51.4,
+            "xhigh": 62.4
           }
         }
       },
@@ -4430,6 +4457,9 @@
             "medium": 20.0,
             "high": 27.22,
             "xhigh": 21.11
+          },
+          "Gemini Helium": {
+            "xhigh": 35.6
           }
         }
       },
@@ -4575,9 +4605,9 @@
     }
   },
   "claude": {
-    "date": "2026-12-22 (iteration-70)",
-    "scope": "iteration-70: the Claude line's AA rows in the v5.1 single-version image (read 22 Dec 2026, launch day, single source). Roster Sonnet 5.6 / Opus 5.6 under Rule S-B2 (D0 Sonnet low, D1 Sonnet medium, D2 Opus low except knowledge-work/long-context Sonnet high, D3 flagship Opus xhigh / other Opus high / knowledge-work+long-context Sonnet high; D3 analysis on a flagship tag Opus high; max only under M1 or A1). Sonnet/Opus 5.5 rows kept as legacy records. Derived by scripts/derive_badges.py; the SKILL.md badge table and every golden come from it.",
-    "source": "kanit.csv (Artificial Analysis model pages read 22 Dec 2026, iteration-70 worker; independent rows only, vendor rows excluded) with AA-Briefcase/GDPval 95% intervals from the same pages. Each row is AA's effort record of that name; no row is interpolated, an absent rung is n/p.",
+    "date": "2026-12-29 (iteration-79)",
+    "scope": "iteration-70: the Claude line's AA rows on AA v5.1.1 (read 29 Dec 2026, iteration-79; first read 22 Dec 2026). Roster Sonnet 5.6 / Opus 5.6 under Rule S-B2 (D0 Sonnet low, D1 Sonnet medium, D2 Opus low except knowledge-work/long-context Sonnet high, D3 flagship Opus xhigh / other Opus high / knowledge-work+long-context Sonnet high; D3 analysis on a flagship tag Opus high; max only under M1 or A1). Sonnet/Opus 5.5 rows kept as legacy records. Derived by scripts/derive_badges.py; the SKILL.md badge table and every golden come from it.",
+    "source": "AA leaderboard and evaluation pages read 29 Dec 2026 (iteration-79 screenshots; whole numbers or one decimal as printed; a stored 22 Dec value with more decimals is kept where it rounds to the 29 Dec reading and the benchmark version did not change). Elo rows carry a 95% interval only where the 29 Dec page printed one; the 22 Dec intervals are in iteration_79.superseded_22dec. No row is interpolated, an absent rung is n/p.",
     "line_rungs": {
       "Claude Sonnet 5.6": {
         "D=0": "low",
@@ -4604,95 +4634,61 @@
       "Claude Sonnet 5.6": "MLCR low-xhigh n/p (max only); Terminal-Bench 4.0 n/p at every rung (TB 4.1 is the anchor).",
       "Claude Opus 5.6": "MLCR low-xhigh n/p (max only); Terminal-Bench 4.0 n/p at every rung (TB 4.1 is the anchor).",
       "Claude Fable 5.2": "MLCR low-xhigh n/p (max only). The biology gate leaves one arm (Claude), so no cell depends on it.",
-      "Gemini Helium": "MLCR n/p at every rung; GDPval n/p; Terminal-Bench 4.0 n/p. AG+H therefore keeps Hydrogen on long-context at D=2."
+      "Gemini Helium": "MLCR published at xhigh only (35.6, new on 29 Dec 2026), high still n/p; GDPval n/p; Terminal-Bench 4.0 n/p. AG+H therefore keeps Hydrogen on long-context at D=2."
     },
     "anchors": {
-      "AA Intelligence Index v5.1": {
+      "AA Intelligence Index v5.1.1": {
         "Claude Sonnet 5.6": {
-          "low": 45.92,
-          "medium": 49.07,
-          "high": 54.25,
-          "xhigh": 57.4,
-          "max": 59.14
+          "low": 46,
+          "medium": 49,
+          "high": 54,
+          "xhigh": 57,
+          "max": 59
         },
         "Claude Opus 5.6": {
-          "low": 58.71,
-          "medium": 58.91,
-          "high": 61.2,
-          "xhigh": 61.99,
-          "max": 64.82
-        },
-        "Claude Sonnet 5.5": {
-          "low": 23.09,
-          "medium": 27.87,
-          "high": 37.67,
-          "xhigh": 46.4,
-          "max": 51.96
-        },
-        "Claude Opus 5.5": {
-          "low": 31.77,
-          "medium": 44.71,
-          "high": 47.64,
-          "xhigh": 53.57,
-          "max": 55.13
+          "low": 59,
+          "medium": 59,
+          "high": 61,
+          "xhigh": 62,
+          "max": 65
         },
         "Claude Haiku 5.5": {
-          "low": 17.17,
-          "medium": 22.1,
-          "high": 26.26,
-          "xhigh": 31.21,
-          "max": 34.05
+          "low": 17,
+          "medium": 22,
+          "high": 26,
+          "xhigh": 31,
+          "max": 34
         },
         "Claude Fable 5.2": {
-          "low": 50.64,
-          "medium": 53.54,
-          "high": 58.05,
-          "xhigh": 58.99,
-          "max": 61.62
+          "low": 51,
+          "medium": 54,
+          "high": 58,
+          "xhigh": 59,
+          "max": 62
         }
       },
       "AA Terminal-Bench 4.1": {
         "Claude Sonnet 5.6": {
-          "low": 45.96,
-          "medium": 52.02,
-          "high": 57.07,
-          "xhigh": 61.62,
-          "max": 62.63
+          "low": 46.0,
+          "medium": 52.0,
+          "high": 57.1,
+          "xhigh": 61.6,
+          "max": 62.6
         },
         "Claude Opus 5.6": {
-          "low": 64.65,
-          "medium": 66.16,
-          "high": 67.68,
-          "xhigh": 68.69,
-          "max": 73.23
-        },
-        "Claude Sonnet 5.5": {
-          "low": 20.2,
-          "medium": 30.3,
-          "high": 43.94,
-          "xhigh": 56.57,
-          "max": 65.15
-        },
-        "Claude Opus 5.5": {
-          "low": 31.31,
-          "medium": 53.03,
-          "high": 56.06,
-          "xhigh": 59.6,
-          "max": 59.09
+          "low": 64.6,
+          "high": 67.7,
+          "xhigh": 68.7,
+          "max": 73.7
         },
         "Claude Haiku 5.5": {
-          "low": 12.63,
-          "medium": 15.15,
-          "high": 22.73,
-          "xhigh": 28.79,
-          "max": 33.33
+          "low": 12.6,
+          "medium": 15.2,
+          "max": 34.3
         },
         "Claude Fable 5.2": {
-          "low": 54.55,
-          "medium": 54.55,
           "high": 60.1,
-          "xhigh": 61.62,
-          "max": 61.62
+          "max": 62.1
         }
       },
       "AA Terminal-Bench 4.0": {
@@ -4816,36 +4812,36 @@
       "AA-Briefcase": {
         "Claude Sonnet 5.6": {
           "low": [
-            1427.58,
-            1418.14,
-            1437.03
+            1427,
+            null,
+            null
           ],
           "medium": [
-            1496.41,
-            1486.99,
-            1505.84
+            1496,
+            null,
+            null
           ],
           "high": [
-            1605.08,
-            1595.12,
-            1615.04
+            1604,
+            null,
+            null
           ],
           "xhigh": [
-            1665.78,
-            1655.52,
-            1676.04
+            1665,
+            null,
+            null
           ],
           "max": [
-            1731.63,
-            1720.48,
-            1744.26
+            1731,
+            1720,
+            1743
           ]
         },
         "Claude Opus 5.6": {
           "low": [
-            1615.6,
-            1605.71,
-            1625.48
+            1615,
+            null,
+            null
           ],
           "medium": [
             1646.68,
@@ -4853,19 +4849,19 @@
             1656.5
           ],
           "high": [
-            1678.34,
-            1668.05,
-            1688.62
+            1677,
+            null,
+            null
           ],
           "xhigh": [
-            1701.67,
-            1690.78,
-            1712.55
+            1700,
+            null,
+            null
           ],
           "max": [
-            1757.06,
-            1745.31,
-            1769.27
+            1756,
+            1744,
+            1768
           ]
         },
         "Claude Sonnet 5.5": {
@@ -4924,14 +4920,14 @@
         },
         "Claude Haiku 5.5": {
           "low": [
-            1109.43,
-            1099.27,
-            1118.59
+            1108,
+            null,
+            null
           ],
           "medium": [
-            1361.06,
-            1352.33,
-            1369.79
+            1361,
+            null,
+            null
           ],
           "high": [
             1434.22,
@@ -4944,9 +4940,9 @@
             1524.55
           ],
           "max": [
-            1567.27,
-            1559.15,
-            1576.55
+            1567,
+            null,
+            null
           ]
         },
         "Claude Fable 5.2": {
@@ -4961,9 +4957,9 @@
             1627.46
           ],
           "high": [
-            1672.33,
-            1662.68,
-            1682.46
+            1672,
+            1662,
+            1682
           ],
           "xhigh": [
             1730.73,
@@ -4971,45 +4967,45 @@
             1740.77
           ],
           "max": [
-            1777.53,
-            1767.92,
-            1787.65
+            1778,
+            1769,
+            1788
           ]
         }
       },
       "GDPval-AA (Elo)": {
         "Claude Sonnet 5.6": {
           "low": [
-            1565.37,
-            1545.43,
-            1585.3
+            1569,
+            null,
+            null
           ],
           "medium": [
-            1609.28,
-            1590.18,
-            1628.39
+            1612,
+            null,
+            null
           ],
           "high": [
-            1708.87,
-            1687.31,
-            1730.43
+            1712,
+            null,
+            null
           ],
           "xhigh": [
-            1750.8,
-            1730.75,
-            1770.85
+            1754,
+            1732,
+            1776
           ],
           "max": [
-            1804.27,
-            1780.53,
-            1828.01
+            1804,
+            1780,
+            1828
           ]
         },
         "Claude Opus 5.6": {
           "low": [
-            1655.21,
-            1634.75,
-            1675.67
+            1658,
+            null,
+            null
           ],
           "medium": [
             1655.39,
@@ -5017,19 +5013,19 @@
             1675.56
           ],
           "high": [
-            1682.26,
-            1661.88,
-            1702.63
+            1685,
+            null,
+            null
           ],
           "xhigh": [
-            1716.79,
-            1696.95,
-            1736.63
+            1720,
+            null,
+            null
           ],
           "max": [
-            1768.84,
-            1744.98,
-            1792.7
+            1769,
+            1745,
+            1793
           ]
         },
         "Claude Sonnet 5.5": {
@@ -5088,14 +5084,14 @@
         },
         "Claude Haiku 5.5": {
           "low": [
-            1132.82,
-            1111.99,
-            1153.66
+            1136,
+            null,
+            null
           ],
           "medium": [
-            1285.01,
-            1265.72,
-            1304.31
+            1288,
+            null,
+            null
           ],
           "high": [
             1426.83,
@@ -5108,9 +5104,9 @@
             1545.19
           ],
           "max": [
-            1629.15,
-            1608.23,
-            1650.07
+            1632,
+            null,
+            null
           ]
         },
         "Claude Fable 5.2": {
@@ -5125,9 +5121,9 @@
             1615.66
           ],
           "high": [
-            1718.8,
-            1697.79,
-            1739.81
+            1719,
+            null,
+            null
           ],
           "xhigh": [
             1753.66,
@@ -5135,9 +5131,9 @@
             1777.28
           ],
           "max": [
-            1832.99,
-            1808.5,
-            1857.48
+            1833,
+            1809,
+            1857
           ]
         }
       },
@@ -5276,45 +5272,25 @@
       "AA-Terminal-Bench-Science 0.1": {
         "Claude Sonnet 5.6": {
           "low": 38.1,
-          "medium": 43.33,
-          "high": 55.24,
-          "xhigh": 65.24,
-          "max": 70.48
+          "medium": 43.3,
+          "high": 55.2,
+          "xhigh": 65.2,
+          "max": 71.0
         },
         "Claude Opus 5.6": {
-          "low": 65.71,
-          "medium": 62.38,
+          "low": 65.7,
           "high": 71.9,
-          "xhigh": 72.86,
-          "max": 77.62
-        },
-        "Claude Sonnet 5.5": {
-          "low": 10.48,
-          "medium": 16.19,
-          "high": 34.29,
-          "xhigh": 52.38,
-          "max": 53.33
-        },
-        "Claude Opus 5.5": {
-          "low": 24.29,
-          "medium": 43.33,
-          "high": 49.05,
-          "xhigh": 61.9,
-          "max": 59.05
+          "xhigh": 73.3,
+          "max": 80.0
         },
         "Claude Haiku 5.5": {
           "low": 1.9,
-          "medium": 7.14,
-          "high": 10.0,
-          "xhigh": 18.1,
+          "medium": 7.1,
           "max": 20.0
         },
         "Claude Fable 5.2": {
-          "low": 53.81,
-          "medium": 60.48,
           "high": 70.0,
-          "xhigh": 67.62,
-          "max": 73.33
+          "max": 74.8
         }
       },
       "MLCR-AA (new scale)": {
@@ -5512,7 +5488,8 @@
         }
       }
     },
-    "verified_iteration_70": "22 Dec 2026: kanit.csv AA rows parsed from the saved AA pages (build_evidence70.py); the v5.1 image values below replace the 8 Dec 2026 v5.0.2 read. Zapier AutomationBench 1.5.3 and ARC-AGI-2 are excluded from the badge until 5.6 rows publish (decision 4)."
+    "verified_iteration_70": "22 Dec 2026: kanit.csv AA rows parsed from the saved AA pages (build_evidence70.py); the v5.1 image values below replace the 8 Dec 2026 v5.0.2 read. Zapier AutomationBench 1.5.3 and ARC-AGI-2 are excluded from the badge until 5.6 rows publish (decision 4).",
+    "verified_iteration_79": "29 Dec 2026: the 5.6 rows of 22 Dec are confirmed by a second read a week later; only the re-run benchmarks (TB 4.1, TB-Science 0.1), the Index and Elo drift moved."
   },
   "external": {
     "date": "2026-12-15",
@@ -9254,5 +9231,423 @@
       "Go free daily request limit count; free-offer end dates",
       "LongCat-2.5 effort steps (no effort list in the Go endpoint)"
     ]
+  },
+  "iteration_79": {
+    "date": "2026-12-29",
+    "scope": "iteration-79 yearly data refresh: AA Intelligence Index v5.1 -> v5.1.1 (AA changelog 23 Dec 2026: TB 4.1 and TB-Science 0.1 re-run on mini-swe-agent 3.1.0) for the pool, Claude and Antigravity; Arena Agent Index 28 Dec 2026 cost p50 -> tasks/mo for every pool model; Go limits and catalogue 29 Dec 2026 (34 models, no cap change); Kimi K3.2 Flash rated as the 26th model, tier P. No rule logic changed.",
+    "precision": "Omniscience and the Index print whole numbers. MiMo-V2.6-Pro's v1.1 hallucination rate reads 60%; the stored 60.22 rounds to it and the benchmark version did not change, so 60.22 stands and the >60% factual-recall gate is unaffected.",
+    "kimi_k3_2_flash": {
+      "go_id": "kimi-k3.2-flash",
+      "cap_usd": 15,
+      "go_plus_cap_usd": 60,
+      "est_requests_5h": 2650,
+      "arena": {
+        "row": "Kimi K3.2 Flash (Max), Preliminary",
+        "index": 1224,
+        "cost_p50_usd": 0.31,
+        "tasks_per_month": 48,
+        "share_pct": 2.08
+      },
+      "aa_max": {
+        "index_v5_1_1": 44,
+        "usd_per_task": 1.64,
+        "tok_per_s": 141,
+        "first_answer_s": 36.74
+      },
+      "rungs": {
+        "xhigh": {
+          "index": 41,
+          "tb_4_1": 53,
+          "frontiercode": 29,
+          "hle_diamond": 34,
+          "hallucination": 56
+        },
+        "high": {
+          "index": 39,
+          "tb_4_1": 55,
+          "frontiercode": 25,
+          "hle_diamond": 28,
+          "hallucination": 60
+        },
+        "medium": {
+          "index": 33,
+          "tb_4_1": 47,
+          "frontiercode": 19,
+          "hle_diamond": 18,
+          "hallucination": 71
+        },
+        "low": {
+          "index": 28,
+          "tb_4_1": 36,
+          "frontiercode": 10,
+          "hle_diamond": 13,
+          "hallucination": 76
+        }
+      },
+      "decision": "tier P: share 100/48 = 2.08% is above the 2% ceiling, so never #1/#2 and not in A1-OC; no effort rung is written for it."
+    },
+    "unrated_unchanged": [
+      "SubQ Savant 1.5 (no Arena row)",
+      "SubQ Savant 1.4",
+      "MiniMax M3.1 Flash",
+      "LongCat-2.5",
+      "GLM-5.3 Fast",
+      "Kimi K3.1 Pro Fast",
+      "DeepSeek V4.1 Flash 1214 Fast"
+    ],
+    "n_p": [
+      "Gemini Helium high: MLCR-AA",
+      "GLM-5.3, MiMo-V2.6-Flash, Gemini 4 Argon: Index v5.1.1",
+      "Kimi K3, Qwen3.8 Max: no 29 Dec 2026 reading of TB 4.1 or TB-Science; their 22 Dec rows are superseded, not active",
+      "Muse Ember 1.1: TB 4.0 (40.9% belongs to Ember 1.0)",
+      "Arena net-outcome %: the 28 Dec page prints an Index"
+    ],
+    "superseded_22dec": {
+      "pool": {
+        "AA-Terminal-Bench-Science 0.1": {
+          "Kimi K3": 8.1,
+          "Qwen3.8 Max": 11.9
+        },
+        "AA Terminal-Bench 4.1": {
+          "Kimi K3": 12.63,
+          "Qwen3.8 Max": 38.89
+        }
+      },
+      "claude": {
+        "AA-Briefcase": {
+          "Claude Sonnet 5.6": {
+            "low": [
+              1427.58,
+              1418.14,
+              1437.03
+            ],
+            "medium": [
+              1496.41,
+              1486.99,
+              1505.84
+            ],
+            "high": [
+              1605.08,
+              1595.12,
+              1615.04
+            ],
+            "xhigh": [
+              1665.78,
+              1655.52,
+              1676.04
+            ],
+            "max": [
+              1731.63,
+              1720.48,
+              1744.26
+            ]
+          },
+          "Claude Opus 5.6": {
+            "low": [
+              1615.6,
+              1605.71,
+              1625.48
+            ],
+            "high": [
+              1678.34,
+              1668.05,
+              1688.62
+            ],
+            "xhigh": [
+              1701.67,
+              1690.78,
+              1712.55
+            ],
+            "max": [
+              1757.06,
+              1745.31,
+              1769.27
+            ]
+          },
+          "Claude Haiku 5.5": {
+            "low": [
+              1109.43,
+              1099.27,
+              1118.59
+            ],
+            "medium": [
+              1361.06,
+              1352.33,
+              1369.79
+            ],
+            "max": [
+              1567.27,
+              1559.15,
+              1576.55
+            ]
+          },
+          "Claude Fable 5.2": {
+            "high": [
+              1672.33,
+              1662.68,
+              1682.46
+            ],
+            "max": [
+              1777.53,
+              1767.92,
+              1787.65
+            ]
+          }
+        },
+        "GDPval-AA (Elo)": {
+          "Claude Sonnet 5.6": {
+            "low": [
+              1565.37,
+              1545.43,
+              1585.3
+            ],
+            "medium": [
+              1609.28,
+              1590.18,
+              1628.39
+            ],
+            "high": [
+              1708.87,
+              1687.31,
+              1730.43
+            ],
+            "xhigh": [
+              1750.8,
+              1730.75,
+              1770.85
+            ],
+            "max": [
+              1804.27,
+              1780.53,
+              1828.01
+            ]
+          },
+          "Claude Opus 5.6": {
+            "low": [
+              1655.21,
+              1634.75,
+              1675.67
+            ],
+            "high": [
+              1682.26,
+              1661.88,
+              1702.63
+            ],
+            "xhigh": [
+              1716.79,
+              1696.95,
+              1736.63
+            ],
+            "max": [
+              1768.84,
+              1744.98,
+              1792.7
+            ]
+          },
+          "Claude Haiku 5.5": {
+            "low": [
+              1132.82,
+              1111.99,
+              1153.66
+            ],
+            "medium": [
+              1285.01,
+              1265.72,
+              1304.31
+            ],
+            "max": [
+              1629.15,
+              1608.23,
+              1650.07
+            ]
+          },
+          "Claude Fable 5.2": {
+            "high": [
+              1718.8,
+              1697.79,
+              1739.81
+            ],
+            "max": [
+              1832.99,
+              1808.5,
+              1857.48
+            ]
+          }
+        },
+        "AA-Terminal-Bench-Science 0.1": {
+          "Claude Opus 5.6": {
+            "medium": 62.38
+          },
+          "Claude Sonnet 5.5": {
+            "low": 10.48,
+            "medium": 16.19,
+            "high": 34.29,
+            "xhigh": 52.38,
+            "max": 53.33
+          },
+          "Claude Opus 5.5": {
+            "low": 24.29,
+            "medium": 43.33,
+            "high": 49.05,
+            "xhigh": 61.9,
+            "max": 59.05
+          },
+          "Claude Haiku 5.5": {
+            "high": 10.0,
+            "xhigh": 18.1
+          },
+          "Claude Fable 5.2": {
+            "low": 53.81,
+            "medium": 60.48,
+            "xhigh": 67.62
+          }
+        },
+        "AA Intelligence Index v5.1.1": {
+          "Claude Sonnet 5.5": {
+            "low": 23.09,
+            "medium": 27.87,
+            "high": 37.67,
+            "xhigh": 46.4,
+            "max": 51.96
+          },
+          "Claude Opus 5.5": {
+            "low": 31.77,
+            "medium": 44.71,
+            "high": 47.64,
+            "xhigh": 53.57,
+            "max": 55.13
+          }
+        },
+        "AA Terminal-Bench 4.1": {
+          "Claude Opus 5.6": {
+            "medium": 66.16
+          },
+          "Claude Sonnet 5.5": {
+            "low": 20.2,
+            "medium": 30.3,
+            "high": 43.94,
+            "xhigh": 56.57,
+            "max": 65.15
+          },
+          "Claude Opus 5.5": {
+            "low": 31.31,
+            "medium": 53.03,
+            "high": 56.06,
+            "xhigh": 59.6,
+            "max": 59.09
+          },
+          "Claude Haiku 5.5": {
+            "high": 22.73,
+            "xhigh": 28.79
+          },
+          "Claude Fable 5.2": {
+            "low": 54.55,
+            "medium": 54.55,
+            "xhigh": 61.62
+          }
+        }
+      },
+      "antigravity": {
+        "AA-Briefcase": {
+          "Gemini 4 Neon": {
+            "high": [
+              1626.81,
+              1617.0,
+              1637.2
+            ],
+            "xhigh": [
+              1690.75,
+              1681.95,
+              1700.64
+            ]
+          },
+          "Gemini 4 Carbon": {
+            "high": [
+              1610.63,
+              1600.75,
+              1621.24
+            ]
+          },
+          "Gemini 4 Hydrogen": {
+            "high": [
+              1495.86,
+              1486.02,
+              1505.59
+            ],
+            "xhigh": [
+              1562.77,
+              1553.15,
+              1572.97
+            ]
+          },
+          "Gemini Helium": {
+            "low": [
+              1197.4,
+              1187.77,
+              1207.03
+            ],
+            "high": [
+              1652.5,
+              1641.91,
+              1663.1
+            ],
+            "xhigh": [
+              1752.8,
+              1741.14,
+              1764.47
+            ]
+          }
+        },
+        "GDPval-AA (Elo)": {
+          "Gemini 4 Carbon": {
+            "high": [
+              1732.68,
+              1708.36,
+              1757.01
+            ]
+          }
+        },
+        "AA-Terminal-Bench-Science 0.1": {
+          "Gemini 4 Neon": {
+            "low": 27.14,
+            "medium": 54.76
+          },
+          "Gemini 4 Carbon": {
+            "low": 61.9,
+            "medium": 62.38
+          },
+          "Gemini 4 Hydrogen": {
+            "low": 2.38,
+            "medium": 15.24
+          },
+          "Gemini Helium": {
+            "medium": 31.43
+          }
+        },
+        "AA Intelligence Index v5.1.1": {
+          "Gemini 4 Hydrogen": {
+            "low": 22.03,
+            "medium": 35.98
+          }
+        },
+        "AA Terminal-Bench 4.1": {
+          "Gemini 4 Neon": {
+            "low": 32.83,
+            "medium": 55.05
+          },
+          "Gemini 4 Carbon": {
+            "low": 62.12,
+            "medium": 61.62
+          },
+          "Gemini 4 Hydrogen": {
+            "low": 6.57,
+            "medium": 28.28
+          },
+          "Gemini Helium": {
+            "medium": 39.39
+          }
+        }
+      }
+    }
   }
 }

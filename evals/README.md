@@ -26,6 +26,7 @@ in a scratch clone. History was not rewritten and nothing was force-pushed.
 | iteration-77, full set (`iteration-77-full`) | Opus 5.6: 82/82 · Sonnet 5.6: 81/82 |
 | iteration-77, targeted (`y1`, Haiku-line and research-synthesis cases ×3, Sonnet + Opus 5.6) | 54/54 |
 | iteration-78, Argon-`#1` cases ×3 (Sonnet + Opus 5.6) | 24/24 cases on both models · 143/144 runs |
+| iteration-79, full set ×3 | Opus 5.6: 81/82 (`dr1` 1/3) · Sonnet 5.6: 80/82 (`dt1`, `tg3` 1/3) |
 
 The trigger eval (`evals/trigger/`) separately tests whether the skill's
 `description:` frontmatter fires on the right prompts; re-run it only when that

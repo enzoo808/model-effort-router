@@ -7,13 +7,13 @@
 
 Input: the `antigravity` section of skill/opencode-evidence.json (Artificial
 Analysis rows for Gemini 4 Neon / Carbon / Hydrogen and Gemini Helium at every
-picker rung, AA v5.1 image read 22 Dec 2026). The Claude line's rows live in the `claude` section and are used by
+picker rung, AA v5.1.1, read 29 Dec 2026). The Claude line's rows live in the `claude` section and are used by
 scripts/derive_badges.py only.
 
 There is NO quota number for this arm (Antigravity shows percentages only), so no
 value ratio is computed. Selection per cell (iteration-48: depth-class tier matching):
 
-  1. Depth classes match the Claude line (AA Index v5.1, 22 Dec 2026;
+  1. Depth classes match the Claude line (AA Index v5.1.1, 29 Dec 2026;
      Rule AG2 as AG+H, iteration-70). A rung is never interpolated and every
      rung written is one the picker lists:
        - D <= 1: Gemini Helium `low` (fixed by depth rule; CF1 does not
@@ -42,7 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "skill" / "opencode-evidence.json"
 
 BAND = 1.05
-INDEX = "AA Intelligence Index v5.1"
+INDEX = "AA Intelligence Index v5.1.1"
 NAME_ORDER = {"Gemini 4 Hydrogen": 0, "Gemini 4 Neon": 1, "Gemini 4 Carbon": 2, "Gemini Helium": 3}
 D3_CANDS = ("Gemini 4 Neon", "Gemini 4 Carbon")
 SHORT = {"Gemini 4 Neon": "Neon", "Gemini 4 Carbon": "Carbon", "Gemini 4 Hydrogen": "Hydrogen",
@@ -58,7 +58,7 @@ ROWS = {
     "research-synthesis": ["AA-Omniscience v1.1 accuracy", "AA-Omniscience v1.1 hallucination rate (lower better)"],
     "science": ["AA-HLE-Diamond", "AA-CritPt v2 (Hard)", "AA-Terminal-Bench-Science 0.1"],
     "doc-data-understanding": ["GDP.pdf"],
-    "other": ["AA Intelligence Index v5.1"],
+    "other": ["AA Intelligence Index v5.1.1"],
 }
 NONRATIO = {"AA-Omniscience v1.1 index"}
 FLAGSHIP = {"agentic-code", "terminal-tool", "deep-reasoning", "science", "workflow-automation", "computer-use"}

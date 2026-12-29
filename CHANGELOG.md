@@ -4,6 +4,18 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-79 (29 Dec 2026): yearly data refresh — AA v5.1.1, Arena 28 Dec, Go 29 Dec, Kimi K3.2 Flash rated
+
+- **AA Intelligence Index v5.1 → v5.1.1** for the pool, Claude and Antigravity (read 29 Dec 2026). AA re-ran Terminal-Bench 4.1 and TB-Science 0.1 on 23 Dec, so those rows and the Index are replaced as a set; rows without a new reading are kept apart. The frozen v4.3.2 column is untouched. The "launch-day, single source" warning on the Claude 5.6 rows is gone.
+- **Arena cost p50 of 28 Dec 2026** sets `tasks/mo` for the whole pool (Rule VR1's shares and A1-OC's cost figures follow: Argon about 6.7%, Kimi K3 7.7%, Kimi K3.1 Pro 2.2%).
+- **Go limits of 29 Dec 2026** (34 models): no pool cap changed.
+- **Kimi K3.2 Flash is the 26th rated model, tier P:** USD 15 cap, 48 tasks a month, share 2.08%, just above the 2% ceiling. Never `#1`/`#2`, not in A1-OC.
+- **Effect:** no pair, Free pick, Antigravity cell, first arm or expected golden line changes. Three fallback orders move (`science D=2,R=3`; `anything else D=2,R=3` and `D=3,R=3`), and one masking exception is added (`anything else D=3,R≤2` without Claude gives OpenCode). Three goldens quote refreshed figures in their `Evidence:` text.
+- **SKILL.md** 78,954 → 78,565 bytes; the watch note and repeated roster notes were cut, no rule changed meaning. Data: `opencode-benchmarks.md` §46.
+- **Cold run:** full set ×3, Sonnet 5.6 80/82, Opus 5.6 81/82 (`i1`, `ag6`, `ag6tr`, `np1` not run: safety classifier). Below 2/3: `dt1` and `tg3` on Sonnet, `dr1` on Opus, 1/3 each. Side by side with the iteration-78 file: `tg3` 10/10 on both, `dt1` 7/10 against 10/10, `dr1` 3/9 against 6/8. `np6` was first run on the wrong `AG-OPT` copy and counts from its rerun (3/3 on both).
+
+---
+
 ## presentation-refresh-6 (29 Dec 2026): arm-share bar on the routing map, facts pass after iteration-76
 
 - **No policy change; `routing-policy-version` stays `iteration-76`.** No rule, golden, evidence row or `skill/` file changed, and the reliability figures are unchanged (not re-measured).
