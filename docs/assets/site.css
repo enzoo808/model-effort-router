@@ -616,6 +616,31 @@ details.plain .details-body {
   font-size: 14px;
 }
 
+.rm-share {
+  margin: 0 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  line-height: 0;
+  overflow: hidden;
+}
+
+.rm-share svg {
+  display: block;
+  width: 100%;
+  height: 10px;
+}
+
+.rm-share .s-claude { fill: var(--claude); }
+.rm-share .s-amber { fill: var(--amber); }
+.rm-share .s-green { fill: var(--green); }
+
+.rm-share-key {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .rm-shallow {
   margin-bottom: 20px;
   padding: 16px;

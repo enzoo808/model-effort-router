@@ -481,7 +481,7 @@ Opus 5.6 veya Sonnet 5.6 ile. iteration-73 soğuk koşusunda (22 Aralık 2026, v
 <details>
 <summary><b>Hangi modelleri kapsar?</b></summary>
 <br>
-Altı Claude modeli (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlarda 26 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen ve Gemini Helium. Muse Ember 1.1 Türkiye'den çalışır durumda doğrulandı (Meta Coğrafi Kullanım Politikası yine sınırlı bölgeler listeler). Tam liste [Model havuzu](#model-havuzu) bölümünde.
+Altı Claude modeli (Haiku 5.5, Sonnet 5.6, Opus 5.6, Opus 4.8, Fable 5.2, Mythos 5.2), katmanlarda 25 puanlanan OpenCode Go modeli ve Antigravity'de Gemini 4 Neon / Carbon / Hydrogen ve Gemini Helium. Muse Ember 1.1 Türkiye'den çalışır durumda doğrulandı (Meta Coğrafi Kullanım Politikası yine sınırlı bölgeler listeler). Tam liste [Model havuzu](#model-havuzu) bölümünde.
 </details>
 
 <details>

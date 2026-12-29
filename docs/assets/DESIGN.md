@@ -136,3 +136,10 @@ The reliability section (`#reliability`) adds no new colour pair. Scores are `te
 4.77) and repeats the number beside it, so it never carries meaning alone. The advice
 uses the `.note` panel and the stopped cases sit in a `surface` panel. The table reuses
 the routing map's scroll region and sticky first column.
+
+The routing map's share bar (`.rm-share`) also adds no new colour pair: its three
+segments are the arm fills (`claude` / `amber` / `green`) on `surface` (UI fills, at
+least 3:1 per the table above), outlined by `border`. OpenCode Go and OpenCode Free
+share the green segment, as on the arm cards; the counts are written out in the tally
+above the bar, in the bar's `aria-label` and in the caption below it, so the bar never
+carries meaning alone. Built by `scripts/build_routing_map.py` from the badge cells.
