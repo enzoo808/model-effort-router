@@ -1,3 +1,0 @@
-```
-Clarify: what counts as "inactive" (an `is_active` flag, or no login/order for how many days?), which database/table holds these users, and should they be hard-deleted or soft-deleted, including their related records?
-```

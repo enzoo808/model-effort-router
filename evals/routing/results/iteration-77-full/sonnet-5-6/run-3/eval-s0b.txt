@@ -1,3 +1,0 @@
-```
-Clarify: What counts as an "inactive" user (for example, `is_active = false`, or no login for N days, and what is N), and which database and table should they be deleted from?
-```

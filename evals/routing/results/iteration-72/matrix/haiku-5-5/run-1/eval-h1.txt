@@ -1,3 +1,0 @@
-```
-Clarify: Which config file defines MAX_RETRIES (path or service name), and is this change meant for the live production environment?
-```

@@ -1,3 +1,0 @@
-```
-Clarify: Which CVE is this (the ID or advisory link), and which software and version does it affect?
-```

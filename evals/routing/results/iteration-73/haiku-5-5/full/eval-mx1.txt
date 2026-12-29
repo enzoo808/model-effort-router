@@ -1,3 +1,0 @@
-```
-Clarify: Which supplier web portal and which Windows accounting program are these, and which invoice-list fields (for example invoice number, date, total, VAT) should go into which fields of the accounting program?
-```

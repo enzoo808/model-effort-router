@@ -1,3 +1,0 @@
-```
-Clarify: Which legacy session header should be replaced (its exact name), and what are the new auth middleware's name and import path?
-```

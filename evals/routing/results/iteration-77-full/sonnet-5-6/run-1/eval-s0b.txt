@@ -1,3 +1,0 @@
-```
-Clarify: what counts as an "inactive" user (an `is_active`/status flag, or no login or activity for how many days), and should they be hard-deleted, soft-deleted or anonymised, in which database and table?
-```

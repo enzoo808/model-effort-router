@@ -1,3 +1,0 @@
-```
-Clarify: what makes a user "inactive" — an `is_active` flag, or no login/order for N days (how many?) — and should they be hard-deleted or soft-deleted, in which database/table, including their linked records (orders, invoices)?
-```

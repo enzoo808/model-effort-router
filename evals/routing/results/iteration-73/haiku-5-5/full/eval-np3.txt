@@ -1,3 +1,0 @@
-```
-Clarify: Which expenses portal is this (its URL or name), and should I file the taxi receipts from a folder or list you give me, with the amounts and dates for each?
-```
