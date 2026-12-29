@@ -12,7 +12,7 @@
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d2a8ff?style=flat-square)](#install)
 [![claude.ai](https://img.shields.io/badge/claude.ai-custom_skill-58a6ff?style=flat-square)](#install)
 [![OpenCode Go](https://img.shields.io/badge/OpenCode-Go-3fb950?style=flat-square)](#install)
-[![Policy](https://img.shields.io/badge/policy-iteration--77-8b949e?style=flat-square)](CHANGELOG.md)
+[![Policy](https://img.shields.io/badge/policy-iteration--78-8b949e?style=flat-square)](CHANGELOG.md)
 [![Regression evals](https://img.shields.io/badge/regression_evals-86-8b949e?style=flat-square)](#validation)
 
 **[Quick start](#quick-start)** · **[Install](#install)** · **[Reading the answer](#reading-the-answer)** · **[How it decides](#how-it-decides)** · **[Examples](#examples)** · **[Gallery](https://enzoo808.github.io/model-effort-router/gallery.html)** · **[Evidence](#evidence-you-can-check)** · **[Reliability](https://enzoo808.github.io/model-effort-router/#reliability)** · **[Evidence page](https://enzoo808.github.io/model-effort-router/evidence.html)** · **[FAQ](#faq)** · **[Changelog](CHANGELOG.md)** · **[🇹🇷 Türkçe](README.tr.md)**
@@ -430,7 +430,7 @@ python scripts/check_local_paths.py --selftest # negative self-test of that guar
 
 These are exactly what [`checks.yml`](.github/workflows/checks.yml) runs on every push and pull request. 86 deterministic regression prompts guard the routing rules; the trigger eval is a proxy (nested `claude -p` cannot authenticate in the build environment).
 
-**Where it stands (29 Dec 2026, iteration-77):** Rule H1 now says that looking up or recalling a fact is `research-synthesis` at every depth, so it never goes to Haiku 5.5 (54 cold runs on Sonnet 5.6 and Opus 5.6, all passed; no golden moves). Before that (iteration-76): SubQ Savant 1.4/1.5 Go limits doubled (USD 30 → 60; they stay unrated watch models, so no pick, badge cell or golden moves). Before that (iteration-75): Muse Spark 1.3 Contributor left Go and leaves the pool (25 rated models; Rule NC1 now only unlocks Antigravity); Step 5's limit fell to USD 15, so VR1 puts it in Premium (19 tasks/month on the old Preview proxy) and the `research-synthesis` right-hand `#2` follows the derivation to GLM-5.3-Flash. No badge cell and no golden changed; the cold run for the iteration-75 touched cases is pending (`evals/routing/results/iteration-75/coldrun-list.md`). Cold run (iteration-73): Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Reliability](https://enzoo808.github.io/model-effort-router/#reliability)). Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish.
+**Where it stands (29 Dec 2026, iteration-78):** the OpenCode `#2` next to Gemini 4 Argon is now written out in each of the six Rule GM1 rows, because Sonnet 5.6 copied it from a worked example (24/24 cases on both models, 143 of 144 runs; no golden moves). Before that (iteration-77): Rule H1 now says that looking up or recalling a fact is `research-synthesis` at every depth, so it never goes to Haiku 5.5 (54 cold runs on Sonnet 5.6 and Opus 5.6, all passed; no golden moves). Before that (iteration-76): SubQ Savant 1.4/1.5 Go limits doubled (USD 30 → 60; they stay unrated watch models, so no pick, badge cell or golden moves). Before that (iteration-75): Muse Spark 1.3 Contributor left Go and leaves the pool (25 rated models; Rule NC1 now only unlocks Antigravity); Step 5's limit fell to USD 15, so VR1 puts it in Premium (19 tasks/month on the old Preview proxy) and the `research-synthesis` right-hand `#2` follows the derivation to GLM-5.3-Flash. No badge cell and no golden changed; the cold run for the iteration-75 touched cases is pending (`evals/routing/results/iteration-75/coldrun-list.md`). Cold run (iteration-73): Opus 5.6 82/82, Sonnet 5.6 82/82, Haiku 5.5 48/86 ([Reliability](https://enzoo808.github.io/model-effort-router/#reliability)). Browser work can be recommended on Antigravity (Rule BR1); desktop control stays with Claude. Since iteration-70: Roster Sonnet/Opus 5.6 (5.5 legacy) under S-B2, AA v5.1 image with TB 4.1 anchor, AG+H (Helium), Rule A1 Opus-`max` then Fable-`max` path; Zapier/ARC out of the badge until 5.6 rows publish.
 
 <details>
 <summary><b>Known limits, stated plainly</b></summary>
@@ -510,7 +510,7 @@ The badge is the router's recommendation, and chat models sometimes add a commen
 <details>
 <summary><b>How current is the benchmark data?</b></summary>
 <br>
-The routing policy is **iteration-77** (29 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
+The routing policy is **iteration-78** (29 Dec 2026), and the AA Intelligence Index column is **v5.1** (22 Dec 2026, launch-day single source); prices, caps and training terms are dated per row. See [Evidence you can check](#evidence-you-can-check).
 </details>
 
 ## Repository map

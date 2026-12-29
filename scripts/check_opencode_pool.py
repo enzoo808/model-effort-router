@@ -212,6 +212,11 @@ def main() -> int:
                     dr.FREE_DISPLAY[w["free_r_le_2"]], dr.FREE_DISPLAY[w["free_r_eq_3"]]]
                 if fr_models != want_fr:
                     errors.append("row %r Free (FR2): SKILL.md %s, policy %s" % (t, fr_models, want_fr))
+        if key_tags[0] in policy.get("gm1_rows", []):
+            m = re.search(r"GM1 right: `#1` Argon · `#2` (.+)$", evid.strip())
+            if not m or m.group(1).strip() != b[0]:
+                errors.append("row %r: `GM1 right` must name the former `#1` %s as `#2`, found %r"
+                              % (key_tags[0], b[0], m and m.group(1)))
         if "NC1" in evid:
             nc_tag = key_tags[0]
             nc_key = nc_tag + "+NC1"
