@@ -700,7 +700,7 @@ taşıyorsa o kazanır. MECH1 karar verdiğinde `Evidence:` mekanizmayı adland�
 **SUB4 · ekler karar belirlemez.** `subagents:` veya `Orchestrator:` eki yalnızca kota veya mekanizma ipucudur ve hiçbir şeyi belirlemez: CF1 perf, eşitlikler, rozet ve `Evidence:` ikisini de yok sayar, `Evidence:` bunları gerekçe olarak asla anmaz ve hiçbir ek bir satırın modelini ya da kademesini değiştirmez. Bağımsız kalite ölçümü yoktur; yalnızca belgelenmiş davranış ek alabilir.
 <!-- /rule:SUB4 -->
 
-**Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d + TL1; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `R = 3`'te `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir.
+**Sıra:** (1) sert kapı veya bağlam penceresi — CF1 a; (2) belirtilmiş limit — CF1 b; (3) MECH1; (4) tablo — CF1 c–d + TL1; (5) belirtilmiş yetersizlik — CF1 e. **İki baskın etiket:** iki satırı da oku; daha güçlü ilk aşama belirler (temiz öncelik, sonra `R = 3`'te `†` öncelik, sonra `=` eşitlik; eşitse iki ilk kol arasında sabit sıra) ve MECH1 satırı diğer satırdaki temiz önceliğe yol verir. Bir öncelik karar verirse `Evidence:` yalnız o önceliği adlandırır — diğer satırın `tie`'ı yazılmaz.
 
 **Satırlar her hattın koştuğu kademede okunur** (Adım 5): Claude — S-B2 (yukarıda); Antigravity — AG2; OpenCode — yazılan kademesi. Yalnız başka bir kademede yayımlanan satır n/p'dir. Rakamlar: AA v5.1.1, 29 Aralık 2026'da okundu; her hücreyi `scripts/derive_badges.py` türetir, sayılar `opencode-benchmarks.md` §31'de.
 
