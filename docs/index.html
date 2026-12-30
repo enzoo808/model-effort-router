@@ -292,7 +292,7 @@
 </nav>
 
 <h1>Paste a task. Get the model and effort to run it on.</h1>
-<p class="sub"><code>model-effort-router</code> is a Claude skill that routes a prompt to the best-fit model and effort on four arms — Claude, Antigravity (Google AI Pro), OpenCode Go and OpenCode Free — and marks one arm <span class="badge">✓ RECOMMENDED AI</span>. It only routes; it never runs your task.</p>
+<p class="sub"><code>model-effort-router</code> is a Claude skill that routes a prompt to the best-fit model and effort on four arms — Claude, Antigravity (Google AI Pro), OpenCode Go and OpenCode Free — and marks one arm <span class="badge">✅ RECOMMENDED AI</span>. It only routes; it never runs your task.</p>
 
 <section class="stats" aria-label="Current policy status">
   <div class="stat">
@@ -326,7 +326,8 @@
 <p class="code-label">Windows (PowerShell, from a clone)</p>
 <pre><code>git clone https://github.com/enzoo808/model-effort-router.git
 cd model-effort-router; powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
-<p>On <strong>claude.ai</strong>: turn on code execution, then upload <code>model-secici.zip</code> from <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Releases</a> (or build it from a clone with <code>.\build-claude-ai-zip.ps1</code>) under <strong>Settings → Features → Custom Skills</strong>. Then start a new session.</p>
+<p>On <strong>claude.ai</strong>: enable code execution under <strong>Settings → Capabilities</strong> (labeled <strong>Create and edit files</strong> in the updated layout), then upload <code>model-secici.zip</code> from <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Releases</a> (or build it from a clone with <code>powershell -ExecutionPolicy Bypass -File .\build-claude-ai-zip.ps1</code>) under <strong>Plugins → Add → Upload plugin</strong> (<code>claude.ai/plugins</code>; if you still see <strong>Customize</strong>, go to <strong>Customize → Skills → + → Create skill → Upload a skill</strong>). Then start a new session.</p>
+<p>OpenCode needs no separate install (it reads <code>~/.claude/skills</code>). Running the skill inside Antigravity is not supported (unverified): Antigravity does not read <code>~/.claude/skills</code>, and <code>SKILL.md</code> (78 KB, 828 lines) exceeds both its 24,000-byte inlined-body limit and its 800-line / 46,080-byte per-read ceiling (the router still recommends Antigravity models).</p>
 
 <h2 id="use">Use</h2>
 <p>Prompts can be in any language; the answer is in English. Say how big the task is, what done looks like, and what is at stake. Too ambiguous? You get one <code>Clarify:</code> line instead.</p>
@@ -334,7 +335,7 @@ cd model-effort-router; powershell -ExecutionPolicy Bypass -File .\install.ps1</
 <pre class="answer" aria-label="Example router output (golden x1)"><code><span class="c-cl">Claude:</span> Opus 5.6 · effort: low
 <span class="c-ag">Antigravity:</span> Gemini 4 Hydrogen · effort: high
 <span class="c-oc">OpenCode:</span> #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
-<span class="c-fr">OpenCode Free:</span> <span class="badge">✓ RECOMMENDED AI</span> · Muse Ember 1.1 Free · effort: max
+<span class="c-fr">OpenCode Free:</span> <span class="badge">✅ RECOMMENDED AI</span> · Muse Ember 1.1 Free · effort: max
 <span class="c-ev">Evidence:</span> Tie on Omniscience accuracy and Omniscience hallucination (anchors disagree: Omniscience accuracy Claude vs Omniscience hallucination Antigravity): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
 <span class="c-mut">Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</span></code></pre>
 
@@ -347,7 +348,7 @@ cd model-effort-router; powershell -ExecutionPolicy Bypass -File .\install.ps1</
       <tr><td><code>Claude:</code> / <code>Antigravity:</code></td><td>One model and effort (Antigravity: one Gemini model and picker rung) for that arm.</td></tr>
       <tr><td><code>OpenCode:</code></td><td>Two Go picks in order — use <code>#2</code> if <code>#1</code> errors or is overloaded.</td></tr>
       <tr><td><code>OpenCode Free:</code></td><td>One proven no-training Zen free twin, or why none is usable.</td></tr>
-      <tr><td><span class="badge">✓ RECOMMENDED AI</span></td><td>The one arm that fits this task best, compared on independent benchmarks.</td></tr>
+      <tr><td><span class="badge">✅ RECOMMENDED AI</span></td><td>The one arm that fits this task best, compared on independent benchmarks.</td></tr>
       <tr><td><code>Evidence:</code></td><td>One sentence: the benchmark(s) behind the badge, or the tie and tie-break.</td></tr>
     </tbody>
   </table>

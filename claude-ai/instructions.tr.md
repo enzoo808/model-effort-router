@@ -35,12 +35,14 @@
 > **15 Aralık 2026 (iteration-57):** Go artık DeepSeek V4.1 Flash **1214** sürümünü sunuyor (14 Ara, `models.dev`; konsol etiketi hâlâ 1017; Zen ücretsiz ikiz `deepseek-v4.1-flash-free` hâlâ **1017**); 1214 için henüz AA/Vals/Arena ölçümü olmadığından tüm DeepSeek rakamları **1017 sürümü** olarak etiketlendi (rozet, çift veya sıralama değişikliği yok).
 > **10 Aralık 2026 (iteration-56):** Kural **OUT1** güçlendirildi ve metnin en üstüne taşındı: cevap satırları TEK kod bloğunda, bloğun önünde/arkasında hiçbir şey yok; rozet tek öneridir, sohbette başka model adlandıran cümle kusurdur.
 
-> **Bu artık fallback yöntemi.** claude.ai 29 Temmuz 2026 itibarıyla native
-> custom Skills destekliyor (Settings > Features > Custom Skills, Pro/Max/
-> Team/Enterprise + code execution açıkken) — `build-claude-ai-zip.ps1` ile
-> üretilen `dist/model-secici.zip`'i yükle, her sohbette otomatik çalışır,
+> **Bu artık fallback yöntemi.** claude.ai native custom Skills destekliyor
+> (Settings > Capabilities veya güncel düzende Create and edit files altında
+> kod yürütme açıkken: Plugins > Add > Upload plugin (`claude.ai/plugins`) ya
+> da hâlâ Customize görünüyorsa Customize > Skills > + > Create skill > Upload
+> a skill) — `powershell -ExecutionPolicy Bypass -File .\build-claude-ai-zip.ps1`
+> ile üretilen `dist/model-secici.zip`'i yükle, her sohbette otomatik çalışır,
 > tek bir Project'e bağlı kalmaz. Bu dosyayı yalnızca code execution
-> kapalıysa/yoksa kullan. Bkz. `README.md` → "claude.ai / Claude Desktop".
+> kapalıysa/yoksa kullan. Bkz. `README.md` → "Install".
 > **10 Aralık 2026 (iteration-55):** Kural **TL1** (`D = 3` geride kalma koruması: satırın çıpalarında puanlanan ve `perf < best / 1.5` kalan aday sabit sıra veya tek-çıpa eşitliğiyle rozeti alamaz; `terminal-tool`, `doc-data-understanding` ve `anything else` `D = 3, R ≤ 2` hücreleri OpenCode'dan Antigravity'ye geçer, puanlanmamış ve `D ≤ 2` hücreleri değişmez) ve Kural **OUT1** (yanıttan ve listelenen ek satırlardan sonra hiçbir tavsiye, yorum, çeviri, özet veya soru yazma).
 > **9 Aralık 2026 (iteration-51):** Kural **SX1** — `agentic-code`, `terminal-tool` veya `workflow-automation` (iki baskın etiket varsa ikisinden biri) satırlarında `D = 2` iken Sonnet 5.5 satırı `high` değil `xhigh` yazılır; diğer etiketler `high` kalır, `D ≤ 1`, `D = 3`, Haiku 5.5 ve Opus kuralları aynıdır (`max` hâlâ yalnız M1 ile). `terminal-tool` `D = 2, R = 3` (`CL †`), `agentic-code` `D = 2` (`AG =`) ve `NC1` `agentic-code`/`terminal-tool` `D = 2, R = 3` güncellendi.
 > **9 Aralık 2026 (iteration-50):** Kural **CF1** / **BD1** temiz önceliği **ikili (pairwise)** yapıldı (kazanan, puanlanan her rakibi o ikisini de ölçen en az iki uyuşan çıpada ≥ 1,05× ile geçmeli; aksi halde `R ≤ 2` eşitlik); `workflow-automation` ikinci çıpa olarak **Zapier AutomationBench 1.5.3 `pass^5`**'i aldı (`GLM-5.3-Flash` puansız/`n/p`, taban ilk kolları değişmedi, yalnız ikinci aşama `AG › CL` netleşti ve `NC1` güncellendi); resmi TB 4.1 yalnız kol-içi sağlamlık kontrolüdür.

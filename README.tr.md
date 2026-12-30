@@ -36,7 +36,7 @@ Sonra **yeni** bir Claude Code oturumu başlat ve sor:
 /model-secici Refactor the payment module across these 40 files to the new idempotency-key API and make the tests pass
 ```
 
-**claude.ai** üzerinde: kod yürütmeyi aç, [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki `model-secici.zip` dosyasını (veya `.\build-claude-ai-zip.ps1` ile kendin üret) **Settings → Features → Custom Skills** altına yükle. Antigravity ve OpenCode için ayrı kurulum gerekmez.
+**claude.ai** üzerinde: **Settings → Capabilities** (güncel düzende **Create and edit files**) altından kod yürütmeyi aç, [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki `model-secici.zip` dosyasını (veya `powershell -ExecutionPolicy Bypass -File .\build-claude-ai-zip.ps1` ile kendin üret) **Plugins → Add → Upload plugin** (`claude.ai/plugins`; hâlâ **Customize** görünüyorsa **Customize → Skills → + → Create skill → Upload a skill**) üzerinden yükle. OpenCode ayrı kurulum gerektirmez (`~/.claude/skills` klasörünü okur). Skill'i Antigravity içinde çalıştırmak desteklenmiyor (doğrulanmadı): Antigravity `~/.claude/skills` klasörünü okumaz ve `SKILL.md` (78 KB, 828 satır) hem 24.000 baytlık doğrudan gömülen gövde sınırını hem de 800 satır / 46.080 baytlık okuma tavanını aşar (yönlendirici yine Antigravity modellerini önerir).
 
 ## Kullanım
 
@@ -79,10 +79,10 @@ Tam kurallar: [`skill/SKILL.md`](skill/SKILL.md). Denetim verileri (yönlendirme
 
 Skill, metin ve JSON dosyalarından oluşan bir klasördür — Python, Node ya da API anahtarı gerekmez. `SKILL.md` klasörün doğrudan içinde durmalıdır.
 
-- **Claude Code, her proje (önerilen):** klondan `./install.sh` (macOS/Linux) ya da `.\install.ps1` (Windows) — `skill/` klasörünü `~/.claude/skills/model-secici/` altına kopyalar. Klonsuz tek satırlık yollar [Hızlı başlangıç](#hızlı-başlangıç) bölümündedir.
+- **Claude Code, her proje (önerilen):** klondan `./install.sh` (macOS/Linux) ya da `powershell -ExecutionPolicy Bypass -File .\install.ps1` (Windows) — `skill/` klasörünü `~/.claude/skills/model-secici/` altına kopyalar. Klonsuz tek satırlık yollar [Hızlı başlangıç](#hızlı-başlangıç) bölümündedir.
 - **Claude Code, tek proje:** `skill/*.md skill/*.json` dosyalarını `<proje>/.claude/skills/model-secici/` altına kopyala ve commit'le.
-- **Claude Code eklentisi:** `/plugin marketplace add enzoo808/model-effort-router`, ardından `/plugin install model-secici@model-effort-router` ( `/model-secici:model-secici` olarak çalışır).
-- **claude.ai:** kod yürütme açıkken [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki `model-secici.zip` dosyasını yükle (kendin de `.\build-claude-ai-zip.ps1` ile üretabilirsin). Kod yürütme yoksa [`claude-ai/instructions.tr.md`](claude-ai/instructions.tr.md) içindeki Türkçe düz-metin yedeğini kullan.
+- **Claude Code eklentisi:** `/plugin marketplace add enzoo808/model-effort-router`, ardından `/plugin install model-secici@model-effort-router` (`/model-secici:model-secici` olarak çalışır).
+- **claude.ai:** **Settings → Capabilities** (güncel düzende **Create and edit files**) altından kod yürütmeyi aç, [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki `model-secici.zip` dosyasını (kendin de `powershell -ExecutionPolicy Bypass -File .\build-claude-ai-zip.ps1` ile üretabilirsin) **Plugins → Add → Upload plugin** (`claude.ai/plugins`; hâlâ **Customize** görünüyorsa **Customize → Skills → + → Create skill → Upload a skill**) üzerinden yükle. Kod yürütme yoksa [`claude-ai/instructions.tr.md`](claude-ai/instructions.tr.md) içindeki Türkçe düz-metin yedeğini kullan.
 - **Yanıtı OpenCode'da uygulamak:** `opencode-go/<model-id>` seç ve eforu `variant_cycle` (`ctrl+t`) ya da `#variant` ile ayarla, ör. `opencode run --model opencode-go/deepseek-v4.1-flash#max "…"`.
 - **Güncelleme:** kullandığın yolu tekrarla (klon için `git pull` sonra yeniden kur). **Kaldırma:** `model-secici` skill klasörünü sil. `/model-secici` görünmüyorsa yeni bir oturum başlat — skill'ler açılışta yüklenir.
 
@@ -99,5 +99,7 @@ python scripts/check_examples.py          # çalışılmış örnekler golden'la
 python scripts/check_mirror_rules.py      # Türkçe ayna her kuralı taşır
 python scripts/check_local_paths.py       # hiçbir dosyada yerel ev yolu yok
 ```
+
+Windows PowerShell'de `/tmp/selftest` yerine `$env:TEMP\selftest` kullan (gerekirse `$env:PYTHONUTF8 = "1"` ayarla).
 
 Ham soğuk koşu çıktıları artık ağaçta tutulmaz; [`evals/README.md`](evals/README.md) son koşuları özetler ve bunları hâlâ içeren commit'i adlandırır. Geçmiş: [`CHANGELOG.md`](CHANGELOG.md). Lisans: [MIT](LICENSE).
