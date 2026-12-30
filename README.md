@@ -13,6 +13,8 @@
 
 `model-effort-router` is a Claude skill that routes a prompt to the best-fit model and effort on four arms — **Claude**, **Antigravity** (Google AI Pro), **OpenCode Go** and **OpenCode Free** — and marks one arm `✅ RECOMMENDED AI`. It only routes; it never runs your task. Say what is too big, what's at stake, and what done looks like; it does the rest.
 
+> **Status (`iteration-79`):** `86` regression evals · `26` OpenCode pool models (`25` rated, `1` unrated: `Qwen3.8 Flash`) · 40-cell CF1 badge share: Claude `14/40` (35%), OpenCode Free `14/40` (35%), Antigravity `10/40` (25%), OpenCode `2/40` (5%). Cold run ×3: **Opus 5.6 `82/82`**, **Sonnet 5.6 `79/82`** (4 prompts skipped by a safety classifier; `sc1` and `c2` 0/3, `ag5` 1/3 on Sonnet 5.6 — see [`evals/README.md`](evals/README.md)).
+
 ## Quick start
 
 macOS / Linux, no clone needed:
@@ -34,7 +36,7 @@ Then start a **new** Claude Code session and ask:
 /model-secici Refactor the payment module across these 40 files to the new idempotency-key API and make the tests pass
 ```
 
-On **claude.ai**: turn on code execution, upload the latest `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) under **Settings → Features → Custom Skills**. Antigravity and OpenCode need no separate install.
+On **claude.ai**: turn on code execution, upload `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) (or build it yourself with `.\build-claude-ai-zip.ps1`) under **Settings → Features → Custom Skills**. Antigravity and OpenCode need no separate install.
 
 ## Use
 
@@ -57,7 +59,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 | Line | Meaning |
 |---|---|
-| `Claude:` / `Antigravity:` | One model and effort (Antigravity: one Gemini 4 model and picker rung) for that arm. |
+| `Claude:` / `Antigravity:` | One model and effort (Antigravity: one Gemini model and picker rung) for that arm. |
 | `OpenCode:` | Two Go picks in order — use `#2` if `#1` errors or is overloaded. |
 | `OpenCode Free:` | One proven no-training Zen free twin, or why none is usable. |
 | `✅ RECOMMENDED AI` | The one arm that fits this task best, compared on independent benchmarks. |
@@ -81,7 +83,7 @@ The skill is a folder of text and JSON — no Python, Node or API key needed. `S
 - **Claude Code, one project:** copy `skill/*.md skill/*.json` into `<project>/.claude/skills/model-secici/` and commit it.
 - **Claude Code plugin:** `/plugin marketplace add enzoo808/model-effort-router`, then `/plugin install model-secici@model-effort-router` (runs as `/model-secici:model-secici`).
 - **claude.ai:** upload `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) (build it yourself with `.\build-claude-ai-zip.ps1`), with code execution on. No code execution? Use the Turkish plain-text fallback in [`claude-ai/instructions.tr.md`](claude-ai/instructions.tr.md).
-- **Acting on the answer in OpenCode:** select `opencode-go/<model-id>` and set the effort with `variant_cycle` (`ctrl+t`) or `#variant`, e.g. `opencode run --model opencode-go/deepseek-v4.1-flash#high "…"`.
+- **Acting on the answer in OpenCode:** select `opencode-go/<model-id>` and set the effort with `variant_cycle` (`ctrl+t`) or `#variant`, e.g. `opencode run --model opencode-go/deepseek-v4.1-flash#max "…"`.
 - **Update:** repeat the route you used (`git pull` then install again for a clone). **Uninstall:** delete the `model-secici` skill folder. If `/model-secici` is missing, start a new session — skills load at start-up.
 
 ## Checks

@@ -13,6 +13,8 @@
 
 `model-effort-router`, bir istemi dört kolda — **Claude**, **Antigravity** (Google AI Pro), **OpenCode Go** ve **OpenCode Free** — en uygun model ve efora yönlendiren ve bir kolu `✅ RECOMMENDED AI` olarak işaretleyen bir Claude skill'idir. Yalnızca yönlendirir; görevi asla çalıştırmaz. Neyin çok büyük olduğunu, riskin ne olduğunu ve "bitti"nin neye benzediğini söyle; gerisini o yapar.
 
+> **Durum (`iteration-79`):** `86` regresyon eval'i · `26` OpenCode havuz modeli (`25` puanlanan, `1` puanlanmayan: `Qwen3.8 Flash`) · 40 hücrelik CF1 rozet dağılımı: Claude `14/40` (%35), OpenCode Free `14/40` (%35), Antigravity `10/40` (%25), OpenCode `2/40` (%5). Soğuk koşu ×3: **Opus 5.6 `82/82`**, **Sonnet 5.6 `79/82`** (4 istem güvenlik sınıflandırıcısı nedeniyle koşulmadı; Sonnet 5.6'da `sc1` ve `c2` 0/3, `ag5` 1/3 — bkz. [`evals/README.md`](evals/README.md)).
+
 ## Hızlı başlangıç
 
 macOS / Linux, klon gerekmez:
@@ -34,7 +36,7 @@ Sonra **yeni** bir Claude Code oturumu başlat ve sor:
 /model-secici Refactor the payment module across these 40 files to the new idempotency-key API and make the tests pass
 ```
 
-**claude.ai** üzerinde: kod yürütmeyi aç, [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki en güncel `model-secici.zip` dosyasını **Settings → Features → Custom Skills** altına yükle. Antigravity ve OpenCode için ayrı kurulum gerekmez.
+**claude.ai** üzerinde: kod yürütmeyi aç, [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki `model-secici.zip` dosyasını (veya `.\build-claude-ai-zip.ps1` ile kendin üret) **Settings → Features → Custom Skills** altına yükle. Antigravity ve OpenCode için ayrı kurulum gerekmez.
 
 ## Kullanım
 
@@ -57,7 +59,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 
 | Satır | Anlamı |
 |---|---|
-| `Claude:` / `Antigravity:` | O kol için bir model ve efor (Antigravity: bir Gemini 4 modeli ve seçici basamağı). |
+| `Claude:` / `Antigravity:` | O kol için bir model ve efor (Antigravity: bir Gemini modeli ve seçici basamağı). |
 | `OpenCode:` | Sırayla iki Go seçimi — `#1` hata verirse ya da doluysa `#2`yi kullan. |
 | `OpenCode Free:` | Kanıtlanmış, istemle eğitilmeyen bir Zen free ikizi ya da neden kullanılamadığı. |
 | `✅ RECOMMENDED AI` | Bağımsız kıyaslamalarla karşılaştırıldığında bu göreve en uygun tek kol. |
@@ -81,7 +83,7 @@ Skill, metin ve JSON dosyalarından oluşan bir klasördür — Python, Node ya 
 - **Claude Code, tek proje:** `skill/*.md skill/*.json` dosyalarını `<proje>/.claude/skills/model-secici/` altına kopyala ve commit'le.
 - **Claude Code eklentisi:** `/plugin marketplace add enzoo808/model-effort-router`, ardından `/plugin install model-secici@model-effort-router` ( `/model-secici:model-secici` olarak çalışır).
 - **claude.ai:** kod yürütme açıkken [Sürümler](https://github.com/enzoo808/model-effort-router/releases/latest) sayfasındaki `model-secici.zip` dosyasını yükle (kendin de `.\build-claude-ai-zip.ps1` ile üretabilirsin). Kod yürütme yoksa [`claude-ai/instructions.tr.md`](claude-ai/instructions.tr.md) içindeki Türkçe düz-metin yedeğini kullan.
-- **Yanıtı OpenCode'da uygulamak:** `opencode-go/<model-id>` seç ve eforu `variant_cycle` (`ctrl+t`) ya da `#variant` ile ayarla, ör. `opencode run --model opencode-go/deepseek-v4.1-flash#high "…"`.
+- **Yanıtı OpenCode'da uygulamak:** `opencode-go/<model-id>` seç ve eforu `variant_cycle` (`ctrl+t`) ya da `#variant` ile ayarla, ör. `opencode run --model opencode-go/deepseek-v4.1-flash#max "…"`.
 - **Güncelleme:** kullandığın yolu tekrarla (klon için `git pull` sonra yeniden kur). **Kaldırma:** `model-secici` skill klasörünü sil. `/model-secici` görünmüyorsa yeni bir oturum başlat — skill'ler açılışta yüklenir.
 
 ## Kontroller

@@ -12,77 +12,374 @@
 <meta property="og:image" content="https://enzoo808.github.io/model-effort-router/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { color-scheme: light dark; --fg:#1f2328; --muted:#59636e; --bg:#ffffff; --code:#f6f8fa; --line:#d1d9e0; --link:#0969da; }
-  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --muted:#9aa7b1; --bg:#0d1117; --code:#161b22; --line:#3d444d; --link:#5aa9ff; } }
+  :root {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --code-bg: #11161d;
+    --fg: #e6edf3;
+    --sub: #c9d1d9;
+    --muted: #9ca7b3;
+    --line: #30363d;
+    --line-strong: #484f58;
+    --link: #6cb6ff;
+    --badge-bg: #58a6ff;
+    --badge-fg: #0d1117;
+    --claude: #d2a8ff;
+    --ag: #e3b341;
+    --oc: #56d364;
+    --fr: #6cb6ff;
+  }
   * { box-sizing: border-box; }
-  body { margin:0 auto; max-width:52rem; padding:2rem 1.25rem 3rem; font:16px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif; color:var(--fg); background:var(--bg); }
-  h1 { font-size:1.9rem; line-height:1.2; margin:.4em 0; }
-  h2 { font-size:1.3rem; margin:2em 0 .5em; }
-  p, li { margin:.45em 0; }
-  a { color:var(--link); }
-  code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92em; background:var(--code); padding:.1em .35em; border-radius:6px; }
-  pre { background:var(--code); border:1px solid var(--line); border-radius:8px; padding:1em; overflow-x:auto; }
-  pre code { background:none; padding:0; }
-  img.hero { width:100%; height:auto; display:block; }
-  .sub { color:var(--muted); font-size:1.08rem; }
-  .nav { display:flex; flex-wrap:wrap; gap:.4em 1em; margin:1rem 0; }
-  table { border-collapse:collapse; width:100%; margin:.6em 0; }
-  th, td { border:1px solid var(--line); padding:.45em .6em; text-align:left; vertical-align:top; }
-  footer { margin-top:3rem; padding-top:1rem; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+  html { background: var(--bg); }
+  body {
+    margin: 0 auto;
+    max-width: 58rem;
+    padding: 1.75rem 1.25rem 3.5rem;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  img.hero {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .4rem;
+    margin: 1.15rem 0 1.65rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav a {
+    color: var(--sub);
+    text-decoration: none;
+    font-size: .94rem;
+    font-weight: 500;
+    padding: .42rem .72rem;
+    border-radius: 8px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav a:hover, .nav a:focus-visible {
+    color: var(--fg);
+    background: var(--surface);
+    outline: none;
+  }
+  .nav a:focus-visible { box-shadow: 0 0 0 2px var(--link); }
+  .nav .nav-ext { margin-left: auto; display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
+  h1 {
+    font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: .15em 0 .45em;
+  }
+  h2 {
+    font-size: 1.32rem;
+    letter-spacing: -0.01em;
+    margin: 2.35rem 0 .7rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid var(--line);
+  }
+  p, li { margin: .5rem 0; color: var(--sub); }
+  strong { color: var(--fg); }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+    color: var(--fg);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: .08em .38em;
+    border-radius: 6px;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .95rem 1.05rem;
+    overflow-x: auto;
+    margin: .5rem 0 1.05rem;
+    line-height: 1.5;
+  }
+  pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-size: .86rem;
+    color: var(--fg);
+  }
+  .sub { color: var(--sub); font-size: 1.06rem; margin-bottom: 1.1rem; }
+  .code-label {
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 1rem 0 .25rem;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1.25rem 0 .5rem;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .72rem .85rem;
+  }
+  .stat-k {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    margin-bottom: .18rem;
+  }
+  .stat-v {
+    font-size: .98rem;
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1.32;
+  }
+  .stat-v .nw { white-space: nowrap; }
+  .stat-n {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-top: .16rem;
+  }
+  .note {
+    font-size: .9rem;
+    color: var(--muted);
+    margin-top: .45rem;
+  }
+  .wrap-pre {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .answer {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    margin: .6rem 0 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .answer code { font-size: .87rem; line-height: 1.62; }
+  .c-cl { color: var(--claude); font-weight: 700; }
+  .c-ag { color: var(--ag); font-weight: 700; }
+  .c-oc { color: var(--oc); font-weight: 700; }
+  .c-fr { color: var(--fr); font-weight: 700; }
+  .c-ev { color: var(--sub); font-weight: 600; }
+  .c-mut { color: var(--muted); }
+  .badge {
+    display: inline-block;
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .78em;
+    font-weight: 700;
+    padding: .08em .48em;
+    border-radius: 6px;
+    vertical-align: 1px;
+  }
+  .table-wrap { overflow-x: auto; margin: .8rem 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: .58rem .75rem;
+    text-align: left;
+    vertical-align: top;
+    font-size: .95rem;
+  }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; background: var(--code-bg); }
+  td { color: var(--sub); }
+  .share-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .9rem 1rem;
+    margin: 1rem 0 1.15rem;
+  }
+  .share-title {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--fg);
+    margin: 0 0 .55rem;
+  }
+  .share-bar {
+    display: flex;
+    height: 12px;
+    width: 100%;
+    border-radius: 999px;
+    overflow: hidden;
+    gap: 2px;
+    background: var(--bg);
+  }
+  .seg-cl { background: var(--claude); width: 35%; }
+  .seg-fr { background: var(--fr); width: 35%; }
+  .seg-ag { background: var(--ag); width: 25%; }
+  .seg-oc { background: var(--oc); width: 5%; }
+  .share-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1.15rem;
+    margin-top: .6rem;
+    font-size: .86rem;
+    color: var(--sub);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: .35rem;
+    vertical-align: 0;
+  }
+  .dot-cl { background: var(--claude); }
+  .dot-fr { background: var(--fr); }
+  .dot-ag { background: var(--ag); }
+  .dot-oc { background: var(--oc); }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .6rem;
+    align-items: center;
+  }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nav .nav-ext { margin-left: 0; }
+    .nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  }
+  @media (max-width: 480px) {
+    body { padding: 1rem 1rem 2.5rem; }
+    .stats { grid-template-columns: 1fr; }
+    img.hero { border-radius: 12px; }
+  }
 </style>
 </head>
 <body>
 
-<img class="hero" src="assets/hero.svg" alt="model-effort-router — best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free, with one RECOMMENDED AI badge. It routes; it never runs the task.">
+<img class="hero" src="assets/hero.svg" width="1200" height="380" alt="model-effort-router — best-fit model and effort on Claude, Antigravity, OpenCode Go and OpenCode Free, with one RECOMMENDED AI badge. It routes; it never runs the task.">
 
-<nav class="nav">
+<nav class="nav" aria-label="Primary">
   <a href="#quick-start">Quick start</a>
   <a href="#use">Use</a>
   <a href="#how-it-decides">How it decides</a>
-  <a href="https://github.com/enzoo808/model-effort-router#install">Install</a>
-  <a href="https://github.com/enzoo808/model-effort-router/blob/main/README.tr.md">Türkçe</a>
-  <a href="https://github.com/enzoo808/model-effort-router">GitHub</a>
+  <span class="nav-ext">
+    <a href="https://github.com/enzoo808/model-effort-router#install">Install</a>
+    <a href="https://github.com/enzoo808/model-effort-router/blob/main/README.tr.md">Türkçe</a>
+    <a href="https://github.com/enzoo808/model-effort-router">GitHub</a>
+  </span>
 </nav>
 
 <h1>Paste a task. Get the model and effort to run it on.</h1>
-<p class="sub"><code>model-effort-router</code> is a Claude skill that routes a prompt to the best-fit model and effort on four arms — Claude, Antigravity (Google AI Pro), OpenCode Go and OpenCode Free — and marks one arm <strong>✅ RECOMMENDED AI</strong>. It only routes; it never runs your task.</p>
+<p class="sub"><code>model-effort-router</code> is a Claude skill that routes a prompt to the best-fit model and effort on four arms — Claude, Antigravity (Google AI Pro), OpenCode Go and OpenCode Free — and marks one arm <span class="badge">✓ RECOMMENDED AI</span>. It only routes; it never runs your task.</p>
+
+<section class="stats" aria-label="Current policy status">
+  <div class="stat">
+    <div class="stat-k">Policy</div>
+    <div class="stat-v">iteration-79</div>
+    <div class="stat-n">AA v5.1.1 · Arena 28 Dec</div>
+  </div>
+  <div class="stat">
+    <div class="stat-k">Regression set</div>
+    <div class="stat-v">86 evals</div>
+    <div class="stat-n">Deterministic regex grader</div>
+  </div>
+  <div class="stat">
+    <div class="stat-k">OpenCode pool</div>
+    <div class="stat-v">26 models</div>
+    <div class="stat-n">25 rated · 1 unrated</div>
+  </div>
+  <div class="stat">
+    <div class="stat-k">Cold run ×3</div>
+    <div class="stat-v"><span class="nw">Opus 82/82</span> · <span class="nw">Sonnet 79/82</span></div>
+    <div class="stat-n">4 skipped by safety classifier</div>
+  </div>
+</section>
+<p class="note">Known Sonnet 5.6 instability on iteration-79: <code>sc1</code> and <code>c2</code> failed 3/3 in the full run, <code>ag5</code> passed 1/3 (within the 20-run alternation variance vs iteration-78). Run the router with Opus 5.6 or Sonnet 5.6.</p>
 
 <h2 id="quick-start">Quick start</h2>
-<p>macOS / Linux, no clone needed:</p>
-<pre><code>mkdir -p ~/.claude/skills/model-secici &amp;&amp; curl -fsSL https://github.com/enzoo808/model-effort-router/archive/refs/heads/main.tar.gz \
+<p class="code-label">macOS / Linux (no clone needed)</p>
+<pre><code>mkdir -p ~/.claude/skills/model-secici &amp;&amp; \
+  curl -fsSL https://github.com/enzoo808/model-effort-router/archive/refs/heads/main.tar.gz \
   | tar -xz --strip-components=2 -C ~/.claude/skills/model-secici model-effort-router-main/skill</code></pre>
-<p>Windows (PowerShell), from a clone:</p>
+<p class="code-label">Windows (PowerShell, from a clone)</p>
 <pre><code>git clone https://github.com/enzoo808/model-effort-router.git
 cd model-effort-router; powershell -ExecutionPolicy Bypass -File .\install.ps1</code></pre>
-<p>On claude.ai: turn on code execution, then upload the latest <code>model-secici.zip</code> from <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Releases</a> under <strong>Settings → Features → Custom Skills</strong>. Then start a new session.</p>
+<p>On <strong>claude.ai</strong>: turn on code execution, then upload <code>model-secici.zip</code> from <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Releases</a> (or build it from a clone with <code>.\build-claude-ai-zip.ps1</code>) under <strong>Settings → Features → Custom Skills</strong>. Then start a new session.</p>
 
 <h2 id="use">Use</h2>
-<pre><code>/model-secici Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side</code></pre>
-<pre><code>Claude: Opus 5.6 · effort: low
-Antigravity: Gemini 4 Hydrogen · effort: high
-OpenCode: #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
-OpenCode Free: ✅ RECOMMENDED AI · Muse Ember 1.1 Free · effort: max
-Evidence: Tie on Omniscience accuracy and Omniscience hallucination (anchors disagree: Omniscience accuracy Claude vs Omniscience hallucination Antigravity): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
-Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</code></pre>
-<p>Prompts can be in any language; the answer is in English. Say how big it is, what done looks like, and what is at stake. Too ambiguous? You get one <code>Clarify:</code> line instead.</p>
+<p>Prompts can be in any language; the answer is in English. Say how big the task is, what done looks like, and what is at stake. Too ambiguous? You get one <code>Clarify:</code> line instead.</p>
+<pre class="wrap-pre"><code>/model-secici Find out what three public sources say about the 2026 EU AI Act exemption thresholds for general-purpose models and summarise each source's position side by side</code></pre>
+<pre class="answer" aria-label="Example router output (golden x1)"><code><span class="c-cl">Claude:</span> Opus 5.6 · effort: low
+<span class="c-ag">Antigravity:</span> Gemini 4 Hydrogen · effort: high
+<span class="c-oc">OpenCode:</span> #1 Muse Ember 1.1 · effort: max · #2 GLM-5.3-Flash · effort: max
+<span class="c-fr">OpenCode Free:</span> <span class="badge">✓ RECOMMENDED AI</span> · Muse Ember 1.1 Free · effort: max
+<span class="c-ev">Evidence:</span> Tie on Omniscience accuracy and Omniscience hallucination (anchors disagree: Omniscience accuracy Claude vs Omniscience hallucination Antigravity): the fixed order OpenCode Free, OpenCode, Antigravity, Claude gives OpenCode Free.
+<span class="c-mut">Free lane: limited-time offer with no published end date; if it errors or ends, run the paid line.</span></code></pre>
 
-<table>
-  <tr><th>Line</th><th>Meaning</th></tr>
-  <tr><td><code>Claude:</code> / <code>Antigravity:</code></td><td>One model and effort for that arm.</td></tr>
-  <tr><td><code>OpenCode:</code></td><td>Two Go picks in order — use <code>#2</code> if <code>#1</code> errors.</td></tr>
-  <tr><td><code>OpenCode Free:</code></td><td>One proven no-training Zen free twin, or why none is usable.</td></tr>
-  <tr><td><code>✅ RECOMMENDED AI</code></td><td>The one arm that fits this task best, compared on independent benchmarks.</td></tr>
-  <tr><td><code>Evidence:</code></td><td>The benchmark(s) behind the badge, or the tie and tie-break.</td></tr>
-</table>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Line</th><th>Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Claude:</code> / <code>Antigravity:</code></td><td>One model and effort (Antigravity: one Gemini model and picker rung) for that arm.</td></tr>
+      <tr><td><code>OpenCode:</code></td><td>Two Go picks in order — use <code>#2</code> if <code>#1</code> errors or is overloaded.</td></tr>
+      <tr><td><code>OpenCode Free:</code></td><td>One proven no-training Zen free twin, or why none is usable.</td></tr>
+      <tr><td><span class="badge">✓ RECOMMENDED AI</span></td><td>The one arm that fits this task best, compared on independent benchmarks.</td></tr>
+      <tr><td><code>Evidence:</code></td><td>One sentence: the benchmark(s) behind the badge, or the tie and tie-break.</td></tr>
+    </tbody>
+  </table>
+</div>
 
 <h2 id="how-it-decides">How it decides</h2>
 <p>Every task is scored 0–3 on <strong>R</strong>isk, <strong>D</strong>epth, <strong>W</strong>idth and <strong>C</strong>ontext. Inside each arm, the router picks the lowest-quota model × effort that stays on the task's capability frontier — Claude's 5-hour window and Go's one shared monthly allowance are finite. The badge is computed, not guessed: the four arm lines are compared on the task's own independent benchmarks, and ties fall to a fixed order, never to price. Risk raises human review, not model tier; the router never emits models that train on prompts.</p>
-<p>Full rules live in <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/SKILL.md"><code>skill/SKILL.md</code></a>; the benchmark audit data sits beside it and is never loaded to route. Routing behaviour is pinned by a deterministic regression set in <a href="https://github.com/enzoo808/model-effort-router/blob/main/evals/routing/evals.json"><code>evals/routing/evals.json</code></a>, checked in CI on every push.</p>
+
+<div class="share-card">
+  <p class="share-title">First-arm badge share across the 40-cell CF1 matrix (iteration-79)</p>
+  <div class="share-bar" role="img" aria-label="Claude 14 of 40 cells (35%), OpenCode Free 14 of 40 cells (35%), Antigravity 10 of 40 cells (25%), OpenCode 2 of 40 cells (5%).">
+    <span class="seg-cl"></span>
+    <span class="seg-fr"></span>
+    <span class="seg-ag"></span>
+    <span class="seg-oc"></span>
+  </div>
+  <div class="share-legend">
+    <span><span class="dot dot-cl"></span><strong>Claude</strong> 14/40 (35%)</span>
+    <span><span class="dot dot-fr"></span><strong>OpenCode Free</strong> 14/40 (35%)</span>
+    <span><span class="dot dot-ag"></span><strong>Antigravity</strong> 10/40 (25%)</span>
+    <span><span class="dot dot-oc"></span><strong>OpenCode</strong> 2/40 (5%)</span>
+  </div>
+  <p class="note">Marks: 12 clean leads · 26 ties (<code>=</code>) · 2 low-confidence (<code>†</code>). Browser work (Rule BR1) is tracked separately and ties to Antigravity.</p>
+</div>
+
+<p>Full rules live in <a href="https://github.com/enzoo808/model-effort-router/blob/main/skill/SKILL.md"><code>skill/SKILL.md</code></a>; the benchmark audit data sits beside it and is never loaded to route. Routing behaviour is pinned by the deterministic regression set in <a href="https://github.com/enzoo808/model-effort-router/blob/main/evals/routing/evals.json"><code>evals/routing/evals.json</code></a>, checked in CI on every push.</p>
 
 <footer>
   <a href="https://github.com/enzoo808/model-effort-router">GitHub</a> ·
   <a href="https://github.com/enzoo808/model-effort-router/blob/main/CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Latest release (claude.ai zip)</a> ·
+  <a href="https://github.com/enzoo808/model-effort-router/blob/main/evals/README.md">Eval summary</a> ·
+  <a href="https://github.com/enzoo808/model-effort-router/releases/latest">Releases</a> ·
   <a href="https://github.com/enzoo808/model-effort-router/blob/main/LICENSE">MIT</a>
 </footer>
 
