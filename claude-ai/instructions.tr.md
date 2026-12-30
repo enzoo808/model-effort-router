@@ -152,7 +152,7 @@ agent-görevi maliyeti (büyüklük mertebesi: kota yalnız o modelde harcanırs
 <!-- /rule:FR2 -->
 
 <!-- rule:GM1 -->
-**GM1 · Gemini yuvası.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, eğitimde kullanılmaz; Google API'si 15 Ara'da deprecated — Go eşdeğerliği doğrulanmamış) varsayılan olarak açıktır; aylık limiti USD 15 (Go konsolu, 3 Ara 2026), paylaşılan kotadaki ağırlığıdır (CAP1): bir istek MiMo-V2.6-Pro isteğinin yaklaşık 23 katını çeker ve kota yalnız Argon'a harcanırsa yaklaşık 12 gerçek agent görevi alır (pay ~%8,3), bu yüzden `D ≤ 2` ile `R ≤ 2`'de hiçbir yuva almaz. Adım 4-OC'nin sağ sütununda (`D = 3` veya `R = 3`) `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` ve `science` satırlarında `#1`, efor `high` — bağımsız kanıtın onu yol alınabilir katmanın üstüne koyduğu satırlar; satırın eski `#1`'i `#2` olur (Adım 4-OC'de satırın `GM1 sağ` girdisi). OpenCode yetmezliğinden sonra (`D = 2`, `R ≤ 2`) aynı satırlarda `#2` (A1-OC); `D = 3`/`R = 3`'te zaten `#1`. Hata/aşırı yükte satırın diğer modelini çalıştır.
+**GM1 · Gemini yuvası.** Gemini 4 Argon (`opencode-go/gemini-4-argon`, eğitimde kullanılmaz; Google API'si 15 Ara'da deprecated — Go eşdeğerliği doğrulanmamış) varsayılan olarak açıktır; aylık limiti USD 15 (Go konsolu, 3 Ara 2026), paylaşılan kotadaki ağırlığıdır (CAP1): bir istek MiMo-V2.6-Pro isteğinin yaklaşık 23 katını çeker ve kota yalnız Argon'a harcanırsa yaklaşık 12 gerçek agent görevi alır (pay ~%8,3), bu yüzden `D ≤ 2` ile `R ≤ 2`'de hiçbir yuva almaz. Adım 4-OC'nin sağ sütununda (`D = 3` veya `R = 3`) `agentic-code`, `terminal-tool`, `deep-reasoning`, `research-synthesis`, `workflow-automation` ve `science` satırlarında `#1`, efor `high` — bağımsız kanıtın onu yol alınabilir katmanın üstüne koyduğu satırlar; satırın eski `#1`'i `#2` olur (Adım 4-OC, sağ sütun). OpenCode yetmezliğinden sonra (`D = 2`, `R ≤ 2`) aynı satırlarda `#2` (A1-OC); `D = 3`/`R = 3`'te zaten `#1`. Hata/aşırı yükte satırın diğer modelini çalıştır.
 
 DeepSeek V4 Pro, MiniMax M3, Kimi K2.7 Code, Qwen3.7 Plus, Claude Haiku 5.5, Gemini 3.8 Flash, Qwen4 Max, GLM-5.4, MiniMax M4, Step 5, Hy4 flash ve Kimi K3.2 Flash puanlandı ve havuzda duruyor, ama hiçbir yönlendirme satırı onları üretmez
 (premium katman yalnız A1-OC ile; A1-OC bunlardan hiçbirini adlandırmaz). Bunlardan biri üzerinde zaten çalışan bir görev varsa onun yerini alan bütçe modelini an.
@@ -184,14 +184,14 @@ efor `low`.
 | Baskın capability | `R ≤ 2` → `#1` · `#2` | `D = 3` veya `R = 3` → `#1` · `#2` | Ücretsiz (FR2) | Kanıt (bağımsız çıtalar, VR1 / FR2) |
 |---|---|---|---|---|
 | **herhangi, `D ≤ 1`** | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | VR1 Index v5.1.1; research-synthesis >%60 halüsinasyonu eler → Ember · GLM-5.3-Flash |
-| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | VR1 (TB 4.1 / Vals TB 4.0 / DeepSWE / FrontierSWE / FC 2.0); GM1 sağ: `#1` Argon · `#2` Muse Ember 1.1 |
-| `terminal-tool` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | AA TB 4.1 + Vals TB 4.0 (FR2 <1.5 eşitlik → Ember); GM1 sağ: `#1` Argon · `#2` Muse Ember 1.1 |
-| `deep-reasoning` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 <1.5 eşitlik → Ember); GM1 sağ: `#1` Argon · `#2` DeepSeek V4.1 Flash |
+| `agentic-code` | Muse Ember 1.1 · DeepSeek V4.1 Flash | Gemini 4 Argon · Muse Ember 1.1 | Muse Ember 1.1 Free | VR1 (TB 4.1 / Vals TB 4.0 / DeepSWE / FrontierSWE / FC 2.0) |
+| `terminal-tool` | Muse Ember 1.1 · DeepSeek V4.1 Flash | Gemini 4 Argon · Muse Ember 1.1 | Muse Ember 1.1 Free | AA TB 4.1 + Vals TB 4.0 (FR2 <1.5 eşitlik → Ember) |
+| `deep-reasoning` | DeepSeek V4.1 Flash · Muse Ember 1.1 | Gemini 4 Argon · DeepSeek V4.1 Flash | Muse Ember 1.1 Free | HLE-D, CritPt v2, ARC-AGI-2 (FR2 <1.5 eşitlik → Ember) |
 | `knowledge-work` | MiMo-V2.6-Flash · DeepSeek V4.1 Flash | GLM-5.3 · DeepSeek V4.1 Flash | Muse Ember 1.1 Free | GDPval-AA ve AA-Briefcase (FR2 <1.5 eşitlik → Ember Free) |
-| `workflow-automation` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | AutomationBench-AA ve tau2-bench (FR2 <1.5 eşitlik → Ember); GM1 sağ: `#1` Argon · `#2` DeepSeek V4.1 Flash |
+| `workflow-automation` | DeepSeek V4.1 Flash · Muse Ember 1.1 | Gemini 4 Argon · DeepSeek V4.1 Flash | Muse Ember 1.1 Free | AutomationBench-AA ve tau2-bench (FR2 <1.5 eşitlik → Ember) |
 | `long-context` | GLM-5.3-Flash · DeepSeek V4.1 Flash | GPT 6 Luna · DeepSeek V4.1 Flash | Muse Ember 1.1 Free / DeepSeek V4.1 Flash 1214 Free | AA-LCR ve MLCR-AA (>200k DeepSeek Free'yi eler → Muse Ember 1.1 Free) |
-| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 · GLM-5.3-Flash | Muse Ember 1.1 Free | Yalnız Omniscience v1.1 (>%60 halüsinasyon DeepSeek'i eler); GM1 sağ: `#1` Argon · `#2` Muse Ember 1.1 |
-| `science` | DeepSeek V4.1 Flash · Muse Ember 1.1 | aynı | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 <1.5 eşitlik → Ember); GM1 sağ: `#1` Argon · `#2` DeepSeek V4.1 Flash |
+| `research-synthesis` | Muse Ember 1.1 · GLM-5.3-Flash | Gemini 4 Argon · Muse Ember 1.1 | Muse Ember 1.1 Free | Yalnız Omniscience v1.1 (>%60 halüsinasyon DeepSeek'i eler) |
+| `science` | DeepSeek V4.1 Flash · Muse Ember 1.1 | Gemini 4 Argon · DeepSeek V4.1 Flash | Muse Ember 1.1 Free | HLE-D, CritPt v2, TB-Science (FR2 <1.5 eşitlik → Ember) |
 | `doc-data-understanding` | Muse Ember 1.1 · DeepSeek V4.1 Flash | aynı | Muse Ember 1.1 Free | GDP.pdf (FR2 <1.5 eşitlik → Ember) |
 | `latency-volume` | DeepSeek V4.1 Flash · GPT 6 Luna | aynı | DeepSeek V4.1 Flash 1214 Free | 215 t/s (DeepSeek 1214) / 139 t/s (GPT 6 Luna, `low`; Ember TTFT 12.6 sn saniye altı değil) |
 | `orchestration`, `parallel-independent` | altta yatan etikete göre | | altta yatan etikete göre | `ultracode` Claude satırında |
@@ -798,7 +798,7 @@ Free lane: limited-time offer with no published end date; if it errors or ends, 
 ```
 
 *"Prod'da ara sıra düşen race condition'ı bul"* (D3DIAG → D=3; yeniden üretim ve bisect artefaktı sürer → amiral gemisi listesi)
-(İki etiket, `deep-reasoning` + `terminal-tool`: `#2`'yi PO1 seçer. Tek etikette `#2`, satırın `GM1 sağ` girdisidir.)
+(İki etiket, `deep-reasoning` + `terminal-tool`: `#2`'yi PO1 seçer. Tek etikette `#2`, sağ sütunun ikinci modelidir.)
 ```
 Claude: ✅ RECOMMENDED AI · Opus 5.6 · effort: xhigh
 Antigravity: Gemini 4 Carbon · effort: high · Orchestrator: planner Neon high, executor Helium high
