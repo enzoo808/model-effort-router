@@ -4,6 +4,16 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-80 (30 Dec 2026): two text fixes for the known Sonnet slips — c2 lead sentence, GM1 final pair printed
+
+- **A (`c2`):** restored sentence in Step 6's order paragraph: "When a lead decides, `Evidence:` names that lead only — the other row's `tie` is not written." (iteration-79 full run: `c2` 0/3 on Sonnet 5.6 — routing right, the word `tie` in `Evidence:`).
+- **B (`sc1`):** Step 4-OC's six GM1 rows now print the final pair in the right column — `Gemini 4 Argon · <row's former #1>` (Ember on `agentic-code`, `terminal-tool`, `research-synthesis`; DeepSeek on `deep-reasoning`, `workflow-automation`, `science`). The `same` cell and the evidence cell's `GM1 right` entry are gone; Rule GM1 and the race-condition example note point at the right column instead. Routing meaning is unchanged: the policy keeps the underlying VR1 pairs, `derive_opencode_rows.py` still derives them, and `check_opencode_pool.py` now expects Argon + the VR1 right column's former `#1` in those six cells (and no `GM1 right` entry). No case needs the old right-column pair: PO1/A1-OC's "former `#1`" is the left column's `#1` (and the new right column's `#2`).
+- **Pool wording:** "26 rated" corrected everywhere it stated the pool size — 26 models, 25 rated (Qwen3.8 Flash is unrated). `grade_routing.py`'s Argon comment now reads ~6.7% share (29 Dec Arena p50), not ~8.3%.
+- **Measurement (deviation, recorded):** the brief's isolated `claude -p` protocol was stopped after 8 of 80 stage-1 runs when the 5-hour window hit 86% (stop rule 85%; partial, `modelUsage`-verified: `sc1` old 0/2, B 1/2; `c2` old 2/2, A 2/2). The owner then waived further Claude measurement. Targeted agent-subagent sanity instead (fresh contexts, variant file only, graded by `grade_routing.py`): `sc1` old 3/3, B 3/3; `c2` old 3/3, A 3/3 (one A output carried an extra human-review line the grader does not penalise). **The 20-run Sonnet conditions (A ≥18/20; B ≥16/20 and ≥5 better) and the full-set stages were not measured and are not claimed** — on a stronger reader both variants already pass, so this sanity run cannot show the Sonnet slip is gone, only that neither text breaks the cases.
+- **Checks:** every `checks.yml` step green locally (`PYTHONUTF8=1`); SKILL.md 78,660 bytes (ceiling 79,000). No pair, badge cell, golden or eval expectation changed.
+
+---
+
 ## iteration-79 (29 Dec 2026): yearly data refresh — AA v5.1.1, Arena 28 Dec, Go 29 Dec, Kimi K3.2 Flash rated
 
 - **AA Intelligence Index v5.1 → v5.1.1** for the pool, Claude and Antigravity (read 29 Dec 2026). AA re-ran Terminal-Bench 4.1 and TB-Science 0.1 on 23 Dec, so those rows and the Index are replaced as a set; rows without a new reading are kept apart. The frozen v4.3.2 column is untouched. The "launch-day, single source" warning on the Claude 5.6 rows is gone.

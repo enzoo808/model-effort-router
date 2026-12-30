@@ -76,7 +76,7 @@ ANTIGRAVITY_RUNGS = {"Gemini 4 Neon": ("low", "medium", "high", "xhigh"), "Gemin
 # on an OpenCode line only through A1-OC, i.e. in evals that set "allow_premium": true.
 # GLM-5.3 left the premium tier in iteration-44 (share 0.65%, routable under VR1) and is no longer gated.
 PREMIUM_PATTERNS = (r"Kimi K3", r"Grok 4\.7", r"Qwen3\.8 Max", r"Qwen4 Max")
-# Rule GM1 (iteration-62): Gemini 4 Argon is metered (USD 15 cap, ~12 tasks/month, ~8.3% share) and open by default
+# Rule GM1 (iteration-62): Gemini 4 Argon is metered (USD 15 cap, ~12 tasks/month, ~6.7% share) and open by default
 # on the six GM1 rows at D=3 / R=3 (or #2 after an OpenCode shortfall at D=2); evals where GM1 applies set
 # "allow_gemini": true. Everywhere else (D<=2 with R<=2, non-GM1 rows) it is a regression.
 GEMINI_PATTERN = r"Gemini"

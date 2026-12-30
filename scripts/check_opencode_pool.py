@@ -17,8 +17,9 @@ Checks (all mechanical, all fail loudly):
      effort that OpenCode actually offers for that model (policy `opencode_variants`), never `GLM-5.3 · low` / `Kimi K3 · low`, and never a
      USD 15-cap model at `low` (only the latency row's GPT 6 Luna is exempt).
   5. No model outside the 24 appears in a Step 4-OC row or an example.
-  6. Rule GM1: Gemini 4 Argon is an overlay (open by default, not gated on NC1) -- it appears in no Step 4-OC
-     table cell, the rule text names every policy `gm1_rows` row and says it never takes a slot at `D ≤ 2` with `R ≤ 2`;
+  6. Rule GM1: Gemini 4 Argon is an overlay (open by default, not gated on NC1) -- it appears only as `#1` of the
+     right column on its six `gm1_rows`, followed by the row's former `#1`; the rule text names every policy
+     `gm1_rows` row and says it never takes a slot at `D ≤ 2` with `R ≤ 2`;
      an example that names it carries the auto-added Gemini line (Step 7 rule 11).
   7. Rule VR1 (iteration-44): every Step 4-OC pair equals the pair
      `derive_opencode_rows.vr1_pair` derives at the shipped parameters (share ceiling 2%, share_eff floor
@@ -97,7 +98,8 @@ def main() -> int:
     errors: list[str] = []
 
     # 1 -- roster -----------------------------------------------------------------
-    roster = table_after(skill, f"**OpenCode pool — the {len(names)} rated models**")
+    rated = sum(1 for meta in pool.values() if meta["tier"] != "—")
+    roster = table_after(skill, f"**OpenCode pool — the {len(names)} models ({rated} rated)**")
     roster_caps = {}
     roster_rows = {}
     for r in roster:
@@ -206,8 +208,11 @@ def main() -> int:
                 continue
             if a != w["r_le_2"]:
                 errors.append("row %r R<=2: SKILL.md %s, policy %s" % (t, a, w["r_le_2"]))
-            if b != w["r_eq_3"]:
-                errors.append("row %r R=3: SKILL.md %s, policy %s" % (t, b, w["r_eq_3"]))
+            # GM1 rows print the final pair directly: Argon #1, then the VR1 right column's former #1.
+            # The policy keeps the underlying VR1 pair (checked against derive_opencode_rows below).
+            want_b = ["Gemini 4 Argon", w["r_eq_3"][0]] if t in policy.get("gm1_rows", []) else w["r_eq_3"]
+            if b != want_b:
+                errors.append("row %r R=3: SKILL.md %s, policy %s" % (t, b, want_b))
             if "free_r_le_2" not in w or "free_r_eq_3" not in w:
                 errors.append("row %r policy missing free_r_le_2 / free_r_eq_3 (Rule FR2)" % t)
             else:
@@ -216,10 +221,9 @@ def main() -> int:
                 if fr_models != want_fr:
                     errors.append("row %r Free (FR2): SKILL.md %s, policy %s" % (t, fr_models, want_fr))
         if key_tags[0] in policy.get("gm1_rows", []):
-            m = re.search(r"GM1 right: `#1` Argon · `#2` (.+)$", evid.strip())
-            if not m or m.group(1).strip() != b[0]:
-                errors.append("row %r: `GM1 right` must name the former `#1` %s as `#2`, found %r"
-                              % (key_tags[0], b[0], m and m.group(1)))
+            if "GM1 right" in evid:
+                errors.append("row %r: a `GM1 right` entry remains in the evidence cell; "
+                              "the right column prints Argon and the former `#1` directly" % key_tags[0])
         if "NC1" in evid:
             nc_tag = key_tags[0]
             nc_key = nc_tag + "+NC1"
@@ -235,12 +239,19 @@ def main() -> int:
         if t not in seen:
             errors.append("policy row %r is missing from the Step 4-OC table" % t)
 
-    # Rule GM1 -- Gemini 4 Argon is an overlay: it is in NO Step 4-OC table cell, the GM1 rule
-    # names every policy gm1 row, and the rule says it is open to confidential work.
+    # Rule GM1 -- Gemini 4 Argon is an overlay printed directly: `#1` of the right column on its six
+    # rows only, nowhere else in the table; the GM1 rule names every policy gm1 row.
     gm1 = list(policy.get("gm1_rows", []))
     for r in rows:
-        if len(r) >= 3 and (mentions("Gemini 4 Argon", r[1]) or mentions("Gemini 4 Argon", r[2])):
-            errors.append("GM1: Gemini 4 Argon sits in a Step 4-OC pair (row %r); it is an overlay, not a table entry" % r[0][:40])
+        if len(r) < 3:
+            continue
+        is_gm1_row = any(t in gm1 for t in re.findall(r"`([a-z-]+)`", r[0]))
+        if mentions("Gemini 4 Argon", r[1]):
+            errors.append("GM1: Gemini 4 Argon sits in the left column (row %r); it is a right-column overlay only" % r[0][:40])
+        if mentions("Gemini 4 Argon", r[2]) and not is_gm1_row:
+            errors.append("GM1: Gemini 4 Argon sits in the right column of non-GM1 row %r" % r[0][:40])
+        if is_gm1_row and not mentions("Gemini 4 Argon", r[2]):
+            errors.append("GM1: Gemini 4 Argon missing from the right column of GM1 row %r" % r[0][:40])
     gm1_text = re.search(r"<!-- rule:GM1 -->\n(.*?)\n<!-- /rule:GM1 -->", skill, re.S)
     if not gm1_text:
         errors.append("GM1: rule block missing from SKILL.md")
