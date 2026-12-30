@@ -59,5 +59,5 @@ Remove-Item -Recurse -Force $staging
 
 Write-Output "Packaged -> $zipPath"
 Write-Output ""
-Write-Output "To upload: claude.ai > Settings > Features > Custom Skills > Upload"
-Write-Output "(requires Pro/Max/Team/Enterprise + code execution enabled)"
+Write-Output "To upload: claude.ai > Plugins > Add > Upload plugin (or Customize > Skills > + > Create skill > Upload a skill)"
+Write-Output "(requires code execution enabled in Settings > Capabilities, called Create and edit files in the updated layout)"

@@ -36,7 +36,7 @@ Then start a **new** Claude Code session and ask:
 /model-secici Refactor the payment module across these 40 files to the new idempotency-key API and make the tests pass
 ```
 
-On **claude.ai**: turn on code execution, upload `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) (or build it yourself with `.\build-claude-ai-zip.ps1`) under **Settings → Features → Custom Skills**. Antigravity and OpenCode need no separate install.
+On **claude.ai**: enable code execution under **Settings → Capabilities** (labeled **Create and edit files** in the updated layout), then upload `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) (or build it yourself with `powershell -ExecutionPolicy Bypass -File .\build-claude-ai-zip.ps1`) under **Plugins → Add → Upload plugin** (`claude.ai/plugins`; if you still see **Customize**, go to **Customize → Skills → + → Create skill → Upload a skill**). OpenCode needs no separate install (it reads `~/.claude/skills`). Running the skill inside Antigravity is not supported (unverified): Antigravity does not read `~/.claude/skills`, and `SKILL.md` (78 KB, 828 lines) exceeds both its 24,000-byte inlined-body limit and its 800-line / 46,080-byte per-read ceiling (the router still recommends Antigravity models).
 
 ## Use
 
@@ -79,10 +79,10 @@ Full rules: [`skill/SKILL.md`](skill/SKILL.md). Audit data (never loaded to rout
 
 The skill is a folder of text and JSON — no Python, Node or API key needed. `SKILL.md` must sit directly in the folder.
 
-- **Claude Code, every project (recommended):** `./install.sh` (macOS/Linux) or `.\install.ps1` (Windows) from a clone — copies `skill/` to `~/.claude/skills/model-secici/`. The no-clone one-liners are in [Quick start](#quick-start).
+- **Claude Code, every project (recommended):** `./install.sh` (macOS/Linux) or `powershell -ExecutionPolicy Bypass -File .\install.ps1` (Windows) from a clone — copies `skill/` to `~/.claude/skills/model-secici/`. The no-clone one-liners are in [Quick start](#quick-start).
 - **Claude Code, one project:** copy `skill/*.md skill/*.json` into `<project>/.claude/skills/model-secici/` and commit it.
 - **Claude Code plugin:** `/plugin marketplace add enzoo808/model-effort-router`, then `/plugin install model-secici@model-effort-router` (runs as `/model-secici:model-secici`).
-- **claude.ai:** upload `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) (build it yourself with `.\build-claude-ai-zip.ps1`), with code execution on. No code execution? Use the Turkish plain-text fallback in [`claude-ai/instructions.tr.md`](claude-ai/instructions.tr.md).
+- **claude.ai:** enable code execution under **Settings → Capabilities** (**Create and edit files** in the updated layout), then upload `model-secici.zip` from [Releases](https://github.com/enzoo808/model-effort-router/releases/latest) (build it yourself with `powershell -ExecutionPolicy Bypass -File .\build-claude-ai-zip.ps1`) under **Plugins → Add → Upload plugin** (`claude.ai/plugins`; or **Customize → Skills → + → Create skill → Upload a skill** if you still see **Customize**). No code execution? Use the Turkish plain-text fallback in [`claude-ai/instructions.tr.md`](claude-ai/instructions.tr.md).
 - **Acting on the answer in OpenCode:** select `opencode-go/<model-id>` and set the effort with `variant_cycle` (`ctrl+t`) or `#variant`, e.g. `opencode run --model opencode-go/deepseek-v4.1-flash#max "…"`.
 - **Update:** repeat the route you used (`git pull` then install again for a clone). **Uninstall:** delete the `model-secici` skill folder. If `/model-secici` is missing, start a new session — skills load at start-up.
 
@@ -99,5 +99,7 @@ python scripts/check_examples.py          # worked examples agree with their gol
 python scripts/check_mirror_rules.py      # Turkish mirror carries every rule
 python scripts/check_local_paths.py       # no home-directory paths in any file
 ```
+
+On Windows PowerShell, replace `/tmp/selftest` with `$env:TEMP\selftest` (and set `$env:PYTHONUTF8 = "1"` if needed).
 
 Raw cold-run outputs are no longer kept in the tree; [`evals/README.md`](evals/README.md) summarises the latest runs and names the commit that still has them. History: [`CHANGELOG.md`](CHANGELOG.md). License: [MIT](LICENSE).
