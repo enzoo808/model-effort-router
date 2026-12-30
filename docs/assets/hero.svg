@@ -1,56 +1,89 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
   <title id="t">model-effort-router — best-fit model and effort on four arm lines</title>
-  <desc id="d">model-effort-router hero: one prompt in, four arm lines out (Claude Opus 5.6 low with the RECOMMENDED AI badge; Antigravity Gemini Helium high; OpenCode #1 Muse Ember 1.1 max, #2 DeepSeek V4.1 Flash max; OpenCode Free Muse Ember 1.1 Free max). It routes, it does not run. Chips: 86 regression evals, 26 rated models, policy iteration-79.</desc>
-  <defs><style>
-    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #e6edf3; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-    .muted { fill: #8b949e; }
-    .border { stroke: #6e7681; }
-    .claude { fill: #d2a8ff; }
-    .amber { fill: #e3b341; }
-    .green { fill: #3fb950; }
-    .blue { fill: #58a6ff; }
-    .badge-bg { fill: #58a6ff; }
-    .badge-text { fill: #0d1117; }
-    .surface { fill: #161b22; }
-    .code { fill: #010409; }
-    .bg { fill: #0d1117; }
-    </style></defs>
-  <rect x="0.5" y="0.5" width="1199" height="379" rx="20" class="bg border" stroke-width="1.2"/>
-  <text x="56" y="54" font-size="12.5" letter-spacing="1.8" class="muted">CLAUDE CODE · CLAUDE.AI · ANTIGRAVITY · OPENCODE GO &amp; FREE</text>
-  <text x="56" y="112" font-size="46" font-weight="700" letter-spacing="-1.2">model<tspan class="blue">-</tspan>effort<tspan class="blue">-</tspan>router</text>
-  <text x="56" y="150" font-size="18.5">Paste a task. Get the <tspan font-weight="700">best-fit model and effort</tspan> on four arm lines —</text>
-  <text x="56" y="177" font-size="18.5">and one badge for the model that works best for that task.</text>
-  <rect x="56" y="202" width="193" height="32" rx="16.0" class="surface border" stroke-width="1.2"/>
-  <text x="152.5" y="222.6" text-anchor="middle" font-size="13" class="muted">86 regression evals</text>
+  <desc id="d">model-effort-router hero: one prompt in, four arm lines out (Claude Opus 5.6 low with the RECOMMENDED AI badge; Antigravity Gemini Helium high; OpenCode #1 Muse Ember 1.1 max, #2 DeepSeek V4.1 Flash max; OpenCode Free Muse Ember 1.1 Free max). It routes, it does not run. Chips: 86 regression evals, 26 pool models (25 rated), policy iteration-79.</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="65%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111927"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.45" r="0.42">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#131820"/>
+    </linearGradient>
+    <linearGradient id="accent-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d2a8ff"/>
+      <stop offset="33%" stop-color="#e3b341"/>
+      <stop offset="66%" stop-color="#56d364"/>
+      <stop offset="100%" stop-color="#6cb6ff"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; fill: #e6edf3; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+      .muted { fill: #9ca7b3; }
+      .sub { fill: #c9d1d9; }
+      .claude { fill: #d2a8ff; }
+      .amber { fill: #e3b341; }
+      .green { fill: #56d364; }
+      .blue { fill: #6cb6ff; }
+      .badge-bg { fill: #58a6ff; }
+      .badge-text { fill: #0d1117; }
+    </style>
+  </defs>
 
-  <rect x="259" y="202" width="154" height="32" rx="16.0" class="surface border" stroke-width="1.2"/>
-  <text x="336.0" y="222.6" text-anchor="middle" font-size="13" class="muted">26 rated models</text>
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="20" fill="url(#bg-grad)" stroke="#3d444d" stroke-width="1.2"/>
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="20" fill="url(#glow)"/>
+  <rect x="56" y="0.5" width="220" height="3" rx="1.5" fill="url(#accent-bar)"/>
 
-  <rect x="423" y="202" width="178" height="32" rx="16.0" class="surface border" stroke-width="1.2"/>
-  <text x="512.0" y="222.6" text-anchor="middle" font-size="13" class="muted">policy iteration-79</text>
+  <text x="56" y="54" font-size="12" font-weight="600" letter-spacing="1.7" class="muted">CLAUDE CODE · CLAUDE.AI · ANTIGRAVITY · OPENCODE GO &amp; FREE</text>
+  <text x="56" y="112" font-size="47" font-weight="700" letter-spacing="-1.4">model<tspan class="blue">-</tspan>effort<tspan class="blue">-</tspan>router</text>
+  <text x="56" y="152" font-size="18.5" class="sub">Paste a task. Get the <tspan fill="#e6edf3" font-weight="700">best-fit model and effort</tspan> on four arm lines —</text>
+  <text x="56" y="179" font-size="18.5" class="sub">and one badge for the model that works best for that task.</text>
 
-  <text x="56" y="272" font-size="15" class="muted">Routes only — never runs your task.</text>
-  <text x="56" y="300" font-size="15" class="muted">Claude Code &amp; claude.ai skill · MIT · independent benchmarks only.</text>
-  <rect x="690" y="24" width="462" height="332" rx="14" class="surface border" stroke-width="1.2"/>
-  <text x="716" y="50" font-size="11.5" letter-spacing="1.4" class="muted">ONE PROMPT IN</text>
-  <text x="716" y="74" font-size="15.5">Refactor the payment module across 40 files…</text>
-  <line x1="716" y1="88" x2="1126" y2="88" class="border" stroke-width="1"/>
-  <circle cx="722" cy="108" r="4.5" class="claude"/>
-  <text x="736" y="112" font-size="12.5" class="muted">Claude</text>
-  <text x="716" y="133" font-size="14" class="mono"><tspan class="claude" font-weight="700">Opus 5.6</tspan> · effort: low</text>
-  <circle cx="722" cy="157" r="4.5" class="amber"/>
-  <text x="736" y="161" font-size="12.5" class="muted">Antigravity</text>
-  <rect x="960" y="96" width="166" height="23" rx="11.5" class="badge-bg"/>
-  <text x="1043.0" y="111.5" text-anchor="middle" font-size="11.5" font-weight="700" class="badge-text">✓ RECOMMENDED AI</text>
+  <rect x="56" y="206" width="174" height="32" rx="16" fill="#161b22" stroke="#484f58" stroke-width="1.1"/>
+  <text x="143" y="226.5" text-anchor="middle" font-size="13" font-weight="500" class="sub">86 regression evals</text>
 
-  <text x="716" y="182" font-size="14" class="mono"><tspan class="amber" font-weight="700">Gemini Helium</tspan> · effort: high</text>
-  <circle cx="722" cy="206" r="4.5" class="green"/>
-  <text x="736" y="210" font-size="12.5" class="muted">OpenCode</text>
-  <text x="716" y="231" font-size="14" class="mono"><tspan class="green" font-weight="700">#1 Muse Ember 1.1</tspan> · effort: max</text>
-  <text x="716" y="250" font-size="14" class="mono"><tspan class="green" font-weight="700">#2 DeepSeek V4.1 Flash</tspan> · effort: max</text>
-  <circle cx="722" cy="274" r="4.5" class="blue"/>
-  <text x="736" y="278" font-size="12.5" class="muted">OpenCode Free</text>
-  <text x="716" y="299" font-size="14" class="mono"><tspan class="blue" font-weight="700">Muse Ember 1.1 Free</tspan> · effort: max</text>
-  <text x="716" y="335" font-size="13.5" class="blue">It routes. It doesn't run.</text>
+  <rect x="240" y="206" width="188" height="32" rx="16" fill="#161b22" stroke="#484f58" stroke-width="1.1"/>
+  <text x="334" y="226.5" text-anchor="middle" font-size="13" font-weight="500" class="sub">26 models (25 rated)</text>
+
+  <rect x="438" y="206" width="166" height="32" rx="16" fill="#161b22" stroke="#58a6ff" stroke-opacity="0.55" stroke-width="1.1"/>
+  <text x="521" y="226.5" text-anchor="middle" font-size="13" font-weight="600" class="blue">policy iteration-79</text>
+
+  <text x="56" y="278" font-size="15" class="sub">Routes only — never runs your task.</text>
+  <text x="56" y="305" font-size="14.5" class="muted">Claude Code &amp; claude.ai skill · MIT · independent benchmarks only.</text>
+
+  <rect x="682" y="24" width="470" height="332" rx="14" fill="url(#card-grad)" stroke="#484f58" stroke-width="1.2"/>
+  <rect x="682" y="24" width="470" height="3.5" rx="1.75" fill="url(#accent-bar)" opacity="0.9"/>
+
+  <text x="708" y="51" font-size="11.5" font-weight="600" letter-spacing="1.4" class="muted">ONE PROMPT IN</text>
+  <text x="708" y="75" font-size="15.5" font-weight="500" fill="#e6edf3">Refactor the payment module across 40 files…</text>
+  <line x1="708" y1="90" x2="1126" y2="90" stroke="#30363d" stroke-width="1"/>
+
+  <rect x="704" y="99" width="426" height="45" rx="8" fill="#58a6ff" fill-opacity="0.08" stroke="#58a6ff" stroke-opacity="0.32" stroke-width="1"/>
+  <circle cx="720" cy="113" r="4.5" class="claude"/>
+  <text x="733" y="117" font-size="12" font-weight="600" class="muted">Claude</text>
+  <rect x="954" y="106" width="166" height="22" rx="11" class="badge-bg"/>
+  <text x="1037" y="121" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0.3" class="badge-text">✓ RECOMMENDED AI</text>
+  <text x="714" y="136" font-size="13.5" class="mono"><tspan class="claude" font-weight="700">Opus 5.6</tspan><tspan class="muted"> · </tspan>effort: low</text>
+
+  <circle cx="720" cy="164" r="4.5" class="amber"/>
+  <text x="733" y="168" font-size="12" font-weight="600" class="muted">Antigravity</text>
+  <text x="714" y="188" font-size="13.5" class="mono"><tspan class="amber" font-weight="700">Gemini Helium</tspan><tspan class="muted"> · </tspan>effort: high</text>
+
+  <circle cx="720" cy="214" r="4.5" class="green"/>
+  <text x="733" y="218" font-size="12" font-weight="600" class="muted">OpenCode</text>
+  <text x="714" y="238" font-size="13.5" class="mono"><tspan class="green" font-weight="700">#1 Muse Ember 1.1</tspan><tspan class="muted"> · </tspan>effort: max</text>
+  <text x="714" y="257" font-size="13.5" class="mono"><tspan class="green" font-weight="700">#2 DeepSeek V4.1 Flash</tspan><tspan class="muted"> · </tspan>effort: max</text>
+
+  <circle cx="720" cy="283" r="4.5" class="blue"/>
+  <text x="733" y="287" font-size="12" font-weight="600" class="muted">OpenCode Free</text>
+  <text x="714" y="307" font-size="13.5" class="mono"><tspan class="blue" font-weight="700">Muse Ember 1.1 Free</tspan><tspan class="muted"> · </tspan>effort: max</text>
+
+  <line x1="708" y1="322" x2="1126" y2="322" stroke="#30363d" stroke-width="1"/>
+  <text x="708" y="341" font-size="13" font-weight="600" class="blue">It routes. It doesn't run.</text>
+  <text x="1126" y="341" text-anchor="end" font-size="12" class="muted">golden b1 · iteration-79</text>
 </svg>
