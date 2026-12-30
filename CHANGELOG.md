@@ -4,6 +4,20 @@ Routing-policy iterations (the OpenCode Go era and the Codex era), newest first.
 
 ---
 
+## iteration-79 (29 Dec 2026): yearly data refresh — AA v5.1.1, Arena 28 Dec, Go 29 Dec, Kimi K3.2 Flash rated
+
+- **AA Intelligence Index v5.1 → v5.1.1** for the pool, Claude and Antigravity (read 29 Dec 2026). AA re-ran Terminal-Bench 4.1 and TB-Science 0.1 on 23 Dec, so those rows and the Index are replaced as a set; rows without a new reading are kept apart. The frozen v4.3.2 column is untouched. The "launch-day, single source" warning on the Claude 5.6 rows is gone.
+- **Arena cost p50 of 28 Dec 2026** sets `tasks/mo` for the whole pool (Rule VR1's shares and A1-OC's cost figures follow: Argon about 6.7%, Kimi K3 7.7%, Kimi K3.1 Pro 2.2%).
+- **Go limits of 29 Dec 2026** (34 models): no pool cap changed.
+- **Kimi K3.2 Flash is the 26th rated model, tier P:** USD 15 cap, 48 tasks a month, share 2.08%, just above the 2% ceiling. Never `#1`/`#2`, not in A1-OC.
+- **Effect:** no pair, Free pick, Antigravity cell, first arm or expected golden line changes. Three fallback orders move (`science D=2,R=3`; `anything else D=2,R=3` and `D=3,R=3`), and one masking exception is added (`anything else D=3,R≤2` without Claude gives OpenCode). Three goldens quote refreshed figures in their `Evidence:` text.
+- **One clarified sentence (Step 3, D):** checking a proof of a new or modified protocol or algorithm for a step that fails is `D=3`. The shortened data text alone had pushed `dr1` on Opus to 2/20 against 19/20 on the iteration-78 file, reading the task as `D=2`; bisecting it (78 runs) found no single cause, so the ambiguous rule was made explicit. With the sentence `dr1` is 20/20. Two prompts outside the eval set, 6 runs per model: a changed matching algorithm's proof 12/12 `D=3`, a well-specified leave-accrual audit 12/12 `D=2`.
+- **SKILL.md** 78,954 → 78,654 bytes; the watch note and repeated roster notes were cut. Data: `opencode-benchmarks.md` §46.
+- **Cold run (30 Dec), full set ×3:** Opus 5.6 82/82, Sonnet 5.6 79/82; `i1`, `ag6`, `ag6tr`, `np1` not run (safety classifier).
+- **Known unstable on Sonnet 5.6**, iteration-79 against iteration-78, 20 runs each, alternating: `sc1` 6/20 against 9/20 and `ag5` 13/20 against 13/20 (Ember instead of DeepSeek as `#2` next to Argon); `c2` 16/20 against 19/20 (the word "tie" in `Evidence:`, routing right); `dt1` 15/20, against 19/20 measured before the sentence was added (Haiku instead of Sonnet). All are within the 4-run tolerance, but none is better than before. `tg3`, 1/3 in the first full run, was 10/10 on both files side by side.
+
+---
+
 ## presentation-refresh-6 (29 Dec 2026): arm-share bar on the routing map, facts pass after iteration-76
 
 - **No policy change; `routing-policy-version` stays `iteration-76`.** No rule, golden, evidence row or `skill/` file changed, and the reliability figures are unchanged (not re-measured).

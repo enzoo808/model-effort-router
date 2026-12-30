@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prove that the Antigravity arm and the badge table in skill/SKILL.md are what the data derives.
 
-    DATA     skill/opencode-evidence.json  (`antigravity` + `claude` + `anchors`: AA v5.1 image, read 22 Dec 2026)
+    DATA     skill/opencode-evidence.json  (`antigravity` + `claude` + `anchors`: AA v5.1.1, read 29 Dec 2026)
     DERIVE   scripts/derive_antigravity_rows.py (Rule AG2), scripts/derive_badges.py (Rule CF1)
     MIRROR   evals/policy/routing_policy.json  (`antigravity`, `badge_cells`)
     RUNTIME  skill/SKILL.md                    the only file the router reads
