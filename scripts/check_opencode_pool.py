@@ -98,7 +98,8 @@ def main() -> int:
     errors: list[str] = []
 
     # 1 -- roster -----------------------------------------------------------------
-    roster = table_after(skill, f"**OpenCode pool — the {len(names)} rated models**")
+    rated = sum(1 for meta in pool.values() if meta["tier"] != "—")
+    roster = table_after(skill, f"**OpenCode pool — the {len(names)} models ({rated} rated)**")
     roster_caps = {}
     roster_rows = {}
     for r in roster:

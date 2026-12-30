@@ -13,7 +13,7 @@
 
 `model-effort-router`, bir istemi dört kolda — **Claude**, **Antigravity** (Google AI Pro), **OpenCode Go** ve **OpenCode Free** — en uygun model ve efora yönlendiren ve bir kolu `✅ RECOMMENDED AI` olarak işaretleyen bir Claude skill'idir. Yalnızca yönlendirir; görevi asla çalıştırmaz. Neyin çok büyük olduğunu, riskin ne olduğunu ve "bitti"nin neye benzediğini söyle; gerisini o yapar.
 
-> **Durum (`iteration-79`):** `86` regresyon eval'i · `26` OpenCode havuz modeli (`25` puanlanan, `1` puanlanmayan: `Qwen3.8 Flash`) · 40 hücrelik CF1 rozet dağılımı: Claude `14/40` (%35), OpenCode Free `14/40` (%35), Antigravity `10/40` (%25), OpenCode `2/40` (%5). Soğuk koşu ×3: **Opus 5.6 `82/82`**, **Sonnet 5.6 `79/82`** (4 istem güvenlik sınıflandırıcısı nedeniyle koşulmadı; Sonnet 5.6'da `sc1` ve `c2` 0/3, `ag5` 1/3 — bkz. [`evals/README.md`](evals/README.md)).
+> **Durum (`iteration-80`):** `86` regresyon eval'i · `26` OpenCode havuz modeli (`25` puanlanan, `1` puanlanmayan: `Qwen3.8 Flash`) · 40 hücrelik CF1 rozet dağılımı: Claude `14/40` (%35), OpenCode Free `14/40` (%35), Antigravity `10/40` (%25), OpenCode `2/40` (%5). Soğuk koşu ×3 (iteration-79 politikası; iteration-80 hiçbir çift/rozet/altın değiştirmez): **Opus 5.6 `82/82`**, **Sonnet 5.6 `79/82`** (4 istem güvenlik sınıflandırıcısı nedeniyle koşulmadı; Sonnet 5.6'da `sc1` ve `c2` 0/3, `ag5` 1/3 — bkz. [`evals/README.md`](evals/README.md), [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Hızlı başlangıç
 

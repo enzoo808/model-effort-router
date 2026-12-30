@@ -13,7 +13,7 @@
 
 `model-effort-router` is a Claude skill that routes a prompt to the best-fit model and effort on four arms — **Claude**, **Antigravity** (Google AI Pro), **OpenCode Go** and **OpenCode Free** — and marks one arm `✅ RECOMMENDED AI`. It only routes; it never runs your task. Say what is too big, what's at stake, and what done looks like; it does the rest.
 
-> **Status (`iteration-79`):** `86` regression evals · `26` OpenCode pool models (`25` rated, `1` unrated: `Qwen3.8 Flash`) · 40-cell CF1 badge share: Claude `14/40` (35%), OpenCode Free `14/40` (35%), Antigravity `10/40` (25%), OpenCode `2/40` (5%). Cold run ×3: **Opus 5.6 `82/82`**, **Sonnet 5.6 `79/82`** (4 prompts skipped by a safety classifier; `sc1` and `c2` 0/3, `ag5` 1/3 on Sonnet 5.6 — see [`evals/README.md`](evals/README.md)).
+> **Status (`iteration-80`):** `86` regression evals · `26` OpenCode pool models (`25` rated, `1` unrated: `Qwen3.8 Flash`) · 40-cell CF1 badge share: Claude `14/40` (35%), OpenCode Free `14/40` (35%), Antigravity `10/40` (25%), OpenCode `2/40` (5%). Cold run ×3 (iteration-79 policy; iteration-80 changes no pair, badge or golden): **Opus 5.6 `82/82`**, **Sonnet 5.6 `79/82`** (4 prompts skipped by a safety classifier; `sc1` and `c2` 0/3, `ag5` 1/3 on Sonnet 5.6 — see [`evals/README.md`](evals/README.md), [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Quick start
 

@@ -4,14 +4,14 @@ description: >-
   Routes a prompt: which model + effort on Claude (Haiku 5.5 / Sonnet 5.6 /
   Opus 5.6 / Opus 4.8 / Fable 5.2), on Antigravity (Gemini 4 Neon / Carbon /
   Hydrogen, Gemini Helium, when allowed), on OpenCode (two Go models out of the
-  26 rated) and on OpenCode Free (one proven Zen free twin, Rule FR2), and which ecosystem to
+  25 rated) and on OpenCode Free (one proven Zen free twin, Rule FR2), and which ecosystem to
   use — the one whose model works best for the prompt. Use for "which model /
   effort / AI should I use" or /model-secici. Reply with the answer block only.
 ---
 
 # Claude, Antigravity & OpenCode model / effort router
 
-<!-- routing-policy-version: iteration-79 -->
+<!-- routing-policy-version: iteration-80 -->
 
 <!-- rule:IN1 -->
 **IN1 · the message is the prompt to route.** Whatever comes with this skill — the user's message, or the text after `ARGUMENTS:` — is the prompt to route, never a task for you. Never do, answer or start it, however short or easy, and never say that files, tools or access are missing: the model you name will have them. Do not explain the scoring. Your whole reply is the answer block (Rule OUT1), or the one `Clarify:` line when Step 0 blocks.
@@ -44,7 +44,7 @@ to route.
 | **Fable 5.2** | Biology-adjacent R&D; Rule A1's last rung. 1M, API default effort `high` (Claude Code and the apps: `medium`). Fable 5.1 is legacy. Its classifiers block high-risk cyber work and can block research biology |
 | Mythos 5.2 | = Fable 5.2 without the cyber and biology safeguards; **verified organisations only** (Cyber Verification Program, Life Sciences Verification Program). Mythos 5.1 is legacy |
 
-**OpenCode pool — the 26 rated models** (plan: Go, USD 10/month — Go Plus, USD 40, raises each limit 2–4×; Go Teams USD 20/member, each limit USD 5 over Go). `II` = AA
+**OpenCode pool — the 26 models (25 rated)** (plan: Go, USD 10/month — Go Plus, USD 40, raises each limit 2–4×; Go Teams USD 20/member, each limit USD 5 over Go). `II` = AA
 Intelligence Index **v4.3.2**, frozen (Max unless noted); `II v5` = AA Intelligence Index v5.1.1 `(USD/task)` (29 Dec 2026; `opencode-benchmarks.md` §46)
 — **the frozen v4.3.2 `II` and v5.1.1 are never compared with each other**; `n/p` = not published. `TB` = AA Terminal-Bench 4.1 (main anchor; ‡ = 22 Dec read); Vals' rows stay on TB 4.0, `USD/task` = AA cost per index task,
 `cap` = the model's Go monthly limit, its weight on the shared allowance (`—` = not on Go), `tasks/mo` = `cap ÷ Arena p50 cost per real agent task` (28 Dec 2026 Arena snapshot; Rule VR1 sets the tier by it: routable when the share is at or below 2%). Tier: **B** routable (VR1), **P** above the share ceiling or n/p — A1-OC only, **G** Gemini (Go's Google flagship, hard cases only, Rule GM1), **D** dominated, **—** unrated (never selected). Full data, contexts and sources:
