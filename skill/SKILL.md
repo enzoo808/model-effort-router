@@ -366,7 +366,7 @@ being made between?*
 > **silent failure in a coupled system** — silent data loss or corruption, a
 > race, conflicting contract clauses — is the same D=3 as security-vuln hunting.
 > "Check these migration scripts for anything that silently loses or corrupts
-> data" is D=3: the failure is invisible and the system is coupled.
+> data" is D=3: the failure is invisible and the system is coupled. So is checking a proof of a new or modified protocol or algorithm for a step that fails.
 
 ### W — Width
 

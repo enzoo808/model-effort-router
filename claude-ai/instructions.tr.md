@@ -10,7 +10,7 @@
 **OUT1 · yalnızca cevap bloğu.** Cevap satırlarını TEK bir kod bloğunda yaz; bloğun önüne veya arkasına hiçbir şey ekleme: tavsiye, ikinci öneri, çeviri, özet veya soru yok. Kullanıcı tam olarak tek bir öneri görmeli, rozet; sohbette başka bir modeli adlandıran cümle onunla çelişir ve bir kusurdur. Rozetin yanlış olduğunu düşünüyorsan hiçbir şey söyleme: bu, sohbette değil kurallarda düzeltilir. "Neden?" bir sonraki turda yanıtlanır.
 <!-- /rule:OUT1 -->
 
-> **29 Aralık 2026 (iteration-79):** **Yıllık veri yenilemesi.** AA Intelligence Index v5.1 → v5.1.1 (havuz, Claude, Antigravity; 29 Ara okuması), `görev/ay` 28 Aralık Arena p50 değerleriyle, Go limitleri 29 Aralık (34 model, tavan değişmedi). Kimi K3.2 Flash 26. puanlı model olarak Katman P (48 görev/ay, pay %2,08). `#1`/`#2` çiftleri, Free satırı, Antigravity hücreleri ve ilk rozetler değişmedi; üç yedek sırası değişti (`science D=2,R=3`; `anything else D=2/D=3,R=3`), bir maskeleme istisnası eklendi (`anything else D=3,R≤2`, Claude çıkarsa OC).
+> **29 Aralık 2026 (iteration-79):** **Yıllık veri yenilemesi.** AA Intelligence Index v5.1 → v5.1.1 (havuz, Claude, Antigravity; 29 Ara okuması), `görev/ay` 28 Aralık Arena p50 değerleriyle, Go limitleri 29 Aralık (34 model, tavan değişmedi). Kimi K3.2 Flash 26. puanlı model olarak Katman P (48 görev/ay, pay %2,08). Derinlik notuna bir cümle eklendi: yeni/değiştirilmiş protokol veya algoritma ispatının denetimi `D=3`'tür. `#1`/`#2` çiftleri, Free satırı, Antigravity hücreleri ve ilk rozetler değişmedi; üç yedek sırası değişti (`science D=2,R=3`; `anything else D=2/D=3,R=3`), bir maskeleme istisnası eklendi (`anything else D=3,R≤2`, Claude çıkarsa OC).
 >
 > **29 Aralık 2026 (iteration-78):** **Argon'un yanındaki `#2` açık yazıldı.** Altı GM1 satırının her biri sağ sütundaki `#2`'yi adıyla verir; race condition örneği, `#2`'sinin neden Ember olduğunu söyler (iki etiket, PO1). Soğuk koşu: 24 vaka × 2 model × 3 tekrar, iki modelde de 24/24 vaka, 144 koşunun 143'ü geçti. Hiçbir seçim kuralı/altın/rozet/çift değişmedi.
 >
@@ -437,7 +437,7 @@ satırları karşılaştırılmaz.
   `D=2`'dir ("14 adımlı ay sonu kapanışını sür ve çıkan doğrulama hatalarını çöz" `D=1` değil `D=2`: reaktif hata çözümü
   sabit adımların taşımadığı yargıdır). Hata ayıklamanın ötesinde **düşmanca doğruluk** da `D=3`'tür: bağlı bir sistemdeki
   **sessiz hata** (sessiz veri kaybı/bozulması, yarış, çelişen sözleşme maddeleri) güvenlik-zafiyeti avıyla aynı `D=3`'tür
-  ("bu migrasyon betiklerinde sessizce veri kaybeden ya da bozan bir şey var mı bak" `D=3`: hata görünmez, sistem bağlı);
+  ("bu migrasyon betiklerinde sessizce veri kaybeden ya da bozan bir şey var mı bak" `D=3`: hata görünmez, sistem bağlı); yeni ya da değiştirilmiş bir protokolün veya algoritmanın ispatını, tutmayan bir adım için denetlemek de öyledir;
   mantığın iyi belirlendiği ve yalnız doğru uygulanıp uygulanmadığının sorulduğu alan-doğruluğu denetiminden ayrıdır.
   Düşmanca bir `D = 3` teşhisi, baskın etiket olarak `deep-reasoning` taşır; kodu değiştirmeden sistemde bisect yapıyor, hatayı yeniden üretiyor ya da sistemi çalıştırıyorsa `terminal-tool` da eklenir, `agentic-code` yalnız ayrıca birden çok dosyada kod düzenliyorsa; rozeti sonra `D = 3` derin-akıl yürütme hücresi belirler. Yalnızca ortama bağlı bir hatayı yeniden üretip düzelten, rakip hipotezi ya da değişmez (invariant) riski olmayan bir teşhis yalnız `terminal-tool`'dur; `deep-reasoning`'i yalnız hipotezler elenmeli ya da kanıtlanmalıysa ekle.
   <!-- /rule:D3DIAG -->
